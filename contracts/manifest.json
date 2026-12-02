@@ -1,6 +1,6 @@
 {
   "format": "v2w-contract-manifest-1",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "base": "../",
   "files": [
     {
@@ -45,8 +45,8 @@
     },
     {
       "path": "schema/worldir-2.0.json",
-      "bytes": 12992,
-      "sha256": "4d4c79c35e9bea49973b0e456a4ca426670e108361fe15c5abd2ddd88ef97d7a"
+      "bytes": 13626,
+      "sha256": "a8cfc57f1011a15ca81dd896486eb116cc4d555c6c66a2146612b58b26038bd9"
     },
     {
       "path": "examples/profiles/skimmer-cruise.json",

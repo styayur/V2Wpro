@@ -1,0 +1,697 @@
+{
+  "method": "Automated browser controls, application player-recording export and V2Wpro Motion Inspector reader. Not human flight or real-GPU performance.",
+  "sha256": "f4762631f46af1436cd624586eed2b290edceba2f0a442e044d72baf1e25be2c",
+  "bytes": 22416,
+  "browser": "159.0.8154.6",
+  "errors": [],
+  "outbound": [],
+  "sources": {
+    "Skimmer-Scraper": {
+      "sha": "0786aa45d58f6d950674cbc75a8f68afb234dfc8",
+      "dirty": true
+    },
+    "V2Wpro": {
+      "sha": "241bd0eec72439d77a43e8d289cc29c714bf0e4e",
+      "dirty": true
+    },
+    "Jielliuq": {
+      "sha": "ca56a638c6144ffcaa1a0adcb8f58fc033faeaf3",
+      "dirty": true
+    }
+  },
+  "build": {
+    "version": "0.11.0",
+    "sourceCommit": "0786aa45d58f6d950674cbc75a8f68afb234dfc8",
+    "sourceCommitTime": "2026-12-02T14:20:44+08:00",
+    "dirty": true,
+    "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/0786aa45d58f6d950674cbc75a8f68afb234dfc8",
+    "toolchain": {
+      "node": "v26.7.0",
+      "platform": "win32",
+      "architecture": "x64"
+    }
+  },
+  "manifest": {
+    "catalog": {
+      "id": "canopy",
+      "version": "1",
+      "author": "V2Wpro contributors",
+      "source": "examples/canopy.json",
+      "license": "MIT",
+      "seed": 1049,
+      "geometry": "static",
+      "coordinates": "RH-Y-up-meters",
+      "environment": {
+        "sky": "#aec6b8",
+        "stone": "#798c7d",
+        "accent": "#a32935",
+        "light": 1.5
+      }
+    },
+    "id": "f4762631f46af1436cd624586eed2b290edceba2f0a442e044d72baf1e25be2c",
+    "name": "canopy",
+    "bytes": 22416,
+    "nodes": 101,
+    "triangles": 1200,
+    "collisionTriangles": 1200,
+    "materials": 2,
+    "textures": 0,
+    "texturePixels": 0,
+    "bounds": {
+      "x": 36.5,
+      "y": 9,
+      "z": 49
+    },
+    "animations": [],
+    "meshRoles": [
+      {
+        "id": "1",
+        "name": "box-0",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "2",
+        "name": "box-1",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "3",
+        "name": "box-2",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "4",
+        "name": "box-3",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "5",
+        "name": "box-4",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "6",
+        "name": "box-5",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "7",
+        "name": "rock-6",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "8",
+        "name": "rock-7",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "9",
+        "name": "rock-8",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "10",
+        "name": "rock-9",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "11",
+        "name": "rock-10",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "12",
+        "name": "rock-11",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "13",
+        "name": "rock-12",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "14",
+        "name": "rock-13",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "15",
+        "name": "box-14",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "16",
+        "name": "box-15",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "17",
+        "name": "box-16",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "18",
+        "name": "box-17",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "19",
+        "name": "box-18",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "20",
+        "name": "box-19",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "21",
+        "name": "box-20",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "22",
+        "name": "box-21",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "23",
+        "name": "box-22",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "24",
+        "name": "box-23",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "25",
+        "name": "box-24",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "26",
+        "name": "box-25",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "27",
+        "name": "box-26",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "28",
+        "name": "box-27",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "29",
+        "name": "box-28",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "30",
+        "name": "box-29",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "31",
+        "name": "rock-30",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "32",
+        "name": "rock-31",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "33",
+        "name": "rock-32",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "34",
+        "name": "rock-33",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "35",
+        "name": "rock-34",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "36",
+        "name": "rock-35",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "37",
+        "name": "rock-36",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "38",
+        "name": "rock-37",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "39",
+        "name": "box-38",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "40",
+        "name": "box-39",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "41",
+        "name": "box-40",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "42",
+        "name": "box-41",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "43",
+        "name": "box-42",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "44",
+        "name": "rock-43",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "45",
+        "name": "rock-44",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "46",
+        "name": "rock-45",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "47",
+        "name": "rock-46",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "48",
+        "name": "rock-47",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "49",
+        "name": "rock-48",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "50",
+        "name": "rock-49",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "51",
+        "name": "rock-50",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "52",
+        "name": "box-51",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "53",
+        "name": "box-52",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "54",
+        "name": "box-53",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "55",
+        "name": "box-54",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "56",
+        "name": "box-55",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "57",
+        "name": "rock-56",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "58",
+        "name": "rock-57",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "59",
+        "name": "rock-58",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "60",
+        "name": "rock-59",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "61",
+        "name": "rock-60",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "62",
+        "name": "rock-61",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "63",
+        "name": "rock-62",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "64",
+        "name": "rock-63",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "65",
+        "name": "box-64",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "66",
+        "name": "box-65",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "67",
+        "name": "box-66",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "68",
+        "name": "box-67",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "69",
+        "name": "box-68",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "70",
+        "name": "box-69",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "71",
+        "name": "box-70",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "72",
+        "name": "box-71",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "73",
+        "name": "box-72",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "74",
+        "name": "box-73",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "75",
+        "name": "box-74",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "76",
+        "name": "box-75",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "77",
+        "name": "box-76",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "78",
+        "name": "box-77",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "79",
+        "name": "box-78",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "80",
+        "name": "box-79",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "81",
+        "name": "box-80",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "82",
+        "name": "box-81",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "83",
+        "name": "box-82",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "84",
+        "name": "box-83",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "85",
+        "name": "box-84",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "86",
+        "name": "box-85",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "87",
+        "name": "box-86",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "88",
+        "name": "box-87",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "89",
+        "name": "box-88",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "90",
+        "name": "box-89",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "91",
+        "name": "box-90",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "92",
+        "name": "box-91",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "93",
+        "name": "box-92",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "94",
+        "name": "box-93",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "95",
+        "name": "box-94",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "96",
+        "name": "box-95",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "97",
+        "name": "box-96",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "98",
+        "name": "box-97",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "99",
+        "name": "box-98",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      },
+      {
+        "id": "100",
+        "name": "box-99",
+        "inferred": "SURFACE",
+        "role": "SURFACE"
+      }
+    ],
+    "options": {
+      "scale": 1,
+      "yaw": 0,
+      "up": "y",
+      "spawnYaw": 0,
+      "spawn": null
+    }
+  },
+  "inspected": {
+    "sha256": "f4762631f46af1436cd624586eed2b290edceba2f0a442e044d72baf1e25be2c",
+    "consumer": "0786aa45d58f6d950674cbc75a8f68afb234dfc8",
+    "outcome": "player-observation",
+    "sampledGlideMeters": 0,
+    "sampledGlideSeconds": 0,
+    "longestContinuousSeconds": 0,
+    "longestContinuousMeters": 0,
+    "minimumGlideClearance": null,
+    "impacts": 0,
+    "phases": [
+      "FLIGHT"
+    ],
+    "minimumSampledSolidDistance": null,
+    "peakSampledAcceleration": 0,
+    "level": "player-observation",
+    "truncated": false,
+    "layoutReopened": true
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "passed": true
+}

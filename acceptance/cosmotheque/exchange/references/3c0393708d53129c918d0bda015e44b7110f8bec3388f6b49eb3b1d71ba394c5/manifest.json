@@ -1,0 +1,20 @@
+{
+  "sha256": "3c0393708d53129c918d0bda015e44b7110f8bec3388f6b49eb3b1d71ba394c5",
+  "original": "dash.mp4",
+  "local": "source.mp4",
+  "sceneCuts": [],
+  "frames": [
+    {
+      "seconds": 0,
+      "file": "frame-001.png"
+    },
+    {
+      "seconds": 1,
+      "file": "frame-002.png"
+    },
+    {
+      "seconds": 2,
+      "file": "frame-003.png"
+    }
+  ]
+}

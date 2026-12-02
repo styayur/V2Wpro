@@ -1,5 +1,35 @@
 # Exchanging a static world with Skimmer-Scraper
 
+## Optional catalog information (Aperture development)
+
+WorldIR 2.0 accepts `extensions.catalog` with `id`, `version`, `author`,
+`source` and `license`. All five strings are required when the extension is
+present; existing documents remain valid and retain their original GLB bytes.
+The exporter preserves these fields in scene extras `worldCatalog`, alongside
+the seed, `geometry: "static"`, `coordinates: "RH-Y-up-meters"` and a separate
+`environment` copied from the existing `style`. This does not change geometry
+or apply an environment in the recipient. Skimmer's world library retains the
+credits locally and shows them with the computed GLB SHA-256 and measured
+resource usage. The hash remains external to the bytes it identifies.
+
+Existing `flightEntry`, `topology`, `motionTopology`, passage sockets, asset
+credits, evidence and unknowns retain their meaning. Catalog fields do not
+certify collision safety or Jielliuq compatibility. The recipient continues
+to validate geometry and select its engine independently. A source string is
+attribution only; importing it never fetches that source.
+
+```json
+{
+  "catalog": {
+    "id": "canopy",
+    "version": "1",
+    "author": "V2Wpro contributors",
+    "source": "examples/canopy.json",
+    "license": "MIT"
+  }
+}
+```
+
 From the repository root, export a WorldIR 2.0 example to a fresh GLB. In Skimmer-Scraper, open **World → Local GLB worlds**, choose that file and analyze it. The default axis is Y, scale is 1, and yaw is 0. The importer checks the first 22 metres at takeoff when enabling the world. [Skimmer-Scraper local world interface at the verified revision](https://github.com/styayur/Skimmer-Scraper/blob/93c0d092f58de4a90e420abcd0202149b5e817f3/docs/WORLD-IMPORT.md)
 
 ```sh

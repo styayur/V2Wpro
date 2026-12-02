@@ -1,0 +1,133 @@
+{
+  "format": "v2w-exchange-check-1",
+  "recipient": "Skimmer-Scraper",
+  "revision": "0786aa45d58f6d950674cbc75a8f68afb234dfc8",
+  "checks": [
+    "inspectWorldGlb",
+    "GLTFLoader.parseAsync",
+    "analyzeWorldScene"
+  ],
+  "cases": [
+    {
+      "id": "canopy",
+      "seed": 1049,
+      "worldPath": "examples/canopy.json",
+      "worldSha256": "556d26041a2e5f0356597f0728c1d68cfbdb25e029df01f30f4d170bf332eb9c",
+      "reviewPath": "examples/reviews/canopy.json",
+      "reviewSha256": "19c4b49445f24f1b22c4ebd5346c63b91b746557c7703fa1e41c23b91865c235",
+      "sources": [
+        {
+          "kind": "video",
+          "locator": "examples/canopy-source.mp4",
+          "bytes": 1250945,
+          "sha256": "5ed2430d8c757b3ed9b70f41b66766799c4ffa18a74eccf37d2d47c652e87a08",
+          "file": "canopy-source.mp4",
+          "frames": {
+            "manifest": "references/5ed2430d8c757b3ed9b70f41b66766799c4ffa18a74eccf37d2d47c652e87a08/manifest.json",
+            "seconds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "sceneCuts": []
+          }
+        },
+        {
+          "kind": "brief",
+          "locator": "examples/reviews/canopy-brief.md",
+          "bytes": 262,
+          "sha256": "f1cef195389292942314f9437a3c043fe99d8356fc1798ee64eafd1c9a3a2f75"
+        }
+      ],
+      "file": "canopy.glb",
+      "bytes": 22148,
+      "sha256": "d6c1ef9f3235a21c5a777c54acac1a8ed6c34caf5e33a291911509542afc72d9",
+      "nodes": 101,
+      "triangles": 1200,
+      "collisionTriangles": 1200,
+      "surfaceMeshes": 100,
+      "offset": [
+        0,
+        1.5,
+        18.5
+      ]
+    },
+    {
+      "id": "caldera",
+      "seed": 2503,
+      "worldPath": "examples/caldera.json",
+      "worldSha256": "f10a1af1917566e831d75fbd3bfdb25e8665b5c485323158d978118fee53f0a7",
+      "reviewPath": "examples/reviews/caldera.json",
+      "reviewSha256": "cb5c66e585dac73db0b1e3755c94b06729739fbb984a662fe005925257effde7",
+      "sources": [
+        {
+          "kind": "brief",
+          "locator": "examples/reviews/caldera-brief.md",
+          "bytes": 281,
+          "sha256": "b6f808ef72da779c4a5e9880926464188e7325f88df1acad6d7f3e4e7cd408c1"
+        }
+      ],
+      "file": "caldera.glb",
+      "bytes": 13068,
+      "sha256": "1c0ebf2bb7725f1e43152dab448ce9e9e2c5a43ee649df75d3fd83cfee9ec813",
+      "nodes": 53,
+      "triangles": 624,
+      "collisionTriangles": 624,
+      "surfaceMeshes": 52,
+      "offset": [
+        -0.8560583926941785,
+        13.25,
+        19.3
+      ]
+    },
+    {
+      "id": "lattice",
+      "seed": 8131,
+      "worldPath": "examples/lattice.json",
+      "worldSha256": "0d502e0e5d7e3704b2e530e592ae09135a95ccdfa7fa69db45b2a2c8bcc9105f",
+      "reviewPath": "examples/reviews/lattice.json",
+      "reviewSha256": "e64eeda33a281d7c77a9d0a1c86b173d60bcbe290dedb2348b49917492fdc0c8",
+      "sources": [
+        {
+          "kind": "video",
+          "locator": "examples/dash.mp4",
+          "bytes": 125176,
+          "sha256": "3c0393708d53129c918d0bda015e44b7110f8bec3388f6b49eb3b1d71ba394c5",
+          "file": "dash.mp4",
+          "frames": {
+            "manifest": "references/3c0393708d53129c918d0bda015e44b7110f8bec3388f6b49eb3b1d71ba394c5/manifest.json",
+            "seconds": [
+              0,
+              1,
+              2
+            ],
+            "sceneCuts": []
+          }
+        },
+        {
+          "kind": "brief",
+          "locator": "examples/reviews/lattice-brief.md",
+          "bytes": 299,
+          "sha256": "8ec618fbf1b298494cf7617254319330a7cc74c2380028e91afdb6f1160fa125"
+        }
+      ],
+      "file": "lattice.glb",
+      "bytes": 32796,
+      "sha256": "ccd5cfe69e084c7921f52399bb738539a455ed2e38959d66cf471e108252941f",
+      "nodes": 89,
+      "triangles": 9220,
+      "collisionTriangles": 660,
+      "surfaceMeshes": 55,
+      "offset": [
+        0,
+        0.6400000000000003,
+        34.6125
+      ]
+    }
+  ]
+}
