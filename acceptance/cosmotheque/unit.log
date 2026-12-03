@@ -1,0 +1,57 @@
+
+> v2wpro@0.4.0 test
+> node --test
+
+✔ analysis transforms indexed vertices of each selected mesh instance (12.9303ms)
+✔ beacon kit matches measured bounds and fits connector-to-connector (32.2251ms)
+✔ malformed containers and unsafe geometry are rejected before packaging (89.4164ms)
+✔ resource namespaces, pixel limits, file sizes and canonical containment (91.7122ms)
+✔ import glTF embeds buffers, preserves GLB and refuses overwrite (125.3508ms)
+✔ forward flight follows the view on all axes and strafing is perpendicular (1.7825ms)
+✔ custom preview packages audited assets and confines model resolution (926.138ms)
+✔ CLI initializes an isolated workspace, preserves existing files and generates portable chunks (2398.5ms)
+✔ published 1.0 worlds retain the release geometry fingerprints (102.7028ms)
+✔ canopy recompiles from the review and admits distinct, traversable seeded variants (95.8367ms)
+✔ caldera recompiles from the review and admits distinct, traversable seeded variants (12.8827ms)
+✔ lattice recompiles from the review and admits distinct, traversable seeded variants (25.5332ms)
+✔ compile joins timestamps and digests and preserves the reviewed design (16.1865ms)
+✔ substitutes reviewed numbers in nested prototype leaves and exports each use (1.9282ms)
+✔ unparameterized review serialization matches the original compiler (0.6222ms)
+✔ rejects missing, unused, oversized, malformed and misplaced parameter bindings (55.0164ms)
+✔ rejects dangling IDs, malformed references, invalid patches and obstructed spawn (1.596ms)
+✔ media cap is checked before decoding and dispatch requires selected upload permission (5.5224ms)
+✔ review packet respects selected digests and rejects a mismatched manifest (34.2942ms)
+✔ CLI compiles, revises, exports evidence, realizes, varies and preserves legacy assets (3823.7013ms)
+✔ original Lattice exchange and shipped contact geometry are reproducible (136.5534ms)
+✔ optional WorldIR catalog credits and environment survive static exchange without changing geometry (54.3147ms)
+✔ canopy produces a self-contained GLB with one collision box per solid (36.9686ms)
+✔ caldera produces a self-contained GLB with one collision box per solid (10.6968ms)
+✔ lattice produces a self-contained GLB with one collision box per solid (21.6813ms)
+✔ diagnostic v2 binds asset, run and saved layout identities and recomputes sampled contact (75.1609ms)
+✔ historical v1 records retain the sampled distance and clearance fields (0.5515ms)
+✔ a bounded player recording can be inspected before or after its layout is reopened (3.2481ms)
+✔ nested productions retain evidence; local perturbations preserve other nodes (11.8518ms)
+✔ swept sphere tests the whole edge, including corners and point contacts (1.7924ms)
+✔ cell neighborhoods include negative coordinates, vertical neighbors and reversible returns (0.9468ms)
+✔ invalid references, cycles, exponential programs and invalid numeric geometry fail closed (5.3506ms)
+✔ six independent, error-bounded skins and colliders reproduce the shipped library (180.3403ms)
+✔ swept clearance includes triangle faces, parallel chords, containment and finite endpoints (2.1123ms)
+✔ speed envelopes brake before a tight turn and accelerate within the longitudinal budget (0.5036ms)
+✔ finite study exports the shipped bytes, measures surface clearance and tests three release opportunities (76.2195ms)
+✔ region planning yields directed alternatives and order-independent neighbouring boundary ports (1.0245ms)
+✔ published module data and actual GLB scene extras conform to their independent contracts (79.3797ms)
+✔ Switchyard's two crossovers support the cruise hull through their mouths (160.1996ms)
+✔ arcade validates and streams deterministically (7.9391ms)
+✔ island validates and streams deterministically (2.1675ms)
+✔ gate validates and streams deterministically (1.9174ms)
+✔ invalid version, unsafe asset path, unknown fields, bad budget and bounds (3.892ms)
+✔ adapter capability routing (0.4909ms)
+✔ decode, review, compile and generate from licensed source (1223.9724ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4950.5117

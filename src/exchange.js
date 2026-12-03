@@ -23,6 +23,10 @@ export function exportExchange(world) {
       assets: world.assets.map(({ uri, source, license }) => ({ assetPath: uri, source, license })),
       evidence: world.evidence, unknowns: world.unknowns } }],
     nodes: [], meshes: [], materials, buffers: [], bufferViews: [], accessors: [] };
+  if (world.extensions.catalog) gltf.scenes[0].extras.worldCatalog = {
+    ...world.extensions.catalog, seed: world.seed, geometry: "static",
+    coordinates: "RH-Y-up-meters", environment: { ...world.style },
+  };
   const parts = [];
   let byteLength = 0, triangleCount = 0;
   function accessor(array, type, bounds) {

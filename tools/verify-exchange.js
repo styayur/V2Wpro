@@ -53,7 +53,11 @@ if (files[0] === "--cases") {
   if (files.length !== 2) throw Error("Specify a directory for case evidence");
   mkdirSync(output, { recursive: true });
   const revision = execFileSync("git", ["-C", checkout, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-  const report = { format: "v2w-exchange-check-1", recipient: "Skimmer-Scraper", revision,
+  const dirty = !!execFileSync("git", ["-C", checkout, "status", "--porcelain"], { encoding: "utf8" }).trim();
+  const producerRevision = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  const producerDirty = !!execFileSync("git", ["status", "--porcelain"], { encoding: "utf8" }).trim();
+  const report = { format: "v2w-exchange-check-1", recipient: "Skimmer-Scraper", revision, dirty,
+    producer: { revision: producerRevision, dirty: producerDirty },
     checks: ["inspectWorldGlb", "GLTFLoader.parseAsync", "analyzeWorldScene"], cases: [] };
   for (const id of ["canopy", "caldera", "lattice"]) {
     const worldPath = "examples/" + id + ".json";

@@ -1,7 +1,4 @@
-* text=auto eol=lf
-*.glb binary
-*.mp4 binary
-*.webm binary
-*.png binary
-*.jpg binary
-*.zip binary
+schema/*.json text eol=lf
+examples/**/*.json text eol=lf
+contracts/*.json text eol=lf
+acceptance/cosmotheque/** -text -whitespace

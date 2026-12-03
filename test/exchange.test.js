@@ -5,6 +5,28 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { exportExchange } from "../tools/export-exchange.js";
 import { realize } from "../src/morph.js";
 
+test("optional WorldIR catalog credits and environment survive static exchange without changing geometry", async () => {
+  const world = JSON.parse(readFileSync("examples/canopy.json"));
+  const original = exportExchange(world);
+  world.extensions.catalog = { id: "canopy", version: "1", author: "V2Wpro contributors",
+    source: "examples/canopy.json", license: "MIT" };
+  const bytes = exportExchange(world);
+  const load = data => new GLTFLoader().parseAsync(
+    data.buffer.slice(data.byteOffset, data.byteOffset + data.length), "");
+  const before = (await load(original)).scene;
+  const after = (await load(bytes)).scene;
+  assert.deepEqual(after.userData.worldCatalog, { ...world.extensions.catalog,
+    seed: world.seed, geometry: "static", coordinates: "RH-Y-up-meters", environment: world.style });
+  assert.equal(before.userData.worldCatalog, undefined);
+  assert.deepEqual(after.children.map(node => [node.position.toArray(), node.scale.toArray(),
+    [...node.geometry.attributes.position.array]]),
+  before.children.map(node => [node.position.toArray(), node.scale.toArray(),
+    [...node.geometry.attributes.position.array]]));
+  assert.deepEqual(exportExchange(world), bytes);
+  world.extensions.catalog.license = "";
+  assert.throws(() => exportExchange(world));
+});
+
 for (const example of ["canopy","caldera","lattice"]) {
   test(example + " produces a self-contained GLB with one collision box per solid", async () => {
     const world = JSON.parse(readFileSync("examples/" + example + ".json"));

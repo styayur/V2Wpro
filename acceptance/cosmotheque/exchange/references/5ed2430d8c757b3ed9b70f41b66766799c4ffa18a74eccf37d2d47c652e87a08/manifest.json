@@ -1,0 +1,40 @@
+{
+  "sha256": "5ed2430d8c757b3ed9b70f41b66766799c4ffa18a74eccf37d2d47c652e87a08",
+  "original": "canopy-source.mp4",
+  "local": "source.mp4",
+  "sceneCuts": [],
+  "frames": [
+    {
+      "seconds": 0,
+      "file": "frame-001.png"
+    },
+    {
+      "seconds": 1,
+      "file": "frame-002.png"
+    },
+    {
+      "seconds": 2,
+      "file": "frame-003.png"
+    },
+    {
+      "seconds": 3,
+      "file": "frame-004.png"
+    },
+    {
+      "seconds": 4,
+      "file": "frame-005.png"
+    },
+    {
+      "seconds": 5,
+      "file": "frame-006.png"
+    },
+    {
+      "seconds": 6,
+      "file": "frame-007.png"
+    },
+    {
+      "seconds": 7,
+      "file": "frame-008.png"
+    }
+  ]
+}
