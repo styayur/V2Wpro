@@ -4,6 +4,7 @@ import { contactDeck, deckCycles } from "./contact-deck.js";
 import { realize } from "./morph.js";
 import { validateKineticRecipe } from "./kinetic-contract.js";
 import { movementEnvelope } from "./movement.js";
+import { compileContinuumWorld } from "./continuum-world.js";
 import cruise from "../examples/profiles/skimmer-cruise.json" with {type:"json"};
 import boost from "../examples/profiles/skimmer-boost.json" with {type:"json"};
 
@@ -157,6 +158,7 @@ export function refreshKineticPorts(world) {
 }
 
 export function compileKineticWorld(world, realization) {
+  if (world.extensions?.continuumRecipe) return compileContinuumWorld(world);
   const recipe=world.extensions?.kineticRecipe;
   if (!recipe) return null;
   const plan=planKineticRegion(recipe,world.seed);

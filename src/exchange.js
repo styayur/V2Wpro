@@ -11,7 +11,7 @@ export function exportExchange(world) {
   if (scene.items.length >= 2500) throw Error("Exchange exceeds 2499 mesh nodes");
   const routes = inspectRoutes(world, scene);
   if (!routes.connected || routes.blockedEdges.length) throw Error("Exchange requires clear physical routes");
-  if (!scene.solids.length) throw Error("Recipient requires collision geometry");
+  if (!scene.solids.length && !kinetic?.surfaces.length) throw Error("Recipient requires collision geometry");
   const materials = ["stone", "accent"].map(slot => ({
     name: slot, pbrMetallicRoughness: {
       baseColorFactor: [...new Color(world.style[slot]).toArray(), 1], metallicFactor: 0, roughnessFactor: 1
@@ -100,7 +100,9 @@ export function exportExchange(world) {
     const proxyMaterial=materials.push({name:"kinetic collision",alphaMode:"MASK",alphaCutoff:0.5,
       pbrMetallicRoughness:{baseColorFactor:[0,0,0,0]}})-1;
     gltf.scenes[0].extras.motionTopology={format:kinetic.format,level:"authored",
-      profile:kinetic.profile,edges:kinetic.edges,sockets:kinetic.sockets};
+      profile:kinetic.profile,edges:kinetic.edges,sockets:kinetic.sockets,
+      ...(kinetic.connections ? {connections:kinetic.connections,landmarks:kinetic.landmarks,
+        capabilities:kinetic.capabilities,ruleRevision:kinetic.ruleRevision} : {})};
     for (const surface of kinetic.surfaces) {
       for (const role of ["render","collision"]) {
         const g=surface[role], proxy=role === "collision";
@@ -116,7 +118,7 @@ export function exportExchange(world) {
         const mesh=gltf.meshes.push({primitives:[primitive]})-1;
         gltf.scenes[0].nodes.push(gltf.nodes.length);
         gltf.nodes.push({name:surface.id+"-"+role,mesh,extras:{skimmerRole:proxy ? "SURFACE" : "DECORATION",
-          collisionOnly:proxy,source:"V2Wpro Topogenesis",license:"MIT",
+          collisionOnly:proxy,source:kinetic.source ?? "V2Wpro Topogenesis",license:"MIT",
           ...(proxy ? {motionSemantic:{version:1,id:surface.id,kind:"surface",capabilities:["glide","observe"]}} : {})}});
         g.dispose();
       }

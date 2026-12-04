@@ -1,0 +1,175 @@
+{
+  "version": "2.0",
+  "name": "Continuum District · 连续体城区",
+  "seed": 334458,
+  "style": {
+    "sky": "#e7b7b0",
+    "stone": "#6d9994",
+    "accent": "#c87186",
+    "light": 1.65
+  },
+  "motion": {
+    "action": "flight",
+    "speed": 56
+  },
+  "physics": {
+    "radius": 3.2
+  },
+  "streaming": {
+    "cellSize": 256,
+    "radius": 3
+  },
+  "budget": {
+    "instances": 512,
+    "operations": 4096
+  },
+  "assets": [],
+  "unknowns": [
+    "Architectural predictions are not flight qualification.",
+    "Surface Flow is restricted to digest-bound, independently replayed static assets.",
+    "Issue #96 remains outside the supported asset set."
+  ],
+  "topology": {
+    "spawn": "arrival",
+    "nodes": [
+      {
+        "id": "arrival",
+        "position": [
+          0,
+          54,
+          -400
+        ],
+        "rule": "beacon"
+      },
+      {
+        "id": "courtyard",
+        "position": [
+          0,
+          134,
+          220
+        ],
+        "rule": "beacon"
+      }
+    ],
+    "edges": [
+      [
+        "arrival",
+        "courtyard"
+      ]
+    ]
+  },
+  "prototypes": {
+    "beacon": {
+      "op": "transform",
+      "evidence": "continuum",
+      "offset": [
+        -110,
+        -32,
+        0
+      ],
+      "child": {
+        "op": "emit",
+        "evidence": "continuum",
+        "shape": "ring",
+        "size": [
+          15,
+          15,
+          2
+        ],
+        "material": "accent",
+        "solid": false
+      }
+    }
+  },
+  "evidence": [
+    {
+      "id": "continuum",
+      "kind": "decision",
+      "source": "docs/continuum.md",
+      "confidence": 1,
+      "claim": "Original finite district: rising ribbons frame an open courtyard; a helical belvedere, sunken sky bowl, branching promenade and rhythmic arcade guide free exploration."
+    }
+  ],
+  "extensions": {
+    "continuumRecipe": {
+      "version": 1,
+      "ruleRevision": 7,
+      "ribbonRadius": 96,
+      "helixRadius": 86,
+      "bowlDepth": 20,
+      "branchSpread": 126,
+      "capabilities": {
+        "schema": "jielliuq-host/1",
+        "version": "0.5.0",
+        "source": "c8f421379906eb1af2697bda1d9b7f19eecdfba52f8891c248f4420cecd3318c",
+        "fixedHz": 120,
+        "fixedDt": 0.008333333333333333,
+        "geometry": "finite-static",
+        "coordinates": "RH-Y-up-meters",
+        "bodyRadius": 3.2,
+        "collisionOwner": "host",
+        "clockOwner": "host",
+        "crossRuntimeBitExact": false,
+        "surfaceFlow": {
+          "schema": "jielliuq-surface-flow/1",
+          "clearanceM": 6,
+          "minimumSpeedMps": 34,
+          "maximumSpeedMps": 116,
+          "followingAccelerationMps2": 230,
+          "designNormalAccelerationMps2": 149.5,
+          "brakingDecelerationMps2": 90,
+          "forwardAccelerationMps2": 55,
+          "releaseAccelerationMps2": 110,
+          "followingJerkTargetMps3": 2400,
+          "planningHz": 15,
+          "releaseHandoffSeconds": 0.25,
+          "requiresSweptClearance": true,
+          "curvatureSmoothingAccelerationLimitMps2": 149.5,
+          "curvatureSmoothingHoldSeconds": 0.06666666666666667,
+          "continuityOverrides": [
+            "COLLISION_CLEARANCE",
+            "SURFACE_CURVATURE"
+          ],
+          "dynamicGeometry": false
+        }
+      }
+    },
+    "movementProfile": {
+      "version": 2,
+      "id": "jielliuq-surface-flow",
+      "engineVersion": "0.5.0",
+      "engineSource": "c8f421379906eb1af2697bda1d9b7f19eecdfba52f8891c248f4420cecd3318c",
+      "hullRadius": 3.2,
+      "clearance": 6,
+      "speed": 56,
+      "minimumSpeed": 34,
+      "lateralAcceleration": 149.5,
+      "brakingDeceleration": 90,
+      "forwardAcceleration": 55,
+      "contactSeconds": 1.5,
+      "departureSeconds": 1,
+      "departurePitchRadians": 0.065,
+      "followingJerkTarget": 2400
+    },
+    "flightEntry": {
+      "version": 1,
+      "position": [
+        0,
+        54,
+        -400
+      ],
+      "toward": [
+        0,
+        54,
+        -370
+      ]
+    },
+    "catalog": {
+      "id": "continuum",
+      "version": "1.0.0",
+      "author": "V2Wpro contributors",
+      "license": "MIT",
+      "source": "https://github.com/styayur/V2Wpro"
+    }
+  }
+}

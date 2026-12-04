@@ -120,6 +120,12 @@ function sampleSweep(evaluate, section, knots, tolerance, angleLimit) {
   }));
 }
 
+export function designSweep(id, evaluate, section, knots = [0, 0.25, 0.5, 0.75, 1]) {
+  return {id, section, closedSection:true,
+    stations:sampleSweep(evaluate,section,knots,0.055,pi/50),
+    collisionStations:sampleSweep(evaluate,section,knots,0.16,pi/24)};
+}
+
 export function designModule(id, scale = 1, heightGain=1, returnOffset=0) {
   if (!moduleIds.includes(id) || !Number.isFinite(scale) || scale < 0.25 || scale > 1.45)
     throw Error("Invalid module or shaping scale");
