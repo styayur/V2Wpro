@@ -29,7 +29,7 @@ export async function buildSite(out = "dist", custom) {
   for (const folder of ["schema","contracts"])
     cpSync(path.join(root,folder),path.join(out,folder),{recursive:true});
   const worlds = Object.fromEntries(
-    ["arcade", "island", "gate", "canopy", "caldera", "lattice", "contact", "district", "s-curve-study", "topogenesis"].map((id) => [
+    ["arcade", "island", "gate", "canopy", "caldera", "lattice", "contact", "district", "s-curve-study", "topogenesis", "continuum"].map((id) => [
       id,
       "./examples/" + id + ".json",
     ]),

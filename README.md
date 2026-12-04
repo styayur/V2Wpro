@@ -1,6 +1,8 @@
 <img src="web/logo.svg" width="54" alt="V2Wpro logo">
 
-# V2Wpro · Topogenesis
+# V2Wpro · Curvogenesis candidate
+
+[Continuum District](docs/continuum.md) adds an original finite city built around continuous surfaces, a digest-bound Jielliuq motion envelope, shared connections and reproducible flight diagnostics. The 0.6.0 candidate preserves all earlier worlds and their interpreters. Qualification is recorded separately from generated architecture.
 
 Design a flight route, inspect its collision surface, then compare the predicted motion with a recorded Skimmer flight. Switchyard has two aerial corridors, two branching junctions and ten directed edges. The same six families of parametric modules supply the downstream Kinetic City.
 

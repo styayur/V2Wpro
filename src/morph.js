@@ -1,6 +1,7 @@
 import Ajv from "ajv";
 import schema from "../schema/worldir-2.0.json" with { type: "json" };
 import { validateKineticRecipe } from "./kinetic-contract.js";
+import { validateContinuumRecipe } from "./continuum-contract.js";
 
 const validator = new Ajv().compile(schema);
 const forbidden = new Set(["constructor", "prototype", "__proto__"]);
@@ -166,6 +167,7 @@ export function realize(w, { includeSolidity = false } = {}) {
           .join(", "),
     );
   if (Object.hasOwn(w.extensions,"kineticRecipe")) validateKineticRecipe(w.extensions.kineticRecipe);
+  if (Object.hasOwn(w.extensions,"continuumRecipe")) validateContinuumRecipe(w.extensions.continuumRecipe);
   checkProgram(w);
   const items = [],
     solids = [],

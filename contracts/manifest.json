@@ -1,6 +1,6 @@
 {
   "format": "v2w-contract-manifest-1",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "base": "../",
   "files": [
     {
@@ -92,6 +92,26 @@
       "path": "examples/district.glb",
       "bytes": 18928,
       "sha256": "a707d463ce3279c9517d51b3dccde296c461eea2131b214315923b58b4f383d0"
+    },
+    {
+      "path": "contracts/jielliuq-surface-flow.json",
+      "bytes": 1051,
+      "sha256": "84d35ea6b1ff4729d2fdc9a45078eb9e65b973cf1f76fe44d916cb9d854f5d5a"
+    },
+    {
+      "path": "examples/continuum.json",
+      "bytes": 4191,
+      "sha256": "6fdb1d4fefa0f09f4fd1b508e0acde03e4760126b8c2dc1e5e05b95251db89d0"
+    },
+    {
+      "path": "examples/continuum.glb",
+      "bytes": 809392,
+      "sha256": "d825d1751a6a3ba25d4aaf03bbfc8ff2391f18379a0e5dcdfb4f54a78a0bdd2c"
+    },
+    {
+      "path": "examples/continuum.manifest.json",
+      "bytes": 1705,
+      "sha256": "67994fbc81f9e9520d4e75f2f65f920276b9b45589b38e199ed7f0f6a5070f51"
     }
   ]
 }
