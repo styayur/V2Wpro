@@ -1,0 +1,57 @@
+{
+  "kind": "producer-geometry-qualification",
+  "manifestSha256": "d8f856ceb458d6477a8a0aa9e33c248ca9c5829c2fd51233f39f01424b02320d",
+  "integrity": {
+    "worldId": "verdant-abyss",
+    "seed": 630317,
+    "verified": [
+      "abyss-mesh",
+      "abyss-collision",
+      "abyss-motion",
+      "abyss-semantics",
+      "abyss-structure",
+      "mist-range"
+    ],
+    "omitted": [],
+    "observedBinding": {
+      "worldId": "verdant-abyss",
+      "worldVersion": "1.0.0",
+      "seed": 630317,
+      "collisionSha256": "ba8262fa8afc8dd348e96dd544328e7b7de28ac6777bef6b17fe37e178f9b727",
+      "motionSha256": "4790ccbde5072bef2754d1cec3f212ba2cdbb829c31666b79d2b107d9da3017f",
+      "transformSha256": "ccc7977ae7987f37c2235e57c320a5142d6b58413825b6457a4a1c9fe469ac1c",
+      "spawnSha256": "4b58606ef783fde0e2fb21812feb2fc04d9ddee01ef370812715361ebc48569c"
+    },
+    "triangles": {
+      "mesh": 114340,
+      "collision": 38084
+    },
+    "provenance": "reproduced-local-recipe",
+    "surfaceCount": 127,
+    "routeCount": 2
+  },
+  "spawnClearanceM": 10,
+  "bodyRadiusM": 3.2,
+  "measurements": [
+    {
+      "id": "riftline",
+      "surfaceId": "rift-shelf",
+      "lengthM": 924.8678123868774,
+      "chords": 178,
+      "supportSamples": 495,
+      "minimumClearanceM": 5.642783411500724,
+      "spareHullClearanceM": 2.4427834115007236,
+      "worstChord": 103
+    },
+    {
+      "id": "waterfall-veil",
+      "surfaceId": "rift-shelf",
+      "lengthM": 924.5262887632688,
+      "chords": 178,
+      "supportSamples": 490,
+      "minimumClearanceM": 5.577974845368247,
+      "spareHullClearanceM": 2.3779748453682465,
+      "worstChord": 127
+    }
+  ]
+}

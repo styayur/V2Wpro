@@ -1,4 +1,8 @@
-# Urbanogenesis Phase 1
+# Colorful Worlds Alpha
+
+The [canyon package](examples/verdant-abyss/manifest.json) adds two static flight lines alongside the unchanged seed 11 district. [Production and validation](docs/verdant-abyss.md) describes the v0.7.0-alpha.1 candidate and remaining limits.
+
+## Urbanogenesis Phase 1 history
 
 The architecture branch reconciles the coordinates, availability, bindings and host lifetime contract across the three repositories. The implementation branch builds a single finite district and a reproducible hybrid manifest. Development uses stable v0.6.0 as the compatibility baseline. [Architecture review](https://github.com/styayur/V2Wpro/pull/12)
 

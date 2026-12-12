@@ -63,9 +63,10 @@ async function main() {
   const file = arg || "world.json";
   switch (cmd) {
     case "hybrid-export": {
-      if (!/^\d+$/.test(arg ?? "") || !next) throw Error("Usage: v2w hybrid-export <uint32 seed> <new directory>");
+      if (!/^\d+$/.test(arg ?? "") || !next || process.argv.length>6)
+        throw Error("Usage: v2w hybrid-export <uint32 seed> <new directory> [kinetic-metropolis|verdant-abyss]");
       const {exportHybridPackage}=await import("./src/hybrid-world.js");
-      console.log(JSON.stringify(await exportHybridPackage(Number(arg),next),null,2));
+      console.log(JSON.stringify(await exportHybridPackage(Number(arg),next,process.argv[5]),null,2));
       break;
     }
     case "hybrid-verify": {
