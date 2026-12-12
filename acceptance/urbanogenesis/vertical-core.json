@@ -1,0 +1,257 @@
+{
+  "scope": "Producer-side finite geometry, route-chord clearance and content reproducibility",
+  "sourceRecipe": "V2Wpro/src/metropolis.js@sha256:b84f374f81cf20f190999b9042c4a9e4b7bf5de438b466e4060a9184a8e6979f",
+  "runs": [
+    {
+      "seed": 0,
+      "manifestSha256": "8fba87d2f4e64870e1f53bb5bf4f4ca0cb92d754dc5f44269c33a4598d08ac97",
+      "assets": [
+        {
+          "role": "mesh",
+          "sha256": "006f8255b89e49e5aa8ce8caaecb2c0ee8cb842621b9c870ff341323a053a74a",
+          "byteLength": 2256456
+        },
+        {
+          "role": "collision",
+          "sha256": "52b1746f1d2f9dbe5c454a4753841d21c970b19d5a4aae4c2dc6bceeeb7d5b83",
+          "byteLength": 177624
+        },
+        {
+          "role": "motion",
+          "sha256": "e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7",
+          "byteLength": 12525
+        },
+        {
+          "role": "semantic",
+          "sha256": "ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1",
+          "byteLength": 639
+        },
+        {
+          "role": "structure",
+          "sha256": "4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51",
+          "byteLength": 715
+        },
+        {
+          "role": "splat",
+          "sha256": "992ea6648a79df1cd8889c1cea3654207eba9276efe4a9ce0ffeefb362c0ac82",
+          "byteLength": 152320
+        }
+      ],
+      "triangles": {
+        "mesh": 31284,
+        "collision": 9772
+      },
+      "surfaceCount": 72,
+      "minimumHullClearanceM": 3.2,
+      "spawnClearanceM": 10,
+      "geometryPass": true,
+      "routes": [
+        {
+          "id": "arrival-deck-flight",
+          "chords": 32,
+          "minimumClearanceM": 5.999473304542078,
+          "worstChord": 31
+        },
+        {
+          "id": "east-gallery-flight",
+          "chords": 16,
+          "minimumClearanceM": 6,
+          "worstChord": 0
+        },
+        {
+          "id": "copper-ribbon-flight",
+          "chords": 154,
+          "minimumClearanceM": 5.827048106091867,
+          "worstChord": 152
+        },
+        {
+          "id": "north-belvedere-flight",
+          "chords": 8,
+          "minimumClearanceM": 6,
+          "worstChord": 0
+        },
+        {
+          "id": "spire-helix-flight",
+          "chords": 131,
+          "minimumClearanceM": 5.909882732975203,
+          "worstChord": 124
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "manifestSha256": "e461b282bcc1512f34135140ddf92998e271f20869c4252258c1dbbfb3ac17f9",
+      "assets": [
+        {
+          "role": "mesh",
+          "sha256": "94654d2b8b5c84e2688763ff6367271f9a250550ca73ca219b4b4e914673a37b",
+          "byteLength": 2258760
+        },
+        {
+          "role": "collision",
+          "sha256": "1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5",
+          "byteLength": 177624
+        },
+        {
+          "role": "motion",
+          "sha256": "e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7",
+          "byteLength": 12525
+        },
+        {
+          "role": "semantic",
+          "sha256": "ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1",
+          "byteLength": 639
+        },
+        {
+          "role": "structure",
+          "sha256": "4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51",
+          "byteLength": 715
+        },
+        {
+          "role": "splat",
+          "sha256": "c4c2324557439ebeecb7290a69194bc2743a24e9cf403ae4b192a9a4868d68f0",
+          "byteLength": 152320
+        }
+      ],
+      "triangles": {
+        "mesh": 31316,
+        "collision": 9772
+      },
+      "surfaceCount": 72,
+      "minimumHullClearanceM": 3.2,
+      "spawnClearanceM": 10,
+      "geometryPass": true,
+      "routes": [
+        {
+          "id": "arrival-deck-flight",
+          "chords": 32,
+          "minimumClearanceM": 5.999473304542078,
+          "worstChord": 31
+        },
+        {
+          "id": "east-gallery-flight",
+          "chords": 16,
+          "minimumClearanceM": 6,
+          "worstChord": 0
+        },
+        {
+          "id": "copper-ribbon-flight",
+          "chords": 154,
+          "minimumClearanceM": 5.827048106091867,
+          "worstChord": 152
+        },
+        {
+          "id": "north-belvedere-flight",
+          "chords": 8,
+          "minimumClearanceM": 6,
+          "worstChord": 0
+        },
+        {
+          "id": "spire-helix-flight",
+          "chords": 131,
+          "minimumClearanceM": 5.909882732975203,
+          "worstChord": 124
+        }
+      ]
+    },
+    {
+      "seed": 4294967295,
+      "manifestSha256": "1b149540223c2d5e0ae7ead205c376534af2354d82e29fb232521aeb2a5d8a2b",
+      "assets": [
+        {
+          "role": "mesh",
+          "sha256": "9e18a3906c987a79e8bef69bbc96232bd186161a2429c0f8a93d76cf21f8ab3c",
+          "byteLength": 2254152
+        },
+        {
+          "role": "collision",
+          "sha256": "99158ca7896318ad4dde97a6a245aec838658023ba1cf36d2d458844f2c49ab7",
+          "byteLength": 177624
+        },
+        {
+          "role": "motion",
+          "sha256": "e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7",
+          "byteLength": 12525
+        },
+        {
+          "role": "semantic",
+          "sha256": "ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1",
+          "byteLength": 639
+        },
+        {
+          "role": "structure",
+          "sha256": "4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51",
+          "byteLength": 715
+        },
+        {
+          "role": "splat",
+          "sha256": "a72c75f7dc143130b3be45da9a916894acf3a4d98214c75c857c57440b2448cc",
+          "byteLength": 150784
+        }
+      ],
+      "triangles": {
+        "mesh": 31252,
+        "collision": 9772
+      },
+      "surfaceCount": 72,
+      "minimumHullClearanceM": 3.2,
+      "spawnClearanceM": 10,
+      "geometryPass": true,
+      "routes": [
+        {
+          "id": "arrival-deck-flight",
+          "chords": 32,
+          "minimumClearanceM": 5.999473304542078,
+          "worstChord": 31
+        },
+        {
+          "id": "east-gallery-flight",
+          "chords": 16,
+          "minimumClearanceM": 6,
+          "worstChord": 0
+        },
+        {
+          "id": "copper-ribbon-flight",
+          "chords": 154,
+          "minimumClearanceM": 5.827048106091867,
+          "worstChord": 152
+        },
+        {
+          "id": "north-belvedere-flight",
+          "chords": 8,
+          "minimumClearanceM": 6,
+          "worstChord": 0
+        },
+        {
+          "id": "spire-helix-flight",
+          "chords": 131,
+          "minimumClearanceM": 5.909882732975203,
+          "worstChord": 124
+        }
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "test": "node --test",
+      "attempt": 1,
+      "passed": 42,
+      "failed": 10,
+      "causes": [
+        "triangleCount was scoped to the extracted GLB writer, causing nine legacy exchange failures.",
+        "The local media test could not locate ffmpeg."
+      ]
+    },
+    {
+      "test": "node --test",
+      "attempt": 2,
+      "passed": 52,
+      "failed": 0,
+      "correction": [
+        "Restored the exchange triangle counter to its original owner.",
+        "Supplied the installed FFmpeg executable through FFMPEG."
+      ]
+    }
+  ],
+  "runtimeQualification": "tracked separately by the consuming engine and game"
+}

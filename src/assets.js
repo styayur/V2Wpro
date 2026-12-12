@@ -84,10 +84,10 @@ function imageDimensions(bytes, mime) {
   }
   throw Error("Invalid or unsupported image header");
 }
-function readAsset(input) {
+function readAsset(input, packedBytes) {
   const ext = path.extname(input).toLowerCase();
   requireValue([".glb", ".gltf"].includes(ext), "Expected GLB or glTF");
-  const bytes = boundedRead(input, fileLimit);
+  const bytes = packedBytes ?? boundedRead(input, fileLimit);
   const [json, binary] = ext === ".glb" ? unpack(bytes) : [bytes];
   requireValue(json.length <= 8 * 1024 * 1024, "JSON exceeds limit");
   const doc = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(json));
@@ -106,7 +106,7 @@ function readAsset(input) {
   };
   scan(doc, 0);
   requireValue(!doc.extensionsRequired?.length && !doc.animations?.length && !doc.skins?.length, "Expected static core glTF");
-  const base = realpathSync(path.dirname(input));
+  const base = ext === ".glb" ? undefined : realpathSync(path.dirname(input));
   let total = 0;
   function resource(record, isImage) {
     requireValue(typeof record.uri === "string", "Missing resource URI");
@@ -265,6 +265,13 @@ export function analyzeAsset(input) {
   return { ...result, proxy: { shape: "box", center, size },
     connectors: ["base", "cap"].map((id, i) => ({ id,
       position: [center[0], i ? max[1] : min[1], center[2]], normal: [0, i ? 1 : -1, 0] })) };
+}
+
+/** Inspect the exact in-memory bytes whose content digest was verified by the caller. */
+export function inspectPackedGlb(bytes) {
+  requireValue(bytes.byteLength > 0 && bytes.byteLength <= fileLimit, "GLB exceeds byte budget");
+  const packed = readAsset("verified.glb", Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength));
+  return { document: packed.doc, ...measure(packed) };
 }
 
 export function importAsset(input, directory, source, license) {

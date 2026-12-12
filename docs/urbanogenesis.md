@@ -19,3 +19,18 @@ The compiler owns content hashes, byte lengths, provenance, safe paths and bound
 The host independently verifies bytes and checks the actual decoded geometry, placement, clock and body profile. The motion request is `{"profile":"stock","required":["static-surface"]}`. Its qualification binds worldId, worldVersion, seed, collisionSha256, motionSha256, transformSha256 and spawnSha256. The transform digest covers the 16 IEEE-754 binary64 little-endian matrix entries in glTF order. The spawn digest covers six binary64 little-endian entries, position then toward. Both normalize negative zero to positive zero and reject nonfinite inputs. Jielliuq checks host-trusted records binding that identity to the engine version, engine source, profile, supported capability and immutable replay. An imported manifest supplies design intent only.
 
 Skimmer owns the clock, world epoch, surface generation, player input and final swept collision decision. A live surface is identified by physical package, chunk, persistent surface ID, epoch and generation. Resource leases pin a particular generation through each accepted query and trajectory. Retiring an epoch cancels outstanding work, releases accepted trajectories and prevents late loads from committing. A pending reader either acquires the current physics generation or fails closed. Visual acquisition and disposal operate independently. Unsupported or unqualified motion selects Legacy on verified collision. Missing core geometry prevents world activation. Mesh-only and hybrid modes share physics and layout identity.
+
+## Compile and verify Vertical Core
+
+Install the locked dependencies with `npm ci`. The sample under `examples/vertical-core` can be read directly offline. To rebuild in a fresh output directory, verify the bytes and independently measure the geometric clearance of each route, run the following commands.
+
+```sh
+node cli.js hybrid-export 11 playtest/vertical-core
+node cli.js hybrid-verify playtest/vertical-core --reproduce
+node cli.js hybrid-verify playtest/vertical-core --mesh-only --reproduce
+node tools/qualify-vertical-core.js playtest/vertical-core
+```
+
+The limestone promenade enters a double-height arcade. A climbing copper ribbon turns back onto the elevated eastern gallery. To the west a jade helix wraps the tiered Aurora Spire. Five stepped garden houses establish the block perimeter, and 4,760 distant Gaussian primitives describe the horizon. Six material batches keep the emitter's 31,316 visual triangles in a small number of draw calls. Seventy-two persistent collision nodes carry 9,772 triangles. Seed 11 starts at `[0,54,215]` facing negative Z with 10 m of solid clearance.
+
+The verifier checks every role against its MIME type and content path, rejects dangling or cyclic references, validates bounded GLBs through the existing importer and cross-checks route surface IDs. The `--reproduce` pass derives every descriptor and digest from the checked-out recipe, including its source and license. The geometry probe reopens the collision GLB and measures finite chord-to-triangle distance for every authored route. Flight qualification remains with Jielliuq and Skimmer. See the [three-seed measurements](../acceptance/urbanogenesis/vertical-core.json) and [implementation status](../STATUS.md).
