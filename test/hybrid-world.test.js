@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { exportHybridPackage,validateHybridManifest,verifyHybridPackage } from "../src/hybrid-world.js";
+import { inspectPackedGlb } from "../src/assets.js";
 
 const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
 async function fixture(t) {
@@ -23,6 +24,17 @@ test("the published seed 11 package reproduces from the checked-in recipe",async
   assert.equal(actual.provenance,"reproduced-local-recipe");
   assert.equal(actual.triangles.mesh,31316);
   assert.equal(actual.triangles.collision,9772);
+  assert.equal(actual.observedBinding.collisionSha256,"1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5");
+  assert.equal(actual.observedBinding.motionSha256,"e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7");
+  const manifest=JSON.parse(await readFile(path.join(dir,"manifest.json")));
+  const skin=manifest.assets.find(a=>a.role==="mesh");
+  const glb=inspectPackedGlb(await readFile(path.join(dir,skin.uri))).document;
+  assert.equal(glb.images.length,4);
+  assert.ok(glb.images.every(image=>image.mimeType==="image/png" && Number.isInteger(image.bufferView)));
+  for(const mesh of glb.meshes) for(const primitive of mesh.primitives) {
+    if(glb.materials[primitive.material].pbrMetallicRoughness.baseColorTexture)
+      assert.equal(glb.accessors[primitive.attributes.TEXCOORD_0].type,"VEC2");
+  }
 });
 
 test("reproduces original district resources and observed bindings independently of the skyline",async t=>{

@@ -2,14 +2,17 @@
 export function createGlbWriter(gltf) {
   const parts = [];
   let byteLength = 0;
-  function accessor(array, type, bounds) {
+  function bufferViewBytes(array) {
     const start = byteLength;
     const data = new Uint8Array(array.buffer, array.byteOffset, array.byteLength);
     const padding = new Uint8Array((4 - data.length % 4) % 4);
     parts.push(data, padding);
     byteLength += data.length + padding.length;
-    const bufferView = gltf.bufferViews.push({ buffer: 0, byteOffset: start, byteLength: data.length }) - 1;
-    const width = type === "SCALAR" ? 1 : 3;
+    return gltf.bufferViews.push({ buffer: 0, byteOffset: start, byteLength: data.length }) - 1;
+  }
+  function accessor(array, type, bounds) {
+    const bufferView = bufferViewBytes(array);
+    const width = {SCALAR:1,VEC2:2,VEC3:3}[type];
     return gltf.accessors.push({ bufferView, componentType: width === 1 ? (array instanceof Uint32Array ? 5125 : 5123) : 5126,
       count: array.length / width, type, ...bounds }) - 1;
   }
@@ -36,5 +39,5 @@ export function createGlbWriter(gltf) {
     }
     return result;
   }
-  return { accessor, finish };
+  return { accessor, bufferViewBytes, finish };
 }

@@ -120,8 +120,8 @@
     },
     {
       "path": "examples/vertical-core/manifest.json",
-      "bytes": 7198,
-      "sha256": "e461b282bcc1512f34135140ddf92998e271f20869c4252258c1dbbfb3ac17f9"
+      "bytes": 7271,
+      "sha256": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae"
     }
   ]
 }

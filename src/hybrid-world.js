@@ -167,8 +167,9 @@ export async function verifyHybridPackage(directory,{includeSplats=true,reproduc
 
 async function compilePackage(seed) {
   const {spawn,resources}=verticalCore(seed);
-  const recipeSource=(await readFile(new URL("./metropolis.js",import.meta.url),"utf8")).replaceAll("\r\n","\n");
-  const source="V2Wpro/src/metropolis.js@sha256:"+hash(recipeSource);
+  const recipeFiles=["metropolis.js","district-art.js"];
+  const code=await Promise.all(recipeFiles.map(async name=>[name,(await readFile(new URL(name,import.meta.url),"utf8")).replaceAll("\r\n","\n")]));
+  const source="V2Wpro/src/{metropolis,district-art}.js@sha256:"+hash(JSON.stringify(code));
   const assets=resources.map(({id,role,bytes,bounds})=>{
     const [ext,mimeType]=types[role],sha256=hash(bytes);
     return {id,role,uri:"assets/"+sha256+"."+ext,sha256,byteLength:bytes.length,mimeType,

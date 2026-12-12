@@ -1,13 +1,15 @@
-import { Box3, BoxGeometry, Color, CylinderGeometry, Matrix4, Quaternion, Vector3 } from "three";
+import { Box3, BoxGeometry, Color, CylinderGeometry, Float32BufferAttribute, Vector3 } from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { createGlbWriter } from "./glb-writer.js";
 import { designSweep, sweepMesh } from "./parametric.js";
+import { districtTexture } from "./district-art.js";
 
 const palette = {
   limestone: ["#f2d8b2", 0.72, 0.03], jade: ["#31897c", 0.46, 0.27],
   glass: ["#266275", 0.24, 0.54], bronze: ["#c17c50", 0.39, 0.5],
   lantern: ["#ffd988", 0.48, 0.1], garden: ["#719458", 0.88, 0.01],
 };
+const finishes=["glass-bays","garden-bays","roof-garden","pier-trim"];
 const spawn = {position:[0,54,215],toward:[0,54,165]};
 const vector = a => new Vector3(...a);
 const asBounds = box => ({min:box.min.toArray(), max:box.max.toArray()});
@@ -29,7 +31,18 @@ function sweep(id, center, section, rightAt) {
 function district(seed) {
   const skins = [], colliders = [], routes = [], anchors = [], buildings = [];
   function solid(id,geometry,material,role="OBSTACLE",collision=geometry) {
-    skins.push({geometry,material});
+    const tower=id.startsWith("spire-tier-"), annex=/^house-\d+-(base|roof)$/.test(id);
+    if (tower || annex || id.endsWith("-garden") || id==="spire-lantern") {
+      // Cylinder sides and caps use different UV projections. Reference the
+      // original triangles so all hand-authored finishes stay on the collider.
+      for(const group of geometry.groups) {
+        const panel=geometry.clone();
+        panel.setIndex(Array.from(geometry.index.array.slice(group.start,group.start+group.count)));
+        const finish=group.materialIndex===1 ? "roof-garden" : group.materialIndex!==0 ? material :
+          tower ? "glass-bays" : annex ? "garden-bays" : id==="spire-lantern" ? "pier-trim" : "bronze";
+        skins.push({geometry:panel,material:finish});
+      }
+    } else skins.push({geometry,material:id.includes("-pier-")?"pier-trim":material});
     colliders.push({id,role,geometry:collision});
   }
   function marker(id,kind,position,capabilities) {
@@ -118,6 +131,18 @@ function glb(meshes,collision,anchors=[]) {
   const doc={asset:{version:"2.0",generator:"V2Wpro Vertical Core"},scene:0,scenes:[{nodes:[]}],
     nodes:[],meshes:[],materials:collision ? [] : materials,buffers:[],bufferViews:[],accessors:[]};
   const writer=createGlbWriter(doc), box=new Box3();
+  if(!collision) {
+    doc.images=[];doc.textures=[];
+    doc.samplers=[{magFilter:9729,minFilter:9987,wrapS:10497,wrapT:33071}];
+    for(const name of finishes) {
+      const index=doc.images.length;
+      doc.images.push({name,mimeType:"image/png",bufferView:writer.bufferViewBytes(districtTexture(name))});
+      doc.textures.push({sampler:0,source:index});
+      slot.push(name);
+      doc.materials.push({name,pbrMetallicRoughness:{baseColorTexture:{index},roughnessFactor:0.68,metallicFactor:0.11},
+        emissiveTexture:{index},emissiveFactor:name==="roof-garden"?[0.08,0.08,0.07]:[0.23,0.21,0.17]});
+    }
+  }
   for (const {id,geometry,material,role} of meshes) {
     geometry.computeBoundingBox();
     box.union(geometry.boundingBox);
@@ -125,6 +150,7 @@ function glb(meshes,collision,anchors=[]) {
     if (!collision) {
       primitive.attributes.NORMAL=writer.accessor(geometry.attributes.normal.array,"VEC3");
       primitive.material=slot.indexOf(material);
+      if(finishes.includes(material)) primitive.attributes.TEXCOORD_0=writer.accessor(geometry.attributes.uv.array,"VEC2");
     }
     if (geometry.index) primitive.indices=writer.accessor(geometry.index.array,"SCALAR");
     const node={name:id,mesh:doc.meshes.push({primitives:[primitive]})-1,
@@ -140,10 +166,17 @@ function glb(meshes,collision,anchors=[]) {
 
 // Batch skins by finish. The separate collision GLB preserves the stable face-owner nodes.
 function batch(skins) {
-  return Object.keys(palette).map(material=>{
+  return [...Object.keys(palette),...finishes].map(material=>{
     const pieces=skins.filter(s=>s.material===material).map(({geometry})=>{
       const triangles=geometry.index ? geometry.toNonIndexed() : geometry.clone();
-      triangles.deleteAttribute("uv");
+      if(!finishes.includes(material)) triangles.deleteAttribute("uv");
+      else if(!triangles.attributes.uv) throw Error("Missing facade texture coordinates");
+      else {
+        // Cylinder and box texture coordinate origins are bottom-left. PNG artwork starts at the roof.
+        const uv=triangles.attributes.uv;
+        const coords=new Float32Array(uv.array); for(let i=1;i<coords.length;i+=2) coords[i]=1-coords[i];
+        triangles.setAttribute("uv",new Float32BufferAttribute(coords,2));
+      }
       return triangles;
     });
     return {id:"facades-"+material,geometry:mergeGeometries(pieces),material};
@@ -165,15 +198,31 @@ function skyline(seed) {
     const angle=2*Math.PI*i/110, band=(i*7+seed)%13;
     const radius=610+band*12, x=radius*Math.cos(angle), z=radius*Math.sin(angle);
     const h=48+((Math.imul(seed+i+1,2246822519)>>>9)%190), w=7+band/2;
-    const levels=Math.ceil(h/11);
+    const levels=Math.ceil(h/11), style=i%4;
+    const color=[[66,108,116],[111,113,127],[68,118,112],[123,109,117]][style];
+    const along=(side,y,size,sy,shade,depth=0)=>{
+      add([x-side*Math.sin(angle)+depth*Math.cos(angle),y,z+side*Math.cos(angle)+depth*Math.sin(angle)],
+        [size,sy,size],shade);
+    };
+    // Closely spaced vertical ribs blend into a continuous mass. Narrow sill
+    // highlights and stepped rooflines remain distinct at flight distance.
     for(let j=0;j<levels;j++) {
-      const y=(j+0.5)*h/levels, size=w*(1-0.32*j/levels);
-      for(const side of [-1,0,1]) {
-        add([x-side*size*Math.sin(angle),y,z+side*size*Math.cos(angle)],
-          [size*0.7,6.6,size*0.7],j%5===0?[183,147,119]:[95+band,133+band,140+band]);
-      }
+      const frac=j/levels, y=(j+0.5)*h/levels;
+      const setback=style===0?1-0.4*frac:style===1?(frac>0.7?0.58:1):style===2?(frac>0.50?0.68:1):0.88;
+      const half=w*setback;
+      for(const lane of [-1,0,1]) along(lane*half*0.74,y,half*0.53,7.4,color);
+      if(j%3===1) for(const lane of [-1,0,1])
+        along(lane*half*0.70,y,half*0.33,0.82,[223,181,124],-half*0.55);
     }
-    add([x,h+4,z],[w*0.6,4,w*0.6],[213,181,136]);
+    if(style===0 || style===2) {
+      along(0,h+3,w*0.45,5,[178,157,131]);
+      along(0,h+12,0.9,6,[206,177,131]);
+    } else for(const side of [-1,1]) along(side*w*0.37,h+2,w*0.32,2.2,[214,176,127]);
+    // A lower, broader second row gives the skyline a street line and a distinct foreground.
+    if(i%2===0) for(let tier=0;tier<3;tier++) {
+      for(const lane of [-1,0,1]) along(lane*(w+2),6+tier*10,w*0.82,7.5,[102,131,127],-28);
+      along(0,31,w*0.8,2,[170,151,125],-28);
+    }
   }
   return {bytes:Buffer.concat(records),bounds:asBounds(bounds)};
 }

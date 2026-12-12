@@ -1,15 +1,15 @@
 {
   "scope": "Producer-side finite geometry, route-chord clearance and content reproducibility",
-  "sourceRecipe": "V2Wpro/src/metropolis.js@sha256:b84f374f81cf20f190999b9042c4a9e4b7bf5de438b466e4060a9184a8e6979f",
+  "sourceRecipe": "V2Wpro/src/{metropolis,district-art}.js@sha256:eaea492d1508cc87a3e121fae4e489edd82a730fcc5da68af5fa1406aee4674a",
   "runs": [
     {
       "seed": 0,
-      "manifestSha256": "8fba87d2f4e64870e1f53bb5bf4f4ca0cb92d754dc5f44269c33a4598d08ac97",
+      "manifestSha256": "3256a1f17be566885b353f3f3a90c3f8d97ceddd48d365f4219d9d5a6994c2a1",
       "assets": [
         {
           "role": "mesh",
-          "sha256": "006f8255b89e49e5aa8ce8caaecb2c0ee8cb842621b9c870ff341323a053a74a",
-          "byteLength": 2256456
+          "sha256": "60889e757f2636dcc6ed5744224ce0ec1a6ad64ad8c3bbef19a28da838177063",
+          "byteLength": 2335400
         },
         {
           "role": "collision",
@@ -33,8 +33,8 @@
         },
         {
           "role": "splat",
-          "sha256": "992ea6648a79df1cd8889c1cea3654207eba9276efe4a9ce0ffeefb362c0ac82",
-          "byteLength": 152320
+          "sha256": "621d60a48b85bbff4d5dbee3ab0f36909b3ecbf9e4c547eb4614683a2f98d7f7",
+          "byteLength": 224960
         }
       ],
       "triangles": {
@@ -76,16 +76,17 @@
           "minimumClearanceM": 5.909882732975203,
           "worstChord": 124
         }
-      ]
+      ],
+      "firstAppearanceManifestSha256": "8fba87d2f4e64870e1f53bb5bf4f4ca0cb92d754dc5f44269c33a4598d08ac97"
     },
     {
       "seed": 11,
-      "manifestSha256": "e461b282bcc1512f34135140ddf92998e271f20869c4252258c1dbbfb3ac17f9",
+      "manifestSha256": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
       "assets": [
         {
           "role": "mesh",
-          "sha256": "94654d2b8b5c84e2688763ff6367271f9a250550ca73ca219b4b4e914673a37b",
-          "byteLength": 2258760
+          "sha256": "154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8",
+          "byteLength": 2337704
         },
         {
           "role": "collision",
@@ -109,8 +110,8 @@
         },
         {
           "role": "splat",
-          "sha256": "c4c2324557439ebeecb7290a69194bc2743a24e9cf403ae4b192a9a4868d68f0",
-          "byteLength": 152320
+          "sha256": "63f6e194d020351b3048ab56c865221a63fdfb87f41fc4ce344f1a9ed11b6a64",
+          "byteLength": 224960
         }
       ],
       "triangles": {
@@ -152,16 +153,17 @@
           "minimumClearanceM": 5.909882732975203,
           "worstChord": 124
         }
-      ]
+      ],
+      "firstAppearanceManifestSha256": "e461b282bcc1512f34135140ddf92998e271f20869c4252258c1dbbfb3ac17f9"
     },
     {
       "seed": 4294967295,
-      "manifestSha256": "1b149540223c2d5e0ae7ead205c376534af2354d82e29fb232521aeb2a5d8a2b",
+      "manifestSha256": "a91af6ea2942ab777f835b0a9fcf9c48957865b1b6ee0376aef00a26f53ff90c",
       "assets": [
         {
           "role": "mesh",
-          "sha256": "9e18a3906c987a79e8bef69bbc96232bd186161a2429c0f8a93d76cf21f8ab3c",
-          "byteLength": 2254152
+          "sha256": "f55473a1ab652997a6964bb66b48240051e2f0cbcf2a59dc24d5e261eb027373",
+          "byteLength": 2333096
         },
         {
           "role": "collision",
@@ -185,8 +187,8 @@
         },
         {
           "role": "splat",
-          "sha256": "a72c75f7dc143130b3be45da9a916894acf3a4d98214c75c857c57440b2448cc",
-          "byteLength": 150784
+          "sha256": "b1934c6da4f27033409e2f7ad112801ffb57a649343950834ba3fb17e4348632",
+          "byteLength": 222944
         }
       ],
       "triangles": {
@@ -228,7 +230,8 @@
           "minimumClearanceM": 5.909882732975203,
           "worstChord": 124
         }
-      ]
+      ],
+      "firstAppearanceManifestSha256": "1b149540223c2d5e0ae7ead205c376534af2354d82e29fb232521aeb2a5d8a2b"
     }
   ],
   "attempts": [
@@ -253,5 +256,6 @@
       ]
     }
   ],
-  "runtimeQualification": "tracked separately by the consuming engine and game"
+  "runtimeQualification": "tracked separately by the consuming engine and game",
+  "earlierAppearance": "63e34c3d1039ab26febbaf0c15329df5a319f2db"
 }
