@@ -52,3 +52,7 @@ Three.js is the shipped renderer. CPU realization and GPU streaming operate on a
 ## Finite flight research
 
 [Contact deck, Relay District and downstream flight qualification](docs/contact-study.md)
+
+## Colorful Worlds Alpha
+
+[Build and check Verdant Abyss](docs/verdant-abyss.md) or inspect the [fixed-seed package](examples/verdant-abyss/manifest.json). The original Vertical Core recipe remains the default.

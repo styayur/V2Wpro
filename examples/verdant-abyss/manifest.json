@@ -1,0 +1,352 @@
+{
+  "format": "v2w-hybrid-world",
+  "version": 1,
+  "worldId": "verdant-abyss",
+  "worldVersion": "1.0.0",
+  "seed": 630317,
+  "generator": {
+    "name": "V2Wpro",
+    "version": "0.7.0-alpha.1"
+  },
+  "coordinateFrame": {
+    "units": "meters",
+    "up": "Y",
+    "handedness": "right"
+  },
+  "spawn": {
+    "position": [
+      0,
+      152,
+      480
+    ],
+    "toward": [
+      0,
+      152,
+      430
+    ]
+  },
+  "regions": [
+    {
+      "id": "verdant-abyss",
+      "bounds": {
+        "min": [
+          -1413.966343893886,
+          -113.12424911595477,
+          -1415.8180635238389
+        ],
+        "max": [
+          1431.0362514499545,
+          739.4999078801396,
+          1496.2679313601368
+        ]
+      },
+      "chunks": [
+        "verdant-abyss-base"
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "id": "verdant-abyss-base",
+      "regionId": "verdant-abyss",
+      "bounds": {
+        "min": [
+          -1413.966343893886,
+          -113.12424911595477,
+          -1415.8180635238389
+        ],
+        "max": [
+          1431.0362514499545,
+          739.4999078801396,
+          1496.2679313601368
+        ]
+      },
+      "assetIds": [
+        "abyss-mesh",
+        "abyss-collision",
+        "abyss-motion",
+        "abyss-semantics",
+        "abyss-structure",
+        "mist-range"
+      ],
+      "lod": 0,
+      "geometricError": 0
+    }
+  ],
+  "assets": [
+    {
+      "id": "abyss-mesh",
+      "role": "mesh",
+      "uri": "assets/baccecd416fd3d04849f766e23a0d5589b255066be0f62623175c34d2c50cd75.glb",
+      "sha256": "baccecd416fd3d04849f766e23a0d5589b255066be0f62623175c34d2c50cd75",
+      "byteLength": 11624736,
+      "mimeType": "model/gltf-binary",
+      "required": true,
+      "bounds": {
+        "min": [
+          -281,
+          -36,
+          -640
+        ],
+        "max": [
+          281,
+          409.5919494628906,
+          560
+        ]
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:5625473eaa50f74a161db01ab69d5b816bf762f746d8e36d3ebc1dbd4e6eeb97",
+      "license": "MIT",
+      "dependencies": [],
+      "lod": 0,
+      "geometricError": 0
+    },
+    {
+      "id": "abyss-collision",
+      "role": "collision",
+      "uri": "assets/1078f1d82fc1c469a9fe45950487718bd82d852e8fba7947e550446cfe2b25a6.glb",
+      "sha256": "1078f1d82fc1c469a9fe45950487718bd82d852e8fba7947e550446cfe2b25a6",
+      "byteLength": 530292,
+      "mimeType": "model/gltf-binary",
+      "required": true,
+      "bounds": {
+        "min": [
+          -281,
+          -36,
+          -640
+        ],
+        "max": [
+          281,
+          409.5919494628906,
+          560
+        ]
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:5625473eaa50f74a161db01ab69d5b816bf762f746d8e36d3ebc1dbd4e6eeb97",
+      "license": "MIT",
+      "dependencies": [],
+      "lod": 0,
+      "geometricError": 0
+    },
+    {
+      "id": "abyss-motion",
+      "role": "motion",
+      "uri": "assets/3d84cf9f1732c74ec3246990930a39701590d7a5237b47b8c5e9b3f3a89a58bd.json",
+      "sha256": "3d84cf9f1732c74ec3246990930a39701590d7a5237b47b8c5e9b3f3a89a58bd",
+      "byteLength": 12483,
+      "mimeType": "application/json",
+      "required": true,
+      "bounds": {
+        "min": [
+          -281,
+          -36,
+          -640
+        ],
+        "max": [
+          281,
+          409.5919494628906,
+          560
+        ]
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:5625473eaa50f74a161db01ab69d5b816bf762f746d8e36d3ebc1dbd4e6eeb97",
+      "license": "MIT",
+      "dependencies": [
+        "abyss-collision"
+      ],
+      "lod": 0,
+      "geometricError": 0
+    },
+    {
+      "id": "abyss-semantics",
+      "role": "semantic",
+      "uri": "assets/6d77aa02e50f7bb9ffa4d3b3a706c7299d440f07778d3bf8607192fe8a80c4e1.json",
+      "sha256": "6d77aa02e50f7bb9ffa4d3b3a706c7299d440f07778d3bf8607192fe8a80c4e1",
+      "byteLength": 1485,
+      "mimeType": "application/json",
+      "required": true,
+      "bounds": {
+        "min": [
+          -281,
+          -36,
+          -640
+        ],
+        "max": [
+          281,
+          409.5919494628906,
+          560
+        ]
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:5625473eaa50f74a161db01ab69d5b816bf762f746d8e36d3ebc1dbd4e6eeb97",
+      "license": "MIT",
+      "dependencies": [
+        "abyss-collision"
+      ],
+      "lod": 0,
+      "geometricError": 0
+    },
+    {
+      "id": "abyss-structure",
+      "role": "structure",
+      "uri": "assets/0bf4312bf15a952fdb9884cac1621f03a64f4433a2a926d40bb0e7eab1848b21.json",
+      "sha256": "0bf4312bf15a952fdb9884cac1621f03a64f4433a2a926d40bb0e7eab1848b21",
+      "byteLength": 681,
+      "mimeType": "application/json",
+      "required": true,
+      "bounds": {
+        "min": [
+          -281,
+          -36,
+          -640
+        ],
+        "max": [
+          281,
+          409.5919494628906,
+          560
+        ]
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:5625473eaa50f74a161db01ab69d5b816bf762f746d8e36d3ebc1dbd4e6eeb97",
+      "license": "MIT",
+      "dependencies": [],
+      "lod": 0,
+      "geometricError": 0
+    },
+    {
+      "id": "mist-range",
+      "role": "splat",
+      "uri": "assets/2650284ab869ab15c88fcf00fcd16349f543729598a6031fe10a4ee9a690b12e.splat",
+      "sha256": "2650284ab869ab15c88fcf00fcd16349f543729598a6031fe10a4ee9a690b12e",
+      "byteLength": 98752,
+      "mimeType": "application/octet-stream",
+      "required": false,
+      "bounds": {
+        "min": [
+          -1413.966343893886,
+          -113.12424911595477,
+          -1415.8180635238389
+        ],
+        "max": [
+          1431.0362514499545,
+          739.4999078801396,
+          1496.2679313601368
+        ]
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:5625473eaa50f74a161db01ab69d5b816bf762f746d8e36d3ebc1dbd4e6eeb97",
+      "license": "MIT",
+      "dependencies": [],
+      "lod": 0,
+      "geometricError": 0
+    }
+  ],
+  "motion": {
+    "profile": "stock",
+    "required": [
+      "static-surface"
+    ]
+  }
+}

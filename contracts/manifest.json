@@ -1,6 +1,6 @@
 {
   "format": "v2w-contract-manifest-1",
-  "version": "0.6.0",
+  "version": "0.7.0-alpha.1",
   "base": "../",
   "files": [
     {
@@ -122,6 +122,11 @@
       "path": "examples/vertical-core/manifest.json",
       "bytes": 7271,
       "sha256": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae"
+    },
+    {
+      "path": "examples/verdant-abyss/manifest.json",
+      "bytes": 7465,
+      "sha256": "648de9e7f31bd5ebf6cae3d6d1b765040e13f566fde2643d39fc96d13934ce4d"
     }
   ]
 }

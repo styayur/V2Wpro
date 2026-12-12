@@ -153,8 +153,8 @@ export async function verifyHybridPackage(directory,{includeSplats=true,reproduc
   }
   demand(routes.every(route=>surfaces.has(route.surfaceId)),"Route references missing physical surface");
   if(reproduce) {
-    const expected=await compilePackage(world.seed);
-    demand(isDeepStrictEqual(world,expected.manifest),"Manifest or provenance differs from the local Vertical Core recipe");
+    const expected=await compilePackage(world.seed,world.worldId);
+    demand(isDeepStrictEqual(world,expected.manifest),"Manifest or provenance differs from the local recipe");
   }
   const collision=world.assets.find(a=>a.role==="collision"), motion=world.assets.find(a=>a.role==="motion");
   const observedBinding={worldId:world.worldId,worldVersion:world.worldVersion,seed:world.seed,
@@ -165,22 +165,24 @@ export async function verifyHybridPackage(directory,{includeSplats=true,reproduc
     surfaceCount:surfaces.size,routeCount:routes.length};
 }
 
-async function compilePackage(seed) {
-  const {spawn,resources}=verticalCore(seed);
-  const recipeFiles=["metropolis.js","district-art.js"];
+async function compilePackage(seed,worldId="kinetic-metropolis") {
+  const canyon=worldId==="verdant-abyss";
+  demand(canyon || worldId==="kinetic-metropolis","Unknown world recipe");
+  const {spawn,resources}=canyon ? (await import("./verdant-abyss.js")).verdantAbyss(seed) : verticalCore(seed);
+  const recipeFiles=canyon ? ["verdant-abyss.js","abyss-art.js","abyss-texture.js","glb-writer.js"] : ["metropolis.js","district-art.js"];
   const code=await Promise.all(recipeFiles.map(async name=>[name,(await readFile(new URL(name,import.meta.url),"utf8")).replaceAll("\r\n","\n")]));
-  const source="V2Wpro/src/{metropolis,district-art}.js@sha256:"+hash(JSON.stringify(code));
+  const source="V2Wpro/src/{"+recipeFiles.map(s=>s.slice(0,-3)).join(",")+"}.js@sha256:"+hash(JSON.stringify(code));
   const assets=resources.map(({id,role,bytes,bounds})=>{
     const [ext,mimeType]=types[role],sha256=hash(bytes);
     return {id,role,uri:"assets/"+sha256+"."+ext,sha256,byteLength:bytes.length,mimeType,
       required:role!=="splat",bounds,transform:identity,source,license:"MIT",
-      dependencies:["motion","semantic"].includes(role)?["city-collision"]:[],lod:0,geometricError:0};
+      dependencies:["motion","semantic"].includes(role)?[resources.find(a=>a.role==="collision").id]:[],lod:0,geometricError:0};
   });
   const bounds={min:[0,1,2].map(i=>Math.min(...assets.map(a=>a.bounds.min[i]))),
     max:[0,1,2].map(i=>Math.max(...assets.map(a=>a.bounds.max[i])))};
-  const chunk="vertical-core-base", region="vertical-core";
-  const manifest={format:"v2w-hybrid-world",version:1,worldId:"kinetic-metropolis",worldVersion:"1.0.0",seed,
-    generator:{name:"V2Wpro",version:"0.7.0-dev.1"},coordinateFrame:{units:"meters",up:"Y",handedness:"right"},
+  const region=canyon ? worldId:"vertical-core", chunk=region+"-base";
+  const manifest={format:"v2w-hybrid-world",version:1,worldId,worldVersion:"1.0.0",seed,
+    generator:{name:"V2Wpro",version:canyon?"0.7.0-alpha.1":"0.7.0-dev.1"},coordinateFrame:{units:"meters",up:"Y",handedness:"right"},
     spawn,regions:[{id:region,bounds,chunks:[chunk]}],
     chunks:[{id:chunk,regionId:region,bounds,assetIds:assets.map(a=>a.id),lod:0,geometricError:0}],
     assets,motion:{profile:"stock",required:["static-surface"]}};
@@ -188,8 +190,8 @@ async function compilePackage(seed) {
   return {manifest,assets,resources};
 }
 
-export async function exportHybridPackage(seed,directory) {
-  const {manifest,assets,resources}=await compilePackage(seed);
+export async function exportHybridPackage(seed,directory,worldId) {
+  const {manifest,assets,resources}=await compilePackage(seed,worldId);
   const output=path.resolve(directory);
   await mkdir(path.dirname(output),{recursive:true});
   const existing=await lstat(output).catch(error=>{if(error.code!=="ENOENT")throw error;});

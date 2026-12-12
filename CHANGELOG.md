@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.7.0-alpha.1 — Colorful Worlds
+
+Adds the finite hybrid-world v1 compiler and the original Vertical Core and Verdant Abyss packages. The canyon generator couples two elevation profiles to a forked shelf, cliff strata, arch vaults and seeded basalt columns. Independent GLB readback checks every flight chord and named support. See [developer notes](docs/verdant-abyss.md) and the [seed 630317 measurements](acceptance/urbanogenesis/verdant-abyss.json). Stock static motion remains subject to downstream replay.
+
 ## v0.4.0 — Topogenesis
 
 Adds directed kinetic routes, six adaptive parametric structures, separately sampled colliders, speed envelopes and three checked departures. Switchyard joins two elevated corridors through shared sockets. The browser inspector compares local flight diagnostics against the exact exported GLB. The revision 2 module library is also consumed by Skimmer's streamed Kinetic City.

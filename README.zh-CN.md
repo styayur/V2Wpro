@@ -35,3 +35,7 @@ node cli.js preview .v2w/reading-rooms.json
 把 skills/v2wpro 复制到目标项目的 .agents/skills/ 下即可安装 Agent Skill。处理新素材时需要 FFmpeg，基础体验无需 Blender 或商业 API。离线站点压缩包解压后可运行 `python -m http.server 8000`，再在浏览器打开 localhost:8000。
 
 [编译与迁移指南](docs/compiler.md) · [WorldIR 2.0 规范](docs/morphogenesis.md) · [视频案例与反馈迭代](docs/case-study.md) · [对照实验](docs/experiment.md) · [三维资产处理](docs/assets-v2.md) · [下游交换验证](docs/downstream.md) · [素材许可](examples/CREDITS.md)
+
+## Colorful Worlds Alpha
+
+[生成并验证翠渊](docs/verdant-abyss.md) · [固定种子世界包](examples/verdant-abyss/manifest.json)。原有垂直核心仍是默认生成目标。
