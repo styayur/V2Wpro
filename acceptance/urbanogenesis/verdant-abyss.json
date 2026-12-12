@@ -1,6 +1,6 @@
 {
   "kind": "producer-geometry-qualification",
-  "manifestSha256": "648de9e7f31bd5ebf6cae3d6d1b765040e13f566fde2643d39fc96d13934ce4d",
+  "manifestSha256": "d8f856ceb458d6477a8a0aa9e33c248ca9c5829c2fd51233f39f01424b02320d",
   "integrity": {
     "worldId": "verdant-abyss",
     "seed": 630317,
@@ -17,8 +17,8 @@
       "worldId": "verdant-abyss",
       "worldVersion": "1.0.0",
       "seed": 630317,
-      "collisionSha256": "1078f1d82fc1c469a9fe45950487718bd82d852e8fba7947e550446cfe2b25a6",
-      "motionSha256": "3d84cf9f1732c74ec3246990930a39701590d7a5237b47b8c5e9b3f3a89a58bd",
+      "collisionSha256": "ba8262fa8afc8dd348e96dd544328e7b7de28ac6777bef6b17fe37e178f9b727",
+      "motionSha256": "4790ccbde5072bef2754d1cec3f212ba2cdbb829c31666b79d2b107d9da3017f",
       "transformSha256": "ccc7977ae7987f37c2235e57c320a5142d6b58413825b6457a4a1c9fe469ac1c",
       "spawnSha256": "4b58606ef783fde0e2fb21812feb2fc04d9ddee01ef370812715361ebc48569c"
     },
@@ -36,21 +36,21 @@
     {
       "id": "riftline",
       "surfaceId": "rift-shelf",
-      "lengthM": 924.867812355577,
+      "lengthM": 924.8678123868774,
       "chords": 178,
       "supportSamples": 495,
-      "minimumClearanceM": 5.642783474973392,
-      "spareHullClearanceM": 2.4427834749733917,
+      "minimumClearanceM": 5.642783411500724,
+      "spareHullClearanceM": 2.4427834115007236,
       "worstChord": 103
     },
     {
       "id": "waterfall-veil",
       "surfaceId": "rift-shelf",
-      "lengthM": 924.5262887907546,
+      "lengthM": 924.5262887632688,
       "chords": 178,
       "supportSamples": 490,
-      "minimumClearanceM": 5.577975259364684,
-      "spareHullClearanceM": 2.3779752593646837,
+      "minimumClearanceM": 5.577974845368247,
+      "spareHullClearanceM": 2.3779748453682465,
       "worstChord": 127
     }
   ]

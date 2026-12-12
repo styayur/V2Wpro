@@ -30,14 +30,14 @@
       "id": "verdant-abyss",
       "bounds": {
         "min": [
-          -1413.966343893886,
-          -113.12424911595477,
-          -1415.8180635238389
+          -1414,
+          -114,
+          -1416
         ],
         "max": [
-          1431.0362514499545,
-          739.4999078801396,
-          1496.2679313601368
+          1432,
+          740,
+          1497
         ]
       },
       "chunks": [
@@ -51,14 +51,14 @@
       "regionId": "verdant-abyss",
       "bounds": {
         "min": [
-          -1413.966343893886,
-          -113.12424911595477,
-          -1415.8180635238389
+          -1414,
+          -114,
+          -1416
         ],
         "max": [
-          1431.0362514499545,
-          739.4999078801396,
-          1496.2679313601368
+          1432,
+          740,
+          1497
         ]
       },
       "assetIds": [
@@ -112,7 +112,7 @@
         0,
         1
       ],
-      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:5625473eaa50f74a161db01ab69d5b816bf762f746d8e36d3ebc1dbd4e6eeb97",
+      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:1ed97d26cc5c8d11455c858f894fae1258df1634798902a41a471b0c76feb6c5",
       "license": "MIT",
       "dependencies": [],
       "lod": 0,
@@ -121,9 +121,9 @@
     {
       "id": "abyss-collision",
       "role": "collision",
-      "uri": "assets/1078f1d82fc1c469a9fe45950487718bd82d852e8fba7947e550446cfe2b25a6.glb",
-      "sha256": "1078f1d82fc1c469a9fe45950487718bd82d852e8fba7947e550446cfe2b25a6",
-      "byteLength": 530292,
+      "uri": "assets/ba8262fa8afc8dd348e96dd544328e7b7de28ac6777bef6b17fe37e178f9b727.glb",
+      "sha256": "ba8262fa8afc8dd348e96dd544328e7b7de28ac6777bef6b17fe37e178f9b727",
+      "byteLength": 530192,
       "mimeType": "model/gltf-binary",
       "required": true,
       "bounds": {
@@ -156,7 +156,7 @@
         0,
         1
       ],
-      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:5625473eaa50f74a161db01ab69d5b816bf762f746d8e36d3ebc1dbd4e6eeb97",
+      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:1ed97d26cc5c8d11455c858f894fae1258df1634798902a41a471b0c76feb6c5",
       "license": "MIT",
       "dependencies": [],
       "lod": 0,
@@ -165,9 +165,9 @@
     {
       "id": "abyss-motion",
       "role": "motion",
-      "uri": "assets/3d84cf9f1732c74ec3246990930a39701590d7a5237b47b8c5e9b3f3a89a58bd.json",
-      "sha256": "3d84cf9f1732c74ec3246990930a39701590d7a5237b47b8c5e9b3f3a89a58bd",
-      "byteLength": 12483,
+      "uri": "assets/4790ccbde5072bef2754d1cec3f212ba2cdbb829c31666b79d2b107d9da3017f.json",
+      "sha256": "4790ccbde5072bef2754d1cec3f212ba2cdbb829c31666b79d2b107d9da3017f",
+      "byteLength": 8358,
       "mimeType": "application/json",
       "required": true,
       "bounds": {
@@ -200,7 +200,7 @@
         0,
         1
       ],
-      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:5625473eaa50f74a161db01ab69d5b816bf762f746d8e36d3ebc1dbd4e6eeb97",
+      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:1ed97d26cc5c8d11455c858f894fae1258df1634798902a41a471b0c76feb6c5",
       "license": "MIT",
       "dependencies": [
         "abyss-collision"
@@ -211,9 +211,9 @@
     {
       "id": "abyss-semantics",
       "role": "semantic",
-      "uri": "assets/6d77aa02e50f7bb9ffa4d3b3a706c7299d440f07778d3bf8607192fe8a80c4e1.json",
-      "sha256": "6d77aa02e50f7bb9ffa4d3b3a706c7299d440f07778d3bf8607192fe8a80c4e1",
-      "byteLength": 1485,
+      "uri": "assets/74945d0be93deadc375e462867f16a5edf54b15f782667036d0a13d81aca7edd.json",
+      "sha256": "74945d0be93deadc375e462867f16a5edf54b15f782667036d0a13d81aca7edd",
+      "byteLength": 1387,
       "mimeType": "application/json",
       "required": true,
       "bounds": {
@@ -246,7 +246,7 @@
         0,
         1
       ],
-      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:5625473eaa50f74a161db01ab69d5b816bf762f746d8e36d3ebc1dbd4e6eeb97",
+      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:1ed97d26cc5c8d11455c858f894fae1258df1634798902a41a471b0c76feb6c5",
       "license": "MIT",
       "dependencies": [
         "abyss-collision"
@@ -257,9 +257,9 @@
     {
       "id": "abyss-structure",
       "role": "structure",
-      "uri": "assets/0bf4312bf15a952fdb9884cac1621f03a64f4433a2a926d40bb0e7eab1848b21.json",
-      "sha256": "0bf4312bf15a952fdb9884cac1621f03a64f4433a2a926d40bb0e7eab1848b21",
-      "byteLength": 681,
+      "uri": "assets/60355bfcb445a1f23d5f5317d63d66bbdcbadedbae1fdb9ac0f72887444f7447.json",
+      "sha256": "60355bfcb445a1f23d5f5317d63d66bbdcbadedbae1fdb9ac0f72887444f7447",
+      "byteLength": 622,
       "mimeType": "application/json",
       "required": true,
       "bounds": {
@@ -292,7 +292,7 @@
         0,
         1
       ],
-      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:5625473eaa50f74a161db01ab69d5b816bf762f746d8e36d3ebc1dbd4e6eeb97",
+      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:1ed97d26cc5c8d11455c858f894fae1258df1634798902a41a471b0c76feb6c5",
       "license": "MIT",
       "dependencies": [],
       "lod": 0,
@@ -308,14 +308,14 @@
       "required": false,
       "bounds": {
         "min": [
-          -1413.966343893886,
-          -113.12424911595477,
-          -1415.8180635238389
+          -1414,
+          -114,
+          -1416
         ],
         "max": [
-          1431.0362514499545,
-          739.4999078801396,
-          1496.2679313601368
+          1432,
+          740,
+          1497
         ]
       },
       "transform": [
@@ -336,7 +336,7 @@
         0,
         1
       ],
-      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:5625473eaa50f74a161db01ab69d5b816bf762f746d8e36d3ebc1dbd4e6eeb97",
+      "source": "V2Wpro/src/{verdant-abyss,abyss-art,abyss-texture,glb-writer}.js@sha256:1ed97d26cc5c8d11455c858f894fae1258df1634798902a41a471b0c76feb6c5",
       "license": "MIT",
       "dependencies": [],
       "lod": 0,

@@ -8,6 +8,10 @@ const samples=(length,fn)=>Array.from({length},(_,i)=>fn(i));
 const vec=p=>new Vector3(...p);
 const ease=(s,start,end)=>(1-cos(PI*Math.max(0,Math.min(1,(s-start)/(end-start)))))/2;
 const bounds=box=>({min:box.min.toArray(),max:box.max.toArray()});
+// Trigonometric functions can differ in the last binary64 place on ARM.
+// Canonicalise design coordinates before they enter a JSON or GLB field.
+const metres=value=>Math.round(value*1e6)/1e6;
+const position=p=>p.map(metres);
 
 // Closed lofts. Each successive ring runs clockwise when seen from the starting cap.
 // At the fork two half shelves share one edge until the channel actually opens.
@@ -46,10 +50,10 @@ function design(seed) {
     skins.push({material,geometry:skin(render)});
   }
   function mark(id,kind,position,capabilities=["observe","guide"]) {
-    anchors.push({id,kind,position,capabilities});
+    anchors.push({id,kind,position:position.map(metres),capabilities});
   }
   function feature(id,kind,position) {
-    buildings.push({id,kind,position});
+    buildings.push({id,kind,position:position.map(metres)});
     mark(id,"landmark",position);
   }
   // s increases into the gorge, +x is east. Both lines have a level approach
@@ -72,7 +76,7 @@ function design(seed) {
     };
     shelves.push(loft(samples(231,i=>profile(i*5-70)),(i,k)=>i*5-70<220 && k===(side<0?1:3)));
     routes.push({id:side<0?"riftline":"waterfall-veil",surfaceId:"rift-shelf",
-      points:samples(179,i=>{const [x,y,z]=path(i*5);return [x,y+6,z];})});
+      points:samples(179,i=>{const [x,y,z]=path(i*5);return position([x,y+6,z]);})});
     for(const bank of [-1,1]) {
       const start=bank===side?0:235;
       const ledge=s=>{
@@ -257,6 +261,7 @@ export function verdantAbyss(seed) {
   const gorge=design(seed);
   const physical=encode(gorge.colliders,true,gorge.anchors);
   const distant=abyssDecor({seed,...gorge});
+  distant.bounds={min:distant.bounds.min.map(Math.floor),max:distant.bounds.max.map(Math.ceil)};
   const visual=encode(gorge.skins,false);
   const data=value=>({bytes:Buffer.from(JSON.stringify(value)+"\n"),bounds:physical.bounds});
   return {spawn:{position:[0,152,480],toward:[0,152,430]},resources:[

@@ -125,8 +125,8 @@
     },
     {
       "path": "examples/verdant-abyss/manifest.json",
-      "bytes": 7465,
-      "sha256": "648de9e7f31bd5ebf6cae3d6d1b765040e13f566fde2643d39fc96d13934ce4d"
+      "bytes": 7212,
+      "sha256": "d8f856ceb458d6477a8a0aa9e33c248ca9c5829c2fd51233f39f01424b02320d"
     }
   ]
 }

@@ -29,3 +29,5 @@ In [the generator](../src/verdant-abyss.js), distance into the gorge is 480 minu
 ## Development attempts · 开发记录
 
 The first export rejected a duplicate waterfall route and landmark anchor. Route anchor IDs now end in -line. Visual inspection of the first successful export found unsupported arch feet and a bare basin. The shipped revision adds abutments, islands, irregular rims and finer mineral seams. After the version bump the contract check correctly rejected the old 0.6.0 index. Regenerating the index included both world manifests. The local Windows run passed 55 tests with Node 24.24.0 and FFmpeg.
+
+[CI attempt 48958698953](https://github.com/styayur/V2Wpro/actions/runs/48958698953) detected a macOS arm64 package reproduction mismatch on the first candidate, while Windows and Linux reproduced it. The compiler rounds JSON coordinates and semantic anchor transforms to micrometres and rounds distant bounds outwards. Every resource still requires the exact digest.

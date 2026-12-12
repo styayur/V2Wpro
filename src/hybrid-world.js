@@ -154,7 +154,9 @@ export async function verifyHybridPackage(directory,{includeSplats=true,reproduc
   demand(routes.every(route=>surfaces.has(route.surfaceId)),"Route references missing physical surface");
   if(reproduce) {
     const expected=await compilePackage(world.seed,world.worldId);
-    demand(isDeepStrictEqual(world,expected.manifest),"Manifest or provenance differs from the local recipe");
+    const changed=expected.assets.filter((asset,i)=>!isDeepStrictEqual(asset,world.assets[i]));
+    demand(isDeepStrictEqual(world,expected.manifest),"Manifest or provenance differs from the local recipe: "+
+      changed.map(a=>a.role+" expected "+a.sha256).join(", "));
   }
   const collision=world.assets.find(a=>a.role==="collision"), motion=world.assets.find(a=>a.role==="motion");
   const observedBinding={worldId:world.worldId,worldVersion:world.worldVersion,seed:world.seed,
