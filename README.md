@@ -2,6 +2,8 @@
 
 # V2Wpro · Curvogenesis candidate
 
+The [Vertical Core development slice](docs/urbanogenesis.md) ships an offline seed-11 hybrid package, a compiler and independent verification commands. The [example manifest](examples/vertical-core/manifest.json) indexes the city, flight routes, collision GLB, visual GLB and distant Gaussian skyline.
+
 [Continuum District](docs/continuum.md) adds an original finite city built around continuous surfaces, a digest-bound Jielliuq motion envelope, shared connections and reproducible flight diagnostics. The 0.6.0 candidate preserves all earlier worlds and their interpreters. Qualification is recorded separately from generated architecture.
 
 Design a flight route, inspect its collision surface, then compare the predicted motion with a recorded Skimmer flight. Switchyard has two aerial corridors, two branching junctions and ten directed edges. The same six families of parametric modules supply the downstream Kinetic City.
@@ -50,3 +52,7 @@ Three.js is the shipped renderer. CPU realization and GPU streaming operate on a
 ## Finite flight research
 
 [Contact deck, Relay District and downstream flight qualification](docs/contact-study.md)
+
+## Colorful Worlds Alpha
+
+[Build and check Verdant Abyss](docs/verdant-abyss.md) or inspect the [fixed-seed package](examples/verdant-abyss/manifest.json). The original Vertical Core recipe remains the default.

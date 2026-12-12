@@ -11,7 +11,8 @@ const paths=[...schemas.map(name=>"schema/"+name),"examples/profiles/skimmer-cru
   "examples/switchyard.json","examples/switchyard.glb","examples/s-curve-study.json",
   "examples/s-curve-study.glb","examples/contact.glb","examples/district.glb",
   "contracts/jielliuq-surface-flow.json","examples/continuum.json",
-  "examples/continuum.glb","examples/continuum.manifest.json"];
+  "examples/continuum.glb","examples/continuum.manifest.json","examples/vertical-core/manifest.json",
+  "examples/verdant-abyss/manifest.json"];
 const files=paths.map(name=>{
   const data=readFileSync(resolve(name));
   return {path:name,bytes:data.length,sha256:createHash("sha256").update(data).digest("hex")};

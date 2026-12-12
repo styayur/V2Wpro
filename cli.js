@@ -62,6 +62,20 @@ function saveProjectFile(file, document, sourceDirectory) {
 async function main() {
   const file = arg || "world.json";
   switch (cmd) {
+    case "hybrid-export": {
+      if (!/^\d+$/.test(arg ?? "") || !next || process.argv.length>6)
+        throw Error("Usage: v2w hybrid-export <uint32 seed> <new directory> [kinetic-metropolis|verdant-abyss]");
+      const {exportHybridPackage}=await import("./src/hybrid-world.js");
+      console.log(JSON.stringify(await exportHybridPackage(Number(arg),next,process.argv[5]),null,2));
+      break;
+    }
+    case "hybrid-verify": {
+      const flags=process.argv.slice(4);
+      if (!arg || flags.some(s=>!["--mesh-only","--reproduce"].includes(s))) throw Error("Usage: v2w hybrid-verify <directory> [--mesh-only] [--reproduce]");
+      const {verifyHybridPackage}=await import("./src/hybrid-world.js");
+      console.log(JSON.stringify(await verifyHybridPackage(arg,{includeSplats:!flags.includes("--mesh-only"),reproduce:flags.includes("--reproduce")}),null,2));
+      break;
+    }
     case "init":
       if (existsSync("world.json")) throw Error("world.json already exists");
       if (

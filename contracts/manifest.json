@@ -1,6 +1,6 @@
 {
   "format": "v2w-contract-manifest-1",
-  "version": "0.6.0",
+  "version": "0.7.0-alpha.1",
   "base": "../",
   "files": [
     {
@@ -17,6 +17,11 @@
       "path": "schema/flight-replay-2.json",
       "bytes": 2787,
       "sha256": "f38c4cba01c405b6338db178110196b56df2346dbf226ede9d51f57d7c7f5227"
+    },
+    {
+      "path": "schema/hybrid-world-1.json",
+      "bytes": 6392,
+      "sha256": "ae9a24c9d1306b4bdb72b54996bc71529da4bfc94ccdff9b779f9e1d501f0536"
     },
     {
       "path": "schema/kinetic-module-library-1.json",
@@ -112,6 +117,16 @@
       "path": "examples/continuum.manifest.json",
       "bytes": 1705,
       "sha256": "67994fbc81f9e9520d4e75f2f65f920276b9b45589b38e199ed7f0f6a5070f51"
+    },
+    {
+      "path": "examples/vertical-core/manifest.json",
+      "bytes": 7271,
+      "sha256": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae"
+    },
+    {
+      "path": "examples/verdant-abyss/manifest.json",
+      "bytes": 7212,
+      "sha256": "d8f856ceb458d6477a8a0aa9e33c248ca9c5829c2fd51233f39f01424b02320d"
     }
   ]
 }
