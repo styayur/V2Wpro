@@ -19,6 +19,11 @@
       "sha256": "f38c4cba01c405b6338db178110196b56df2346dbf226ede9d51f57d7c7f5227"
     },
     {
+      "path": "schema/hybrid-world-1.json",
+      "bytes": 6392,
+      "sha256": "ae9a24c9d1306b4bdb72b54996bc71529da4bfc94ccdff9b779f9e1d501f0536"
+    },
+    {
       "path": "schema/kinetic-module-library-1.json",
       "bytes": 2405,
       "sha256": "7def09947e0f25233a96c4bdfb526fba811ae0d8d261331fd113d7c2626c19d0"
@@ -112,6 +117,11 @@
       "path": "examples/continuum.manifest.json",
       "bytes": 1705,
       "sha256": "67994fbc81f9e9520d4e75f2f65f920276b9b45589b38e199ed7f0f6a5070f51"
+    },
+    {
+      "path": "examples/vertical-core/manifest.json",
+      "bytes": 7271,
+      "sha256": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae"
     }
   ]
 }

@@ -1,5 +1,7 @@
 # V2Wpro · Curvogenesis 候选
 
+[垂直核心城区](docs/urbanogenesis.md)提供种子 11 的完整离线世界包、编译器和复现命令。[示例清单](examples/vertical-core/manifest.json)索引城市结构、飞行路线、独立碰撞 GLB、视觉 GLB 和远景高斯建筑。
+
 [Continuum District · 连续体城区](docs/continuum.md) 新增原创有限城区、连续曲面建筑、绑定 Jielliuq 源指纹的能力契约、共享连接框架和可复现诊断。0.6.0 候选保留既有世界及其解释器；建筑生成与正式发行资格分别记录。
 
 在 Switchyard 的高架岔道上选定航线，检查曲率、速度和机身净空，再用 Skimmer 的游戏记录复核预测。这个有限区域有两条走廊、两个分流口和十条有向边。同一套六种参数化模块也供 Skimmer 的按需生成城市使用。
