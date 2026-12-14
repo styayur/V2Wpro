@@ -5,7 +5,7 @@
 // property of construction rather than a rejection filter, which is what makes
 // large seed sweeps affordable.
 import { rng } from "./rng.js";
-import { add, dist, dot, len, madd, norm, scale, sub } from "./vec.js";
+import { add, canonical, dist, dot, len, madd, norm, scale, sub } from "./vec.js";
 import { curveStats, resample } from "./curve.js";
 import { STOCK_LIMITS } from "./envelope.js";
 
@@ -148,21 +148,42 @@ const nearEnd = (p, ends, radius) => {
 };
 
 const NODE_RADIUS_M = 120;
+// Arc length around a shared node inside which the attached routes must stay
+// coplanar. Two routes that meet at a node have overlapping support sheets
+// there, so a branch that immediately climbs or dives would fly through its
+// neighbour's sheet.
+export const JUNCTION_ZONE_M = 45;
 
 export class CorridorGrid {
-  constructor(cell) { this.cell = cell; this.cells = new Map(); }
-  insert(edgeIndex, points, stride = 2) {
+  constructor(cell, limits = STOCK_LIMITS, spacing = 6) {
+    this.cell = cell;
+    this.cells = new Map();
+    // A support sheet hangs `supportDropM` below its own route, so a route
+    // that runs laterally close to another corridor must stay coplanar with it
+    // or drop clear of the sheet. Everything between those two heights is
+    // where one corridor would fly through the other's surface.
+    this.band = {
+      lo: limits.supportDropM - limits.obstacleClearanceM,
+      hi: limits.supportDropM + limits.sheetThicknessM + limits.obstacleClearanceM,
+      reach: limits.sheetFloorHalfM + limits.obstacleClearanceM + spacing,
+    };
+  }
+  insert(edgeIndex, points, stride = 1) {
     const ends = [points[0], points.at(-1)];
     for (let i = 0; i < points.length; i += stride) {
       const p = points[i], k = key(
         Math.floor(p[0] / this.cell), Math.floor(p[1] / this.cell), Math.floor(p[2] / this.cell));
       if (!this.cells.has(k)) this.cells.set(k, []);
-      this.cells.get(k).push({ edge: edgeIndex, p, near: nearEnd(p, ends, NODE_RADIUS_M) });
+      this.cells.get(k).push({
+        edge: edgeIndex, p,
+        near: nearEnd(p, ends, NODE_RADIUS_M),
+        zone: nearEnd(p, ends, JUNCTION_ZONE_M),
+      });
     }
   }
   // Smallest distance from the probe points to any registered corridor.
   // Points that both sit close to the same node are the junction itself.
-  clearance(points, exclude = -1, stride = 2) {
+  clearance(points, exclude = -1, stride = 1) {
     const ends = [points[0], points.at(-1)];
     let best = Infinity;
     for (let i = 0; i < points.length; i += stride) {
@@ -181,6 +202,40 @@ export class CorridorGrid {
     }
     return best;
   }
+  // True when a probe point would fly through the support sheet of another
+  // corridor. Pairs that both sit inside the flat zone of a shared node are
+  // exempt: there the routes are coplanar by the junction rule.
+  sheetConflict(points, exclude = -1, stride = 1) {
+    const ends = [points[0], points.at(-1)];
+    for (let i = 0; i < points.length; i += stride) {
+      const p = points[i], mine = nearEnd(p, ends, JUNCTION_ZONE_M);
+      const ci = [0, 1, 2].map((a) => Math.floor(p[a] / this.cell));
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
+        const bucket = this.cells.get(key(ci[0] + dx, ci[1] + dy, ci[2] + dz));
+        if (!bucket) continue;
+        for (const other of bucket) {
+          if (other.edge === exclude) continue;
+          if (mine !== null && other.zone === mine) continue;
+          if (Math.hypot(p[0] - other.p[0], p[2] - other.p[2]) >= this.band.reach) continue;
+          const dy = Math.abs(p[1] - other.p[1]);
+          if (dy > this.band.lo && dy < this.band.hi) return true;
+        }
+      }
+    }
+    return false;
+  }
+}
+
+/** True when an edge stays within `flat` of the node height for `zone` metres. */
+export function junctionFlat(points, nodeP, fromStart, zone = JUNCTION_ZONE_M, flat = 1) {
+  const ordered = fromStart ? points : [...points].reverse();
+  let travelled = 0;
+  for (let i = 1; i < ordered.length; i++) {
+    travelled += dist(ordered[i - 1], ordered[i]);
+    if (travelled > zone) break;
+    if (Math.abs(ordered[i][1] - nodeP[1]) > flat) return false;
+  }
+  return true;
 }
 
 function selfClearance(points, stride = 2) {
@@ -199,8 +254,10 @@ const inBounds = (p, bounds, margin) =>
   p.every((v, i) => v >= bounds.min[i] + margin && v <= bounds.max[i] - margin);
 
 function finalize(points, spacing) {
-  const out = resample(points, spacing);
-  return out;
+  // Canonical metre values: trigonometric results can differ in the last
+  // binary64 place between CPU targets, and every downstream artefact
+  // (geometry, routes, descriptors) inherits that difference otherwise.
+  return resample(points, spacing).map(canonical);
 }
 
 /**
@@ -214,8 +271,8 @@ export function grammarSkeleton(seed, params = {}, options = {}) {
   const r = rng(seed, "grammar");
   const spacing = p.spacing;
   const nodes = [], edges = [];
-  const grid = new CorridorGrid(limits.corridorSeparationM);
-  const rejections = { curvature: 0, bounds: 0, separation: 0, self: 0, unreachable: 0, "no-target": 0 };
+  const grid = new CorridorGrid(limits.corridorSeparationM, limits, spacing);
+  const rejections = { curvature: 0, bounds: 0, separation: 0, sheet: 0, junction: 0, self: 0, unreachable: 0, "no-target": 0 };
   const reject = (code, kind) => {
     rejections[code]++;
     const k = code + ":" + kind;
@@ -246,13 +303,35 @@ export function grammarSkeleton(seed, params = {}, options = {}) {
     };
   }
 
+  // Routes that meet at a node share the sheets under that node, so every
+  // route attached to a shared node has to stay coplanar with it for a short
+  // zone. This covers the new edge and the edges that were already there.
+  const flat = limits.supportDropM - limits.obstacleClearanceM;
+  function zoneOk(nodeIndex, dense, fromStart) {
+    const nodeP = nodes[nodeIndex].p;
+    if (!junctionFlat(dense, nodeP, fromStart, JUNCTION_ZONE_M, flat)) return false;
+    for (const edge of edges) {
+      if (edge.a === nodeIndex && !junctionFlat(edge.points, nodeP, true, JUNCTION_ZONE_M, flat)) return false;
+      if (edge.b === nodeIndex && !junctionFlat(edge.points, nodeP, false, JUNCTION_ZONE_M, flat)) return false;
+    }
+    return true;
+  }
+
   function commit(points, kind, fromNode, endState, nodeKind) {
     const dense = finalize(points, spacing);
     const stats = curveStats(dense, 2);
     if (stats.curvatureMax > limits.maxCurvature * 1.02) { reject("curvature", kind); return null; }
     if (!inBounds(dense[0], bounds, 30) || !inBounds(dense.at(-1), bounds, 30)) { reject("bounds", kind); return null; }
     if (dense.some((q) => !inBounds(q, bounds, 4))) { reject("bounds", kind); return null; }
+    // Only a real junction (three or more routes) has to be coplanar. A node
+    // where one route simply continues into the next is a waypoint in a single
+    // corridor, and its sheets already line up.
+    const startJunction = degree[fromNode] >= 2;
+    const endJunction = endState.node !== undefined && degree[endState.node] >= 2;
+    if (startJunction && !zoneOk(fromNode, dense, true)) { reject("junction", kind); return null; }
+    if (endJunction && !zoneOk(endState.node, dense, false)) { reject("junction", kind); return null; }
     if (grid.clearance(dense) < limits.corridorSeparationM) { reject("separation", kind); return null; }
+    if (grid.sheetConflict(dense)) { reject("sheet", kind); return null; }
     if (selfClearance(dense) < limits.corridorSeparationM * 0.8) { reject("self", kind); return null; }
     let toNode;
     if (endState.node !== undefined) toNode = endState.node;
@@ -465,12 +544,25 @@ export function validateSkeleton(skeleton, options = {}) {
     const endNode = skeleton.nodes[edge.b]?.p, end = edge.points.at(-1);
     if (!endNode || dist(endNode, end) > 1e-6) add("detach-end", { edge: edge.id });
   }
-  const grid = new CorridorGrid(limits.corridorSeparationM);
+  const flat = limits.supportDropM - limits.obstacleClearanceM;
+  for (const edge of skeleton.edges) {
+    for (const [nodeIndex, fromStart] of [[edge.a, true], [edge.b, false]]) {
+      const node = skeleton.nodes[nodeIndex];
+      // Only a real junction carries a coplanar zone; a degree-two node is a
+      // waypoint inside one corridor.
+      if (!node || (node.degree ?? 0) < 3) continue;
+      if (!junctionFlat(edge.points, node.p, fromStart, JUNCTION_ZONE_M, flat)) {
+        add("junction", { edge: edge.id, node: node.id });
+      }
+    }
+  }
+  const grid = new CorridorGrid(limits.corridorSeparationM, limits);
   for (const [i, edge] of skeleton.edges.entries()) grid.insert(i, edge.points);
   for (const [i, edge] of skeleton.edges.entries()) {
     const d = grid.clearance(edge.points, i);
     if (d < limits.corridorSeparationM * 0.85)
       add("separation", { edge: edge.id, value: d, limit: limits.corridorSeparationM });
+    if (grid.sheetConflict(edge.points, i)) add("sheet", { edge: edge.id });
   }
   const components = componentCount(skeleton);
   if (components > 1) add("disconnected", { value: components });

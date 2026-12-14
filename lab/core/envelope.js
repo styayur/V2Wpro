@@ -78,6 +78,11 @@ export function deriveLimits(envelope = STOCK_ENVELOPE, options = {}) {
     obstacleClearanceM: sweptRadius(envelope) + spare,
     // Support surfaces sit exactly one glide clearance below the route.
     supportDropM: envelope.glideClearanceM,
+    // Thickest support sheet a theme may hang below a route, and the narrowest
+    // half-width it may fall back to. The skeleton reserves both when it keeps
+    // two corridors from passing through each other's sheets.
+    sheetThicknessM: 1.4,
+    sheetFloorHalfM: 3,
     // Distance needed to turn away from a route end at boost speed.
     escapeRunoutM: Math.ceil((Math.PI / 2) * turnRadius(envelope.speed.boost, envelope) + 40),
     // Vertical relief a route may take per horizontal metre at cruise.
