@@ -2,20 +2,23 @@
 //
 //   node tools/lab-screen.js --seeds 10 [--from 1000] [--stride 7919]
 //        [--theme silk-expanse] [--method grammar] [--measure] [--out file.json]
+//        [--archive file.json]
 //
 // Generator validation, geometry validation and world statistics are always
 // recorded. --measure additionally exports each world and runs the geometry
-// qualification, which is the slow part.
+// qualification, which is the slow part. --archive writes the quality-diversity
+// archive over the same sweep.
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { DescriptorArchive } from "../lab/core/archive.js";
 import { describeSkeleton, describeWorld } from "../lab/core/descriptors.js";
-import { validateSkeleton } from "../lab/core/skeleton.js";
+import { screenWorld } from "../lab/core/screen.js";
 import { exportLabPackage } from "../lab/export/package.js";
 import { measureLabPackage } from "../lab/export/measure.js";
 import { generateWorld } from "../lab/worlds/index.js";
 
 function parse(argv) {
-  const options = { seeds: 10, from: 1000, stride: 7919, theme: "silk-expanse", method: "grammar", measure: false, out: null, work: null };
+  const options = { seeds: 10, from: 1000, stride: 7919, theme: "silk-expanse", method: "grammar", measure: false, out: null, work: null, archive: null };
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i];
     const value = argv[i + 1];
@@ -26,18 +29,11 @@ function parse(argv) {
     else if (flag === "--method") { options.method = value; i++; }
     else if (flag === "--out") { options.out = value; i++; }
     else if (flag === "--work") { options.work = value; i++; }
+    else if (flag === "--archive") { options.archive = value; i++; }
     else if (flag === "--measure") options.measure = true;
     else throw Error("Unknown option " + flag);
   }
   return options;
-}
-
-// Structural fingerprint: two seeds that share it produced the same shape of
-// graph, which is what "duplicate world" means for screening.
-function fingerprint(skeleton) {
-  const degrees = skeleton.nodes.map((n) => n.degree ?? 0).sort().join("");
-  const kinds = skeleton.edges.map((e) => e.kind).sort().join(",");
-  return [skeleton.edges.length, skeleton.nodes.length, degrees, kinds].join("|");
 }
 
 const round = (value, digits = 3) => Math.round(value * 10 ** digits) / 10 ** digits;
@@ -47,20 +43,19 @@ async function main() {
   const seeds = Array.from({ length: options.seeds }, (_, i) => options.from + i * options.stride);
   const work = options.work ?? path.join(process.env.TEMP ?? ".", "morphogenesis-lab-screen");
   if (options.measure) await mkdir(work, { recursive: true });
-  const rows = [], seen = new Map();
+  const rows = [], seen = new Map(), archive = new DescriptorArchive();
   for (const seed of seeds) {
     const started = Date.now();
     const world = generateWorld(seed, { method: options.method, theme: options.theme });
-    const validation = validateSkeleton(world.skeleton);
     const descriptor = describeWorld(world, describeSkeleton(world.skeleton));
-    const print = fingerprint(world.skeleton);
-    const duplicateOf = seen.get(print) ?? null;
-    if (duplicateOf === null) seen.set(print, seed);
+    const screening = screenWorld(world, { descriptor, seen });
     const row = {
       seed,
-      generatorOk: validation.ok,
-      violations: validation.violations,
-      duplicateOf,
+      generatorOk: screening.generatorOk,
+      violations: screening.violations,
+      duplicateOf: screening.duplicateOf,
+      reasons: screening.reasons,
+      passes: screening.passes,
       descriptor,
       world: {
         solids: world.solids.length,
@@ -90,6 +85,9 @@ async function main() {
       };
       await rm(directory, { recursive: true, force: true });
     }
+    if (screening.unique && screening.generatorOk) {
+      archive.add({ seed, method: options.method, theme: options.theme, descriptor, measured: row.measured });
+    }
     rows.push(row);
     const d = row.descriptor;
     console.log(
@@ -100,6 +98,7 @@ async function main() {
       "len" + String(Math.round(d.totalLengthM)).padStart(5),
       "tris" + String(row.world.triangles).padStart(6),
       row.duplicateOf !== null ? "dup-of-" + row.duplicateOf : "",
+      row.reasons.length ? "screen:" + row.reasons.join(",") : "",
       row.measured ? (row.measured.ok ? "measured-ok" : "measured-FAIL") : "",
     );
   }
@@ -111,6 +110,9 @@ async function main() {
     duplicates: rows.filter((row) => row.duplicateOf !== null).length,
     measured: rows.filter((row) => row.measured).length,
     measuredOk: rows.filter((row) => row.measured?.ok).length,
+    passedScreening: rows.filter((row) => row.passes).length,
+    archiveCells: archive.coverage.filled,
+    archiveCoverage: round(archive.coverage.fraction, 4),
     meanEdges: mean((row) => row.descriptor.edges),
     meanCycles: mean((row) => row.descriptor.cycles),
     meanRuns: mean((row) => row.descriptor.runs?.count ?? 0),
@@ -122,6 +124,11 @@ async function main() {
     await mkdir(path.dirname(path.resolve(options.out)), { recursive: true });
     await writeFile(options.out, JSON.stringify(record, null, 2) + "\n");
     console.log("wrote", options.out);
+  }
+  if (options.archive) {
+    await mkdir(path.dirname(path.resolve(options.archive)), { recursive: true });
+    await writeFile(options.archive, JSON.stringify(archive.toJSON(), null, 2) + "\n");
+    console.log("wrote", options.archive, JSON.stringify(archive.coverage));
   }
   console.log(JSON.stringify(summary));
 }
