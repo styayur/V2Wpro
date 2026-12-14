@@ -40,25 +40,42 @@ const direction = (yaw, pitch) => [
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const clampPitch = (pitch, limits) => Math.max(-limits.maxPitchRad, Math.min(limits.maxPitchRad, pitch));
 
-function arcPoints(state, length, yawDelta, pitchDelta, limits, step = 3) {
-  const steps = Math.max(2, Math.ceil(length / step));
+// Routes are built terrace to terrace: every edge holds its height for the
+// junction zones at both ends and changes pitch only in between, at a bounded
+// rate. A node is therefore always a level place where three routes can meet
+// without one of them flying through a neighbour's support sheet.
+function arcPoints(state, length, yawDelta, pitchDelta, limits, step = 3, hold = JUNCTION_ZONE_M) {
+  const rate = limits.maxCurvature * 0.45;
+  const pitch0 = state.pitch;
+  const peak = clampPitch(pitch0 + pitchDelta, limits);
+  const ramp = Math.abs(peak - pitch0) / rate;
+  const total = Math.max(length, 2 * hold + 2 * ramp + 60);
+  const steps = Math.max(2, Math.ceil(total / step));
+  const ds = total / steps;
   const points = [state.p.slice()];
   let p = state.p.slice();
   for (let i = 0; i < steps; i++) {
-    const t = (i + 0.5) / steps;
-    const d = direction(
-      state.yaw + yawDelta * t,
-      clampPitch(state.pitch + pitchDelta * t, limits),
-    );
-    p = madd(p, d, length / steps);
+    const s = (i + 0.5) * ds;
+    let pitch = pitch0;
+    if (ramp > 1e-9) {
+      if (s > hold && s <= hold + ramp) pitch = pitch0 + (peak - pitch0) * ((s - hold) / ramp);
+      else if (s > hold + ramp && s <= total - hold - ramp) pitch = peak;
+      else if (s > total - hold - ramp && s <= total - hold) {
+        pitch = peak + (pitch0 - peak) * ((s - total + hold + ramp) / ramp);
+      }
+    }
+    const yaw = state.yaw + yawDelta * (s / total);
+    p = madd(p, direction(yaw, pitch), ds);
     points.push(p.slice());
   }
+  const last = points.at(-1), before = points.at(-2);
+  const d = norm(sub(last, before));
   return {
     points,
     end: {
-      p: p.slice(),
-      yaw: state.yaw + yawDelta,
-      pitch: clampPitch(state.pitch + pitchDelta, limits),
+      p: last.slice(),
+      yaw: Math.atan2(d[0], -d[2]),
+      pitch: clampPitch(Math.asin(Math.max(-1, Math.min(1, d[1]))), limits),
     },
   };
 }
@@ -80,9 +97,10 @@ function helixPoints(state, turns, radius, climb, side, limits, step = 3) {
   for (let i = 1; i <= steps; i++) {
     const t = i / steps, a = side * total * t;
     const c = Math.cos(a), s = Math.sin(a);
-    // Rotate the centre offset in the horizontal plane, then lift.
+    // Rotate the centre offset in the horizontal plane, then lift. The climb
+    // eases in and out so the helix enters and leaves its node level.
     const x = from[0] * c - from[2] * s, z = from[0] * s + from[2] * c;
-    p = [center[0] + x, center[1] + from[1] + climb * t, center[2] + z];
+    p = [center[0] + x, center[1] + from[1] + climb * t * t * (3 - 2 * t), center[2] + z];
     points.push(p.slice());
   }
   const last = points.at(-1), before = points.at(-2);
@@ -103,40 +121,69 @@ export function steerTo(state, target, limits = STOCK_LIMITS, options = {}) {
   const step = options.step ?? 4;
   const budget = options.budget ?? 2400;
   const capture = options.capture ?? 60;
-  const tolerance = options.tolerance ?? 0.08;
+  const levelRun = options.levelRun ?? 0;
+  const tolerance = levelRun > 0 ? (options.tolerance ?? 0.08) * 0.5 : options.tolerance ?? 0.08;
   const maxTurn = limits.maxCurvature * step * (options.rateScale ?? 0.9);
   const points = [state.p.slice()];
   let p = state.p.slice(), yaw = state.yaw, pitch = state.pitch, travelled = 0;
-  for (let guard = 0; guard < 8000; guard++) {
-    const to = sub(target, p), remaining = len(to);
-    if (remaining <= capture) {
-      // Arrive along the current heading and close the last stretch as a
-      // straight chord. Snapping from an unaligned heading would show up as a
-      // curvature spike at the junction.
-      const heading = direction(yaw, pitch);
-      const cos = dot(heading, scale(to, 1 / Math.max(remaining, 1e-9)));
-      const wantPitch = Math.asin(Math.max(-1, Math.min(1, to[1] / Math.max(remaining, 1e-6))));
-      const withinSlope = Math.abs(wantPitch) <= limits.maxPitchRad * 0.98;
-      if (withinSlope && Math.acos(Math.max(-1, Math.min(1, cos))) <= tolerance) {
-        points.push(target.slice());
-        return { points, end: { p: target.slice(), yaw, pitch }, travelled: travelled + remaining };
+
+  // Pure pursuit with a turn-rate ceiling, closing the last stretch with a
+  // straight chord once the heading already points at the goal. Snapping from
+  // an unaligned heading would show up as a curvature spike at the junction.
+  function pursue(goal) {
+    for (let guard = 0; guard < 8000; guard++) {
+      const to = sub(goal, p), remaining = len(to);
+      if (remaining <= capture) {
+        const heading = direction(yaw, pitch);
+        const cos = dot(heading, scale(to, 1 / Math.max(remaining, 1e-9)));
+        const wantPitch = Math.asin(Math.max(-1, Math.min(1, to[1] / Math.max(remaining, 1e-6))));
+        const withinSlope = Math.abs(wantPitch) <= limits.maxPitchRad * 0.98;
+        if (withinSlope && Math.acos(Math.max(-1, Math.min(1, cos))) <= tolerance) {
+          points.push(goal.slice());
+          travelled += remaining;
+          p = goal.slice();
+          return true;
+        }
       }
+      if (travelled > budget) return false;
+      const wantYaw = Math.atan2(to[0], -to[2]);
+      const wantPitch = Math.asin(Math.max(-1, Math.min(1, to[1] / Math.max(remaining, 1e-6))));
+      let dy = wrap(wantYaw - yaw), dp = wantPitch - pitch;
+      // Yaw and pitch share one turn budget: clamping them separately would let
+      // the combined bend reach sqrt(2) times the curvature bound.
+      const turn = Math.hypot(dy, dp);
+      if (turn > maxTurn) { dy *= maxTurn / turn; dp *= maxTurn / turn; }
+      yaw = wrap(yaw + dy);
+      pitch = clampPitch(pitch + dp, limits);
+      p = madd(p, direction(yaw, pitch), step);
+      travelled += step;
+      points.push(p.slice());
     }
-    if (travelled > budget) return null;
-    const wantYaw = Math.atan2(to[0], -to[2]);
-    const wantPitch = Math.asin(Math.max(-1, Math.min(1, to[1] / Math.max(remaining, 1e-6))));
-    let dy = wrap(wantYaw - yaw), dp = wantPitch - pitch;
-    // Yaw and pitch share one turn budget: clamping them separately would let
-    // the combined bend reach sqrt(2) times the curvature bound.
-    const turn = Math.hypot(dy, dp);
-    if (turn > maxTurn) { dy *= maxTurn / turn; dp *= maxTurn / turn; }
-    yaw = wrap(yaw + dy);
-    pitch = clampPitch(pitch + dp, limits);
-    p = madd(p, direction(yaw, pitch), step);
-    travelled += step;
-    points.push(p.slice());
+    return false;
   }
-  return null;
+
+  if (levelRun > 0) {
+    // A level approach first converges on a point a short level run before the
+    // target, at the target's height, and only then steers into the target
+    // itself. Both legs are rate limited, so the turn onto the final leg never
+    // kinks, and the last metres are level.
+    const away = [state.p[0] - target[0], 0, state.p[2] - target[2]];
+    const flat = len(away) > 1e-6 ? norm(away) : [Math.sin(state.yaw), 0, -Math.cos(state.yaw)];
+    const aim = [target[0] + flat[0] * levelRun, target[1], target[2] + flat[2] * levelRun];
+    if (!pursue(aim) || !pursue(target)) return null;
+  } else if (!pursue(target)) return null;
+
+  const last = points.at(-1), before = points.at(-2);
+  const d = norm(sub(last, before));
+  return {
+    points,
+    end: {
+      p: last.slice(),
+      yaw: Math.atan2(d[0], -d[2]),
+      pitch: clampPitch(Math.asin(Math.max(-1, Math.min(1, d[1]))), limits),
+    },
+    travelled,
+  };
 }
 
 function key(i, j, k) { return i + "," + j + "," + k; }
@@ -170,6 +217,8 @@ export class CorridorGrid {
   }
   insert(edgeIndex, points, stride = 1) {
     const ends = [points[0], points.at(-1)];
+    if (!this.edgeEnds) this.edgeEnds = new Map();
+    this.edgeEnds.set(edgeIndex, [endKey(ends[0]), endKey(ends[1])]);
     for (let i = 0; i < points.length; i += stride) {
       const p = points[i], k = key(
         Math.floor(p[0] / this.cell), Math.floor(p[1] / this.cell), Math.floor(p[2] / this.cell));
@@ -181,20 +230,23 @@ export class CorridorGrid {
       });
     }
   }
-  // Smallest distance from the probe points to any registered corridor.
-  // Points that both sit close to the same node are the junction itself.
+  // Smallest distance from the probe points to any unrelated corridor. Two
+  // routes that meet at a node are one space that is still opening up, so the
+  // sheet band below, not this distance, decides whether they may run close.
   clearance(points, exclude = -1, stride = 1) {
-    const ends = [points[0], points.at(-1)];
+    const ends = [endKey(points[0]), endKey(points.at(-1))];
     let best = Infinity;
     for (let i = 0; i < points.length; i += stride) {
-      const p = points[i], mine = nearEnd(p, ends, NODE_RADIUS_M);
+      const p = points[i];
       const ci = [0, 1, 2].map((a) => Math.floor(p[a] / this.cell));
       for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
         const bucket = this.cells.get(key(ci[0] + dx, ci[1] + dy, ci[2] + dz));
         if (!bucket) continue;
         for (const other of bucket) {
           if (other.edge === exclude) continue;
-          if (mine !== null && other.near === mine) continue;
+          const otherEnds = this.edgeEnds?.get(other.edge);
+          if (otherEnds && (otherEnds[0] === ends[0] || otherEnds[0] === ends[1] ||
+            otherEnds[1] === ends[0] || otherEnds[1] === ends[1])) continue;
           const d = dist(p, other.p);
           if (d < best) best = d;
         }
@@ -216,7 +268,8 @@ export class CorridorGrid {
         for (const other of bucket) {
           if (other.edge === exclude) continue;
           if (mine !== null && other.zone === mine) continue;
-          if (Math.hypot(p[0] - other.p[0], p[2] - other.p[2]) >= this.band.reach) continue;
+          const lateral = Math.hypot(p[0] - other.p[0], p[2] - other.p[2]);
+          if (lateral >= this.band.reach) continue;
           const dy = Math.abs(p[1] - other.p[1]);
           if (dy > this.band.lo && dy < this.band.hi) return true;
         }
@@ -287,20 +340,39 @@ export function grammarSkeleton(seed, params = {}, options = {}) {
 
   // When a straight continuation would leave the district, steer back toward
   // its centre. Folding is what produces returning paths and cycles.
+  // Keeps a requested arc inside the world box. A vertical excursion is
+  // corrected with pitch alone; a horizontal one first tries the mirrored
+  // turn, which keeps the divergence the production asked for, and only then
+  // steers back toward the middle of the world.
+  const MARGIN = [190, 60, 190];
   function fold(state, length, yawDelta, pitchDelta) {
     const reach = Math.max(length, 260);
-    const end = madd(state.p, direction(state.yaw, state.pitch), reach);
-    const margin = 190;
-    const outside = [0, 1, 2].some((i) => end[i] < bounds.min[i] + margin || end[i] > bounds.max[i] - margin);
-    if (!outside) return { yaw: yawDelta, pitch: pitchDelta };
-    const center = [0, 1, 2].map((i) => (bounds.min[i] + bounds.max[i]) / 2);
-    const to = sub(center, state.p);
-    const wantYaw = Math.atan2(to[0], -to[2]);
-    const wantPitch = Math.atan2(to[1], Math.hypot(to[0], to[2]));
-    return {
-      yaw: Math.max(-p.turnMax * 1.7, Math.min(p.turnMax * 1.7, wrap(wantYaw - state.yaw))),
-      pitch: Math.max(-p.pitchMax, Math.min(p.pitchMax, wantPitch - state.pitch)),
+    const outside = (yaw, pitch) => {
+      const end = madd(state.p, direction(state.yaw + yaw, clampPitch(state.pitch + pitch, limits)), reach);
+      return [0, 1, 2].map((i) => end[i] < bounds.min[i] + MARGIN[i] || end[i] > bounds.max[i] - MARGIN[i]);
     };
+    const first = outside(yawDelta, pitchDelta);
+    if (!first.some(Boolean)) return { yaw: yawDelta, pitch: pitchDelta };
+    let yaw = yawDelta, pitch = pitchDelta;
+    if (first[0] || first[2]) {
+      const mirrored = outside(-yawDelta, pitchDelta);
+      if (!mirrored[0] && !mirrored[2]) yaw = -yawDelta;
+      else {
+        const center = [0, 1, 2].map((i) => (bounds.min[i] + bounds.max[i]) / 2);
+        const to = sub(center, state.p);
+        const turn = wrap(Math.atan2(to[0], -to[2]) - state.yaw);
+        // A tip that already points at the middle would produce a corridor
+        // straight through the ones already there, so it turns off instead.
+        yaw = Math.abs(turn) < 0.3
+          ? (turn >= 0 ? 1 : -1) * r.range(0.45, p.turnMax)
+          : Math.max(-p.turnMax * 1.7, Math.min(p.turnMax * 1.7, turn));
+      }
+    }
+    if (first[1]) {
+      const mid = (bounds.min[1] + bounds.max[1]) / 2;
+      pitch = Math.max(-p.pitchMax, Math.min(p.pitchMax, Math.atan2(mid - state.p[1], reach) - state.pitch));
+    }
+    return { yaw, pitch };
   }
 
   // Routes that meet at a node share the sheets under that node, so every
@@ -332,7 +404,12 @@ export function grammarSkeleton(seed, params = {}, options = {}) {
     if (endJunction && !zoneOk(endState.node, dense, false)) { reject("junction", kind); return null; }
     if (grid.clearance(dense) < limits.corridorSeparationM) { reject("separation", kind); return null; }
     if (grid.sheetConflict(dense)) { reject("sheet", kind); return null; }
-    if (selfClearance(dense) < limits.corridorSeparationM * 0.8) { reject("self", kind); return null; }
+    // A helix is meant to stack turns above itself, so its own turns only have
+    // to clear each other's support sheet rather than read as separate spaces.
+    const selfLimit = kind === "helix"
+      ? limits.supportDropM + limits.sheetThicknessM + limits.obstacleClearanceM + 2
+      : limits.corridorSeparationM * 0.8;
+    if (selfClearance(dense) < selfLimit) { reject("self", kind); return null; }
     let toNode;
     if (endState.node !== undefined) toNode = endState.node;
     else {
@@ -354,11 +431,23 @@ export function grammarSkeleton(seed, params = {}, options = {}) {
     return { index, toNode, end: endState };
   }
 
+  // A route leaving a corridor has to clear its neighbour's support sheet
+  // sideways before it may climb or dive, so the level run at the start is
+  // stretched until the band test passes.
+  const HOLD_STEPS = [JUNCTION_ZONE_M, 80, 120, 170, 230];
   function tryArc(tip, length, yawDelta, pitchDelta, kind = "trunk", nodeKind = "junction") {
     const state = { p: nodes[tip.node].p, yaw: tip.yaw, pitch: tip.pitch };
     const steered = fold(state, length, yawDelta, pitchDelta);
     const need = arcLengthFor(steered.yaw, steered.pitch, limits);
-    const arc = arcPoints(state, Math.max(length, need * 1.15), steered.yaw, steered.pitch, limits);
+    const base = Math.max(length, need * 1.15);
+    let arc = null;
+    for (const hold of HOLD_STEPS) {
+      const candidate = arcPoints(state, base, steered.yaw, steered.pitch, limits, 3, hold);
+      if (grid.sheetConflict(finalize(candidate.points, spacing))) continue;
+      arc = candidate;
+      break;
+    }
+    if (!arc) { reject("sheet", kind); return null; }
     return commit(arc.points, kind, tip.node, arc.end, nodeKind);
   }
 
@@ -369,7 +458,11 @@ export function grammarSkeleton(seed, params = {}, options = {}) {
     const run = 2 * Math.PI * radius * turns;
     const limit = Math.tan(limits.maxPitchRad) * run * 0.8;
     // Enter at the pitch the helix itself climbs, so the junction stays smooth.
-    const climb = Math.max(-limit, Math.min(limit, Math.tan(tip.pitch) * run + r.range(-25, 25)));
+    // A full turn brings the helix back over the corridor it left, so the climb
+    // has to clear that corridor's support sheet outright.
+    const raw = Math.tan(tip.pitch) * run + r.range(-25, 25);
+    const floor = limits.supportDropM + limits.sheetThicknessM + limits.obstacleClearanceM + 2;
+    const climb = Math.max(-limit, Math.min(limit, Math.abs(raw) < floor ? (raw >= 0 ? floor : -floor) : raw));
     const state = { p: nodes[tip.node].p, yaw: tip.yaw, pitch: 0 };
     const helix = helixPoints(state, turns, radius, climb, side, limits);
     return commit(helix.points, "helix", tip.node, helix.end, "junction");
@@ -395,10 +488,10 @@ export function grammarSkeleton(seed, params = {}, options = {}) {
 
   function tryLink(tip, kind) {
     const state = { p: nodes[tip.node].p, yaw: tip.yaw, pitch: tip.pitch };
-    const targets = candidateTargets(tip, 180, 900, kind);
+    const targets = candidateTargets(tip, 180, 1400, kind);
     if (!targets.length) { reject("no-target", kind); return null; }
     const chosen = r.pick(targets);
-    const path = steerTo(state, nodes[chosen.index].p, limits, { budget: 2000 });
+    const path = steerTo(state, nodes[chosen.index].p, limits, { budget: 2600, levelRun: 120, rateScale: 0.7 });
     if (!path) { reject("unreachable", kind); return null; }
     return commit(path.points, kind, tip.node, { node: chosen.index, yaw: path.end.yaw, pitch: path.end.pitch });
   }
