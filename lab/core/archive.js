@@ -47,6 +47,9 @@ export class DescriptorArchive {
 
   /** Insert a world if its cell is empty or its proxy score is higher. */
   add(entry) {
+    if (entry.passes === false || entry.measured?.ok === false || entry.measured?.hostProblems?.length) {
+      return { inserted: false, id: null, replaced: null };
+    }
     const { descriptor } = entry;
     const cell = this.cellOf(descriptor);
     const id = this.key(cell);

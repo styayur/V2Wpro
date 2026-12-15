@@ -1,6 +1,6 @@
 // Stock motion envelope of the Jielliuq 0.6.0-alpha.1 kernel, restated as
 // generator-facing limits. The constants mirror src/config.ts, src/flight/
-// flightModel.ts and src/flight/surfaceTrajectory.ts; tools/lab-envelope.js
+// flightModel.ts and src/flight/surfaceTrajectory.ts; Jielliuq verification/lab-flight.mjs
 // cross-checks them against a checked-out solver so drift is visible.
 const SECOND = 1;
 const fixedHz = 120;
@@ -56,12 +56,22 @@ export const HOST_PROFILE = Object.freeze({
   requiredRoles: Object.freeze(["mesh", "collision", "motion", "semantic", "structure"]),
 });
 
-const dt = SECOND / fixedHz;
+// clearChord uses the actual plan interval. One fixed tick is just one case.
+export const sweptRadius = (envelope = STOCK_ENVELOPE, dt = SECOND/envelope.fixedHz,
+  acceleration = envelope.glide.captureAcceleration) =>
+  envelope.bodyRadiusM + 0.12 + acceleration * dt * dt / 8;
 
-// Radius of the sphere the kernel sweeps for a glide chord.
-export const sweptRadius = (envelope = STOCK_ENVELOPE) =>
-  envelope.bodyRadiusM + 0.12 + (envelope.glide.captureAcceleration * dt * dt) / 8;
+// Local horizontal turn at a specified bank and already applied yaw input.
+// No allowance here for roll-in, attack, pitch or gliding contact dynamics.
+export function turnEnvelope(speed, {bank = 1.36, yaw = 0, precision = true, coordinated = true} = {}, e = STOCK_ENVELOPE) {
+  const gain = precision ? Math.max(.72, Math.min(1.05, e.speed.cruise/speed)) : 1;
+  const ratio = Math.max(.45, Math.min(1.35, speed/e.speed.cruise));
+  const rate = yaw * e.rate.yaw * gain + (coordinated || !precision ? Math.sin(bank)*e.rate.bankTurn*ratio : 0);
+  return { rate, radiusM: rate ? speed/Math.abs(rate) : Infinity,
+    followingRadiusM: speed**2/e.glide.followingAcceleration };
+}
 
+// Historical design proxy kept for reproducible Silk exports.
 export const turnRadius = (speed, envelope = STOCK_ENVELOPE) =>
   speed / envelope.rate.bankTurn;
 
@@ -71,7 +81,7 @@ export function deriveLimits(envelope = STOCK_ENVELOPE, options = {}) {
   const designRadius = Math.ceil(turnRadius(envelope.speed.cruise, envelope) * safety);
   return {
     sweptRadiusM: sweptRadius(envelope),
-    // A route may bend no tighter than the stock cruise turn, with margin.
+    // Historical cruise design target. It cannot certify a flight.
     designTurnRadiusM: designRadius,
     maxCurvature: 1 / designRadius,
     // Every solid stays this far from a route chord.

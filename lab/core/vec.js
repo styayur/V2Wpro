@@ -47,5 +47,8 @@ export const within = (p, bounds, margin = 0) =>
 
 // Canonical metre value. Transcendental results may differ in the last
 // binary64 place between CPU targets, so every serialized coordinate passes here.
-export const metres = (value) => Math.round(value * 1e6) / 1e6 || 0;
+export const metres = (value) => {
+  if (!Number.isFinite(value)) throw Error("Non-finite metre value");
+  return Math.round(value * 1e6) / 1e6 || 0;
+};
 export const canonical = (p) => p.map(metres);

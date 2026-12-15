@@ -23,8 +23,9 @@ const types = {
 // provenance fingerprint carried by each asset.
 export const RECIPE_FILES = [
   "lab/core/rng.js", "lab/core/vec.js", "lab/core/curve.js", "lab/core/envelope.js",
-  "lab/core/skeleton.js", "lab/worlds/loft.js", "lab/worlds/space.js",
-  "lab/worlds/silk.js", "lab/worlds/index.js", "lab/export/glb.js", "lab/export/package.js",
+  "lab/core/skeleton.js", "lab/core/methods.js", "lab/core/archive.js", "lab/core/descriptors.js",
+  "src/glb-writer.js", "lab/worlds/loft.js", "lab/worlds/space.js",
+  "lab/worlds/silk.js", "lab/worlds/terrains.js", "lab/worlds/index.js", "lab/export/glb.js", "lab/export/package.js",
 ];
 
 export async function recipeDigest(files = RECIPE_FILES) {
@@ -116,7 +117,10 @@ export async function compileLabPackage(world, { worldId = world.id, worldVersio
     assets,
     motion: { profile: "stock", required: ["static-surface"] },
   };
-  return { manifest, assets, resources, hostProblems: checkHostProfile(world), provenance: { source, digest } };
+  const hostProblems=checkHostProfile(world);
+  if (assets.some(a=>a.byteLength>HOST_PROFILE.maxAssetBytes)) hostProblems.push("asset size");
+  if (assets.reduce((n,a)=>n+a.byteLength,0)>HOST_PROFILE.maxPackageBytes) hostProblems.push("package size");
+  return { manifest, assets, resources, hostProblems, provenance: { source, digest } };
 }
 
 /** Write a lab package and validate it with the shipped producer verifier. */

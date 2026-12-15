@@ -2,13 +2,14 @@
 // ever receives the skeleton and the route field, so a new theme can be
 // compared against the same routes.
 import { STOCK_LIMITS } from "../core/envelope.js";
-import { grammarSkeleton } from "../core/skeleton.js";
+import { makeSkeleton } from "../core/methods.js";
 import { canonical } from "../core/vec.js";
 import { triangleCount } from "./loft.js";
 import { silkTheme } from "./silk.js";
 import { RouteField } from "./space.js";
 
-export const THEMES = { [silkTheme.id]: silkTheme };
+import { subterra, islands } from "./terrains.js";
+export const THEMES = Object.fromEntries([silkTheme,subterra,islands].map(t=>[t.id,t]));
 
 export function skeletonRoutes(skeleton) {
   return skeleton.edges.map((edge, i) => ({ id: "e" + i, points: edge.points }));
@@ -37,7 +38,7 @@ export function buildWorld(skeleton, themeId = silkTheme.id, options = {}) {
   const visualTriangles = built.skins.reduce((sum, part) => sum + triangleCount(part.geometry), 0);
   const collisionTriangles = built.solids.reduce((sum, part) => sum + triangleCount(part.geometry), 0);
   return {
-    id: theme.id,
+    id: theme.id, theme: theme.id,
     regionId: theme.id,
     name: theme.name,
     seed: skeleton.seed,
@@ -50,8 +51,7 @@ export function buildWorld(skeleton, themeId = silkTheme.id, options = {}) {
 }
 
 export function generateWorld(seed, options = {}) {
-  const { method = "grammar", theme = silkTheme.id, params = {}, limits } = options;
-  if (method !== "grammar") throw Error("Unknown skeleton method: " + method);
-  const skeleton = grammarSkeleton(seed, params, { limits });
+  const { theme = silkTheme.id, method = THEMES[theme]?.method ?? "grammar", params = {}, limits } = options;
+  const skeleton = makeSkeleton(seed, method, params, limits);
   return buildWorld(skeleton, theme, { limits });
 }

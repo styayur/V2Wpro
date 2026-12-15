@@ -6,13 +6,8 @@
 import { STOCK_LIMITS } from "./envelope.js";
 import { validateSkeleton } from "./skeleton.js";
 
-// Two seeds that share this fingerprint produced the same shape of graph:
-// same size, same degree sequence, same mix of productions.
-export function structuralFingerprint(skeleton) {
-  const degrees = skeleton.nodes.map((node) => node.degree ?? 0).sort().join("");
-  const kinds = skeleton.edges.map((edge) => edge.kind).sort().join(",");
-  return [skeleton.edges.length, skeleton.nodes.length, degrees, kinds].join("|");
-}
+import { topologyKey, layoutKey } from "./topology.js";
+export const structuralFingerprint = topologyKey;
 
 export const SCREENING_DEFAULTS = Object.freeze({
   minEdges: 7,
@@ -43,13 +38,15 @@ export function screeningReasons(descriptor, thresholds = SCREENING_DEFAULTS) {
  */
 export function screenWorld(world, { descriptor, seen = new Map(), limits = STOCK_LIMITS, thresholds } = {}) {
   const validation = validateSkeleton(world.skeleton, { limits });
-  const print = structuralFingerprint(world.skeleton);
+  const topology = structuralFingerprint(world.skeleton);
+  const print = world.id + "|" + topology + "|" + layoutKey(world.skeleton);
   const duplicateOf = seen.get(print) ?? null;
-  if (duplicateOf === null) seen.set(print, world.seed);
+  if (validation.ok && duplicateOf === null) seen.set(print, world.seed);
   const reasons = descriptor ? screeningReasons(descriptor, thresholds) : [];
   return {
     seed: world.seed,
     method: world.skeleton.method,
+    topology,
     generatorOk: validation.ok,
     violations: validation.violations,
     duplicateOf,

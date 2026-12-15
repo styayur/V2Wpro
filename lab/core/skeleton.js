@@ -1,9 +1,7 @@
 // Flight skeleton: a 3D graph whose edges are curvature-bounded flight paths.
 //
-// Every edge is produced by a rate-limited turtle, so a path can never bend
-// tighter than the stock aircraft can turn. Feasibility is therefore a
-// property of construction rather than a rejection filter, which is what makes
-// large seed sweeps affordable.
+// Curvature limits screen individual edges. Only kernel flight can establish
+// reachability through a junction, capture or safe release.
 import { rng } from "./rng.js";
 import { add, canonical, dist, dot, len, madd, norm, scale, sub } from "./vec.js";
 import { curveStats, resample } from "./curve.js";
@@ -518,6 +516,15 @@ export function grammarSkeleton(seed, params = {}, options = {}) {
   }
 
   const generation = { iterations: 0, attempts: 0, forks: 0, buds: 0, diedDepth: 0, diedAttempts: 0 };
+  if (options.program) {
+    const tipAt = node => ({...nodes[node],node});
+    const grow = (node,length,yaw,pitch,kind="trunk") => {
+      generation.attempts++;
+      return tryArc(tipAt(node),length,yaw,pitch,kind)?.toNode;
+    };
+    options.program({seed,nodes,edges,params:p,generation,grow,link:(node,kind)=>tryLink(tipAt(node),kind)});
+    return finishSkeleton({seed,method:options.method,params:p,bounds,nodes,edges,rejections,generation});
+  }
   while (edges.length < p.targetEdges) {
     if (!tips.length) {
       if (generation.buds >= (p.maxBuds ?? 8) || !bud()) break;
@@ -561,7 +568,7 @@ export function grammarSkeleton(seed, params = {}, options = {}) {
       const base = r.range(p.forkAngle * 0.7, p.forkAngle * 1.3);
       const first = tryArc(tip, r.range(p.lengthMin, p.lengthMax), base, r.range(-p.pitchMax, p.pitchMax) + p.climbBias);
       if (first) {
-        const second = tryArc(tip, r.range(p.lengthMin * 0.8, p.lengthMax), -base * r.range(0.8, 1.2),
+        const second = edges.length < p.targetEdges && tryArc(tip, r.range(p.lengthMin * 0.8, p.lengthMax), -base * r.range(0.8, 1.2),
           r.range(-p.pitchMax, p.pitchMax) + p.climbBias);
         if (second) {
           generation.forks++;
@@ -590,7 +597,7 @@ export function grammarSkeleton(seed, params = {}, options = {}) {
     }
   }
 
-  return finishSkeleton({ seed, method: "grammar", params: p, bounds, nodes, edges, rejections, generation });
+  return finishSkeleton({ seed, method: options.method ?? "grammar", params: p, bounds, nodes, edges, rejections, generation });
 }
 
 export function finishSkeleton(skeleton) {
@@ -619,11 +626,13 @@ export function validateSkeleton(skeleton, options = {}) {
   const violations = [];
   const add = (code, detail) => violations.push({ code, ...detail });
   if (!skeleton.edges.length) add("empty", {});
+  const degrees = skeleton.nodes.map(() => 0);
+  for (const {a,b} of skeleton.edges) { degrees[a]++; degrees[b]++; }
   const seen = new Set();
   for (const edge of skeleton.edges) {
     if (seen.has(edge.id)) add("duplicate-edge", { edge: edge.id });
     seen.add(edge.id);
-    const stats = edge.stats ?? curveStats(edge.points, 2);
+    const stats = curveStats(edge.points, 2);
     if (stats.curvatureMax > limits.maxCurvature * 1.02)
       add("curvature", { edge: edge.id, value: stats.curvatureMax, limit: limits.maxCurvature });
     if (stats.maxSlope > limits.maxSlope * 1.02)
@@ -643,7 +652,7 @@ export function validateSkeleton(skeleton, options = {}) {
       const node = skeleton.nodes[nodeIndex];
       // Only a real junction carries a coplanar zone; a degree-two node is a
       // waypoint inside one corridor.
-      if (!node || (node.degree ?? 0) < 3) continue;
+      if (!node || degrees[nodeIndex] < 3) continue;
       if (!junctionFlat(edge.points, node.p, fromStart, JUNCTION_ZONE_M, flat)) {
         add("junction", { edge: edge.id, node: node.id });
       }

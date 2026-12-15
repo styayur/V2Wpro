@@ -12,17 +12,17 @@ export function cumulative(points) {
   return out;
 }
 
-export function pointAtDistance(points, target, cumulative = cumulative(points)) {
+export function pointAtDistance(points, target, marks = cumulative(points)) {
   if (target <= 0) return points[0].slice();
-  const total = cumulative.at(-1);
+  const total = marks.at(-1);
   if (target >= total) return points.at(-1).slice();
-  let low = 0, high = cumulative.length - 1;
+  let low = 0, high = marks.length - 1;
   while (high - low > 1) {
     const mid = (low + high) >> 1;
-    if (cumulative[mid] <= target) low = mid; else high = mid;
+    if (marks[mid] <= target) low = mid; else high = mid;
   }
-  const span = cumulative[high] - cumulative[low];
-  const t = span > 0 ? (target - cumulative[low]) / span : 0;
+  const span = marks[high] - marks[low];
+  const t = span > 0 ? (target - marks[low]) / span : 0;
   return [
     points[low][0] + (points[high][0] - points[low][0]) * t,
     points[low][1] + (points[high][1] - points[low][1]) * t,
