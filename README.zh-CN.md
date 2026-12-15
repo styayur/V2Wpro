@@ -1,4 +1,8 @@
-# V2Wpro · Curvogenesis 候选
+# V2Wpro · Morphogenesis 候选
+
+[独立流式生成器](stream/README.md)提供天穹群岛、丝域与光脉地窟。运行 `npm pack ./stream` 得到零运行依赖的浏览器和 Node 模块。沿用[研究实验室与反例](lab/experiments/REPORT.zh-CN.md)，正式世界由按坐标请求的区块组成。
+
+## Curvogenesis
 
 [垂直核心城区](docs/urbanogenesis.md)提供种子 11 的完整离线世界包、编译器和复现命令。[示例清单](examples/vertical-core/manifest.json)索引城市结构、飞行路线、独立碰撞 GLB、视觉 GLB 和远景高斯建筑。
 

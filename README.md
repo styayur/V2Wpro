@@ -1,6 +1,10 @@
 <img src="web/logo.svg" width="54" alt="V2Wpro logo">
 
-# V2Wpro · Curvogenesis candidate
+# V2Wpro · Morphogenesis candidate
+
+Generate a floating archipelago, a woven surface field or a luminous cave network with the [stand-alone stream generator](stream/README.md). Run `npm pack ./stream` for the browser and Node package. See the [Lab study](lab/experiments/REPORT.zh-CN.md) for the original finite experiments and counterexamples.
+
+## Curvogenesis
 
 The [Vertical Core development slice](docs/urbanogenesis.md) ships an offline seed-11 hybrid package, a compiler and independent verification commands. The [example manifest](examples/vertical-core/manifest.json) indexes the city, flight routes, collision GLB, visual GLB and distant Gaussian skyline.
 

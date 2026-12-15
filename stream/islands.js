@@ -1,0 +1,86 @@
+import {tau} from './field.js';
+import {tint} from './mesh.js';
+
+// The same radial profile generates a weathered tabletop, its basalt strata
+// and its keel. All rock, leaf fans and beacon arches are real triangles.
+export function archipelago({m,r,region,basin},[cx,cy,cz]) {
+  const forest=region>.49;
+  const moss=tint(0x91c987,0x30aa91,region);
+  const bloom=forest ? 0xff8b60 : 0xffb7cb;
+  const crust=[0x42385c,0x5c546e,0x85646b,0xba8468,0xeabaa0,moss];
+  function island(tag,px,y,pz,radius,depth,aspect) {
+    const count=13;
+    const shape=Array.from({length:count},(_,i)=>.81+.19*r(tag+i));
+    const ring=(s,h,twist=0,noise=0)=>shape.map((d,i)=>{
+      const a=tau*i/count+twist;
+      return [px+Math.cos(a)*radius*s*d+twist*radius*.38,
+        y+h+noise*r(tag+20+i),pz+Math.sin(a)*radius*s*d*aspect];
+    });
+    m.loft([ring(.08,-depth,.53),ring(.51,-depth*.55,.34,3),
+      ring(.82,-depth*.34,.15,4),ring(.97,-depth*.19,.08,2),
+      ring(1,-depth*.12,0,1),ring(.96,-1.2),ring(.9,0)],crust);
+    for(let i=0;i<6;i++) {
+      const a=tau*i/6;
+      m.stone(px+radius*.54*Math.sin(a),y-depth*.18,pz+radius*.54*aspect*Math.cos(a),
+        radius*.16,radius*.13,-depth*(.26+.57*r(tag+i+43)),[0x685573,0x393556],-depth*.08,5);
+    }
+    m.stats.islands++;
+    m.hint([px,y,pz],'surface');
+  }
+  function tree(px,y,pz,s,k) {
+    const drift=s*(r(k)-.48);
+    m.stone(px,y-.6,pz,.16*s,.18*s,s*1.2,[0x50364a,0x744859],drift,5);
+    for(let i=0;i<3;i++) {
+      const t=.51+.23*i;
+      m.stone(px+drift*t+(i-1)*s*.25,y+t*s,pz,.69*s,.52*s,.45*s,
+        [i===0?0x176965:0x428575,i===2 ? bloom : moss],.28*s,7);
+    }
+  }
+  function crown(px,y,pz,h) {
+    // Split solar orrery with an open centre and two tapered buttresses.
+    const a=h*.36;
+    const point=(i,d,w)=>[px+Math.cos(i*tau/28)*d,y+a+Math.sin(i*tau/28)*d,pz+w];
+    for(let i=0;i<28;i++) {
+      const d=a*(i%7===0?1.18:1.07);
+      for(const w of [-1.8,1.8]) m.quad(point(i,a,w),point(i+1,a,w),point(i+1,d,w),point(i,d,w),0xffaf4c,1.6);
+      for(const q of [a,d]) m.quad(point(i,q,-1.8),point(i,q,1.8),point(i+1,q,1.8),point(i+1,q,-1.8),0xac5745);
+    }
+    for(const s of [-1,1]) m.stone(px+s*.7*a,y-3,pz,4,6,h*(s===1?1:.63),
+      [0xffebc0,0xf77740],s*4,5);
+    m.stats.buildings++;
+  }
+  const base=cy-(basin.port ? 6 : 3);
+  island(210,cx,base,cz,63+9*r(3),55+52*r(1),.81);
+  // Keep the launch and lateral escape tubes free. Smaller islands are
+  // separated in height as well as in plan from the bridge interchange.
+  for(const s of [-1,1]) {
+    for(const i of [-1,1]) tree(cx+s*(41+r(124+i+s)*3),base,cz+i*21,5+6*r(90+i+s),611+i);
+    const k=s===1?400:500;
+    const radius=20+17*r(k+70), px=s===1 ? 177 : 43;
+    const pz=r(k+73)>.5 ? 46:174;
+    const y=basin.port ? basin.level+(r(k+75)>.5?1:-1)*(143+38*r(k+68)) : cy+(r(k+75)>.45?1:-1)*(36+88*r(k+68));
+    island(k,px,y,pz,radius,31+55*r(k+71),.97);
+    if(r(k+74)>.86) crown(px,y,pz,35+45*r(k+82));
+    else if(r(k+74)>.51) {
+      // Striated basalt needles and a hanging garden break up the skyline.
+      for(let j=0;j<5;j++) {
+        const h=18+72*r(k+93+j);
+        m.stone(px+j*6-12,y-2,pz+(j%2)*9,6+4*r(k+94+j),9,h,
+          [j%2?0x547980:0x51716f,0xe1d3b0],-s*h*.12,7);
+        tree(px+j*6-12-s*h*.12,y+h-2,pz+(j%2)*9,h*.11,k+99+j);
+      }
+    }
+    else for(let j=0;j<(forest?6:3);j++) {
+      const a=tau*r(k+82+j);
+      tree(px+Math.sin(a)*radius*.48,y,pz+Math.cos(a)*radius*.48,5+12*r(k+91+j),k+81+j);
+    }
+    if(r(k+66)>.25) island(k+320,px+s*13,basin.port ? basin.level+92*(s>0?1:-1) : cy+136*r(k+62)-60,220-pz,11+12*r(k+64),30,.88);
+  }
+  if(r(46)>.77) {
+    const y=(basin.port ? basin.level : cy)+138+42*r(59);
+    island(1070,100,y,106,67,71,.8);
+    if(r(110)>.5) crown(100,y,106,64);
+    else for(let j=0;j<8;j++) tree(72+j*7,y,106+23*Math.sin(j),16+16*r(700+j),730+j);
+  }
+  return m.finish(forest?'cloud-orchard':'sun-reefs');
+}
