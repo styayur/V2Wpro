@@ -199,7 +199,7 @@ Chromatic Foundry 等待独立的纵向井道和穿越规则，Paradox 等待连
 |6|截图与飞行|同分支 Skimmer-Scraper 的 acceptance/morphogenesis-lab，外部保留逐步日志和视频|
 |7|三仓集成|生产端 lab/export、Jielliuq 的 verification/lab-flight.mjs、Skimmer-Scraper 的 src/ui/LabImport.ts 与 src/world/hybrid|
 |8|自动化测试|test/lab-*.test.js、Jielliuq 的 tests/unit/lab-flight.test.ts 与 verification/lab-downstream.test.ts、游戏的 tests/unit/labPackage.test.ts 和 scripts/lab-*.mjs|
-|9|GitHub PR 与 CI|截至本地复核，三个同名研究分支尚未推送，无研究 PR，远端 CI 未触发。等待单独推送授权，届时只开 Draft，不合并或发布|
+|9|GitHub PR 与 CI|已推送同名研究分支，三个 PR 均以 Draft 创建。各仓库的 GitHub Actions 检查见 [V2Wpro #17](https://github.com/styayur/V2Wpro/pull/17/checks)、[Jielliuq #9](https://github.com/styayur/Jielliuq/pull/9/checks) 和 [Skimmer-Scraper #120](https://github.com/styayur/Skimmer-Scraper/pull/120/checks)。本次仅发布研究分支，未合并或部署。|
 |10|完整中文报告|本文和 [复现步骤](../README.md)|
 |11|下一版建议|优先人工评审群岛 16838，扩展到 80190、507816。先解决正式运动验收与失败案例再考虑发布|
 
