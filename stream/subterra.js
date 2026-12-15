@@ -37,6 +37,9 @@ export function subterra({m,r,f,region,x,z,basin},center) {
   }
   // No pillar occupies the central launch or lateral exit volume. A changing
   // number of outcrops rises at the margins, flaring into natural arches.
+  // Regionally connected lateral windows. Crystal fans still rise out of
+  // the plinths. Their heavy upper roots hang clear of the middle gallery.
+  const chamber = f.noise(x+.5,z+.5,3,775);
   for(let j=0;j<4;j++) {
     const k=400+j*61;
     const px=j%2 ? 185 : 35, pz=j<2 ? 38 : 182;
@@ -48,7 +51,13 @@ export function subterra({m,r,f,region,x,z,basin},center) {
         const a=tau*i/10+angle,d=(.8+.2*r(k+12+i))*radius*breadth;
         return [px+d*Math.cos(a)+s*lean,h+7*Math.sin(a),pz+d*Math.sin(a)];
       });
-      if(basin.port) {
+      if(!basin.port && chamber+.46*r(k+41)>.48) {
+        const foot=72+25*r(k+44), pendant=184+22*r(k+45);
+        m.loft([ring(-52,1.2),ring(30,1.28),ring(foot-19,1),ring(foot-16,.93),ring(foot,.36,6)],
+          [0x182343,cold,vein,0x33476c]);
+        m.loft([ring(pendant,.28,9),ring(pendant+17,.83,12),ring(pendant+20,.9,13),
+          ring(245,1.28,21),ring(340,1.3,32)],[amethyst,vein,0x273250,cold]);
+      } else if(basin.port) {
         // Split the column into a stalagmite and its pendant counterpart.
         // The middle opening is shared by the entire cavern, including free
         // turns across both seams. Both ends still participate in the BVH.
@@ -78,7 +87,15 @@ export function subterra({m,r,f,region,x,z,basin},center) {
       const a=i*tau/8;
       return [base-side*t+width*Math.cos(a),h+6*Math.cos(a),pz+width*.78*Math.sin(a)];
     });
-    if(basin.port) {
+    if(!basin.port && f.unit(x+(side===1?1:0),z,977)>.19) {
+      // Both banks of an open boundary carry a low reef and an overhanging
+      // rib. Constrict the other crossings with the full stone buttress.
+      const heel=73+18*r(310+side), rise=180+18*r(320+side);
+      m.loft([band(-47,0,17),band(32,0,17),band(heel-12,8,20),band(heel-9,9,21),band(heel,10,15)],
+        [cold,0x454467,vein,0x413c65]);
+      m.loft([band(rise,8,10),band(rise+7,16,17),band(rise+11,18,21),
+        band(rise+26,39,25),band(216,75,22),band(241,92,17)],[amethyst,vein,cold,0x335471,0x384666]);
+    } else if(basin.port) {
       // Ribbed barrel vault with a transverse aperture below the spring line.
       m.loft([band(150,0,8),band(163,4,12),band(171,12,15),band(192,26,19),
         band(198,48,21),band(201,90,20),band(222,96,17)],[amethyst,vein,cold,0x335471,vein,0x384666]);
@@ -102,5 +119,5 @@ export function subterra({m,r,f,region,x,z,basin},center) {
   });
   m.patch('gallery.'+z,()=>m.ribbon(shelf,[[-1,0,cold],[1,0,0x414361],[.93,-5,vein,2.2],
     [.9,-6,0x343757],[.36,-15,0x222743],[-.58,-12,cold],[-.95,-5,vein,1.9],[-1,-4,cold]]));
-  return m.finish(shaft?'geode-shaft':'vault');
+  return m.finish(shaft?'geode-shaft':chamber>.5?'dripstone-hall':'vault');
 }

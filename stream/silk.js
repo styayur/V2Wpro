@@ -26,12 +26,18 @@ export function silk({x,z,m,r,f,region,station,basin}) {
   // A second continuous family runs across the first. Some passages fold
   // down to a nearly tangent shared apron, others remain high or dive under.
   const over=f.unit(z,883)>.43 ? 1 : -1;
-  const level=k=>[k-1,k].some(c=>f.basin(c,z).port) ?
-    [k-1,k].map(c=>f.basin(c,z)).find(b=>b.port).level + over*122 : (spine(f,k-1,z,.5,true)[1]+spine(f,k,z,.5,true)[1])/2+over*(85+30*f.unit(k,z,8));
+  // A climbing departure crosses the following tile before its first turn.
+  // Protect both edge owners of that climb and keep a weft from diving into it.
+  const apron=b=>b.port || (Math.abs(b.dx)<=1 && b.dz===-1);
+  const level=k=>{
+    const transfer=[f.basin(k-1,z),f.basin(k,z)].find(apron);
+    if (transfer) return transfer.level + over*(transfer.port?122:154);
+    return (spine(f,k-1,z,.5,true)[1]+spine(f,k,z,.5,true)[1])/2+over*(85+30*f.unit(k,z,8));
+  };
   const bow=k=>110+(f.unit(k,z,69)-.5)*87;
   // Rising wefts must stay above the entire capture volume. Only a weft
   // approaching from below can merge into the flight side of the warp.
-  const merge=!basin.port && over<0 && r(21)>.38;
+  const merge=!apron(basin) && over<0 && r(21)>.38;
   const cross=Array.from({length:49},(_,i)=>{
     const t=i/48,u=ease(t), a=Math.sin(t*Math.PI)**2;
     const y=mix(level(x),level(x+1),u);
