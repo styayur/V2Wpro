@@ -44,7 +44,7 @@ const clampPitch = (pitch, limits) => Math.max(-limits.maxPitchRad, Math.min(lim
 // junction zones at both ends and changes pitch only in between, at a bounded
 // rate. A node is therefore always a level place where three routes can meet
 // without one of them flying through a neighbour's support sheet.
-function arcPoints(state, length, yawDelta, pitchDelta, limits, step = 3, hold = JUNCTION_ZONE_M) {
+export function arcPoints(state, length, yawDelta, pitchDelta, limits, step = 3, hold = JUNCTION_ZONE_M) {
   const rate = limits.maxCurvature * 0.45;
   const pitch0 = state.pitch;
   const peak = clampPitch(pitch0 + pitchDelta, limits);
@@ -86,7 +86,7 @@ export function arcLengthFor(yawDelta, pitchDelta, limits = STOCK_LIMITS) {
   return angle > 1e-9 ? angle / limits.maxCurvature : 0;
 }
 
-function helixPoints(state, turns, radius, climb, side, limits, step = 3) {
+export function helixPoints(state, turns, radius, climb, side, limits, step = 3) {
   const total = Math.PI * 2 * turns;
   const steps = Math.max(8, Math.ceil((total * radius) / step));
   const right = [Math.cos(state.yaw), 0, Math.sin(state.yaw)];
