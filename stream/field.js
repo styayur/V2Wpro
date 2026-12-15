@@ -42,7 +42,7 @@ export function spine(f,x,z,t,silk) {
   const lane = k => {
     const b=f.basin(x,k);
     if(Math.abs(b.dx)<=1 && (b.dz===0 || b.dz===1))
-      return [(f.unit(x,k,150)-.5)*10,b.level-(b.dx===0 ? 0 : 54)];
+      return [(f.unit(x,k,150)-.5)*10,b.level-(b.dx===0 ? 0 : (silk?82:54))];
     const u = f.unit(x,k,150);
     const offset = (u-.5)*(silk ? 52 : 29);
     const y = 94 + (f.ridge(x,k)-.5)*(silk ? 170 : 130);

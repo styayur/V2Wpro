@@ -50,7 +50,7 @@ export function silk({x,z,m,r,f,region,station,basin}) {
     const curl=Array.from({length:97},(_,i)=>{
       const t=i/96,a=r(93)*tau+t*turns*tau;
       const dx=Math.cos(a),dz=Math.sin(a), w=13+5*Math.cos(t*tau);
-      const p=[110+radius*dx,(basin.port?basin.level:center[1])-over*(65+66*t*turns),110+radius*dz];
+      const p=[110+radius*dx,(basin.port?basin.level:center[1])-over*((basin.port?96:65)+66*t*turns),110+radius*dz];
       if(i%12===0) m.hint(p);
       return {p,w,bank:-over*3,dx,dz};
     });
