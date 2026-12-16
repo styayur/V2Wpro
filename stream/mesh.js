@@ -4,7 +4,7 @@ const linear = Float32Array.from({length:256},(_,i)=>i<=10 ? i/3294.6 : ((i/255+
 export const tint = (a,b,t) => (Math.round(mix(a>>16,b>>16,t))<<16) |
   (Math.round(mix(a>>8&255,b>>8&255,t))<<8) | Math.round(mix(a&255,b&255,t));
 
-export function mesh(theme,seed,x,z) {
+export function mesh(theme,seed,x,z,outlook=false) {
   const positions=[], colors=[], spans=[], hints=[];
   const id = [theme,seed,x,z].join('.');
   const stats = {bridges:0,islands:0,buildings:0};
@@ -29,6 +29,7 @@ export function mesh(theme,seed,x,z) {
   // Loft between arbitrary nested polygon rings. Points may lean or flare
   // independently, producing faceted strata, basalt fins and wind-bent crowns.
   function loft(rings,palette,glow=1) {
+    if(outlook && rings.length>4) rings=[rings[0],rings.at(-3),rings.at(-1)];
     const n=rings[0].length;
     for(let k=1;k<rings.length;k++) {
       const a=rings[k-1], b=rings[k], color=palette[(k-1)%palette.length];
@@ -41,6 +42,7 @@ export function mesh(theme,seed,x,z) {
       for(let i=1;i<n-1;i++) tri(r[0],r[i],r[i+1],color,glow);
   }
   function stone(cx,y,cz,rx,rz,h,palette,lean=0,n=6,glow=1) {
+    if(outlook) return;
     const ring=(t,r)=>Array.from({length:n},(_,j)=>{
       const a=tau*j/n+.25*t;
       return [cx+rx*r*Math.cos(a)+t*lean, y+h*t, cz+rz*r*Math.sin(a)];
@@ -50,6 +52,12 @@ export function mesh(theme,seed,x,z) {
   // Profile is [relative width, height, colour of following strip, radiance].
   // Ends at a tile edge stay open for the adjacent tile. No internal cap walls.
   function ribbon(stations,profile,cap=false) {
+    if(outlook) {
+      // Retain the complete terminal profile. A decimated profile at
+      // either end would open slits even where the centre lines meet.
+      const step=Math.max(2,Math.floor((stations.length-1)/6));
+      stations=stations.filter((_,i)=>i%step===0||i===stations.length-1);
+    }
     let prev;
     for(const [k,{p:[cx,y,cz],w,bank=0,dx=1,dz=0,depth=1,roll=0}] of stations.entries()) {
       // Rotate the entire cross section, including its thickness. Projecting

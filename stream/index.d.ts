@@ -16,3 +16,4 @@ export interface StreamTile {
   fingerprint:number;
 }
 export function generateTile(theme:Theme, seed:number, x:number, z:number): StreamTile;
+export function generateOutlook(theme:Theme, seed:number, x:number, z:number): StreamTile;

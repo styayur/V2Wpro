@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { generateTile, size, themes, streamSpawn } from '../stream/index.js';
+import { generateTile, generateOutlook, size, themes, streamSpawn } from '../stream/index.js';
 import { field, spine } from '../stream/field.js';
 
 const digest = t => createHash('sha256').update(t.positions).update(t.colors)
@@ -121,5 +121,16 @@ test('a pair of open sinkholes joins the valley to continuous daylight',()=>{
       }
       assert.ok(shoulder>0);
     }
+  }
+});
+
+for(const theme of themes)test(theme+' keeps the full near/far boundary',()=>{
+  for(const [x,z] of [[0,0],[-1,2],[17,-25],[0,-2]]){
+    const near=generateTile(theme,334458,x,z),far=generateOutlook(theme,334458,x,z);
+    assert.ok(far.positions.length<near.positions.length);
+    assert.equal(far.positions.length,far.colors.length);
+    assert.ok(far.positions.every(Number.isFinite));
+    for(const axis of [0,2]) for(const d of [0,size])
+      assert.deepEqual(border(far,axis,d),border(near,axis,d));
   }
 });

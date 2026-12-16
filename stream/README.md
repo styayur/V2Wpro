@@ -24,3 +24,9 @@ Subterra now has a weathered surface above an open vault. The initial sinkhole
 and a second one two rows north are always open. karstHeights(seed) returns
 a sampler in world metres for lighting and distant relief. Use the tile triangles
 for actual contact, especially on a well lip where the regular grid is cut.
+
+## 0.7.0-rc.4
+
+Use generateOutlook(theme, seed, x, z) for distant rendering. It decimates
+internal stations while preserving terminal profiles. Only generateTile
+supplies physical triangles and hints for flight planning.

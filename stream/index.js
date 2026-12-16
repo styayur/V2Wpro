@@ -29,15 +29,25 @@ function crossing(f,x,z) {
 }
 
 export function generateTile(theme,seed,x,z) {
+  return build(theme,seed,x,z,false);
+}
+
+// Render proxy only. Keep the exact edge sockets, well contours and island
+// footprints. The client swaps the whole cell once collision is resident.
+export function generateOutlook(theme,seed,x,z) {
+  return build(theme,seed,x,z,true);
+}
+
+function build(theme,seed,x,z,outlook) {
   validate(theme,seed);
   if(![x,z].every(k=>Number.isSafeInteger(k) && Math.abs(k)<2**40))
     throw new RangeError('Tile exceeds sub-metre precision');
-  const f=field(seed), m=mesh(theme,seed,x,z);
+  const f=field(seed), m=mesh(theme,seed,x,z,outlook);
   const cloth=theme===themes[1], cave=theme===themes[2];
   const r=tag=>f.unit(x,z,tag), region=f.noise(x+.5,z+.5,3,39);
   const station=t=>spine(f,x,z,t,cloth);
   const basin=f.basin(x,z);
-  const context={x,z,f,m,r,region,station,basin};
+  const context={x,z,f,m,r,region,station,basin,outlook};
   if(cloth) return silk(context);
   const edge=cave ? 0x64fff4 : 0xffca66;
   const path=cave ? tint(0x384573,0x44688a,region) : tint(0xffe3b7,0xd3b486,region);

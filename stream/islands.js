@@ -3,7 +3,7 @@ import {tint} from './mesh.js';
 
 // The same radial profile generates a weathered tabletop, its basalt strata
 // and its keel. All rock, leaf fans and beacon arches are real triangles.
-export function archipelago({m,r,region,basin,f,x,z,station},[cx,cy,cz]) {
+export function archipelago({m,r,region,basin,f,x,z,station,outlook},[cx,cy,cz]) {
   const forest=region>.49;
   const moss=tint(0x91c987,0x30aa91,region);
   const bloom=forest ? 0xff8b60 : 0xffb7cb;
@@ -28,6 +28,7 @@ export function archipelago({m,r,region,basin,f,x,z,station},[cx,cy,cz]) {
     m.hint([px,y,pz],'surface');
   }
   function tree(px,y,pz,s,k) {
+    if(outlook)return;
     const drift=s*(r(k)-.48);
     m.stone(px,y-.6,pz,.16*s,.18*s,s*1.2,[0x50364a,0x744859],drift,5);
     for(let i=0;i<3;i++) {
@@ -37,6 +38,7 @@ export function archipelago({m,r,region,basin,f,x,z,station},[cx,cy,cz]) {
     }
   }
   function crown(px,y,pz,h) {
+    if(outlook)return;
     // Split solar orrery with an open centre and two tapered buttresses.
     const a=h*.36;
     const point=(i,d,w)=>[px+Math.cos(i*tau/28)*d,y+a+Math.sin(i*tau/28)*d,pz+w];
