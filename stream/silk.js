@@ -86,8 +86,8 @@ export function silk({x,z,m,r,f,region,station,basin}) {
       const t=i/40, a=Math.sin(t*Math.PI)**2, p=station(t);
       // Leave a shallow, almost parallel turnout before the diving fork.
       // Keep the curled end away from the central gliding line.
-      p[0]=mix(p[0]+side*(mix(width(z),width(z+1),ease(t))-5),110+side*83,a);
-      p[1]-=3.8+a*a*(28+36*r(45));
+      p[0]=mix(p[0]+side*(mix(width(z),width(z+1),ease(t))-9),110+side*83,a);
+      p[1]-=1.3+a*a*(28+36*r(45));
       if(i%8===4) m.hint(p);
       return {p,w:8+10*a,bank:-side*7*a};
     });

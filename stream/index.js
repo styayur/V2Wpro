@@ -5,6 +5,11 @@ import {silk} from './silk.js';
 import {archipelago} from './islands.js';
 
 export {size};
+import {strata} from './karst.js';
+export function karstHeights(seed) {
+  const f=field(seed);
+  return (x,z)=>strata(f,x/size,z/size);
+}
 export const themes = Object.freeze(['celestial-archipelago','silk-expanse','luminous-subterra']);
 export const recipe = 'v2w-stream/1';
 export const isStreamTheme = value => themes.includes(value);

@@ -41,7 +41,7 @@ export function archipelago({m,r,region,basin,f,x,z},[cx,cy,cz]) {
     const a=h*.36;
     const point=(i,d,w)=>[px+Math.cos(i*tau/28)*d,y+a+Math.sin(i*tau/28)*d,pz+w];
     for(let i=0;i<28;i++) {
-      const d=a*(i%7===0?1.18:1.07);
+      const d=a*1.085;
       for(const w of [-1.8,1.8]) m.quad(point(i,a,w),point(i+1,a,w),point(i+1,d,w),point(i,d,w),0xffaf4c,1.6);
       for(const q of [a,d]) m.quad(point(i,q,-1.8),point(i,q,1.8),point(i+1,q,1.8),point(i+1,q,-1.8),0xac5745);
     }
@@ -57,7 +57,7 @@ export function archipelago({m,r,region,basin,f,x,z},[cx,cy,cz]) {
   // Keep the launch and lateral escape tubes free. Smaller islands are
   // separated in height as well as in plan from the bridge interchange.
   for(const s of [-1,1]) {
-    for(const i of [-1,1]) tree(cx+s*(span*.59+r(124+i+s)*3),base,cz+i*19,5+6*r(90+i+s),611+i);
+    for(const i of [-1,1]) tree(cx+s*(span*.49+r(124+i+s)*2),base,cz+i*19,5+6*r(90+i+s),611+i);
     const k=s===1?400:500;
     const radius=20+17*r(k+70), px=s===1 ? 177 : 43;
     const pz=r(k+73)>.5 ? 46:174;
@@ -68,9 +68,9 @@ export function archipelago({m,r,region,basin,f,x,z},[cx,cy,cz]) {
       // Striated basalt needles and a hanging garden break up the skyline.
       for(let j=0;j<5;j++) {
         const h=18+72*r(k+93+j);
-        m.stone(px+j*6-12,y-2,pz+(j%2)*9,6+4*r(k+94+j),9,h,
+        m.stone(px+(j-2)*Math.min(radius*.21,6),y-2,pz+(j%2)*Math.min(8,radius*.25),6+4*r(k+94+j),9,h,
           [j%2?0x547980:0x51716f,0xe1d3b0],-s*h*.12,7);
-        tree(px+j*6-12-s*h*.12,y+h-2,pz+(j%2)*9,h*.11,k+99+j);
+        tree(px+(j-2)*Math.min(radius*.21,6)-s*h*.12,y+h-2,pz+(j%2)*Math.min(8,radius*.25),h*.11,k+99+j);
       }
     }
     else for(let j=0;j<(forest?6:3);j++) {
@@ -98,7 +98,7 @@ export function archipelago({m,r,region,basin,f,x,z},[cx,cy,cz]) {
     // a low silhouette at the approach and a sun gate on the far lip.
     const y=cy+244+150*upland, px=63+94*r(5012);
     island(5100,px,y,106,48,72,1.43);
-    crown(px,y,74,54);
+    crown(px,y,82,54);
   }
   return m.finish(terrace?'falling-steps':needle?(high?'sky-spires':'basalt-keels'):forest?'cloud-orchard':'sun-reefs');
 }

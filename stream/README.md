@@ -16,3 +16,11 @@ The v2w-stream/1 recipe takes an unsigned 32-bit seed and signed integer tile in
 Each macro-region contains a high-clearance basin and two lower lateral exits. Adjacent owners sample common ridge and crossing functions. Independent noise bands modulate height, fan width, chambers and vegetation. Lateral or vertical departures always remain under pilot control. Flight tests must include off-axis trajectories outside the initial basin. The field is open in X and Z, with finite vertical structures, no repeated world tile and no clamped flight boundary. Indices at or above 2^40 in magnitude are rejected to avoid losing precision.
 
 Pair with Jielliuq 0.6.0-rc.1 and Skimmer 0.14.0-rc.2. The original finite lab and hybrid-world v1 asset loaders remain separate.
+
+## 0.7.0-rc.3
+
+The through routes retain their original station, seed and socket conventions.
+Subterra now has a weathered surface above an open vault. The initial sinkhole
+and a second one two rows north are always open. karstHeights(seed) returns
+a sampler in world metres for lighting and distant relief. Use the tile triangles
+for actual contact, especially on a well lip where the regular grid is cut.

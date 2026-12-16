@@ -105,3 +105,21 @@ test('a descending warp stays above both edges of its crossing apron',()=>{
     assert.ok(low && high);
   }
 });
+
+test('a pair of open sinkholes joins the valley to continuous daylight',()=>{
+  for(const seed of [334458,0,16838,4294967295]){
+    for(const row of [0,-2]){
+      const tile=generateTile(themes[2],seed,0,row);
+      assert.equal(tile.layout,'amber-well');
+      let shoulder=0;
+      const p=tile.positions;
+      for(let j=0;j<p.length;j+=9){
+        const x=[0,3,6].map(k=>p[j+k]),z=[2,5,8].map(k=>p[j+k]);
+        if(Math.max(p[j+1],p[j+4],p[j+7])<148)continue;
+        if(Math.min(...x)<25 && Math.max(p[j+1],p[j+4],p[j+7])>312)shoulder++;
+        assert.ok(Math.min(...x)>130||Math.max(...x)<90||Math.min(...z)>140||Math.max(...z)<80);
+      }
+      assert.ok(shoulder>0);
+    }
+  }
+});
