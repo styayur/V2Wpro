@@ -49,3 +49,40 @@ test('reject ambiguous seeds, themes and precision loss',()=>{
   for(const value of [Infinity,NaN,-2,.5,2**32]) assert.throws(()=>generateTile(themes[0],value,0,0));
   for(const value of [Infinity,NaN,.2,2**40]) assert.throws(()=>generateTile(themes[2],1,0,value));
 });
+
+test('a shaft has two opposed landings and a clear central climb',()=>{
+  for(const seed of [16838,507816,80190]) {
+    const tile=generateTile(themes[2],seed,0,0);
+    assert.equal(tile.layout,'amber-well');
+    const shelf=tile.spans.find(s=>s.id.includes('.gallery.'));
+    let left=false,right=false;
+    for(let j=shelf.first;j<shelf.end;j++) {
+      const x=tile.positions[j*3];
+      left ||= x<110;
+      right ||= x>110;
+      assert.ok(Math.abs(x-110)>=55);
+    }
+    assert.ok(left && right);
+    for(let i=0;i<tile.positions.length;i+=9) {
+      const a=[0,3,6].map(k=>tile.positions[i+k]);
+      const b=[2,5,8].map(k=>tile.positions[i+k]);
+      const h=[1,4,7].map(k=>tile.positions[i+k]);
+      if(Math.max(...h)<130 || Math.min(...h)>410) continue;
+      assert.ok(Math.min(...a)>130 || Math.max(...a)<90 || Math.min(...b)>130 || Math.max(...b)<90);
+    }
+  }
+});
+
+test('twisted returns keep a solid section through both vertical banks',()=>{
+  const tile=generateTile(themes[1],507816,0,0);
+  const coil=tile.spans.find(s=>s.id.includes('.coil.'));
+  const point=i=>Array.from(tile.positions.slice(3*i,3*i+3));
+  const widths=[];
+  const capVertices=(17-2)*3;
+  for(let i=coil.first+capVertices;i<coil.end-capVertices;i+=17*6){
+    const left=point(i),right=point(i+13*6);
+    assert.ok(Math.hypot(...right.map((v,k)=>v-left[k]))>=19);
+    widths.push(right[1]-left[1]);
+  }
+  assert.ok(Math.min(...widths)<-19 && Math.max(...widths)>19);
+});

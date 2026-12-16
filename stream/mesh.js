@@ -51,14 +51,21 @@ export function mesh(theme,seed,x,z) {
   // Ends at a tile edge stay open for the adjacent tile. No internal cap walls.
   function ribbon(stations,profile,cap=false) {
     let prev;
-    for(const [k,{p:[cx,y,cz],w,bank=0,dx=1,dz=0,depth=1}] of stations.entries()) {
-      const ring=profile.map(([u,v])=>[cx+dx*w*u,y+v*depth+bank*u,cz+dz*w*u]);
+    for(const [k,{p:[cx,y,cz],w,bank=0,dx=1,dz=0,depth=1,roll=0}] of stations.entries()) {
+      // Rotate the entire cross section, including its thickness. Projecting
+      // only its width would collapse both faces at a quarter turn.
+      const c=Math.cos(roll),s=Math.sin(roll);
+      const ring=profile.map(([u,v])=>{
+        const h=v*depth+bank*u, radial=c*w*u-s*h;
+        return [cx+dx*radial,y+s*w*u+c*h,cz+dz*radial];
+      });
       if(prev) for(let j=0;j<profile.length;j++) {
         const i=(j+1)%ring.length;
         quad(prev[j],ring[j],ring[i],prev[i],profile[j][2],profile[j][3]);
       }
-      if(cap && (k===0 || k===stations.length-1))
-        for(let j=1;j<ring.length-1;j++) tri(ring[0],ring[j],ring[j+1],profile.at(-1)[2]);
+      if(cap && ((cap===true && k===0) || k===stations.length-1))
+        for(let j=1;j<ring.length-1;j++) tri(ring[0],ring[j],ring[j+1],
+          cap===true?profile.at(-1)[2]:cap.color,cap.light);
       prev=ring;
     }
     stats.bridges++;

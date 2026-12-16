@@ -61,13 +61,17 @@ export function generateTile(theme,seed,x,z) {
       if(!crossing(f,key,z) || [key-1,key].some(k=>f.basin(k,z).port)) continue;
       const end=[side===1?size:0,(spine(f,key-1,z,.5,false)[1]+spine(f,key,z,.5,false)[1])/2-1,
         110+(f.unit(key,z,431)-.5)*58];
-      const arm=Array.from({length:17},(_,i)=>{
+      // Some paired arms end short of the joint. A flared lip frames a
+      // real jump, with a continuous north/south route left on either side.
+      const jump=f.unit(key,z,604)>.62;
+      const arm=Array.from({length:jump?14:17},(_,i)=>{
         const t=i/16, u=ease(t);
         const p=[mix(center[0],end[0],t),mix(center[1]-1,end[1],u),mix(110,end[2],u)];
         if(i===12) m.hint(p);
-        return {p,w:11+3*(1-u),dx:0,dz:1};
+        if(jump) p[1]+=6*u*u;
+        return {p,w:11+3*(1-u)+(jump?6*u:0),dx:0,dz:1};
       });
-      m.patch('col.'+key+'.'+z,()=>m.ribbon(arm,profile));
+      m.patch('col.'+key+'.'+z+(jump?'.'+side:''),()=>m.ribbon(arm,profile,jump && {color:edge,light:2.3}));
     }
     return archipelago(context,center);
   }

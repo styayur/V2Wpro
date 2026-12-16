@@ -3,7 +3,7 @@ import {tint} from './mesh.js';
 
 // The same radial profile generates a weathered tabletop, its basalt strata
 // and its keel. All rock, leaf fans and beacon arches are real triangles.
-export function archipelago({m,r,region,basin},[cx,cy,cz]) {
+export function archipelago({m,r,region,basin,f,x,z},[cx,cy,cz]) {
   const forest=region>.49;
   const moss=tint(0x91c987,0x30aa91,region);
   const bloom=forest ? 0xff8b60 : 0xffb7cb;
@@ -50,11 +50,14 @@ export function archipelago({m,r,region,basin},[cx,cy,cz]) {
     m.stats.buildings++;
   }
   const base=cy-(basin.port ? 6 : 3);
-  island(210,cx,base,cz,63+9*r(3),55+52*r(1),.81);
+  const upland=f.noise(x+.5,z+.5,2.8,782);
+  const terrace=!basin.port && upland>.57, needle=!basin.port && upland<.39;
+  const span=terrace ? 76+7*r(3) : needle ? 42+6*r(3) : 63+9*r(3);
+  island(210,cx,base,cz,span,needle?114+48*r(1):42+52*r(1),needle?1.62:terrace?.66:.81);
   // Keep the launch and lateral escape tubes free. Smaller islands are
   // separated in height as well as in plan from the bridge interchange.
   for(const s of [-1,1]) {
-    for(const i of [-1,1]) tree(cx+s*(41+r(124+i+s)*3),base,cz+i*21,5+6*r(90+i+s),611+i);
+    for(const i of [-1,1]) tree(cx+s*(span*.59+r(124+i+s)*3),base,cz+i*19,5+6*r(90+i+s),611+i);
     const k=s===1?400:500;
     const radius=20+17*r(k+70), px=s===1 ? 177 : 43;
     const pz=r(k+73)>.5 ? 46:174;
@@ -75,12 +78,27 @@ export function archipelago({m,r,region,basin},[cx,cy,cz]) {
       tree(px+Math.sin(a)*radius*.48,y,pz+Math.cos(a)*radius*.48,5+12*r(k+91+j),k+81+j);
     }
     if(r(k+66)>.25) island(k+320,px+s*13,basin.port ? basin.level+92*(s>0?1:-1) : cy+136*r(k+62)-60,220-pz,11+12*r(k+64),30,.88);
+    // Two offset stepping stones form a descending diagonal under the
+    // shoulder of a mesa. The final approach is open on the seaward side.
+    if(terrace && s===(r(71)<.5?1:-1)) {
+      const end=pz===46?1:-1;
+      island(k+810,110+s*49,base-19,110+end*64,21,30,.83);
+      island(k+920,110+s*76,base-43,110+end*85,18,46,1.08);
+    }
   }
-  if(r(46)>.77) {
-    const y=(basin.port ? basin.level : cy)+138+42*r(59);
-    island(1070,100,y,106,67,71,.8);
+  const high=r(46)>(needle?.55:.77);
+  if(high) {
+    const y=(basin.port ? basin.level : cy)+145+74*r(59);
+    island(1070,100,y,106,67,71,needle?1.26:.8);
     if(r(110)>.5) crown(100,y,106,64);
     else for(let j=0;j<8;j++) tree(72+j*7,y,106+23*Math.sin(j),16+16*r(700+j),730+j);
   }
-  return m.finish(forest?'cloud-orchard':'sun-reefs');
+  if(!basin.port && (high || r(5011)>.79)) {
+    // Visible from above the cloud deck as a second place to land, with
+    // a low silhouette at the approach and a sun gate on the far lip.
+    const y=cy+244+150*upland, px=63+94*r(5012);
+    island(5100,px,y,106,48,72,1.43);
+    crown(px,y,74,54);
+  }
+  return m.finish(terrace?'falling-steps':needle?(high?'sky-spires':'basalt-keels'):forest?'cloud-orchard':'sun-reefs');
 }
