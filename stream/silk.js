@@ -45,6 +45,9 @@ export function silk({x,z,m,r,f,region,station,basin}) {
   // height of the tile. Blend in from *below* its underside across the
   // full width, so the nearer face cannot steal a through glide.
   const warp=station(.5);
+  // The far edge of a level apron cuts through a descending warp. Match
+  // the grade across the entire 36 m apron so the lower face stays below.
+  const grade=merge ? (station(.58)[1]-station(.42)[1])/(.16*220) : 0;
   const cross=Array.from({length:49},(_,i)=>{
     const t=i/48,u=ease(t), a=Math.sin(t*Math.PI)**2;
     const y=mix(level(x),level(x+1),u);
@@ -53,7 +56,8 @@ export function silk({x,z,m,r,f,region,station,basin}) {
     const p=[t*220,mix(y+over*a*(r(61)-.5)*31,warp[1]-5,join),
       mix(mix(bow(x),bow(x+1),u)+a*(r(51)-.5)*75,110,join)];
     if(i%8===0 && i!==48) m.hint(p,i?'route':'socket');
-    return {p,w:17+(merge?1:4+9*lift)*a,dx:0,dz:1,bank:merge ? 0 : Math.sin(t*tau)*a*13};
+    const w=17+(merge?1:4+9*lift)*a;
+    return {p,w,dx:0,dz:1,bank:merge ? grade*w*join : Math.sin(t*tau)*a*13};
   });
   m.patch('weft.'+z,()=>m.ribbon(cross,rose));
   // A helical return lives entirely on the unoccupied side of the weave.

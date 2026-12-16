@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { generateTile, size, themes, streamSpawn } from '../stream/index.js';
+import { field, spine } from '../stream/field.js';
 
 const digest = t => createHash('sha256').update(t.positions).update(t.colors)
   .update(JSON.stringify([t.spans,t.hints,t.layout,t.fingerprint])).digest('hex');
@@ -85,4 +86,22 @@ test('twisted returns keep a solid section through both vertical banks',()=>{
     widths.push(right[1]-left[1]);
   }
   assert.ok(Math.min(...widths)<-19 && Math.max(...widths)>19);
+});
+
+test('a descending warp stays above both edges of its crossing apron',()=>{
+  const seed=507816,z=-10;
+  for(const x of [1,3]){
+    const tile=generateTile('silk-expanse',seed,x,z);
+    const f=field(seed),centre=spine(f,x,z,.5,true)[0];
+    const arm=tile.spans.find(s=>s.id.endsWith('.weft.-10'));
+    let low=false,high=false;
+    for(let i=arm.first*3;i<arm.end*3;i+=3){
+      const [across,y,along]=tile.positions.subarray(i,i+3);
+      if(Math.abs(across-centre)>10)continue;
+      low ||= along<94;
+      high ||= along>126;
+      assert.ok(spine(f,x,z,along/size,true)[1]-y>3.2);
+    }
+    assert.ok(low && high);
+  }
 });
