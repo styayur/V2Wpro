@@ -3,7 +3,7 @@ import {tint} from './mesh.js';
 
 // The same radial profile generates a weathered tabletop, its basalt strata
 // and its keel. All rock, leaf fans and beacon arches are real triangles.
-export function archipelago({m,r,region,basin,f,x,z},[cx,cy,cz]) {
+export function archipelago({m,r,region,basin,f,x,z,station},[cx,cy,cz]) {
   const forest=region>.49;
   const moss=tint(0x91c987,0x30aa91,region);
   const bloom=forest ? 0xff8b60 : 0xffb7cb;
@@ -49,10 +49,19 @@ export function archipelago({m,r,region,basin,f,x,z},[cx,cy,cz]) {
       [0xffebc0,0xf77740],s*4,5);
     m.stats.buildings++;
   }
-  const base=cy-(basin.port ? 6 : 3);
+
   const upland=f.noise(x+.5,z+.5,2.8,782);
   const terrace=!basin.port && upland>.57, needle=!basin.port && upland<.39;
   const span=terrace ? 76+7*r(3) : needle ? 42+6*r(3) : 63+9*r(3);
+  // Seat the mesa below the lowest part of the sloping causeway.
+  // A raised tabletop used to steal contact and drop the pilot over
+  // its far cliff where the descending road emerged from inside the rock.
+  const reach=span*(needle?1.62:terrace?.66:.81);
+  const base=Math.min(...Array.from({length:17},(_,i)=>station(.5+(i/8-1)*reach/220)[1]))-(basin.port?6:3);
+  if(cy-base>4.4){
+    const plinth=(y,w,d)=>[[cx-w,y,110-d],[cx+w,y,110-d],[cx+w,y,110+d],[cx-w,y,110+d]];
+    m.loft([plinth(base-2,16,14),plinth(cy-5,10,10),plinth(cy-3,13,12)],[0x685573,0xad8665]);
+  }
   island(210,cx,base,cz,span,needle?114+48*r(1):42+52*r(1),needle?1.62:terrace?.66:.81);
   // Keep the launch and lateral escape tubes free. Smaller islands are
   // separated in height as well as in plan from the bridge interchange.

@@ -2,12 +2,42 @@ import {karst} from './karst.js';
 import {tau, mix} from './field.js';
 import {tint} from './mesh.js';
 
-export function subterra({m,r,f,region,x,z,basin},center) {
+export function subterra({m,r,f,region,x,z,basin,station},center) {
   const cold=tint(0x67558f,0x256f81,region);
-  const vein=tint(0x37ffde,0x85dbff,region);
-  const amethyst=tint(0xb887ff,0xff9874,region);
+  const vein=tint(0x55bfae,0x85b6ce,region);
+  const amethyst=tint(0xb08cc6,0xe7997b,region);
   const {shaft,wide,sample}=karst({f,x,z,r,basin,m});
   const anchor=(u,v)=>sample(u,v).vault+18;
+  // Massive transverse ribs join bedrock and roof at the watershed.
+  // Both bores follow the neighbouring ledges. Erosion opens a low
+  // through-route north/south and a much higher lateral gallery.
+  for(const across of [false,true]){
+    const side=across?1:0;
+    const p=station(.075);
+    const mid=across?110+46*(f.unit(x,z,93)-.5):p[0];
+    const centerY=across?155:basin.port||Math.abs(basin.dx)<=1&&basin.dz>=-3&&basin.dz<0?128:p[1]+8;
+    const half=across?48:33+r(734)*12;
+    const rise=across?86:centerY===128?76:47+16*r(735);
+    const at=(u,v,w)=>across?[w,v,u]:[u,v,w];
+    const rim=[];
+    for(let i=0;i<32;i++){
+      const a=tau*i/32, c=Math.cos(a), s=Math.sin(a);
+      const t=Math.max(Math.abs(c),Math.abs(s));
+      const u=110+109.94*c/t;
+      const depth=16+2.2*Math.sin(3*a+r(801+side));
+      const scale=1+.065*Math.sin(3*a+r(813+side)*tau)+.035*Math.cos(7*a);
+      const h=anchor(across?depth:u,across?u:depth);
+      const v=(h-55)*.5+(h+55)*.5*s/t;
+      const contour=(radius,d)=>at(mid+half*radius*scale*c,centerY+rise*radius*scale*s,d);
+      rim.push([at(u,v,depth-10),contour(1.28,depth-11),contour(1.04,depth-7),
+        contour(1,depth+2),contour(1.12,depth+8),at(u,v,depth+11)]);
+    }
+    const rock=[0x263447,0x475163,0x735c66,0x54475e,0x2e3d53,0x374057];
+    for(let i=0;i<rim.length;i++)for(let j=0;j<6;j++){
+      const a=rim[i],b=rim[(i+1)%rim.length],k=(j+1)%6;
+      m.quad(a[j],b[j],b[k],a[k],rock[j],.86+.14*r(982+i));
+    }
+  }
   // No pillar occupies the central launch or lateral exit volume. A changing
   // number of outcrops rises at the margins, flaring into natural arches.
   // Regionally connected lateral windows. Crystal fans still rise out of
@@ -46,7 +76,7 @@ export function subterra({m,r,f,region,x,z,basin},center) {
       const a=i*tau/8;
       const h=basin.port ? 25+30*r(k+22+i) : 36+52*r(k+22+i);
       const u=px+Math.cos(a)*19,v=pz+Math.sin(a)*19;
-      m.stone(u,-51,v,4,5,h+58,[0x256489,i%3 ? vein:amethyst],s*h*.115,5,1.85);
+      m.stone(u,-51,v,4,5,h+58,[0x256489,i%3 ? vein:amethyst],s*h*.115,5,1.18);
       if(i%2) m.stone(u,anchor(u,v),v,8,7,213+27*r(k+34+i)-anchor(u,v),[cold,amethyst],s*7,5);
     }
   }
@@ -79,7 +109,7 @@ export function subterra({m,r,f,region,x,z,basin},center) {
     for(let i=0;i<5;i++) {
       const offset=i*7-14;
       const u=base-side*(19+i*1.8);
-      m.stone(u,-50,pz+offset,4,5,(basin.port?70:120)+24*r(352+i+side),[0x269ab9,i%2?amethyst:vein],-side*8,5,2.5);
+      m.stone(u,-50,pz+offset,4,5,(basin.port?70:120)+24*r(352+i+side),[0x269ab9,i%2?amethyst:vein],-side*8,5,1.26);
     }
   }
   // Basalt abutments meet the underside of the lower traverse. They
