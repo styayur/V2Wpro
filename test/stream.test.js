@@ -134,3 +134,21 @@ for(const theme of themes)test(theme+' keeps the full near/far boundary',()=>{
       assert.deepEqual(border(far,axis,d),border(near,axis,d));
   }
 });
+
+test('satellite sinkholes wander across the watershed while the two main wells stay open',()=>{
+  const centres=new Set();
+  for(let z=-4;z<=4;z++)for(let x=-4;x<=4;x++){
+    const tile=generateTile(themes[2],334458,x,z);
+    const hint=tile.hints.find(h=>h.position.y>290);
+    if(x===0 && (z===0 || z===-2)){
+      assert.ok(hint);
+      assert.equal(hint.position.x,110);
+      assert.equal(hint.position.z,110+z*size);
+    }else if(hint){
+      const u=hint.position.x-x*size,v=hint.position.z-z*size;
+      assert.ok(u>80 && v>80 && u<140 && v<140);
+      centres.add([Math.round(u),Math.round(v)].join(','));
+    }
+  }
+  assert.ok(centres.size>8);
+});

@@ -30,3 +30,9 @@ for actual contact, especially on a well lip where the regular grid is cut.
 Use generateOutlook(theme, seed, x, z) for distant rendering. It decimates
 internal stations while preserving terminal profiles. Only generateTile
 supplies physical triangles and hints for flight planning.
+
+## 0.7.0-rc.5
+
+Satellite sinkholes vary with the local watershed. Each opening reports
+its own centre in the route hints. The two main wells retain the launch
+and return corridors.
