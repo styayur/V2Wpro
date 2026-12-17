@@ -2,6 +2,12 @@ export const themes: readonly ['celestial-archipelago','silk-expanse','luminous-
 export type Theme = typeof themes[number];
 export const recipe: 'v2w-stream/1';
 export const size: 220;
+export function tideway(theme:Exclude<Theme,'luminous-subterra'>,seed:number): {
+  height:(x:number,z:number)=>number;
+  axis:(lane:number,along:number)=>number;
+  level:number;
+  reach:number;
+};
 export function karstHeights(seed:number): (x:number,z:number)=>{surface:number;vault:number;bed:number};
 export function isStreamTheme(value: unknown): value is Theme;
 type Point = {x:number; y:number; z:number};

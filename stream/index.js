@@ -4,6 +4,8 @@ import {subterra} from './subterra.js';
 import {silk} from './silk.js';
 import {archipelago} from './islands.js';
 
+import {tidalArch} from './tideway.js';
+export {tideway} from './tideway.js';
 export {size};
 import {strata} from './karst.js';
 export function karstHeights(seed) {
@@ -48,6 +50,7 @@ function build(theme,seed,x,z,outlook) {
   const station=t=>spine(f,x,z,t,cloth);
   const basin=f.basin(x,z);
   const context={x,z,f,m,r,region,station,basin,outlook};
+  if(!cave) tidalArch(context, cloth);
   if(cloth) return silk(context);
   const edge=cave ? 0x64fff4 : 0xffca66;
   const path=cave ? tint(0x384573,0x44688a,region) : tint(0xffe3b7,0xd3b486,region);

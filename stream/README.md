@@ -1,4 +1,11 @@
-# V2W Stream 0.7.0-rc.2
+# V2W Stream 0.7.0-rc.6
+
+## Lower passages
+
+For the archipelago and silk themes, sample `tideway(theme,seed).height(x,z)` in absolute metres at eight equal subdivisions of each cell. Emit the southwest to northeast diagonal (between grid offsets (0,1) and (1,0)). This bed belongs to the consumer. Both near and distant packets already include solid ribs, with the same geometry and a route hint in each throat. Use one bed for both collision and rendering.
+
+Flow follows Z under the archipelago and X under silk. The transverse coordinate is `axis(lane,along)`. Arches sit below the normal flight paths, including a first arch at −550 m along lane zero. A second, winding set of trenches crosses the main cuts at seed-dependent intervals. The lower route does not change spawn, surface identities above the basin, or the karst recipe. Use the package version when caching cells.
+
 
 Use this MIT module directly in a browser worker or install the stand-alone tarball produced by `npm pack ./stream` at the V2Wpro root. It has no engine or network dependency.
 
@@ -15,7 +22,7 @@ The v2w-stream/1 recipe takes an unsigned 32-bit seed and signed integer tile in
 
 Each macro-region contains a high-clearance basin and two lower lateral exits. Adjacent owners sample common ridge and crossing functions. Independent noise bands modulate height, fan width, chambers and vegetation. Lateral or vertical departures always remain under pilot control. Flight tests must include off-axis trajectories outside the initial basin. The field is open in X and Z, with finite vertical structures, no repeated world tile and no clamped flight boundary. Indices at or above 2^40 in magnitude are rejected to avoid losing precision.
 
-Pair with Jielliuq 0.6.0-rc.1 and Skimmer 0.14.0-rc.2. The original finite lab and hybrid-world v1 asset loaders remain separate.
+The original RC.2 pairing used Jielliuq 0.6.0-rc.1 and Skimmer 0.14.0-rc.2. The original finite lab and hybrid-world v1 asset loaders remain separate.
 
 ## 0.7.0-rc.3
 
