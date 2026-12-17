@@ -152,3 +152,24 @@ test('satellite sinkholes wander across the watershed while the two main wells s
   }
   assert.ok(centres.size>8);
 });
+
+test('both transfer owners keep the lateral departure band clear of cavern ribs', async () => {
+  const { Triangle, Vector3 } = await import('three');
+  const triangle = new Triangle(), nearest = new Vector3();
+  for (const [seed,x,y,z] of [
+    [16838,220.44,111.76,32.52], [927523,26,112,37], [1022551,221,102,32],
+    [1093822,26,101,35], [1236364,220,118,33]
+  ]) {
+    for (const owner of [0,1]) {
+      const point = new Vector3(x-owner*size,y,z);
+      const {positions} = generateTile(themes[2],seed,owner,0);
+      for (let i=0;i<positions.length;i+=9) {
+        triangle.a.fromArray(positions,i);
+        triangle.b.fromArray(positions,i+3);
+        triangle.c.fromArray(positions,i+6);
+        triangle.closestPointToPoint(point,nearest);
+        assert.ok(point.distanceTo(nearest)>3.2, 'blocked seed '+seed+' owner '+owner);
+      }
+    }
+  }
+});

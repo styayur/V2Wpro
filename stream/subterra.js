@@ -14,6 +14,19 @@ export function subterra({m,r,f,region,x,z,basin,station,outlook},center) {
     // Both bores follow the neighbouring ledges. Erosion opens a low
     // through-route north/south and a much higher lateral gallery.
     for(const across of [false,true]){
+      // A turning aircraft crosses the rib near its outer rim, far from the
+      // central bore. In transfer basins split the rib into floor and roof
+      // teeth, leaving the entire release band clear on both tile owners.
+      if (basin.port) {
+        for (let i=0;i<6;i++) {
+          const u=20+36*i;
+          const px=across?16:u, pz=across?u:16;
+          const roof=anchor(px,pz);
+          m.stone(px,-52,pz,10,10,103+12*r(905+i),[cold,vein]);
+          m.stone(px,roof,pz,10,10,176+14*r(915+i)-roof,[amethyst,cold]);
+        }
+        continue;
+      }
       const side=across?1:0;
       const p=station(.075);
       const mid=across?110+46*(f.unit(x,z,93)-.5):p[0];
@@ -144,3 +157,4 @@ export function subterra({m,r,f,region,x,z,basin,station,outlook},center) {
   });
   return m.finish(shaft?(wide?'amber-well':'geode-shaft'):chamber>.5?'dripstone-hall':'vault');
 }
+
