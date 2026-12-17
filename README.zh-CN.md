@@ -1,18 +1,10 @@
-# V2Wpro · Morphogenesis 候选
+# V2Wpro
 
-[独立流式生成器](stream/README.md)提供天穹群岛、丝域与光脉地窟。运行 `npm pack ./stream` 得到零运行依赖的浏览器和 Node 模块。沿用[研究实验室与反例](lab/experiments/REPORT.zh-CN.md)，正式世界由按坐标请求的区块组成。
-
-## Curvogenesis
-
-[垂直核心城区](docs/urbanogenesis.md)提供种子 11 的完整离线世界包、编译器和复现命令。[示例清单](examples/vertical-core/manifest.json)索引城市结构、飞行路线、独立碰撞 GLB、视觉 GLB 和远景高斯建筑。
-
-[Continuum District · 连续体城区](docs/continuum.md) 新增原创有限城区、连续曲面建筑、绑定 Jielliuq 源指纹的能力契约、共享连接框架和可复现诊断。0.6.0 候选保留既有世界及其解释器；建筑生成与正式发行资格分别记录。
-
-在 Switchyard 的高架岔道上选定航线，检查曲率、速度和机身净空，再用 Skimmer 的游戏记录复核预测。这个有限区域有两条走廊、两个分流口和十条有向边。同一套六种参数化模块也供 Skimmer 的按需生成城市使用。
-
-一段拍到书架与红椅的镜头，可以给出一套空间生成规则：把横向搁板与竖向支撑组合成结构单元，重复排列，再把椅子设为岔路口的地标。v0.2.0 将这些解释与设计编译成可执行的 WorldIR。玩家可以在空间中自由转向，检查节点之间的路线，并通过种子改变同一规则下的排列。
+把人工或 Agent 审阅过的视频、图像与文字编译成可飞行的三维世界。改变种子生成变体，沿路线检查净空，追溯每个物体的来源。
 
 [运动检查器](https://styayur.github.io/V2Wpro/?world=topogenesis) · [独立中文教程](https://styayur.github.io/V2Wpro/guide.html#zh) · [生成规则与实飞证据](docs/topogenesis.md) · [English](README.md)
+
+[独立流式生成器](stream/README.md)提供天穹群岛、丝域与光脉地窟。运行 `npm pack ./stream` 得到零运行依赖的浏览器和 Node 模块。沿用[研究实验室与反例](lab/experiments/REPORT.zh-CN.md)，正式世界由按坐标请求的区块组成。
 
 ## 快速开始
 
@@ -40,6 +32,8 @@ node cli.js preview .v2w/reading-rooms.json
 
 [编译与迁移指南](docs/compiler.md) · [WorldIR 2.0 规范](docs/morphogenesis.md) · [视频案例与反馈迭代](docs/case-study.md) · [对照实验](docs/experiment.md) · [三维资产处理](docs/assets-v2.md) · [下游交换验证](docs/downstream.md) · [素材许可](examples/CREDITS.md)
 
-## Colorful Worlds Alpha
+## 飞行研究
 
-[生成并验证翠渊](docs/verdant-abyss.md) · [固定种子世界包](examples/verdant-abyss/manifest.json)。原有垂直核心仍是默认生成目标。
+[垂直核心城区](docs/urbanogenesis.md) · [连续体城区](docs/continuum.md) · [飞行验证](docs/contact-study.md) · [翠渊](docs/verdant-abyss.md)
+
+当前源码为 0.7.0-rc.2。源码与原创素材采用 [MIT](LICENSE)，第三方素材按[来源说明](examples/CREDITS.md)使用。

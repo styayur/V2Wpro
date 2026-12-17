@@ -1,20 +1,10 @@
-<img src="web/logo.svg" width="54" alt="V2Wpro logo">
+# V2Wpro
 
-# V2Wpro · Morphogenesis candidate
-
-Generate a floating archipelago, a woven surface field or a luminous cave network with the [stand-alone stream generator](stream/README.md). Run `npm pack ./stream` for the browser and Node package. See the [Lab study](lab/experiments/REPORT.zh-CN.md) for the original finite experiments and counterexamples.
-
-## Curvogenesis
-
-The [Vertical Core development slice](docs/urbanogenesis.md) ships an offline seed-11 hybrid package, a compiler and independent verification commands. The [example manifest](examples/vertical-core/manifest.json) indexes the city, flight routes, collision GLB, visual GLB and distant Gaussian skyline.
-
-[Continuum District](docs/continuum.md) adds an original finite city built around continuous surfaces, a digest-bound Jielliuq motion envelope, shared connections and reproducible flight diagnostics. The 0.6.0 candidate preserves all earlier worlds and their interpreters. Qualification is recorded separately from generated architecture.
-
-Design a flight route, inspect its collision surface, then compare the predicted motion with a recorded Skimmer flight. Switchyard has two aerial corridors, two branching junctions and ten directed edges. The same six families of parametric modules supply the downstream Kinetic City.
-
-A video reviewer can describe a room as a reusable rule: stack shelves between uprights, repeat the assembly, and put the player's junction beside the landmark chair. V2Wpro compiles those choices into a bounded WorldIR program. Every emitted object links back to the claims that produced it.
+Compile reviewed footage, images and briefs into playable 3D worlds. Change the seed, fly a route and trace each object back to the design decisions that produced it.
 
 [Open the Motion Inspector](https://styayur.github.io/V2Wpro/?world=topogenesis) · [Flight study tutorial](https://styayur.github.io/V2Wpro/guide.html) · [Measured rule revisions](docs/topogenesis.md) · [简体中文](README.zh-CN.md)
+
+Generate a floating archipelago, a woven surface field or a luminous cave network with the [stand-alone stream generator](stream/README.md). Run `npm pack ./stream` for the browser and Node package. See the [Lab study](lab/experiments/REPORT.zh-CN.md) for the original finite experiments and counterexamples.
 
 ## Quick start
 
@@ -53,10 +43,8 @@ Run `npm test` with FFmpeg on PATH (or set FFMPEG to its executable), then `npx 
 
 Three.js is the shipped renderer. CPU realization and GPU streaming operate on a bounded finite scene. The source and original assets are MIT licensed. Preview and redistribution of third-party media follow the source-specific credits. [Credits](examples/CREDITS.md) · [MIT License](LICENSE) · [Historical WorldIR 1.0 specification](docs/worldir.md)
 
-## Finite flight research
+## Flight studies
 
-[Contact deck, Relay District and downstream flight qualification](docs/contact-study.md)
+[Vertical Core](docs/urbanogenesis.md) · [Continuum District](docs/continuum.md) · [Flight qualification](docs/contact-study.md) · [Verdant Abyss](docs/verdant-abyss.md)
 
-## Colorful Worlds Alpha
-
-[Build and check Verdant Abyss](docs/verdant-abyss.md) or inspect the [fixed-seed package](examples/verdant-abyss/manifest.json). The original Vertical Core recipe remains the default.
+This checkout is 0.7.0-rc.2. See [published releases](https://github.com/styayur/V2Wpro/releases) for packaged versions.
