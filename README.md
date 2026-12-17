@@ -4,6 +4,8 @@ Compile reviewed footage, images and briefs into playable 3D worlds. Change the 
 
 [Open the Motion Inspector](https://styayur.github.io/V2Wpro/?world=topogenesis) · [Flight study tutorial](https://styayur.github.io/V2Wpro/guide.html) · [Measured rule revisions](docs/topogenesis.md) · [简体中文](README.zh-CN.md)
 
+Generate a floating archipelago, a woven surface field or a luminous cave network with the [stand-alone stream generator](stream/README.md). Run `npm pack ./stream` for the browser and Node package. See the [Lab study](lab/experiments/REPORT.zh-CN.md) for the original finite experiments and counterexamples.
+
 ## Quick start
 
 Install Node 24, clone the repository, then run from the checkout:
@@ -45,4 +47,4 @@ Three.js is the shipped renderer. CPU realization and GPU streaming operate on a
 
 [Vertical Core](docs/urbanogenesis.md) · [Continuum District](docs/continuum.md) · [Flight qualification](docs/contact-study.md) · [Verdant Abyss](docs/verdant-abyss.md)
 
-This checkout is 0.7.0-alpha.1. See [published releases](https://github.com/styayur/V2Wpro/releases) for packaged versions.
+This checkout is 0.7.0-rc.2. See [published releases](https://github.com/styayur/V2Wpro/releases) for packaged versions.

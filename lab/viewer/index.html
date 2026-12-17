@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morphogenesis Lab · 飞行世界研究</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--bg:#0b1119;--edge:#293646;--dim:#a3b3c6;--mint:#8ce8d4;--paper:#f4f7fa;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:var(--paper);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0 auto;padding:0 3.4vw 48px;max-width:1880px}
+header,nav,form,.row,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{min-height:78px;border-bottom:1px solid var(--edge);margin-bottom:18px}
+h1{font:600 21px/1.15 system-ui;letter-spacing:-.7px;margin:0}h2{font-size:21px;margin:0;letter-spacing:.02em}
+small,footer,summary,label{color:var(--dim);font-size:13px}
+b{font-weight:550}svg{color:var(--mint)}.end{margin-left:auto}
+#status{margin-left:auto;color:var(--mint)}#status.bad,.bad{color:#ffac8f}
+input,select,button,.button{border:1px solid #344357;border-radius:6px;padding:8px 12px;background:#151e2a;font:inherit;color:inherit;min-height:37px;max-width:100%}
+input{width:116px;font:14px ui-monospace,monospace}#edges{width:90px}
+form label{display:grid;gap:5px;flex:1}form{align-items:end}
+form select,form input{color:var(--paper);min-height:42px;width:100%}form label:first-child{flex:1.5}
+button,.button,summary,select,a{cursor:pointer}a{text-decoration:none;color:var(--mint)}
+button:hover,.button:hover,select:hover,a:hover{border-color:var(--mint);color:var(--mint)}
+button:disabled{opacity:.45;cursor:wait}
+.primary,.primary:hover{font-weight:650;background:var(--mint);color:#0b2526;border:none;min-height:42px;min-width:110px}
+nav{margin:19px 0 13px;gap:8px}nav button{border:0;background:none;color:var(--dim)}
+button.active{color:var(--mint);background:#203735}
+nav label{cursor:pointer;color:#dce7ed;white-space:nowrap}input[type=checkbox]{vertical-align:middle;accent-color:var(--mint);width:auto;min-height:auto}
+#views{display:grid;gap:16px;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}
+article{border-radius:12px;overflow:hidden;border:1px solid var(--edge);background:#101a25}
+.stage{height:clamp(360px,50vh,760px);position:relative;background:radial-gradient(ellipse at 60% 30%,#263750,#111928 74%);isolation:isolate}
+canvas{touch-action:none;display:block;width:100%;height:100%}
+.findings{display:block;padding:8px 20px 0;line-height:1.5}.legend{pointer-events:none;position:absolute;left:22px;text-shadow:0 1px 4px #081324;line-height:1.6}
+.caption{padding:9px 18px;display:flex;align-items:center;flex-wrap:wrap;gap:0 12px}.caption h2{font-size:17px}.caption small{order:2;margin-left:auto}.legend{bottom:16px;font:12px ui-monospace,monospace}.caption small{letter-spacing:1.5px;color:#bce7eb}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);margin:15px 0}
+.metrics div{padding:0 1.6vw;border-left:1px solid var(--edge)}.metrics div:first-child{border:0}
+.metrics b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+footer{padding:12px 18px;border-top:1px solid var(--edge);justify-content:space-between}
+details{margin-top:15px;border-top:1px solid var(--edge);padding:12px 0 0}
+summary{font-size:14px;color:var(--paper);padding:3px 0}
+#atlas{display:flex;gap:10px;overflow:auto;margin-top:12px;padding-bottom:6px}
+#archive label{display:block;margin-top:8px}#atlas button{min-width:230px;text-align:left}#atlas small{display:block}
+pre{font:12px/1.66 monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;color:#cee8eb}
+p{color:var(--dim);margin:8px 0}.dot{height:7px;width:7px;background:var(--mint);display:inline-block;border-radius:50%;margin-right:7px}
+[hidden]{display:none!important}#compare{width:115px}
+@media(max-width:840px){#views{grid-auto-flow:row}.metrics b{font-size:15px}form{display:grid;grid-template-columns:1fr 1fr}form label{min-width:0}#edges{width:100%}header{gap:6px}nav .end{margin:0}.stage{height:52vh}.metrics small{font-size:11px}.caption{padding:8px 14px}.caption h2{font-size:15px}.caption small{font-size:11px;margin-left:0}#compare{width:100%}.legend{left:14px}header small{display:none}h1{font-size:18px}footer{padding:10px}.row{gap:6px}}
+</style>
+<header>
+<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2 23 16 9 16-9M2 17l16 9 16-9M2 11l16 9 16-9-16-9z"/><path d="m11 14 8-5 5 3"/></svg>
+<h1>Morphogenesis Lab</h1><small>程序化飞行世界</small>
+<span class="end" id="status" role="status">载入研究环境…</span>
+</header>
+<form id="form">
+<label>世界<select id="theme"><option value="celestial-archipelago">天穹群岛</option><option value="luminous-subterra">光脉地窟</option><option value="silk-expanse">丝域</option></select></label>
+<label>生成方法<select id="method"><option value="ridge">分形噪声</option><option value="lsystem">L-system</option><option value="grammar">图语法 · 基准</option><option value="adaptive">图语法 · 可变规模</option><option value="search">四次搜索</option></select></label>
+<label>种子<input id="seed" type="number" value="16838" min="0" max="4294967295" required></label>
+<label>目标边数<input id="edges" type="number" min="3" max="20" placeholder="自动"></label>
+<label>对照种子<input id="compare" type="number" min="0" max="4294967295" placeholder="可选"></label>
+<button class="primary" id="generate">重新生成</button>
+</form>
+<nav>
+<button data-camera="orbit" class="active">全景</button><button data-camera="plan">俯视</button><button data-camera="entry">入口</button><button data-camera="fork">岔口</button>
+<label class="end"><input id="routes" type="checkbox"> 飞行拓扑</label>
+<label><input id="collision" type="checkbox"> 碰撞体</label>
+<label><input id="hazards" type="checkbox"> 净空与曲率</label>
+<select id="speed" aria-label="转弯速度"><option>34</option><option>66</option><option selected>102</option><option>116</option></select><small>m/s</small>
+</nav>
+<main id="views"></main>
+<details id="archive" open><summary>代表种子档案 · 仅供筛查</summary><label>筛查范围 <select id="filter"><option value="references">跨世界对照与几何档案</option><option value="screened">当前世界和方法 · 运动探针复筛</option></select></label>
+<section id="atlas"></section></details>
+<details id="research"><summary>研究详情与筛查依据</summary>
+<p>蓝绿表示航线与可贴面碰撞体，橙色表示障碍，红点表示净空异常，黄色线段表示指定速度下超出已建立侧倾的转弯估算。紫红色标记受阻或净空待查探针的最后记录位置，可能与实际碰撞点有偏差。仅对包哈希完全匹配的样本展示离线记录。所有样本均未获正式运动或人工体验资格。几何测量只覆盖出生点和逐段航线。运动资格、游戏集成与人工体验单独记录。</p>
+<pre id="data"></pre></details>
+<details><summary>到 Skimmer 自由试飞</summary><p>下载 hybrid-world，解压到新目录。在 Skimmer-Scraper 研究分支运行 <code>npm ci</code> 和 <code>npm run dev</code>，打开 <a href="http://127.0.0.1:5173/?lab" target="_blank" rel="noreferrer">本地实验入口 ↗</a>，选择含 manifest.json 的目录。确认世界标题、种子与 EXPERIMENTAL / Legacy 后开始飞行。丝域可先前飞半秒再捕获。使用世界库切回原世界。</p></details>
+<template id="card">
+<article><div class="caption"><small></small><h2></h2></div><div class="stage"><canvas></canvas><div class="legend"></div></div>
+<div class="metrics"></div><small class="findings"></small><footer><span></span><div class="row"><a class="button glb">GLB ↓</a><a class="button zip">hybrid-world ↓</a></div></footer></article>
+</template>
+<script type="module" src="/view.js"></script>
+</html>

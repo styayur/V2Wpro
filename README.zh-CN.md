@@ -4,6 +4,8 @@
 
 [运动检查器](https://styayur.github.io/V2Wpro/?world=topogenesis) · [独立中文教程](https://styayur.github.io/V2Wpro/guide.html#zh) · [生成规则与实飞证据](docs/topogenesis.md) · [English](README.md)
 
+[独立流式生成器](stream/README.md)提供天穹群岛、丝域与光脉地窟。运行 `npm pack ./stream` 得到零运行依赖的浏览器和 Node 模块。沿用[研究实验室与反例](lab/experiments/REPORT.zh-CN.md)，正式世界由按坐标请求的区块组成。
+
 ## 快速开始
 
 安装 Node 24 并克隆仓库，在根目录运行：
@@ -34,4 +36,4 @@ node cli.js preview .v2w/reading-rooms.json
 
 [垂直核心城区](docs/urbanogenesis.md) · [连续体城区](docs/continuum.md) · [飞行验证](docs/contact-study.md) · [翠渊](docs/verdant-abyss.md)
 
-当前源码为 0.7.0-alpha.1。源码与原创素材采用 [MIT](LICENSE)，第三方素材按[来源说明](examples/CREDITS.md)使用。
+当前源码为 0.7.0-rc.2。源码与原创素材采用 [MIT](LICENSE)，第三方素材按[来源说明](examples/CREDITS.md)使用。
