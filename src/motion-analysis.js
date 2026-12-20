@@ -34,13 +34,30 @@ export function speedEnvelope(points,profile) {
   return samples;
 }
 
-function releaseCheck(samples,fraction,index,profile) {
+function departure(samples,fraction) {
   const distance=fraction*samples.at(-1).s;
   const i=Math.max(1,samples.findIndex(s=>s.s>=distance));
   const a=vec(samples[i-1].position), b=vec(samples[i].position);
   const f=(distance-samples[i-1].s)/(samples[i].s-samples[i-1].s);
   let p=a.clone().lerp(b,f);
   const direction=b.clone().sub(a).normalize(), speed=samples[i-1].speed*(1-f)+samples[i].speed*f;
+  return {p,direction,speed,distance};
+}
+
+// A separate geometric screen, independent of the historical bounded-pitch
+// forecast. This is a swept straight tangent, not a game input replay.
+export function neutralProjection(samples,fraction,index,profile){
+  const {p,direction,speed}=departure(samples,fraction);
+  return [.55,1].map(seconds=>{
+    const end=p.clone().addScaledVector(direction,seconds*speed);
+    const clearance=index.distance(p.toArray(),end.toArray(),40);
+    return {seconds,centerClearance:round(clearance),margin:round(clearance-profile.hullRadius),
+      reason:clearance>profile.hullRadius?null:'hull-intersection'};
+  });
+}
+
+function releaseCheck(samples,fraction,index,profile) {
+  let {p,direction,speed,distance}=departure(samples,fraction);
   const up=new Vector3(0,1,0).addScaledVector(direction,-direction.y).normalize();
   const dt=profile.departureSeconds/16;
   let minimum=Infinity;

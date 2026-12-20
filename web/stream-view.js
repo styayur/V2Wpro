@@ -3,6 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {size,streamSpawn,themes,tideway} from '../stream/index.js';
 import {geometryRules} from '../src/project.js';
 import {exportTiles} from '../src/landscape.js';
+import {coordinatesPerGroup,outside} from '../src/tile-index.js';
 import {direction,steer} from './flight.js';
 
 const v=(...args)=>new T.Vector3(...args);
@@ -31,7 +32,7 @@ function atmosphere(scene) {
         #include <colorspace_fragment>
       }`
   }));
-  sky.renderOrder=-2;
+  sky.renderOrder=2;
   const water=new T.Mesh(new T.PlaneGeometry(3500,3500),new T.MeshPhongMaterial({
     side:T.DoubleSide,transparent:true,opacity:.73,shininess:70,depthWrite:false
   }));
@@ -79,7 +80,18 @@ function atmosphere(scene) {
 
 export function streamView(canvas,events) {
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
+  const gl=renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info');
+  const software=!!debug&&/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL));
+  let quality='auto',scale=software?.65:1,slow=0,stable=0,lost=false,disposed=false;
+  const pool=[];
+  const stats={frames:0,loaded:0,unloaded:0,bytes:0,peakBytes:0,hits:0,stalls:0,dt:[],pending:0,
+    software,quality,scale,reused:0,pooledBytes:0,contextRestores:0,workerRestarts:0,groupBytes:0,skippedGroups:0};
+  function resolution(){
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.6)*scale);
+    stats.scale=scale;
+    stats.quality=quality;
+  }
+  resolution();
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(57,1,.32,2600);
   const orbit=new OrbitControls(camera,canvas);
   orbit.minDistance=2;orbit.maxDistance=880;orbit.screenSpacePanning=true;
@@ -90,7 +102,7 @@ export function streamView(canvas,events) {
   const material=new T.MeshStandardMaterial({side:T.DoubleSide,flatShading:true,vertexColors:true,roughness:.83});
   const wire=new T.MeshBasicMaterial({wireframe:true,color:0x3ee2da,transparent:true,opacity:.55});
   const layers={render:true,collision:false,routes:false,bounds:false,tunnels:false,clearance:false};
-  const stats={frames:0,loaded:0,unloaded:0,bytes:0,peakBytes:0,hits:0,stalls:0,dt:[],pending:0};
+
   const keys=new Set(),tiles=new Map(),wanted=new Map(),workers=[];
   const overlay=new T.Group();scene.add(overlay);
   const marker=new T.Mesh(new T.SphereGeometry(1.2,12,8),new T.MeshBasicMaterial({color:0xffda5a,depthTest:false}));
@@ -98,22 +110,55 @@ export function streamView(canvas,events) {
   let project,mode,center='',generation=0,queue=[],lastTime=0,drag,dirty=1,frame,selected;
   let pendingHome=false, lastOverlay=false,shadowDirty=true;
   const flight=()=>['flight','surface','lower'].includes(mode);
-  const redraw=()=>{dirty=2};
+  const wake=()=>{if(!frame&&!disposed&&!lost)frame=requestAnimationFrame(animate)};
+  const redraw=()=>{dirty=2;wake()};
+  function changeQuality(next){
+    if(!['auto','full','economy'].includes(next))throw Error('Quality');
+    quality=next;
+    slow=stable=0;scale=next==='economy'||(next==='auto'&&software)?.65:1;
+    resolution();redraw();
+  }
+  function contextLost(e){
+    e.preventDefault();lastTime=0;lost=true;cancelAnimationFrame(frame);frame=undefined;clearKeys();
+  }
+  function restored(){
+    lost=false;stats.contextRestores++;shadowDirty=true;lastOverlay=true;
+    resize();redraw();
+  }
+  canvas.addEventListener('webglcontextlost',contextLost);
+  canvas.addEventListener('webglcontextrestored',restored);
   orbit.addEventListener('change',()=>{redraw();if(project)stream()});
   const clearKeys=()=>{keys.clear();drag=null};
   function clearTile(id){
     const {mesh,tile,proxy}=tiles.get(id);
-    scene.remove(mesh,proxy);mesh.geometry.dispose();
-    stats.bytes-=tile.positions.byteLength+tile.colors.byteLength;
+    scene.remove(mesh,proxy);
+    const bytes=tile.positions.byteLength+tile.colors.byteLength;
+    // Keep at most four exact-size GPU allocations. Never expose trailing
+    // capacity as invisible collision triangles or as part of a GLB.
+    if(pool.length>=4||bytes+stats.pooledBytes>2097152)mesh.geometry.dispose();
+    else {pool.push(mesh.geometry);stats.pooledBytes+=bytes}
+    stats.bytes-=bytes;stats.groupBytes-=tile.groups.byteLength;
     tiles.delete(id);stats.unloaded++;
   }
   function insert(tile){
     const {x,z,positions,colors}=tile,id=key(x,z);
     if(tiles.has(id))clearTile(id);
-    const g=new T.BufferGeometry();
-    g.setAttribute('position',new T.BufferAttribute(positions,3));
-    g.setAttribute('color',new T.BufferAttribute(colors,3));
-    g.computeBoundingBox();g.computeBoundingSphere();
+    const index=pool.findIndex(g=>g.attributes.position.array.length===positions.length);
+    const g=index<0?new T.BufferGeometry():pool.splice(index,1)[0];
+    if(index<0){
+      g.setAttribute('position',new T.BufferAttribute(positions,3));
+      g.setAttribute('color',new T.BufferAttribute(colors,3));
+      if(pool.length===4){
+        const old=pool.shift();stats.pooledBytes-=old.attributes.position.array.byteLength*2;old.dispose();
+      }
+    }else{
+      g.attributes.position.array=positions;g.attributes.position.needsUpdate=true;
+      g.attributes.color.array=colors;g.attributes.color.needsUpdate=true;
+      stats.pooledBytes-=positions.byteLength+colors.byteLength;stats.reused++;
+    }
+    g.boundingBox=new T.Box3(v().fromArray(tile.box),v().fromArray(tile.box,3));
+    g.boundingSphere=g.boundingBox.getBoundingSphere(new T.Sphere());
+    stats.groupBytes+=tile.groups.byteLength;
     const mesh=new T.Mesh(g,material),proxy=new T.Mesh(g,wire);
     mesh.position.set(x*size,0,z*size);proxy.position.copy(mesh.position);
     mesh.visible=layers.render;proxy.visible=layers.collision&&!tile.far;
@@ -122,38 +167,47 @@ export function streamView(canvas,events) {
     tiles.set(id,{tile,mesh,proxy});
     stats.bytes+=positions.byteLength+colors.byteLength;
     stats.peakBytes=Math.max(stats.peakBytes,stats.bytes);stats.loaded++;
-    lastOverlay=true;shadowDirty=true;redraw();
+    lastOverlay=true;if(!tile.far)shadowDirty=true;redraw();
   }
   function dispatch(){
     for(const slot of workers){
       if(slot.job||!queue.length)continue;
       const job=queue.shift();slot.job=job;
-      slot.worker.postMessage({...job,seed:project.seed,theme:project.theme,rules:geometryRules(project.rules)});
+      slot.worker.postMessage({...job,generator:project.generator,seed:project.seed,theme:project.theme,rules:geometryRules(project.rules)});
     }
     stats.pending=queue.length+workers.filter(w=>w.job).length;
+    stats.tiles=tiles.size;
+    stats.near=[...tiles.values()].filter(t=>!t.tile.far).length;
     events.progress(stats.pending,wanted.size,pendingHome);
-    if(!stats.pending)pendingHome=false;
+    if(!stats.pending){pendingHome=false;redraw()}
   }
-  for(let i=0;i<2;i++){
+  function launchWorker(){
     const worker=new Worker(window.v2wFiles?.worker??new URL('./terrain-worker.js',document.baseURI));
     const slot={worker};workers.push(slot);
     worker.onerror=e=>{
+      e.preventDefault();
+      if(!workers.includes(slot)||disposed)return;
       slot.job=null;
       worker.terminate();
       workers.splice(workers.indexOf(slot),1);
-      events.error(e.message||'Terrain worker failed');
-      if(workers.length){center='';stream()}
-      else {stats.pending=wanted.size;events.progress(0,0,false)}
+      if(!disposed&&stats.workerRestarts<2){
+        stats.workerRestarts++;launchWorker();
+      }else events.error(e.message||'Terrain worker failed');
+      if(workers.length&&!disposed){center='';stream()}
+      else {stats.lastFailure='worker';stats.pending=wanted.size;events.progress(0,0,false)}
     };
     worker.onmessage=({data})=>{
       const {id,far,epoch}=slot.job;slot.job=null;
       if(epoch===generation&&wanted.get(id)===far){
-        if(data.error)events.error(data.error);
-        else insert(data.tile);
+        if(data.error){
+          events.error(data.error);
+          stats.lastFailure=id;
+        }else insert(data.tile);
       }
       dispatch();
     };
   }
+  launchWorker();launchWorker();
   function stream(){
     const focus=flight()?camera.position:orbit.target;
     const cx=coord(focus.x),cz=coord(focus.z);
@@ -172,13 +226,13 @@ export function streamView(canvas,events) {
   }
 
   function change(next,reset=false){
-    const rebuild=!project||project.theme!==next.theme||project.seed!==next.seed||
+    const rebuild=!project||project.generator!==next.generator||project.theme!==next.theme||project.seed!==next.seed||
       JSON.stringify(geometryRules(project.rules))!==JSON.stringify(geometryRules(next.rules));
     project=next;
     const tint=project.rules.warmth;
     material.color.setRGB(1+tint*.52,1,1-tint*.62);
     if(rebuild){
-      generation++;center='';pendingHome=true;select(null);
+      generation++;center='';pendingHome=true;stats.lastFailure=null;select(null);
       for(const id of tiles.keys())clearTile(id);
     }
     if(reset)pose(project.view?.mode??'orbit',project.view);
@@ -235,11 +289,15 @@ export function streamView(canvas,events) {
       local.copy(point).sub(mesh.position);
       if(tile.far||mesh.geometry.boundingBox.distanceToPoint(local)>limit)continue;
       const a=tile.positions;
-      for(let i=0;i<a.length;i+=9){
+      for(let k=0,start=0;start<a.length;k+=6,start+=coordinatesPerGroup){
+        if(outside(tile.groups,k,local,limit)){stats.skippedGroups++;continue}
+        const stop=Math.min(a.length,start+coordinatesPerGroup);
+        for(let i=start;i<stop;i+=9){
         if(Math.min(a[i],a[i+3],a[i+6])>local.x+limit||Math.max(a[i],a[i+3],a[i+6])<local.x-limit||
            Math.min(a[i+2],a[i+5],a[i+8])>local.z+limit||Math.max(a[i+2],a[i+5],a[i+8])<local.z-limit)continue;
         tri.a.fromArray(a,i);tri.b.fromArray(a,i+3);tri.c.fromArray(a,i+6);
-        tri.closestPointToPoint(local,out);min=Math.min(min,local.distanceToSquared(out));
+          tri.closestPointToPoint(local,out);min=Math.min(min,local.distanceToSquared(out));
+        }
       }
     }
     return Math.sqrt(min);
@@ -279,7 +337,7 @@ export function streamView(canvas,events) {
     const paths=[],tunnels=[],spheres=[];
     for(const {tile,mesh,proxy} of tiles.values()){
       mesh.visible=layers.render;proxy.visible=!tile.far&&layers.collision;
-      if(tile.far)continue;
+      if(tile.far||!(layers.bounds||layers.routes||layers.clearance||layers.tunnels))continue;
       if(layers.bounds){
         const box=new T.Box3(v(tile.x*size,-660,tile.z*size),v((tile.x+1)*size,520,(tile.z+1)*size));
         overlay.add(new T.Box3Helper(box,0xff9035));
@@ -315,7 +373,15 @@ export function streamView(canvas,events) {
     lastOverlay=false;
   }
   function animate(now){
+    frame=undefined;
+    if(lost||disposed)return;
     const ms=lastTime?now-lastTime:0,dt=Math.min(.075,ms/1000);lastTime=now;
+    if(quality==='auto'&&keys.size&&!software&&ms>0){
+      slow=ms>32?slow+1:Math.max(0,slow-1);
+      stable=ms<16?stable+1:0;
+      if(slow>=24&&scale>.7){scale=Math.max(.7,scale-.15);slow=0;resolution()}
+      if(stable>=180&&scale<1){scale=Math.min(1,scale+.15);stable=0;resolution()}
+    }
     if(keys.size){
       if(!flight())pose('flight');
       const d=(a,b)=>Number(keys.has(a))-Number(keys.has(b));
@@ -327,7 +393,8 @@ export function streamView(canvas,events) {
     // A stationary camera consumes no GPU frames. Coalesce arriving worker
     // packets while keeping input responsive and final coverage observable.
     if(!keys.size&&stats.pending&&stats.loaded>9&&stats.loaded%6>=2&&lastOverlay){
-      frame=requestAnimationFrame(animate);return;
+      // Worker messages schedule the next paint.
+      return;
     }
     if(dirty||lastOverlay){
       if(lastOverlay)overlayLines();
@@ -341,9 +408,11 @@ export function streamView(canvas,events) {
         near:[...tiles.values()].filter(t=>!t.tile.far).length,water:water.position.y});
       if(ms){stats.dt.push(ms);if(stats.dt.length>180)stats.dt.shift()}
     }
-    frame=requestAnimationFrame(animate);
+    if(keys.size||dirty)wake();
+    else lastTime=0;
   }
   function resize(){
+    resolution();
     renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();redraw();
   }
   window.addEventListener('resize',resize);resize();
@@ -361,6 +430,7 @@ export function streamView(canvas,events) {
     if(flight()){e.preventDefault();travel(camera.getWorldDirection(v()).multiplyScalar(Math.sign(-e.deltaY)*6));stream();redraw()}
   },{passive:false});
   function snapshot(width=0){
+    if(lost)throw Error('WebGL context lost');
     renderer.render(scene,camera);
     if(!width)return canvas.toDataURL();
     const image=document.createElement('canvas');image.width=width;image.height=Math.round(width*.6);
@@ -369,7 +439,8 @@ export function streamView(canvas,events) {
     return image.toDataURL('image/jpeg',.85);
   }
   return {
-    start(p){change(p,true);animate(performance.now())},
+    start(p){change(p,true);redraw()},
+    changeQuality,
     change,pose,view,pick,stats,layers,keys,clearKeys,snapshot,redraw,
     refresh(){lastOverlay=true;shadowDirty=true;redraw()},
     get selected(){return selected},get project(){return project},
@@ -379,15 +450,22 @@ export function streamView(canvas,events) {
       if(!flight()){
         const saved=view();saved.mode='flight';pose('flight',saved);
       }
-      keys.add(key);
+      keys.add(key);wake();
+    },
+    retry(){
+      if(!workers.length){stats.workerRestarts=0;launchWorker();launchWorker()}
+      stats.lastFailure=null;center='';stream();redraw();
     },
     glb(){
       const ready=[...tiles.values()].filter(t=>!t.tile.far);
-      if(stats.pending||ready.length!==(nearRadius*2+1)**2)throw Error('Incomplete physical coverage');
+      if(lost||stats.pending||ready.length!==(nearRadius*2+1)**2)throw Error('Incomplete physical coverage');
       return exportTiles(ready.map(t=>t.tile),project);
     },
     dispose(){
-      cancelAnimationFrame(frame);orbit.dispose();window.removeEventListener('resize',resize);
+      disposed=true;cancelAnimationFrame(frame);orbit.dispose();
+      for(const g of pool)g.dispose();pool.length=0;
+      canvas.removeEventListener('webglcontextlost',contextLost);
+      canvas.removeEventListener('webglcontextrestored',restored);window.removeEventListener('resize',resize);
       for(const s of workers)s.worker.terminate();
       scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose()});
       renderer.dispose();

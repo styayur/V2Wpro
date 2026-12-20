@@ -3,6 +3,8 @@ export function switchLocale(){chinese=!chinese;document.documentElement.lang=ch
 export const local = (en, zh) => chinese ? zh : en;
 
 const labels = {
+  "Tangent margin · 0.55 / 1 s":"切线余量 · 0.55 / 1 秒",
+  "Straight-line estimate. Negative values predict hull contact. Verify in flight.":"直线估算，负值表示机身可能接触表面，请用实飞核实。",
   "Source ↗":"源码 ↗", "Guide":"教程", "World":"世界", "Seed":"种子", "Apply seed":"应用种子",
   "Spatial worlds":"空间世界", "Corridor studies":"走廊研究", "Loading world…":"正在加载世界…",
   "Playable world":"可飞行世界", "Viewport layers":"视图图层", "Motion Inspector":"运动检查器",
@@ -23,7 +25,6 @@ export const label = text => chinese ? (labels[text] ?? text) : text;
 export function localizeControls() {
   if (!chinese) return;
   document.documentElement.lang="zh-CN";
-  document.title="V2Wpro · 世界创生";
   const nodes=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   while (nodes.nextNode()) {
     const node=nodes.currentNode, original=node.textContent.trim();

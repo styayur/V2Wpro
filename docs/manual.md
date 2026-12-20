@@ -1,4 +1,4 @@
-# Cosmogenesis · Field manual
+# Consolidation · Field manual
 
 Open [the workshop](https://styayur.github.io/V2Wpro/) or extract the full offline ZIP and open **Open.html**. Use a current WebGL2 browser. The local edition needs no account, network or package install. If your browser restricts file access, run `python -m http.server 8080 --bind 127.0.0.1` in the extracted folder and visit http://127.0.0.1:8080/.
 
@@ -22,6 +22,14 @@ WASD moves along the view and sideways. Drag in flight to steer. Use ↑ and ↓
 **Inspector** shows the loaded render and physical meshes, main paths, lower hints, cell bounds and body-radius samples. The near ring uses the same positions for contact and display. The far ring is visual only. Camera margin measures nearby triangles up to 100 m. Routes and spheres are hints. A recorded Skimmer flight is a separate observation. Statistics count the vertex arrays and renderer objects, not total driver memory.
 
 **Save & export** writes a project, frame or the nine physical tiles as a static GLB. Keep the exact project, pose and tile set for report readback. The host may pick its own spawn. Use the intended entry and check its coordinate transform in Skimmer. Load the downloaded diagnostic against the matching GLB. Byte or layout mismatches are rejected. An edited world has no automatic flight qualification.
+
+### Long flights and recovery
+
+Celestial Isles and Silk Expanse also offer **Valley GLB**. This exports a fixed line of 49 full tiles from the origin, independent of your camera. Fly toward negative Z in the isles or negative X in the expanse. The horizontal entry is tested over 60 m against the mesh. Steering is still needed. Choose **Read a valley flight report** before selecting that diagnostic. Standard Skimmer may select legacy motion for an unfamiliar GLB. The trial reports apply only to the named files and build.
+
+For Relay District choose **Save GLB** to start at the crest above the facade. Use **Archive GLB** only for replaying old records. The old course can hit the facade.
+
+Under **E → View**, Auto starts at 65% per axis when a software renderer is identified. Full keeps the original resolution cap. Economy uses 65%. A still view stops drawing. For a missing tile try **E → Inspector → Retry terrain**. After browser storage errors, export to a file before switching worlds or reloading. Restoring a backup may omit preview images. Reopening a project retains the producer version.
 
 ## Local references and studies
 

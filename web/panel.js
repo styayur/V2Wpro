@@ -1,5 +1,5 @@
 import { inspectRoutes, realize } from "../src/morph.js";
-import { exportExchange } from "../src/exchange.js";
+import { exportExchange, flightStudy } from "../src/exchange.js";
 import { inspectMovement } from "../src/movement.js";
 import profile from "../examples/profiles/skimmer-cruise.json" with { type: "json" };
 import { refreshKineticPorts } from "../src/kinetic-world.js";
@@ -64,16 +64,23 @@ export function setupPanel(w, id, url, scene) {
         setTimeout(() => URL.revokeObjectURL(link.href),1000);
       } catch (err) { el("exchange-status").textContent = err.message; }
     }
-    el("save-glb").onclick = () => download("glb",() => exportExchange(w));
+    el("save-glb").onclick = () => download("glb",() => exportExchange(flightStudy(w)));
+    if(w.topology.nodes?.some(n=>n.rule==='district'&&n.id==='approach')){
+      const original=document.createElement('button');
+      original.id='original-glb';original.type='button';
+      original.textContent=local('Archive GLB · original approach risks impact','历史 GLB · 旧入口可能撞击');
+      original.onclick=()=>download("glb",()=>exportExchange(w));
+      el('save-glb').after(original);
+    }
     el("save-ir").onclick = () => download("json",() => JSON.stringify(w,null,2));
-    let identity;
-    function assetIdentity() {
-      identity ??= (async()=>{
-        const bytes=exportExchange(w),hash=await crypto.subtle.digest("SHA-256",bytes);
+    const identities=new Map();
+    function assetIdentity(archive=false) {
+      if(!identities.has(archive))identities.set(archive,(async()=>{
+        const bytes=exportExchange(archive?w:flightStudy(w)),hash=await crypto.subtle.digest("SHA-256",bytes);
         const digest=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,"0")).join("");
         return {digest,bytes:bytes.byteLength};
-      })();
-      return identity;
+      })());
+      return identities.get(archive);
     }
     const game="https://styayur.github.io/Skimmer-Scraper/";
     const fly=el("fly-skimmer");
@@ -91,8 +98,10 @@ export function setupPanel(w, id, url, scene) {
       if (!file) return;
       try {
         if (file.size>8*1024*1024) throw Error("Flight report exceeds 8 MiB.");
-        const {digest,bytes}=await assetIdentity();
-        const r=readDiagnostic(JSON.parse(await file.text()),digest,bytes);
+        const report=JSON.parse(await file.text());
+        let source=await assetIdentity();
+        if(report.sha256!==source.digest&&el('original-glb'))source=await assetIdentity(true);
+        const r=readDiagnostic(report,source.digest,source.bytes);
         result.textContent=r.outcome+" · "+r.longestContinuousMeters.toFixed(1)+local(" m continuous glide · "," m 连续滑行 · ")+
           (r.minimumGlideClearance===null ? local("no glide samples","无滑行采样"):r.minimumGlideClearance.toFixed(2)+local(" m minimum glide clearance"," m 最小滑行净空"))+
           " · "+r.impacts+local(" impacts"," 次撞击")+(r.truncated ? local(" · first two minutes recorded"," · 已记录前两分钟") : "")+

@@ -11,6 +11,8 @@ if(!host||!motion||!stream||existsSync(join(host,'.git'))||!existsSync(join(host
 const side=join(host,'cosmogenesis');
 mkdirSync(side,{recursive:true});
 const hash=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
+const pin=JSON.parse(readFileSync('acceptance/morphogenesis-current/release.json'));
+if(hash(motion)!==pin.archiveSha256)throw Error('Expected the published Jielliuq archive');
 const spec=readFileSync('acceptance/morphogenesis-current/rc-joint.test.ts.txt','utf8')
   .replace("expect(recipe).toBe('v2w-stream/1');", `expect(recipe).toBe('v2w-stream/1');
     const candidate=await import('../../cosmogenesis/stream/index.js');
@@ -23,6 +25,8 @@ const spec=readFileSync('acceptance/morphogenesis-current/rc-joint.test.ts.txt',
   .replace("readFileSync('vendor/'+file)","readFileSync('cosmogenesis/'+file)")
   .replace('jielliuq-0.6.0-rc.1.tgz','motion.tgz')
   .replace('v2w-stream-0.7.0-rc.7.tgz','stream.tgz')
+  .replace('0.6.0-rc.1',pin.version)
+  .replace('48d3a7c32430becba52173e4f27e15e3e5f3ee686e1736e1976b433553f27953',pin.source)
   .replace('bbdaa73c77a456d3e3fba8cbce2ed4224ac1a9527ddd92692851096323391116',hash(motion))
   .replace('098751c2e68d53f88fb6266bdeccbd80b563ed31a041e7834ebceb878df60e20',hash(stream))
   .replace('if(output) writeFileSync(output,','writeFileSync("cosmogenesis/routes.json",')
