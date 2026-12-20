@@ -1,6 +1,6 @@
-# V2Wpro · 地貌创生
+# V2Wpro · 融合
 
-[进入创作空间](https://styayur.github.io/V2Wpro/) · [下载离线版](https://github.com/styayur/V2Wpro/releases) · [中文手册](docs/manual.zh-CN.md) · [发行说明](docs/release-0.9.0.md)
+[进入创作空间](https://styayur.github.io/V2Wpro/) · [下载离线版](https://github.com/styayur/V2Wpro/releases) · [中文手册](docs/manual.zh-CN.md) · [发行说明](docs/release-0.9.1.md)
 
 从天穹群岛出发，选中台地，沿曲面漫游，或切开地形查看洞厅。按 **B** 打开世界库，**E** 操作当前世界，**i** 查看手册。在 Genesis 里修改规则、对比结果，保存工程或把九块近景导出为静态 GLB。可用本地视频抽帧、图片、文字和 GLB 统计生成规则建议，逐项复核后再用于创作。
 
@@ -8,7 +8,7 @@
 
 ![雪融长谷](evidence/geogenesis/art/snowmelt-orbit.jpg)
 
-安装 FFmpeg 后运行 `node tools/geogenesis.js examples/reference.mp4 playtest/arches 4`。按 B 导入 playtest/arches/project.json。输出目录保留场景、评分、失败和素材摘要。详见[生成机制与验收边界](docs/geogenesis.md)和 [Agent 操作流程](skills/v2wpro/SKILL.md)。
+安装 FFmpeg 后运行 `node tools/geogenesis.js examples/reference.mp4 playtest/arches 4`。按 B 导入 playtest/arches/project.json。输出目录保留场景、评分、失败和素材摘要。详见[生成机制与验收边界](docs/integration.md)和 [Agent 操作流程](skills/v2wpro/SKILL.md)。
 
 ![种子 16838 的天穹群岛](evidence/cosmogenesis/desktop-zh.jpg)
 
@@ -54,4 +54,4 @@ node cli.js preview .v2w/reading-rooms.json
 
 [垂直核心城区](docs/urbanogenesis.md) · [连续体城区](docs/continuum.md) · [飞行验证](docs/contact-study.md) · [翠渊](docs/verdant-abyss.md)
 
-当前源码为 0.9.0。源码与原创素材采用 [MIT](LICENSE)，第三方素材按[来源说明](examples/CREDITS.md)使用。
+当前源码为 0.9.1。源码与原创素材采用 [MIT](LICENSE)，第三方素材按[来源说明](examples/CREDITS.md)使用。

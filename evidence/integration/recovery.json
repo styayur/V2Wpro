@@ -1,0 +1,33 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "name": "blocked workers and explicit retry",
+      "detail": 81
+    },
+    {
+      "name": "restored same pose and exact GLB",
+      "detail": {
+        "expected": "758d9fd4f0cc7ca2d1fdddae912e6b49f77fea706557545f2e0f46b2ca2be941",
+        "size": 225850
+      }
+    },
+    {
+      "name": "1.25 s stationary draws",
+      "detail": 0
+    },
+    {
+      "name": "quality, resize and focus return",
+      "detail": true
+    },
+    {
+      "name": "blocked storage and file export",
+      "detail": true
+    },
+    {
+      "name": "invalid import leaves current world intact",
+      "detail": true
+    }
+  ],
+  "pass": true
+}

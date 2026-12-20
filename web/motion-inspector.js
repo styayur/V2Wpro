@@ -123,7 +123,8 @@ export function setupMotionInspector(compiled,scene,canvas,materials,flightCamer
         launch.feasible ? local("Clear","可脱离"):local("Rejected","被拒绝")]) tr.insertCell().textContent=label;
       tr.dataset.pass=String(launch.feasible);
       const values=neutral[i][station],cell=tr.insertCell();
-      cell.textContent=values.map(v=>v.margin.toFixed(2)).join(" / ")+" m";
+      cell.textContent=values.map(v=>v.seconds+" s · "+v.margin.toFixed(2)+" m").join(" / ");
+      cell.title=local("Constant tangent, hull only. No game qualification.","切线匀速投影，仅机身。未授予游戏准入。");
       if(values.some(v=>v.reason)){
         cell.textContent+=local(" · hull contact"," · 触及机身");
         cell.dataset.pass="false";

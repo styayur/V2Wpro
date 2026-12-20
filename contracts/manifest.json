@@ -1,6 +1,6 @@
 {
   "format": "v2w-contract-manifest-1",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "base": "../",
   "files": [
     {
@@ -111,7 +111,7 @@
     {
       "path": "contracts/rigid-region-experimental.json",
       "bytes": 1322,
-      "sha256": "49f0ee13b182d07eea4740236e42615e0c90a5af05fe64f7b521180314399703"
+      "sha256": "9e35cb0ded71c34e01fe6e44b267e9d526d9c858b8a1aee80c350a430bbf2cf8"
     },
     {
       "path": "examples/meanders.jpg",
