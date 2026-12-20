@@ -1,11 +1,13 @@
 {
   "name": "v2wpro",
-  "version": "0.7.0-rc.2",
-  "description": "Compile reviewed video evidence into bounded, playable procedural worlds",
+  "version": "0.8.0",
+  "description": "Create, explore and exchange deterministic procedural worlds",
   "scripts": {
     "test": "node --test",
     "lab": "node tools/lab-serve.js",
     "build": "node tools/build.js",
+    "test:sandbox": "node tools/build.js && node tools/sandbox-evaluate.js dist playtest/sandbox",
+    "test:stream": "node tools/build.js && node tools/endurance.js dist 300 playtest/endurance-stream.json",
     "evaluate": "node cli.js evaluate",
     "continuum:build": "node tools/build-continuum.js 334458 contracts/jielliuq-surface-flow.json examples/continuum"
   },

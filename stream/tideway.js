@@ -1,3 +1,4 @@
+import {parameters} from './genesis.js';
 import {ease, field, size, tau} from './field.js';
 
 // Two systems of erosion meet below the floating causeways. One bank
@@ -5,9 +6,10 @@ import {ease, field, size, tau} from './field.js';
 const ramp = x => ease(Math.max(0, Math.min(1, x)));
 const band = (x, period) => Math.abs(x - Math.round(x / period) * period);
 
-export function tideway(theme, seed) {
+export function tideway(theme, seed, rules) {
   if (!['celestial-archipelago', 'silk-expanse'].includes(theme) || seed !== (seed >>> 0))
     throw new RangeError('Expected an open-sky theme and uint32 seed');
+  const {scale,valley,relief:amplitude}=parameters(theme,rules);
   const silk = theme === 'silk-expanse';
   const f = field(seed);
   const phase = tau * f.unit(2027);
@@ -19,13 +21,15 @@ export function tideway(theme, seed) {
     const u = silk ? z : x, v = silk ? x : z;
     const dx = band(u - axis(0, v), 4 * size);
     const dz = band(v - 110 + 92 * Math.sin(u / 321 + phase), reach);
-    const relief = f.noise(x, z, 365, 2029);
-    const reef = f.noise(x, z, 86, 2030);
-    const confluence = Math.min(dx, dz * (.73 + .53 * relief));
+    const relief = f.noise(x, z, 365*scale, 2029);
+    const reef = f.noise(x, z, 86*scale, 2030);
+    // Meandering tributaries cut through shelves, never raise the protected channel.
+    const stream = Math.abs(f.noise(x,z,214*scale,2031)-.49)*690;
+    const confluence = Math.min(dx, dz * (.73 + .53 * relief), 60+stream) / valley;
     const wall = ramp((confluence - 44) / (72 + 93 * reef));
     const shelf = ramp((confluence - 128) / 48);
     const base = level + 26 * Math.sin(v / 362 + phase) + 19 * relief + 7 * reef;
-    return base + wall * (94 + 88 * relief + 41 * reef) + 43 * shelf;
+    return base + amplitude*(wall * (94 + 88 * relief + 41 * reef) + 43 * shelf);
   };
   return {height, axis, level, reach};
 }

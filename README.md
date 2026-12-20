@@ -1,6 +1,10 @@
-# V2Wpro
+# V2Wpro · Cosmogenesis
 
-Compile reviewed footage, images and briefs into playable 3D worlds. Change the seed, fly a route and trace each object back to the design decisions that produced it.
+[Open the workshop](https://styayur.github.io/V2Wpro/) · [Offline downloads](https://github.com/styayur/V2Wpro/releases) · [Field manual](docs/manual.md) · [Release notes](docs/release-0.8.md)
+
+Start above a floating archipelago. Select a terrace, follow a winding route or cut through a cavern. Use **B** for the library, **E** for actions and **i** for the field manual. Change a rule in Genesis, compare the result and export a project or a static GLB of the nine physical tiles. The local reference tool suggests rules from sampled video, images, GLB metadata and a brief. Review every suggestion before treating it as a design decision.
+
+![Celestial Isles at seed 16838](evidence/cosmogenesis/desktop-en.jpg)
 
 [Open the Motion Inspector](https://styayur.github.io/V2Wpro/?world=topogenesis) · [Flight study tutorial](https://styayur.github.io/V2Wpro/guide.html) · [Measured rule revisions](docs/topogenesis.md) · [简体中文](README.zh-CN.md)
 
@@ -15,7 +19,13 @@ npm ci
 node cli.js preview
 ```
 
-Open the printed address. Select a world, change the seed and inspect its rules beside the playable view. Use the on-screen controls or keyboard to fly. The bundled website also runs offline from a static HTTP server. FFmpeg is needed to ingest new media; Blender is optional.
+Open the printed address. For the downloadable edition extract the entire archive, then open **Open.html** in a WebGL2 browser. Save exported JSON before clearing the browser's local data. The media CLI uses FFmpeg. Blender is optional.
+
+Run `npm run build` and `npm test`. Install Chromium through Playwright to run `npm run test:sandbox` and the five-minute `npm run test:stream`. See [measurements and limitations](docs/cosmogenesis.md).
+
+## Historical studies
+
+Choose **B → Studies**, then **E → Research** for the original WorldIR tools, including the Motion Inspector where supported.
 
 | Study | What to look for |
 |---|---|

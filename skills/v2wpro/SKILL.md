@@ -3,6 +3,14 @@ name: v2wpro
 description: Translate a video, keyframe sequence or motion concept into an evidence-linked WorldIR and a playable procedural world using V2Wpro. Use for video-driven game prototyping and adapting an existing game from visual references.
 ---
 
+## Choose the interpreter
+
+For continuous worlds use the Cosmogenesis sandbox from a V2Wpro checkout. For a finite reviewed shot, use the WorldIR commands below. Run `npm ci` and `node cli.js preview` from the checkout. B → From references reads local clips, stills, briefs and GLB structure. Inspect the table before generating. Recover exact frame times, sample dimensions and SHA-256 values from the exported project. The colour samples and mesh counts are measurements. Theme, relief, vegetation and inferred structure need review. Keep a contributor's design choices separate from model inferences. Do not describe the result as metric reconstruction.
+
+Propose a plan with entrance, destinations, ecological zones and clearances. E → Genesis exposes only the current theme's fields. In code, pass the project through `readProject` from src/project.js, pass `geometryRules(project.rules)` to src/landscape.js packet, and preserve generator, seed and sources. Sample signed neighbours and both detail levels. Verify the inspected object and source claim in the Inspector. Use the same pose and seed for screenshots before and after a revision. Review surface, lower passage and section views. Fly the route, record hits, waits and loaded geometry, then revise one rule at a time. `npm run test:sandbox` exercises the local multi-input workflow. Its sample project is a control for the tool, not evidence for the user's world.
+
+Export the reviewed project, frame and near GLB. Include a report naming the actual inputs, review decisions, route samples, limits and failed attempts. For Skimmer, bind a real exported diagnostic to that GLB's bytes. Keep screenshots and user media local unless sharing was authorized.
+
 ## Start with a motion brief
 
 For text input, write a shot specification the user can film, animate or give to a video model. Identify the player's verb, what changes on screen, camera relation to the player, a legible scale cue, palette, light direction and a complete action with visible feedback. Record duration, framing and what must remain consistent across cuts. Accept a local clip or stills directly. A text-only prototype keeps its claims labelled as design decisions until a reference exists.

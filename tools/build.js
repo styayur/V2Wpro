@@ -71,6 +71,10 @@ export async function buildSite(out = "dist", custom) {
     format: "esm",
     outfile: path.join(out, "app.js"),
   });
+  await build({
+    entryPoints: [path.join(root,"web/terrain-worker.js")],
+    bundle:true, minify:true, format:"iife", outfile:path.join(out,"terrain-worker.js"),
+  });
   const notices = [
     "three",
     "ajv",

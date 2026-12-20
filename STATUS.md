@@ -1,4 +1,8 @@
-# Colorful Worlds Alpha
+# Cosmogenesis
+
+The workshop, CLI and stream package target 0.8.0. See the [acceptance record](docs/cosmogenesis.md), [user manual](docs/manual.md) and [published versions](https://github.com/styayur/V2Wpro/releases). The downstream host remains responsible for motion validation. A generator version, seed, rules and camera region identify the static export.
+
+## Colorful Worlds Alpha history
 
 The [canyon package](examples/verdant-abyss/manifest.json) adds two static flight lines alongside the unchanged seed 11 district. [Production and validation](docs/verdant-abyss.md) describes the v0.7.0-alpha.1 candidate and remaining limits.
 
