@@ -86,7 +86,15 @@ export function setupLibrary(state,menu,openWorld){
       menu.back();library(patch.deleted?4:1,true);
     };
     const body=box('content',el('p',p.generator+' · '+p.seed));
-    if(deleted)body.append(button(t('Restore','恢复'),()=>update({deleted:false}),'restore'));
+    if(deleted)body.append(button(t('Restore','恢复'),()=>update({deleted:false}),'restore'),
+      button(t('Delete permanently','永久删除'),()=>{
+        menu.show(t('Permanently delete this world?','永久删除这个世界？'),box('content',
+          el('p',p.name),el('p',t('This removes it from Trash. Export a copy first if needed.','此操作会移出回收站，建议先导出备份。')),
+          button(t('Export','导出'),()=>exportProject(p)),
+          button(t('Delete permanently','永久删除'),()=>{
+            store(entries.filter(item=>item.id!==id));menu.back();menu.back();library(4,true);
+          },'confirm-purge')));
+      },'purge'));
     else body.append(field(t('Name','名称'),name),box('bar',
       button(t('Rename','重命名'),()=>update({project:{...p,name:name.value.trim()}}),'rename'),
       button(star?t('Unfavorite','取消收藏'):t('Favorite','收藏'),()=>update({star:!star}),'favorite'),

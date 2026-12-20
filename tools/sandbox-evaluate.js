@@ -90,7 +90,10 @@ async function check(locale,mobile){
     await click('.slot button+button');await click('#duplicate');
     assert.equal(await page.locator('.slot').count(),2);
     await click('.slot:first-child button+button');await click('#delete');
-    await click('.slot button');await click('#restore');await shut();
+    await click('.slot button');await click('#restore');
+    await click('.slot:first-child button+button');await click('#delete');
+    await click('.slot button');await click('#purge');await click('#confirm-purge');
+    assert.equal(await page.locator('.slot').count(),0);await shut();
     await menu();await click('#exchange');
     const pending=page.waitForEvent('download');await click('#export');
     const file=await pending,buffer=fs.readFileSync(await file.path());
@@ -117,7 +120,8 @@ async function check(locale,mobile){
       await menu();await click('#research');await click('#layer-proxy');
       await page.selectOption('#motion-edge',{index:2});await page.fill('#motion-station','465');
       assert.match(await page.innerText('#station-values'),/m\/s/);
-      await shot('motion');await shut();await page.waitForTimeout(150);
+      await shot('motion');await click('#info');await page.waitForSelector('#menu.manual');
+      await shut();await page.waitForTimeout(150);
     }
     cases.push(name);
   }catch(e){await shot('failure');console.error(await page.locator('#notice').innerText(),errors);throw e}

@@ -32,8 +32,11 @@ export function popover(canvas,interrupt){
     if(menu.hidden)return;
     const [x,y]=anchor,rect=menu.getBoundingClientRect();
     const centered=menu.matches('.library,.manual');
-    menu.style.left=Math.max(8,centered?(innerWidth-rect.width)/2:Math.min(innerWidth-rect.width-8,x))+'px';
-    menu.style.top=Math.max(8,centered?(innerHeight-rect.height)/2:Math.min(innerHeight-rect.height-10,y))+'px';
+    const left=Math.max(8,centered?(innerWidth-rect.width)/2:Math.min(innerWidth-rect.width-8,x));
+    const quick=$('quick').getBoundingClientRect();
+    const top=!centered&&left+rect.width>quick.left?quick.bottom+8:8;
+    menu.style.left=left+'px';
+    menu.style.top=Math.max(top,centered?(innerHeight-rect.height)/2:Math.min(innerHeight-rect.height-10,y))+'px';
   }
   function render(){
     const layer=stack.at(-1);

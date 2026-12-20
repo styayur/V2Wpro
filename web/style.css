@@ -37,6 +37,7 @@ summary{cursor:pointer;padding:8px 0}
 #shade{position:fixed;inset:0;z-index:3;background:#25382e32}
 #menu{position:fixed;z-index:4;padding:7px;min-width:min(212px,95vw);max-width:calc(100vw - 16px);max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;background:var(--paper);border:1px solid #a9b7ae;box-shadow:0 9px 32px #253b3226;border-radius:11px;overflow-wrap:anywhere}
 #menu .heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px 4px 9px;border-bottom:1px solid var(--line);margin-bottom:6px}
+#menu:is(.archive,.panel,.context){max-height:calc(100dvh - max(16px,env(safe-area-inset-top)) - 64px)}
 #menu.context{width:min(262px,95vw)}
 #menu .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
 #menu .choices button{padding:8px 12px}

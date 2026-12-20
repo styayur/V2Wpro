@@ -89,6 +89,7 @@ with ExitStack() as stack:
     page.goto(url+"/"+guide)
     assert page.locator("#zh").is_visible() and not page.locator("#en").is_visible()
     page.get_by_role("link", name="English").click()
+    page.locator("#en").wait_for(state="visible")
     assert page.locator("#en").is_visible() and not page.locator("#zh").is_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     rows.append({"locale":"zh-CN","inspector":True,"offlineGuide":["zh-CN","en"]})
