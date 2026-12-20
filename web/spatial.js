@@ -1,6 +1,7 @@
 import {local as t} from './locale.js';
 import {el,box,button,field,save} from './popover.js';
 import {scene,addBuilding,addBrief,addFilm,addImage,observe,frameSize,readScene} from '../src/vision.js';
+import {localVideo} from './local-video.js';
 import {compileScene} from '../src/scene.js';
 const frame=(image,seconds)=>{
   const c=document.createElement('canvas'),[w,h]=frameSize;
@@ -36,8 +37,9 @@ async function input(file,info,bytes){
       return addImage(g,frame(bitmap,0),info);
     }finally{bitmap.close()}
   }
-  if(!/^video\/(mp4|webm|ogg|quicktime)$/.test(file.type))throw Error(t('Unsupported format','不支持此格式'));
-  const video=document.createElement('video'),url=URL.createObjectURL(file);
+  const media=localVideo(bytes,file.type);
+  if(!media)throw Error(t('Unsupported format','不支持此格式'));
+  const video=document.createElement('video'),url=URL.createObjectURL(media);
   video.muted=true;video.playsInline=true;video.preload='auto';
   try{
     const open=ready(video,'loadeddata');video.src=url;await open;

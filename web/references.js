@@ -1,6 +1,7 @@
 import {local as t} from './locale.js';
 import {el,field,button,box} from './popover.js';
 import {makeProject} from '../src/project.js';
+import {localVideo} from './local-video.js';
 import {spatialAction} from './spatial.js';
 import {themes} from '../stream/index.js';
 
@@ -40,13 +41,12 @@ async function frames(file,buffer){
     const bitmap=await createImageBitmap(file);
     try{return [measure(bitmap)]}finally{bitmap.close()}
   }
-  const types=['video/mp4','video/webm','video/ogg','video/quicktime','video/x-m4v'];
-  const type=types.find(mime=>mime===file.type);
-  if(!type)throw Error(t('Expected an image or supported video','请选择图像或支持的视频'));
+  const media=localVideo(buffer,file.type);
+  if(!media)throw Error(t('Expected an image or supported video','请选择图像或支持的视频'));
   const video=document.createElement('video');
   video.muted=true;video.playsInline=true;video.preload='auto';
   // The decoder receives only the local bytes under a known media type.
-  const url=URL.createObjectURL(new Blob([buffer],{type}));
+  const url=URL.createObjectURL(media);
   try{
     const loaded=once(video,'loadeddata');
     video.src=url;await loaded;
