@@ -6,3 +6,5 @@ On stream RC.6 the original course matrix produced ten impacts in the ten latera
 
 To repeat, install the host lock with npm ci, build and pack Jielliuq bd5e2acd and pack the stream directory with npm pack. Place both archives under the host vendor directory and extract them with the package prefix stripped into node_modules/jielliuq-morph and node_modules/v2w-stream respectively. Copy rc-joint.test.ts.txt to tests/unit/rc-joint.test.ts and run npx vitest run tests/unit/rc-joint.test.ts. The test checks the two SHA-256 values and motion source identity before the course assertions.
 
+
+See the [separate candidate matrix and raw profiles](stable-matrix/README.md) for the newer host.
