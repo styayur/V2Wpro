@@ -49,6 +49,9 @@ export function readProject(data) {
   check(Array.isArray(sources)&&sources.length<=32&&JSON.stringify(sources).length<=65536,'sources');
   const p=ir?irProject(ir):makeProject(theme,seed,name,rules,sources);
   check(ir?!rules:!Object.hasOwn(data,'ir'),'interpreter');
+  // 0.8.1 changes the consumer only. Keep the producing identity, including
+  // for a subsequent diagnostic bound to the old GLB header.
+  if(!ir&&data.generator===recipe+'@0.8.0')p.generator=data.generator;
   check(data.generator===p.generator&&theme===p.theme&&seed===p.seed,'generator / seed');
   if(!ir)check(rules&&Object.keys(rules).length===Object.keys(p.rules).length,'rule set');
   if(view!==null){
@@ -86,7 +89,16 @@ export function writeLibrary(store,entries) {
   const last=store.getItem(libraryKey);
   let valid=false;
   if(last)try{decode(last);valid=true}catch{}
-  if(valid)store.setItem(libraryKey+'.previous',last);
-  store.setItem(libraryKey,raw);
-  return checked;
+  // Recovery copies only need project data. Regenerate previews on save.
+  const compact=rows=>JSON.stringify(rows.map(({thumbnail,...row})=>row));
+  if(valid)store.setItem(libraryKey+'.previous',compact(decode(last)));
+  try{
+    store.setItem(libraryKey,raw);
+    return checked;
+  }catch(e){
+    if(e.name!=='QuotaExceededError'||!checked.some(row=>row.thumbnail))throw e;
+    const small=compact(checked);
+    store.setItem(libraryKey,small);
+    return decode(small);
+  }
 }

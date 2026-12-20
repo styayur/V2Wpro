@@ -1,0 +1,56 @@
+{
+  "viewport": [
+    1280,
+    800
+  ],
+  "browser": "160.0.8195.19",
+  "samples": [
+    {
+      "label": "baseline",
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "canvas": [
+        1280,
+        800
+      ],
+      "readyMs": 476.7999999523163,
+      "heap": 22731806,
+      "p50": 8.300000000000182,
+      "p95": 8.400000000000091,
+      "drawCalls": 25,
+      "triangles": 9904,
+      "geometries": 25
+    },
+    {
+      "label": "same study",
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "canvas": [
+        1280,
+        800
+      ],
+      "readyMs": 852.7999999523163,
+      "heap": 20933486,
+      "p50": 8.300000000000182,
+      "p95": 8.600000000000136,
+      "drawCalls": 25,
+      "triangles": 9904,
+      "geometries": 25
+    },
+    {
+      "label": "stream",
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "canvas": [
+        1280,
+        800
+      ],
+      "readyMs": 418.60000002384186,
+      "heap": 22902396,
+      "p50": 8.399999999999864,
+      "p95": 8.5,
+      "drawCalls": 51,
+      "triangles": 94560,
+      "geometries": 50,
+      "bytes": 9881568,
+      "tiles": 81
+    }
+  ]
+}

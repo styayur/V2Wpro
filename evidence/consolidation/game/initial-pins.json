@@ -1,0 +1,57 @@
+{
+  "host": {
+    "version": "0.17.0",
+    "sourceCommit": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+    "sourceCommitTime": "2026-12-20T19:46:22+08:00",
+    "dirty": true,
+    "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/84c9f6e8201387e9d1481d5391152d2a30a4057f",
+    "toolchain": {
+      "node": "v24.24.0",
+      "platform": "win32",
+      "architecture": "x64"
+    },
+    "experiment": "morphogenesis"
+  },
+  "motion": "1d2501f501394562e74790c40e482bc3c78dce3a53d45a2bf958c65a504254ec",
+  "pins": {
+    "isles": {
+      "nodes": 50,
+      "triangles": 264066,
+      "collisionTriangles": 264066,
+      "surfaceMeshes": 49,
+      "offset": [
+        -110,
+        591.541015625,
+        5170
+      ],
+      "bytes": 19038148,
+      "sha256": "77eec27bbbe53d5cf878da6eeadc6652fb4f6a8a0d7a933c4e45a4599e18a4ad"
+    },
+    "silk": {
+      "nodes": 50,
+      "triangles": 294934,
+      "collisionTriangles": 294934,
+      "surfaceMeshes": 49,
+      "offset": [
+        5170,
+        689.6148071289062,
+        -110
+      ],
+      "bytes": 21260564,
+      "sha256": "8a0cb5b50fb77405f8e800e32fb75156592e27e9a48a39974e3919b726225aeb"
+    },
+    "vault": {
+      "nodes": 10,
+      "triangles": 61304,
+      "collisionTriangles": 61304,
+      "surfaceMeshes": 9,
+      "offset": [
+        -110,
+        58.99871063232422,
+        -110
+      ],
+      "bytes": 4419176,
+      "sha256": "b4366078fab258cf23ec9a2a740ff1ab494266ba82e662ced74d48724b011686"
+    }
+  }
+}

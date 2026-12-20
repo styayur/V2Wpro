@@ -1,0 +1,33 @@
+{
+  "version": "0.7.0-alpha.1",
+  "source": "add6cd3ca5403ae39fe1b3f2c6d8f6ad2ca9a888462cf9788cd5b5fb2461bfa2",
+  "policy": "scripted lift after forecast",
+  "neutralBlocked": {
+    "ok": false,
+    "tick": 75,
+    "reason": "POSSIBLE_COLLISION",
+    "hazard": {
+      "id": "crossing",
+      "revision": 1,
+      "start": 0.625,
+      "end": 0.6333333333333333,
+      "inflation": 0.000001
+    }
+  },
+  "result": {
+    "position": {
+      "x": 12.799999999999963,
+      "y": 91.80000000000017,
+      "z": -108.79999999999987
+    },
+    "velocity": {
+      "x": 7.999999999999999,
+      "y": 69.33333333333337,
+      "z": -68.00000000000007
+    },
+    "tick": 192,
+    "phase": "FLIGHT",
+    "contact": null
+  },
+  "exactReplay": true
+}

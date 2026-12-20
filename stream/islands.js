@@ -4,7 +4,7 @@ import {tint} from './mesh.js';
 
 // The same radial profile generates a weathered tabletop, its basalt strata
 // and its keel. All rock, leaf fans and beacon arches are real triangles.
-export function archipelago({m,r,region,basin,f,x,z,station,outlook,settings},[cx,cy,cz]) {
+export function archipelago({m,r,region,basin,f,x,z,station,outlook,settings,replay},[cx,cy,cz]) {
   const forest=region>.49;
   const moss=tint(0x91c987,0x30aa91,region);
   const bloom=forest ? 0xff8b60 : 0xffb7cb;
@@ -78,7 +78,11 @@ export function archipelago({m,r,region,basin,f,x,z,station,outlook,settings},[c
     if(!needle)for(const i of [-1,1]){
       const id=1400+100*s+10*i;
       const x0=cx+s*span*.49, z0=cz+i*19;
-      tree(x0,base,z0,6+6*r(id),id);
+      // A lateral turn off the launch ridge travels at about deck + 6 m.
+      // Keep crowns on the transfer mesa below deck + 1.8 m. The upper
+      // fan reaches (0.51 + 2*0.23 + 0.45) times the sapling size.
+      const cap=basin.port&&replay!=='0.8.0'?(cy+1.8-base)/1.42:Infinity;
+      tree(x0,base,z0,Math.min(cap,6+6*r(id)),id);
       if(!basin.port || r(id+1)>.45)for(let j=1;j<=3;j++){
         tree(x0+s*(j%2?3:-4),base,z0+i*(j*2-3),1.9+2.4*r(id+j),id+j);
       }

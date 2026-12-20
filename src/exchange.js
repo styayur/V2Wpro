@@ -1,8 +1,23 @@
 import { createGlbWriter } from "./glb-writer.js";
 import { BoxGeometry, Color, IcosahedronGeometry, TorusGeometry } from "three";
 import { contactDeck, deckCycles } from "./contact-deck.js";
-import { inspectRoutes, realize } from "./morph.js";
+import { inspectRoutes, realize, segmentClear } from "./morph.js";
 import { compileKineticWorld } from "./kinetic-world.js";
+
+// The original district approach points into a facade. Reuse the surveyed
+// crest-to-exit line in source coordinates. The host applies its own offset.
+// Preserve raw exportExchange bytes for archival consumers and old reports.
+export function flightStudy(world) {
+  const nodes=world.topology.nodes;
+  if(!nodes?.some(n=>n.rule==='district'&&n.id==='approach'))return world;
+  const position=nodes.find(n=>n.id==='crest')?.position;
+  const toward=nodes.find(n=>n.id==='exit')?.position;
+  if(!position||!toward||Math.abs(position[1]-toward[1])>.001||
+    Math.hypot(...position.map((n,i)=>n-toward[i]))<60||
+    !segmentClear(position,toward,7,realize(world,{includeSolidity:true}).solids))
+    throw Error('Blocked district takeoff corridor');
+  return {...world,extensions:{...world.extensions,flightEntry:{version:1,position,toward}}};
+}
 
 // Bake an independently readable, static local-world GLB. Collision meshes use
 // the WorldIR solid extents because the recipient collides with triangles.

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.8.1 — Consolidation / 巩固
+
+Corrected the Relay District flight export, preserved the archived approach and added long valley exports. The workshop recovers failed terrain jobs and lost WebGL contexts, bounds reusable GPU geometry and offers resolution controls. Projects retain their producer identity. See [release notes / 发行说明](docs/release-0.8.1.md) and [verification / 验收记录](docs/consolidation.md).
+
 ## v0.8.0 — Cosmogenesis / 世界创生
 
 The workshop now opens on Celestial Isles. Explore three seeded streams, edit landscape rules, inspect contact geometry and save a local project with its sources and camera. The offline ZIP includes a self-contained launcher. The first reference workflow turns local samples into editable suggestions. B → Studies preserves the eleven finite studies and the CLI still reads both WorldIR versions. Stream geometry has changed. Keep the original package for older replays.
