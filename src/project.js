@@ -1,0 +1,92 @@
+import {boundDocument} from './morph.js';
+import {validate} from './validate.js';
+import {recipe,parameters,isStreamTheme} from '../stream/index.js';
+import pkg from '../stream/package.json' with {type:'json'};
+
+export const generator = recipe+'@'+pkg.version;
+export const format = 'v2w-project/1';
+export const modes = ['orbit','overview','flight','detail','section','surface','lower'];
+export const looks = {
+  water:[-90,90,0], sunlight:[.2,2,1], mist:[.45,1.7,1], warmth:[-.5,.5,0],
+  speed:[5,180,66], radius:[.3,6,3.2]
+};
+function check(ok,field) {if(!ok) throw Error('Invalid project · '+field)}
+export function settings(theme,input={}) {
+  check(input && typeof input==='object' && !Array.isArray(input),'rules');
+  const geom=Object.create(null), result={};
+  for(const [k,v] of Object.entries(input)) if(!Object.hasOwn(looks,k)) geom[k]=v;
+  Object.assign(result,parameters(theme,geom));
+  for(const [k,[min,max,initial]] of Object.entries(looks)) {
+    const value=Object.hasOwn(input,k)?input[k]:initial;
+    check(Number.isFinite(value) && value>=min && value<=max,k);
+    result[k]=value;
+  }
+  return result;
+}
+export function geometryRules(rules) {
+  return Object.fromEntries(Object.entries(rules).filter(([k])=>!Object.hasOwn(looks,k)));
+}
+export function makeProject(theme,seed,name=theme,rules={},sources=[]) {
+  check(isStreamTheme(theme) && seed===(seed>>>0),'theme / seed');
+  return {format,generator,theme,name,seed,rules:settings(theme,rules),sources,view:null};
+}
+function irProject(data) {
+  validate(data);
+  check(data.assets.every(a=>a.uri==='assets/beacon.glb'),'external asset');
+  return {format,generator:'WorldIR/'+data.version,theme:'local',seed:data.seed,
+    name:data.name,ir:data,sources:[],view:null};
+}
+const point=(p)=>Array.isArray(p)&&p.length===3&&p.every(n=>Number.isFinite(n)&&Math.abs(n)<=1e10);
+export function readProject(data) {
+  if(data?.version==='1.0'||data?.version==='2.0')return irProject(data);
+  check(data?.format===format,'version');
+  const {theme,seed,name,view,sources,rules}=data;
+  // Validate the nested WorldIR independently. Its legacy "prototype" selector
+  // is only allowed at the root of a 1.0 document.
+  const {ir,...envelope}=data;
+  boundDocument(envelope);
+  check(typeof name==='string'&&name.trim().length>0&&name.length<=120,'name');
+  check(Array.isArray(sources)&&sources.length<=32&&JSON.stringify(sources).length<=65536,'sources');
+  const p=ir?irProject(ir):makeProject(theme,seed,name,rules,sources);
+  check(ir?!rules:!Object.hasOwn(data,'ir'),'interpreter');
+  check(data.generator===p.generator&&theme===p.theme&&seed===p.seed,'generator / seed');
+  if(!ir)check(rules&&Object.keys(rules).length===Object.keys(p.rules).length,'rule set');
+  if(view!==null){
+    check(modes.includes(view?.mode)&&point(view.position)&&point(view.target)&&
+      Number.isFinite(view.cut)&&Math.abs(view.cut)<=2000,'camera');
+    check(Math.hypot(...view.position.map((v,i)=>v-view.target[i]))>.001,'direction');
+  }
+  return {...p,name,view};
+}
+
+export const libraryKey='v2w.library.1';
+function decode(text) {
+  const entries=JSON.parse(text);
+  check(Array.isArray(entries)&&entries.length<=100,'library');
+  const seen=new Set();
+  return entries.map(({id,project,star,thumbnail,deleted})=>{
+    check(typeof id==='string'&&/^[a-z0-9-]{1,64}$/i.test(id)&&!seen.has(id),'id');
+    seen.add(id);
+    if(thumbnail)check(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]{1,60000}$/.test(thumbnail),'image');
+    return {id,project:readProject(project),star:star===true,deleted:deleted===true,thumbnail};
+  });
+}
+export function loadLibrary(store) {
+  for(const key of [libraryKey,libraryKey+'.previous']) {
+    try {
+      const raw=store.getItem(key);
+      if(raw!==null)return {entries:decode(raw),recovered:key!==libraryKey};
+    } catch { /* try the last validated snapshot */ }
+  }
+  return {entries:[],recovered:!!(store.getItem(libraryKey)||store.getItem(libraryKey+'.previous'))};
+}
+export function writeLibrary(store,entries) {
+  const raw=JSON.stringify(entries);
+  const checked=decode(raw);
+  const last=store.getItem(libraryKey);
+  let valid=false;
+  if(last)try{decode(last);valid=true}catch{}
+  if(valid)store.setItem(libraryKey+'.previous',last);
+  store.setItem(libraryKey,raw);
+  return checked;
+}

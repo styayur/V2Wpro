@@ -6,9 +6,11 @@ export async function serve(dir, port = 0) {
     types = {
       ".html": "text/html",
       ".js": "text/javascript",
+      ".mjs": "text/javascript",
       ".css": "text/css",
       ".mp4": "video/mp4",
       ".png": "image/png",
+      ".jpg": "image/jpeg",
       ".json": "application/json",
       ".svg": "image/svg+xml",
       ".glb": "model/gltf-binary",

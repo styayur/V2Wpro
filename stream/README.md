@@ -1,4 +1,15 @@
-# V2W Stream 0.7.0-rc.6
+# V2W Stream 0.8.0 · Cosmogenesis
+
+Use the package version with the recipe, theme, uint32 seed and validated rules when identifying geometry. The four-argument API still accepts signed tile indices. Existing 0.7 clients should keep their pinned generator for older replays. Matching the v2w-stream/1 protocol alone does not identify package bytes.
+
+```js
+import {generateTile, parameters, controls, limits, themes} from 'v2w-stream'
+const rules = parameters(themes[2], {shafts: 0.8, forest: 0.3})
+const cell = generateTile(themes[2], 16838, 0, 0, rules)
+console.log(controls(themes[2]), limits, cell.layout)
+```
+
+Pass the same optional rules to generateOutlook, tideway (open skies) or karstHeights (Subterra). limits gives the minimum, maximum and default in that order. Subterra remaps the watershed before sampling strata. Primary ascent wells stay open. Trees root at actual triangle centroids on mild, moist slopes. Sky worlds cut secondary gullies through shelves. The archipelago adds settlement terraces on elevated islands and chooses bridge connections per shared edge. Changing road width preserves sockets. The consumer controls light, colour, atmosphere, water, camera speed and clearance radius. Use full near triangles for safety checks. Arbitrary edited worlds require their own flight qualification.
 
 ## Lower passages
 

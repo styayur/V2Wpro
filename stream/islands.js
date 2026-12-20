@@ -1,9 +1,10 @@
+import {lookout} from './genesis.js';
 import {tau} from './field.js';
 import {tint} from './mesh.js';
 
 // The same radial profile generates a weathered tabletop, its basalt strata
 // and its keel. All rock, leaf fans and beacon arches are real triangles.
-export function archipelago({m,r,region,basin,f,x,z,station,outlook},[cx,cy,cz]) {
+export function archipelago({m,r,region,basin,f,x,z,station,outlook,settings},[cx,cy,cz]) {
   const forest=region>.49;
   const moss=tint(0x91c987,0x30aa91,region);
   const bloom=forest ? 0xff8b60 : 0xffb7cb;
@@ -11,14 +12,15 @@ export function archipelago({m,r,region,basin,f,x,z,station,outlook},[cx,cy,cz])
   function island(tag,px,y,pz,radius,depth,aspect) {
     const count=13;
     const shape=Array.from({length:count},(_,i)=>.81+.19*r(tag+i));
+    const eroded=.42+.18*r(tag+70);
     const ring=(s,h,twist=0,noise=0)=>shape.map((d,i)=>{
       const a=tau*i/count+twist;
       return [px+Math.cos(a)*radius*s*d+twist*radius*.38,
         y+h+noise*r(tag+20+i),pz+Math.sin(a)*radius*s*d*aspect];
     });
-    m.loft([ring(.08,-depth,.53),ring(.51,-depth*.55,.34,3),
+    m.patch('island.'+tag,()=>m.loft([ring(.08,-depth,.53),ring(eroded,-depth*.55,.34,3),
       ring(.82,-depth*.34,.15,4),ring(.97,-depth*.19,.08,2),
-      ring(1,-depth*.12,0,1),ring(.96,-1.2),ring(.9,0)],crust);
+      ring(1,-depth*.12,0,1),ring(.96,-1.2),ring(.9,0)],crust));
     for(let i=0;i<6;i++) {
       const a=tau*i/6;
       m.stone(px+radius*.54*Math.sin(a),y-depth*.18,pz+radius*.54*aspect*Math.cos(a),
@@ -28,14 +30,17 @@ export function archipelago({m,r,region,basin,f,x,z,station,outlook},[cx,cy,cz])
     m.hint([px,y,pz],'surface');
   }
   function tree(px,y,pz,s,k) {
-    if(outlook)return;
+    if(outlook || r(k+1612)>Math.min(1,settings.forest*(.65+region)))return;
     const drift=s*(r(k)-.48);
+    const blossom=tint(bloom,0xffda8d,r(k+197));
+    m.patch('crown.'+k,()=>{
     m.stone(px,y-.6,pz,.16*s,.18*s,s*1.2,[0x50364a,0x744859],drift,5);
     for(let i=0;i<3;i++) {
       const t=.51+.23*i;
       m.stone(px+drift*t+(i-1)*s*.25,y+t*s,pz,.69*s,.52*s,.45*s,
-        [i===0?0x176965:0x428575,i===2 ? bloom : moss],.28*s,7);
+        [i===0?0x176965:0x428575,i===2 ? blossom : moss],.28*s,7);
     }
+    });
   }
   function crown(px,y,pz,h) {
     if(outlook)return;
@@ -68,13 +73,23 @@ export function archipelago({m,r,region,basin,f,x,z,station,outlook},[cx,cy,cz])
   // Keep the launch and lateral escape tubes free. Smaller islands are
   // separated in height as well as in plan from the bridge interchange.
   for(const s of [-1,1]) {
-    for(const i of [-1,1]) tree(cx+s*(span*.49+r(124+i+s)*2),base,cz+i*19,5+6*r(90+i+s),611+i);
+    // Keep planting outside the path and the transfer strip. Understorey
+    // follows windward moisture. Position and scale differ on the two banks.
+    if(!needle)for(const i of [-1,1]){
+      const id=1400+100*s+10*i;
+      const x0=cx+s*span*.49, z0=cz+i*19;
+      tree(x0,base,z0,6+6*r(id),id);
+      if(!basin.port || r(id+1)>.45)for(let j=1;j<=3;j++){
+        tree(x0+s*(j%2?3:-4),base,z0+i*(j*2-3),1.9+2.4*r(id+j),id+j);
+      }
+    }
     const k=s===1?400:500;
     const radius=20+17*r(k+70), px=s===1 ? 177 : 43;
     const pz=r(k+73)>.5 ? 46:174;
     const y=basin.port ? basin.level+(r(k+75)>.5?1:-1)*(143+38*r(k+68)) : cy+(r(k+75)>.45?1:-1)*(36+88*r(k+68));
     island(k,px,y,pz,radius,31+55*r(k+71),.97);
-    if(r(k+74)>.86) crown(px,y,pz,35+45*r(k+82));
+    if(!basin.port && y>cy+50 && r(k+601)<settings.settlement) lookout(m,px,y,pz,radius,r,k);
+    else if(r(k+74)>.86) crown(px,y,pz,35+45*r(k+82));
     else if(r(k+74)>.51) {
       // Striated basalt needles and a hanging garden break up the skyline.
       for(let j=0;j<5;j++) {

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.8.0 — Cosmogenesis / 世界创生
+
+The workshop now opens on Celestial Isles. Explore three seeded streams, edit landscape rules, inspect contact geometry and save a local project with its sources and camera. The offline ZIP includes a self-contained launcher. The first reference workflow turns local samples into editable suggestions. B → Studies preserves the eleven finite studies and the CLI still reads both WorldIR versions. Stream geometry has changed. Keep the original package for older replays.
+
+[Release notes / 发行说明](docs/release-0.8.md) · [Validation / 验收记录](docs/cosmogenesis.md)
+
 ## v0.7.0-alpha.1 — Colorful Worlds
 
 Adds the finite hybrid-world v1 compiler and the original Vertical Core and Verdant Abyss packages. The canyon generator couples two elevation profiles to a forked shelf, cliff strata, arch vaults and seeded basalt columns. Independent GLB readback checks every flight chord and named support. See [developer notes](docs/verdant-abyss.md) and the [seed 630317 measurements](acceptance/urbanogenesis/verdant-abyss.json). Stock static motion remains subject to downstream replay.

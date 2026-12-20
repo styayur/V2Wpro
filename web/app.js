@@ -1,485 +1,169 @@
-import * as T from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { generateChunk, visibleChunks, blocked } from "../src/world.js";
-import { validate } from "../src/validate.js";
-import {
-  realize,
-  cellKeys,
-  inspectRoutes,
-  segmentClear,
-} from "../src/morph.js";
-import { aim, steer, direction, flightBounds } from "./flight.js";
-import { contactDeck, deckCycles } from "../src/contact-deck.js";
-import { setupPanel } from "./panel.js";
-import { compileKineticWorld, refreshKineticPorts } from "../src/kinetic-world.js";
-import { setupMotionInspector } from "./motion-inspector.js";
-import { local, localizeControls } from "./locale.js";
-localizeControls();
-const el = (id) => document.getElementById(id);
-const canvas = document.querySelector("canvas"),
-  keys = new Set(),
-  params = new URLSearchParams(location.search);
-const id = params.get("world") || "topogenesis";
-const fail = (err) => {
-  el("hud").textContent = String(err);
-  console.error(err);
-};
-async function boot() {
-  const index = await (await fetch("./worlds.json")).json();
-  if (!Object.hasOwn(index, id)) throw Error("Unknown example");
-  const worldUrl = new URL(index[id], document.baseURI);
-  const response = await fetch(worldUrl);
-  if (!response.ok) throw Error("Cannot load " + worldUrl.pathname);
-  const data = await response.json();
-  if (params.has("seed")) {
-    if (!/^\d{1,10}$/.test(params.get("seed"))) throw Error("Invalid seed");
-    data.seed = Number(params.get("seed"));
-  }
-  if (data.version === "2.0") {
-    const saved = sessionStorage.getItem("rules:" + worldUrl.href);
-    if (saved) data.prototypes = JSON.parse(saved);
-  }
-  if (data.extensions?.kineticRecipe) {
-    const saved=sessionStorage.getItem("kinetic:"+worldUrl.href);
-    if (saved) data.extensions.kineticRecipe=JSON.parse(saved);
-  }
-  const w = data.version === "2.0" ? refreshKineticPorts(data) : validate(data);
-  const spatial = w.version === "2.0";
-  const realization = spatial ? realize(w,{includeSolidity:true}) : null;
-  const routes = spatial ? inspectRoutes(w, realization) : null;
-  if (routes && (!routes.connected || routes.blockedEdges.length))
-    throw Error("World contains unreachable nodes or a blocked flight route");
-  setupPanel(w, id, worldUrl, realization);
-  const bounds = spatial ? flightBounds(w, realization) : null;
-  const nodes = new Map(
-    w.topology.nodes?.map((node) => [node.id, node.position]),
-  );
-  const spawn = spatial ? nodes.get(w.topology.spawn) : [0, 2, 0];
-  const firstEdge = w.topology.edges?.find((edge) =>
-    edge.includes(w.topology.spawn),
-  );
-  const facing =
-    firstEdge && nodes.get(firstEdge.find((node) => node !== w.topology.spawn));
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(
-    Math.min(devicePixelRatio, w.budget.pixelRatio ?? 1.5),
-  );
-  const scene = new T.Scene(),
-    camera = new T.PerspectiveCamera(64, 1, 0.12, 220);
-  scene.background = new T.Color(w.style.sky);
-  scene.fog = new T.FogExp2(w.style.sky, 0.009);
-  scene.add(new T.HemisphereLight(0xfff1d7, 0x78949a, w.style.light));
-  const sun = new T.DirectionalLight(0xffe6c4, 2);
-  sun.position.set(-15, 25, 8);
-  scene.add(sun);
-  const shapes = {
-    box: new T.BoxGeometry(),
-    rock: new T.IcosahedronGeometry(0.5, 0),
-    mound: new T.IcosahedronGeometry(0.5, 1),
-    arch: new T.TorusGeometry(0.5, 0.045, 8, 40, Math.PI),
-    ring: new T.TorusGeometry(0.5, 0.045, 8, 40),
-  };
-  if (spatial)
-    for (const geometry of Object.values(shapes)) {
-      geometry.center();
-      geometry.computeBoundingBox();
-      const size = geometry.boundingBox.getSize(new T.Vector3());
-      geometry.scale(1 / size.x, 1 / size.y, 1 / size.z);
-    }
-  const materials = Object.fromEntries(
-    ["stone", "accent"].map((k) => [
-      k,
-      new T.MeshStandardMaterial({
-        color: w.style[k],
-        roughness: 0.86,
-        flatShading: true,
-      }),
-    ]),
-  );
-  const compiled=compileKineticWorld(w,realization);
-  const inspector=compiled ? setupMotionInspector(compiled,scene,canvas,materials,camera) : null;
-  if (inspector) bounds.union(inspector.bounds.clone().expandByScalar(80));
-  // Long contact modules can span many streaming cells. Keep the bounded
-  // finite deck resident while its smaller neighbouring structures stream.
-  let deckGeometry;
-  for (const item of realization?.items ?? []) {
-    const cycles = deckCycles(w,item);
-    if (!cycles) continue;
-    deckGeometry ??= contactDeck(64 * cycles,cycles);
-    const mesh = new T.Mesh(deckGeometry,materials[item.material]);
-    mesh.position.fromArray(item.position);
-    mesh.scale.fromArray(item.size);
-    scene.add(mesh);
-  }
-  const models = new Map();
-  for (const asset of w.assets) {
-    const model = await new GLTFLoader().loadAsync(
-      new URL(asset.uri, worldUrl).href,
-    );
-    const wrapper = new T.Group();
-    wrapper.add(model.scene);
-    if (spatial) {
-      const box = new T.Box3().setFromObject(wrapper);
-      const center = box.getCenter(new T.Vector3()),
-        size = box.getSize(new T.Vector3());
-      model.scene.position.sub(center);
-      wrapper.scale.set(
-        1 / (size.x || 1),
-        1 / (size.y || 1),
-        1 / (size.z || 1),
-      );
-    }
-    models.set(asset.uri, wrapper);
-  }
-  if (!spatial && w.prototype !== "island") {
-    const floor = new T.Mesh(shapes.box, materials.stone);
-    floor.scale.set(
-      w.topology.halfWidth * 2,
-      0.5,
-      w.streaming.count * w.rules.length,
-    );
-    floor.position.set(0, -2.35, -floor.scale.z / 2);
-    scene.add(floor);
-  }
-  const active = new Map(),
-    stats = {
-      loaded: 0,
-      batchesCreated: 0,
-      batchesDisposed: 0,
-      unloaded: 0,
-      actions: 0,
-      hits: 0,
-      frames: 0,
-      frameMs: 0,
-      dt: [],
-      distance: 0,
-      chunks: [],
-      triangles: 0,
-      drawCalls: 0,
-      geometries: 0,
-    };
-  let previousCell;
-  function stream() {
-    const position = camera.position.toArray();
-    const cell = spatial
-      ? position.map((n) => Math.floor(n / w.streaming.cellSize)).join(",")
-      : Math.floor(-position[2] / w.rules.length);
-    if (cell === previousCell) return;
-    previousCell = cell;
-    const needed = spatial
-      ? cellKeys(w, position).filter((key) => realization.cells[key]?.length)
-      : visibleChunks(w, -position[2]);
-    for (const [i, c] of active)
-      if (!needed.includes(i)) {
-        scene.remove(c.group);
-        for (const child of c.group.children)
-          if (child.isInstancedMesh) {
-            child.dispose();
-            stats.batchesDisposed++;
-          }
-        active.delete(i);
-        stats.unloaded++;
-      }
-    for (const i of needed)
-      if (!active.has(i)) {
-        const c = spatial
-            ? {
-                items: realization.cells[i].map(
-                  (index) => realization.items[index],
-                ),
-              }
-            : generateChunk(w, i),
-          group = new T.Group(),
-          batches = new Map();
-        for (const item of c.items) {
-          if (item.asset) {
-            const obj = new T.Group();
-            obj.add(models.get(item.asset).clone());
-            obj.position.fromArray(item.position);
-            obj.scale.fromArray(item.size);
-            group.add(obj);
-            continue;
-          }
-          const cycles = spatial && deckCycles(w, item);
-          if (cycles) continue;
-          const key = item.shape + "/" + item.material;
-          if (!batches.has(key)) batches.set(key, []);
-          batches.get(key).push(item);
-        }
-        for (const items of batches.values()) {
-          const first = items[0],
-            mesh = new T.InstancedMesh(
-              shapes[first.shape],
-              materials[first.material],
-              items.length,
-            );
-          items.forEach((v, j) =>
-            mesh.setMatrixAt(
-              j,
-              new T.Matrix4().makeScale(...v.size).setPosition(...v.position),
-            ),
-          );
-          group.add(mesh);
-          stats.batchesCreated++;
-        }
-        scene.add(group);
-        active.set(i, { group, solids: c.solids });
-        stats.loaded++;
-      }
-    stats.chunks = needed;
-  }
-  let boost = 0,
-    last = performance.now(),
-    cooldown = 0;
-  let destination = null;
-  function flyTo(nodeId) {
-    if (!nodes.has(nodeId)) throw Error("Unknown destination");
-    flyToPoint(nodes.get(nodeId));
-  }
-  function flyToPoint(point) {
-    destination = new T.Vector3(...point).clamp(bounds.min, bounds.max);
-    const delta = destination.clone().sub(camera.position);
-    if (delta.lengthSq()) aim(camera, delta.toArray());
-  }
-  function reset() {
-    camera.position.set(...spawn);
-    camera.rotation.set(0, 0, 0, "YXZ");
-    if (compiled && w.extensions.flightEntry)
-      aim(camera,w.extensions.flightEntry.toward.map((n,i)=>n-spawn[i]));
-    else if (facing)
-      aim(
-        camera,
-        facing.map((v, i) => v - spawn[i]),
-      );
-    destination = null;
-    boost = 0;
-    cooldown = 0;
-    keys.clear();
-    stream();
-  }
-  const capture = document.createElement("button");
-  capture.textContent = local("Save frame","保存画面");
-  capture.onclick = () => {
-    renderer.render(scene, inspector?.camera ?? camera);
-    canvas.toBlob((blob) => {
-      if (!blob) return;
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = id + "-" + w.seed + ".png";
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }, "image/png");
-  };
-  el("buttons").append(capture);
-  reset();
-  el("reset").onclick = () => {inspector?.useFlight();reset();};
-  function press(key) {
-    if (inspector?.overview) inspector.useFlight();
-    destination = null;
-    if (key === "Space" && !keys.has(key) && cooldown <= 0) {
-      boost = 0.55;
-      cooldown = 1;
-      stats.actions++;
-    }
-    keys.add(key);
-  }
-  const allowed = [
-    "Space",
-    "KeyW",
-    "KeyS",
-    "KeyA",
-    "KeyD",
-    "ArrowUp",
-    "ArrowDown",
-    "ArrowLeft",
-    "ArrowRight",
-    "KeyI",
-    "KeyK",
-  ];
-  onkeydown = (e) => {
-    if (
-      allowed.includes(e.code) &&
-      !e.target.closest("select,input,textarea,summary,a") &&
-      !(e.code === "Space" && e.target.closest("button"))
-    ) {
-      e.preventDefault();
-      press(e.code);
-    }
-  };
-  onkeyup = (e) => keys.delete(e.code);
-  onblur = () => keys.clear();
-  for (const b of document.querySelectorAll("[data-key]")) {
-    b.onpointerdown = (e) => {
-      e.preventDefault();
-      canvas.focus();
-      b.setPointerCapture(e.pointerId);
-      press(b.dataset.key);
-    };
-    b.onlostpointercapture = () => keys.delete(b.dataset.key);
-  }
-  if (spatial) {
-    canvas.onpointerdown = (e) => {
-      canvas.focus();
-      if (inspector?.overview) return;
-      canvas.setPointerCapture(e.pointerId);
-    };
-    canvas.onpointermove = (e) => {
-      if (!inspector?.overview && canvas.hasPointerCapture(e.pointerId)) {
-        destination = null;
-        steer(camera, -e.movementX * 0.004, -e.movementY * 0.004);
-      }
-    };
-  }
-  function render(now) {
-    // The first rAF timestamp can precede initialization in the same frame.
-    const ms = Math.max(0, now - last);
-    last = now;
-    const dt = Math.min(0.08, ms / 1000);
-    boost = Math.max(0, boost - dt);
-    cooldown = Math.max(0, cooldown - dt);
-    const delta = (a, b) => Number(keys.has(a)) - Number(keys.has(b));
-    const dash = w.motion.action === "dash" && boost > 0;
-    const forward = dash ? 3 : delta("KeyW", "KeyS");
-    const climb =
-      delta("ArrowUp", "ArrowDown") +
-      (boost > 0 && w.motion.action === "flight" ? 1 : 0);
-    const v = camera.position.clone();
-    if (spatial) {
-      steer(
-        camera,
-        delta("ArrowLeft", "ArrowRight") * dt * 1.6,
-        delta("KeyI", "KeyK") * dt * 1.2,
-      );
-      if (destination) {
-        const leg = destination.clone().sub(v);
-        if (leg.length() <= dt * w.motion.speed) {
-          v.copy(destination);
-          destination = null;
-        } else
-          v.addScaledVector(direction(camera, 1, 0, 0), dt * w.motion.speed);
-      } else {
-        const heading = direction(
-          camera,
-          forward,
-          delta("KeyD", "KeyA"),
-          climb,
-        );
-        v.addScaledVector(heading, dt * w.motion.speed * (dash ? 3 : 1));
-      }
-      v.clamp(bounds.min, bounds.max);
-    } else {
-      v.x = T.MathUtils.clamp(
-        v.x + delta("KeyD", "KeyA") * dt * 9,
-        -w.topology.halfWidth,
-        w.topology.halfWidth,
-      );
-      v.y = T.MathUtils.clamp(v.y + climb * dt * 8, -1, 12);
-      v.z = T.MathUtils.clamp(
-        v.z - forward * dt * w.motion.speed,
-        -w.rules.length * w.streaming.count + 0.1,
-        0,
-      );
-    }
-    if (spatial) {
-      if (inspector ? (v.distanceToSquared(camera.position)<1e-16 ||
-        inspector.index.clearChord(camera.position.toArray(),v.toArray(),w.physics.radius)) :
-        segmentClear(
-          camera.position.toArray(),
-          v.toArray(),
-          w.physics.radius,
-          realization.solids,
-        )
-      )
-        camera.position.copy(v);
-      else {
-        stats.hits++;
-        destination = null;
-      }
-    } else {
-      const solids = [...active.values()].flatMap((c) => c.solids);
-      {
-        const nextChunk = Math.floor(-v.z / w.rules.length);
-        if (!active.has(nextChunk))
-          solids.push(...generateChunk(w, nextChunk).solids);
-      }
-      // Substeps prevent crossing thin bridge and pillar colliders during a dash.
-      const start = camera.position.clone(),
-        steps = Math.max(1, Math.ceil(v.distanceTo(start) / w.physics.radius));
-      for (let j = 1; j <= steps; j++) {
-        const p = start.clone().lerp(v, j / steps);
-        if (blocked(solids, p.toArray(), w.physics.radius)) {
-          stats.hits++;
-          break;
-        }
-        camera.position.copy(p);
-      }
-    }
-    camera.fov = w.motion.action === "survey" && boost > 0 ? 88 : 64;
-    const width = canvas.clientWidth,
-      height = canvas.clientHeight;
-    if (
-      canvas.width !== Math.floor(width * renderer.getPixelRatio()) ||
-      canvas.height !== Math.floor(height * renderer.getPixelRatio())
-    )
-      renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-    stream();
-    const visibleCamera=inspector?.camera ?? camera;
-    if (visibleCamera!==camera) {visibleCamera.aspect=camera.aspect;visibleCamera.updateProjectionMatrix();}
-    renderer.render(scene, visibleCamera);
-    Object.assign(stats, {
-      frames: stats.frames + 1,
-      position: camera.position.toArray(),
-      heading: camera.getWorldDirection(new T.Vector3()).toArray(),
-      textures: renderer.info.memory.textures,
-      distance: spatial
-        ? Math.hypot(...camera.position.toArray().map((n, i) => n - spawn[i]))
-        : -camera.position.z,
-      altitude: camera.position.y,
-      fov: camera.fov,
-      frameMs: ms,
-      triangles: renderer.info.render.triangles,
-      drawCalls: renderer.info.render.calls,
-      geometries: renderer.info.memory.geometries,
-    });
-    stats.dt.push(ms);
-    if (stats.dt.length > 180) stats.dt.shift();
-    el("hud").textContent = inspector?.overview ? inspector.report.edges.length+local(" directed edges · "," 条有向边 · ")+
-      inspector.report.collisionTriangles.toLocaleString()+local(" collision triangles"," 个碰撞三角面") :
-      Math.round(stats.distance) +
-      " m　·　" +
-      stats.chunks.length +
-      (spatial ? " cells　·　" : " chunks　·　") +
-      stats.triangles +
-      " tris　·　" +
-      stats.drawCalls +
-      " calls";
-    requestAnimationFrame(render);
-  }
-  window.v2w = { stats, seed: w.seed, version: w.version };
-  if (spatial)
-    Object.assign(window.v2w, {
-      flyTo,
-      flyToPoint,
-      reset,
-      bounds: [bounds.min.toArray(), bounds.max.toArray()],
-      cellSize: w.streaming.cellSize,
-      clearPath: (a, b) => inspector ? inspector.index.clearChord(a,b,w.physics.radius) :
-        segmentClear(a, b, w.physics.radius, realization.solids),
-      topology: w.topology,
-      action: w.motion.action,
-      speed: w.motion.speed,
-      routes,
-      async fingerprint() {
-        const bytes = new TextEncoder().encode(JSON.stringify(realization));
-        const hash = await crypto.subtle.digest("SHA-256", bytes);
-        return Array.from(new Uint8Array(hash), (byte) =>
-          byte.toString(16).padStart(2, "0"),
-        ).join("");
-      },
-    });
-  requestAnimationFrame(render);
+import {streamView} from './stream-view.js';
+import {legacy} from './legacy.js';
+import {local as t,chinese,localizeControls,switchLocale} from './locale.js';
+import {$,el,box,error,safe,button,popover} from './popover.js';
+
+import {isStreamTheme,themes} from '../stream/index.js';
+import pkg from '../package.json' with {type:'json'};
+import {setupLibrary,urlFor,builtin,seedOf,track} from './library.js';
+import {description,editing} from './editor.js';
+
+const query=new URLSearchParams(location.protocol==='file:'&&location.hash.startsWith('#?')?location.hash.slice(1):location.search),canvas=$('world-view'),archive=$('archive');
+const state={},menu=popover(canvas,()=>{state.runtime?.clearKeys();window.v2w?.keys?.clear()});
+menu.onLeave=()=>{if(state.compare){state.compare=false;state.runtime.change(state.p)}};
+const {library,exchange,saveCurrent,find}=setupLibrary(state,menu,openWorld);
+function stop(){
+  state.runtime?.clearKeys();window.v2w?.keys?.clear();
 }
-boot().catch(fail);
+function setCurrent(p,id){
+  Object.assign(state,{p,origin:p,id,compare:false,undo:[],redo:[]});
+}
+function openWorld(p,id){
+  menu.close();
+  const search=urlFor({world:p.theme,...(id?{project:id}:{seed:p.seed})});
+  if(p.ir||!state.runtime){location.assign(search);return}
+  setCurrent(p,id);state.runtime.change(p,true);
+  track(search);canvas.focus();
+}
+function help(){
+  const body=box('reader',description(state));
+  for(const [heading,paragraph] of [
+    [t('1. Explore','1. 探索'),t('Drag to orbit and pinch or scroll to zoom. Click a surface or long press to open its actions. B opens the library. E opens actions. I explains your selection. Esc goes back.','拖动环绕，双指或滚轮缩放。点击表面或长按打开对象操作。B 世界库，E 操作，I 查看当前说明，Esc 返回。')],
+    [t('2. Travel','2. 漫游'),state.runtime?t('E → View → Fly starts at the shared flight entry. Drag to look. Use WASD to travel, ↑ ↓ to climb, R/F to pitch and Space to accelerate. Hold the on-screen arrows on touch devices. Use Underpass to reach a reef or vault, then Section to cut the same terrain.','E → 观察方式 → 第一人称从共同入口出发。拖动环视，WASD 移动，上下键升降，R/F 俯仰，空格加速。触屏可按住方向按钮。选择地下到达礁谷或洞厅，再用剖视切开同一地形。'):t('Hold I/K to pitch in spatial studies. Tap I for this guide. Open Research for motion predictions, source rules and exports.','在空间研究中按住 I/K 俯仰，轻按 I 阅读。打开研究面板查看运动预测、来源规则及导出。')],
+    [t('3. Create','3. 创作'),t('Use B to start from a seed, WorldIR or local reference. Under Genesis change one rule and compare Before and After. Save locally or export a project. Changing seed or geometry regenerates tiles. Water is visual, collision uses the solid bed.','按 B 从种子、WorldIR 或本地素材开始。打开 Genesis 修改规则并比较前后效果。可本地保存或导出工程。种子和几何修改会重建区块。水面只做渲染，水底参与碰撞。')],
+    [t('Evidence','证据'),t('Overview frames a region of the open world. Distant forms are visual proxies. A generated scene is an interpretation of the evidence. Test an exported GLB in Skimmer before using it for flight.','俯瞰展示开放世界的局部区域。远景是显示代理。参考生成只表达素材的近似解释。正式飞行前请在 Skimmer 中测试导出的 GLB。')]
+  ])body.append(el('h3',heading),el('p',paragraph));
+  body.append(el('h3','V2Wpro '+pkg.version+' · Cosmogenesis'),el('p',t('A procedural world workshop by styayur. Interaction informed by Pearlite727. Three.js · MIT.','styayur 的程序化世界创作沙盒。交互参考珠熹727。Three.js · MIT。')));
+  const bar=box('bar',button(chinese?'English':'简体中文',()=>{
+    if(!state.runtime){query.set('lang',chinese?'en':'zh');location.assign('?'+query);return}
+    const useLocalizedName=!state.id&&state.p.name===builtin(state.p.theme).name;
+    switchLocale();
+    if(useLocalizedName){state.p={...state.p,name:builtin(state.p.theme).name};state.runtime.change(state.p)}
+    quick();menu.close();
+    track(urlFor({world:state.p.theme,...(state.id?{project:state.id}:{seed:state.p.seed})}));
+  },'language'));
+  for(const [label,url] of [['GitHub','https://github.com/styayur/V2Wpro'],['Pearlite727','https://github.com/styayur/pearlite727'],[t('Flight guide','飞行研究教程'),'./guide.html'+(chinese?'#zh':'#en')],['MIT','./LICENSE']])
+    bar.append(el('a',label,{href:url,target:'_blank',rel:'noopener noreferrer'}));
+  body.append(bar);menu.show(t('Field manual','世界手册'),body,'manual');
+}
+function actions(x=innerWidth/2,y=innerHeight/2){
+  menu.start(x+9,y-10);
+  const {runtime}=state;
+  const content=box('choices',button(t('Library · B','世界库 · B'),()=>library()),button(t('Save & export','保存与导出'),exchange,'exchange'));
+  if(runtime){
+    const {editor,cameraMenu,inspect}=editing(state,menu,saveCurrent);
+    content.append(button(t('Genesis','生成规则'),()=>editor(),'genesis'),button(t('View','观察方式'),cameraMenu,'views'),
+      button(t('Inspector','检查器'),inspect,'inspector'),button(t('Reset view','重置视角'),()=>{runtime.pose('orbit');menu.close()}));
+  }else content.append(button(t('Research','研究面板'),()=>{
+    archive.hidden=false;menu.show(t('Research','研究面板'),archive,'archive');
+  },'research'),button(t('Restart','重新开始'),()=>{$('reset').click();menu.close()}));
+  if(runtime?.selected)content.append(button(t('Focus here','对象特写'),()=>{runtime.pose('detail');menu.close()}));
+  content.append(button(t('Manual · i','手册 · i'),help));
+  menu.show('',content,'context');
+}
+function quick(){
+
+  for(const [id,label,fn] of [
+    ['browse',t('World library','世界库'),()=>{menu.start();library()}],
+    ['actions',t('Actions','操作'),()=>actions(innerWidth-260,70)],
+    ['info',t('Manual','手册'),()=>{menu.start();help()}]
+  ]){
+    const b=$(id);b.setAttribute('aria-label',label);b.title=label;b.onclick=safe(fn);
+  }
+  canvas.setAttribute('aria-label',t('3D world. B library, E actions, I manual.','三维世界。B 世界库，E 操作，I 手册。'));
+  document.title='V2Wpro · '+t('Cosmogenesis','世界创生');
+}
+function controls(){
+  quick();
+  const {runtime}=state,coarse=matchMedia('(pointer:coarse)').matches;
+  const pilot=$('pilot');
+  for(const [code,label,en,zh] of [['KeyW','↑','Forward','前进'],['KeyS','↓','Back','后退'],['KeyA','←','Left','左移'],['KeyD','→','Right','右移'],['ArrowUp','＋','Rise','上升'],['ArrowDown','−','Lower','下降']]){
+    const b=el('button',label);b.setAttribute('aria-label',t(en,zh));
+    b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);window.v2w.press(code)};
+    b.onlostpointercapture=()=>window.v2w.keys.delete(code);pilot.append(b);
+  }
+  if(!runtime)pilot.hidden=!coarse;
+  let gesture,timer,pressI;
+  canvas.addEventListener('pointerdown',e=>{
+    if(e.button!==0)return;
+    if(menu.open){stop();menu.close();return}
+    $('hint').hidden=true;canvas.focus();
+    if(!e.isPrimary){gesture=null;clearTimeout(timer);return}
+    gesture={x:e.clientX,y:e.clientY};
+    if(e.pointerType==='touch')timer=setTimeout(()=>{if(gesture)context(e)},490);
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if(gesture&&Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>6){gesture=null;clearTimeout(timer)}
+  });
+  function context(e){
+    clearTimeout(timer);gesture=null;e.preventDefault();runtime?.pick(e.clientX,e.clientY);actions(e.clientX,e.clientY);
+  }
+  canvas.addEventListener('pointerup',e=>{if(gesture&&runtime)context(e)});
+  canvas.addEventListener('pointercancel',()=>{gesture=null;clearTimeout(timer)});
+  canvas.oncontextmenu=context;
+  window.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return;
+    if(e.key==='Escape'){
+      e.preventDefault();stop();
+      if(menu.open)menu.back();else if(runtime)runtime.pose('orbit');
+      return;
+    }
+    if(e.target.closest?.('input,textarea,select,[contenteditable=true]'))return;
+    if(!runtime&&e.code==='KeyI'&&!menu.open){
+      if(!e.repeat&&!window.v2w.keys.size)pressI=performance.now();return;
+    }
+    if(e.code!=='KeyI')pressI=undefined;
+    if(['KeyB','KeyI','KeyE'].includes(e.code)){
+      e.preventDefault();if(e.repeat)return;
+      if(e.code==='KeyI'){if(menu.kind==='manual')menu.back();else help()}
+      if(e.code==='KeyB'){if(menu.kind==='library')menu.close();else{menu.start();library()}}
+      if(e.code==='KeyE')menu.open?menu.back():actions();
+      return;
+    }
+    if(menu.open&&menu.kind!=='archive')return;
+    if(runtime&&['KeyW','KeyS','KeyA','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space','KeyR','KeyF'].includes(e.code)){
+      if(e.code==='Space'&&e.target.closest('button'))return;
+      e.preventDefault();runtime.press(e.code);
+    }
+  },true);
+  window.addEventListener('keyup',e=>{
+    runtime?.keys.delete(e.code);
+    if(e.code==='KeyI'&&pressI!==undefined){
+      if(performance.now()-pressI<200&&!menu.open)help();
+      pressI=undefined;
+    }
+  });
+  addEventListener('blur',stop);
+  addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  try{
+    if(!localStorage.getItem('v2w.intro')){
+      $('hint').textContent=coarse?t('Drag to orbit · Pinch to zoom · Long press for actions','拖动环绕 · 双指缩放 · 长按操作'):t('Drag to explore · B Library · E Actions · i Manual','拖动探索 · B 世界库 · E 操作 · i 手册');
+      localStorage.setItem('v2w.intro','1');
+    }
+  }catch{}
+}
+async function start(){
+  localizeControls();
+  if(!chinese)document.documentElement.lang='en';
+  const theme=query.get('world')??themes[0],row=find(query.get('project'));
+  if(row&&theme!==row.project.theme)throw Error(t('Library identity mismatch','工程身份不一致'));
+  if(!isStreamTheme(theme)){
+    await legacy(row?.project.ir);
+    const w=window.v2w.world;
+    setCurrent(row?.project??{name:w.name,theme,seed:w.seed,generator:'WorldIR/'+w.version},row?.id);
+  }else{
+    const seed=query.has('seed')?seedOf(query.get('seed')):undefined;
+    setCurrent(row?.project??builtin(theme,seed),row?.id);
+    state.runtime=streamView(canvas,{
+      progress(count,total,rebuilding){$('progress').textContent=count&&rebuilding?t('Generating ','生成中 ')+Math.max(0,total-count)+' / '+total:''},
+      mode(value){$('pilot').hidden=!matchMedia('(pointer:coarse)').matches||!['flight','lower','surface'].includes(value)},error
+    });
+    window.v2w=state.runtime;state.runtime.start(state.p);
+  }
+  controls();
+}
+start().catch(err=>{
+  $('progress').textContent='';
+  error(err);$('browse').onclick=()=>location.replace(location.protocol==='file:'?'./Open.html':'./');$('actions').hidden=$('info').hidden=true;
+  $('browse').textContent='↺';
+});

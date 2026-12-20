@@ -2,11 +2,11 @@ import {karst} from './karst.js';
 import {tau, mix} from './field.js';
 import {tint} from './mesh.js';
 
-export function subterra({m,r,f,region,x,z,basin,station,outlook},center) {
+export function subterra({m,r,f,region,x,z,basin,station,outlook,settings},center) {
   const cold=tint(0x67558f,0x256f81,region);
   const vein=tint(0x55bfae,0x85b6ce,region);
   const amethyst=tint(0xb08cc6,0xe7997b,region);
-  const {shaft,wide,sample}=karst({f,x,z,r,basin,m});
+  const {shaft,wide,sample}=karst({f,x,z,r,basin,m,settings,outlook});
   const chamber = f.noise(x+.5,z+.5,3,775);
   if(!outlook){
     const anchor=(u,v)=>sample(u,v).vault+18;
