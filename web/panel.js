@@ -21,12 +21,12 @@ export function setupPanel(w, id, url, scene) {
   el("world").value = id;
   el("seed").value = w.seed;
   el("world").onchange = () =>
-    (location.search = new URLSearchParams({ world: el("world").value }));
+    (location.search = new URLSearchParams({ world: el('world').value,lang:document.documentElement.lang }));
   el("selection").onsubmit = (event) => {
     event.preventDefault();
     location.search = new URLSearchParams({
       world: id,
-      seed: el("seed").value,
+      seed: el("seed").value,lang:document.documentElement.lang,
     });
   };
   const spatial = w.version === "2.0";
@@ -39,9 +39,9 @@ export function setupPanel(w, id, url, scene) {
     const selected = w.extensions.movementProfile ?? profile;
     const report = inspectMovement(w,scene,selected);
     const blocked = report.edges.filter(edge => !edge.clear);
-    el("movement-envelope").textContent = selected.id + " at " + selected.speed + " m/s · turn radius " +
-      report.turnRadius.toFixed(1) + " m · braking " + report.brakingDistance.toFixed(1) +
-      " m · clearance conflicts: " + (blocked.map(edge => edge.from + " → " + edge.to).join(", ") || "none");
+    el("movement-envelope").textContent = selected.id + ' · ' + selected.speed + local(' m/s · turn radius ',' m/s · 转弯半径 ') +
+      report.turnRadius.toFixed(1) + local(' m · braking ',' 米 · 制动距离 ') + report.brakingDistance.toFixed(1) +
+      local(' m · clearance conflicts · ',' 米 · 净空冲突 · ') + (blocked.map(edge => edge.from + " → " + edge.to).join(", ") || local("none","无"));
     const key = (kinetic ? "kinetic:":"rules:") + url.href;
     el("apply-rules").onclick = () => {
       try {
@@ -107,12 +107,12 @@ export function setupPanel(w, id, url, scene) {
   );
   el("summary").textContent = spatial
     ? w.topology.nodes.length +
-      " nodes · " +
+      local(" nodes · "," 个节点 · ") +
       w.topology.edges.length +
-      " edges · " +
+      local(" edges · "," 条边 · ") +
       Object.keys(w.prototypes).length +
-      " prototypes"
-    : w.prototype + " · " + w.streaming.count + " chunks";
+      local(" prototypes"," 组原型")
+    : w.prototype + " · " + w.streaming.count + local(" chunks"," 个区块");
   for (const record of w.evidence) {
     const details = document.createElement("details"),
       title = document.createElement("summary"),
@@ -153,7 +153,7 @@ export function setupPanel(w, id, url, scene) {
   if (localFilm) {
     el("reference").hidden = false;
     el("reference").querySelector("video").src = localFilm;
-    el("filmTitle").textContent = "Reference film";
+    el("filmTitle").textContent = local("Reference film","参考影片");
     el("filmNotes").textContent = film?.claim ?? "";
   } else if (id === "arcade" || id === "gate") {
     el("reference").hidden = false;

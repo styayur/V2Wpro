@@ -1,6 +1,10 @@
-# V2Wpro
+# V2Wpro · 世界创生
 
-把人工或 Agent 审阅过的视频、图像与文字编译成可飞行的三维世界。改变种子生成变体，沿路线检查净空，追溯每个物体的来源。
+[进入创作空间](https://styayur.github.io/V2Wpro/) · [下载离线版](https://github.com/styayur/V2Wpro/releases) · [中文手册](docs/manual.zh-CN.md) · [发行说明](docs/release-0.8.md)
+
+从天穹群岛出发，选中台地，沿曲面漫游，或切开地形查看洞厅。按 **B** 打开世界库，**E** 操作当前世界，**i** 查看手册。在 Genesis 里修改规则、对比结果，保存工程或把九块近景导出为静态 GLB。可用本地视频抽帧、图片、文字和 GLB 统计生成规则建议，逐项复核后再用于创作。
+
+![种子 16838 的天穹群岛](evidence/cosmogenesis/desktop-zh.jpg)
 
 [运动检查器](https://styayur.github.io/V2Wpro/?world=topogenesis) · [独立中文教程](https://styayur.github.io/V2Wpro/guide.html#zh) · [生成规则与实飞证据](docs/topogenesis.md) · [English](README.md)
 
@@ -15,7 +19,13 @@ npm ci
 node cli.js preview
 ```
 
-打开终端给出的网址，选择场景，按页面上的操作说明飞行。Canopy 从参考片中的家具和搁架提取结构；Caldera 从文字简报生成不同高度的地形与分支；Lattice 将自制环形加速动画中的动作应用到分流、汇合的路线。页面可切换种子、查看规则与来源。三个 v0.1.0 世界也在同一入口，其几何指纹保持一致。
+打开终端给出的网址。也可完整解压离线包，在支持 WebGL2 的浏览器中打开 **Open.html**。清理浏览器前请先导出 JSON 备份。命令行媒体分析使用 FFmpeg，Blender 可选。
+
+用 `npm run build` 构建，`npm test` 测试。通过 Playwright 安装 Chromium 后可执行 `npm run test:sandbox` 和五分钟压力测试 `npm run test:stream`。另见[性能数据与验收边界](docs/cosmogenesis.md)。
+
+## 历史研究
+
+按 **B → 历史** 选择场景，按 **E → 研究面板** 打开原有 WorldIR 工具和适用的运动检查器。Canopy 从参考片中的家具和搁架提取结构；Caldera 从文字简报生成不同高度的地形与分支；Lattice 将自制环形加速动画中的动作应用到分流、汇合的路线。页面可切换种子、查看规则与来源。三个 v0.1.0 世界也在同一入口，其几何指纹保持一致。
 
 ## 从证据重建世界
 

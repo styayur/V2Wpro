@@ -1,0 +1,56 @@
+{
+  "viewport": [
+    1280,
+    800
+  ],
+  "browser": "160.0.8195.19",
+  "samples": [
+    {
+      "label": "baseline",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        1152,
+        448
+      ],
+      "readyMs": 1555.2999999523163,
+      "heap": 21068977,
+      "p50": 16.699999999999818,
+      "p95": 16.700000000000273,
+      "drawCalls": 25,
+      "triangles": 9904,
+      "geometries": 25
+    },
+    {
+      "label": "same study",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        1280,
+        800
+      ],
+      "readyMs": 774.1000000238419,
+      "heap": 20294299,
+      "p50": 16.699999999999818,
+      "p95": 16.700000000000273,
+      "drawCalls": 25,
+      "triangles": 9904,
+      "geometries": 25
+    },
+    {
+      "label": "stream",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        1280,
+        800
+      ],
+      "readyMs": 1360.2999999523163,
+      "heap": 21307312,
+      "p50": 150,
+      "p95": 150.10000000000036,
+      "drawCalls": 51,
+      "triangles": 94560,
+      "geometries": 50,
+      "bytes": 9881568,
+      "tiles": 81
+    }
+  ]
+}

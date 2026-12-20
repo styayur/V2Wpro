@@ -1,0 +1,30 @@
+# Cosmogenesis · Field manual
+
+Open [the workshop](https://styayur.github.io/V2Wpro/) or extract the full offline ZIP and open **Open.html**. Use a current WebGL2 browser. The local edition needs no account, network or package install. If your browser restricts file access, run `python -m http.server 8080 --bind 127.0.0.1` in the extracted folder and visit http://127.0.0.1:8080/.
+
+## Your first world
+
+Drag to orbit Celestial Isles. Scroll or pinch to approach the trees on a mesa. Click the ground, right-click or long press for actions. Choose **Focus here** for a close view. **I** opens the manual with the last picked triangle and its procedural origin. Esc goes up a level or resets the view. The upper-right B, E and i buttons work with touch or a keyboard.
+
+**B** opens the world library. Choose New, a theme, a 32-bit unsigned seed and a name. Built-in worlds are starting points. Save a copy before trying another world. Saved → Manage lets you rename, duplicate, favorite, export or move to Trash. To recover a deleted world, select its name in Trash and restore it. To free a library slot, export the world if needed, then select Delete permanently and confirm. A damaged library falls back to the previous valid snapshot when available. The browser may evict storage or refuse writes. Keep exported JSON files outside the browser, especially when changing the website address or moving the offline folder.
+
+**E → Genesis** edits the current stream. Move a slider and release it. Lighting, material warmth, water and motion settings reuse the mesh. Geometry changes regenerate a bounded working set in two workers. Wait for the progress readout to disappear. Compare with the initially loaded version using Before and After. Undo and Redo cover 40 changes per session. Defaults resets the rule set. Set the seed separately and choose Regenerate. Advanced rules accept a JSON object. Unsupported fields and out-of-range values are rejected.
+
+* In the sky worlds, scale, relief and valley width control the tidal bed far below the road. Use See valley to inspect it. Water is a visual layer. Collision comes from the solid bed.
+* In the isles, vegetation follows the growing region. Settlement adds lookout terraces on high satellite islands. Crossings controls lateral connections outside launch basins. Some exits are jumps.
+* In Subterra, follow the blue ledge through the cavern. The main opening stays open even with secondary shafts set to zero. Explore Surface, Underpass and Section from View.
+* Silk has two interwoven routes with banks and rolls. Road width changes the main ribbon. Each theme exposes the controls it supports.
+
+## Movement and evidence
+
+WASD moves along the view and sideways. Drag in flight to steer. Use ↑ and ↓ for altitude, ← and → for yaw, R and F for pitch, Space for boost. Hold the touch arrows for movement. **View → Fly** returns to the generator entry. Flight waits when physical coverage is missing. If trapped by edited geometry, reset the view. Overview frames a region. The plane in Section cuts rendering only.
+
+**Inspector** shows the loaded render and physical meshes, main paths, lower hints, cell bounds and body-radius samples. The near ring uses the same positions for contact and display. The far ring is visual only. Camera margin measures nearby triangles up to 100 m. Routes and spheres are hints. A recorded Skimmer flight is a separate observation. Statistics count the vertex arrays and renderer objects, not total driver memory.
+
+**Save & export** writes a project, frame or the nine physical tiles as a static GLB. Keep the exact project, pose and tile set for report readback. The host may pick its own spawn. Use the intended entry and check its coordinate transform in Skimmer. Load the downloaded diagnostic against the matching GLB. Byte or layout mismatches are rejected. An edited world has no automatic flight qualification.
+
+## Local references and studies
+
+B → From references accepts up to six files, each up to 64 MB, plus a brief. The local sampler selects three video frames from five times. Pixels guide warmth, light and relief. Keywords such as forest, valley, cave and silk select design rules. GLB mesh counts guide settlement. Review the measurements, generate and adjust the result. The reference log stores filenames, hashes and the entered brief. Review these before sharing. The generated geography is approximate.
+
+B → Studies keeps the original WorldIR interpreters. E → Research opens seed controls, the Motion Inspector where supported, sources, prototype or recipe editing, exports and report readback. Tap I for help or hold I/K to pitch in spatial studies. Import a bundled-asset WorldIR through B. Use `node cli.js preview path/to/world.json` for a custom GLB project. See the [flight study tutorial](../web/guide.html#en) and [rule compiler](compiler.md).

@@ -12,9 +12,16 @@ const sha = execFileSync("git", ["rev-parse", "HEAD"], {
 async function download(name) {
   const url = new URL(name, base.endsWith("/") ? base : base + "/");
   url.searchParams.set("v", sha);
-  const response = await fetch(url, { signal: AbortSignal.timeout(45000) });
-  if (!response.ok) throw Error(name + " returned " + response.status);
-  return Buffer.from(await response.arrayBuffer());
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(45000) });
+      if (!response.ok) throw Error(name + " returned " + response.status);
+      return Buffer.from(await response.arrayBuffer());
+    } catch (e) {
+      if (attempt >= 4) throw e;
+      await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+    }
+  }
 }
 const manifestBytes = await download("build-manifest.json");
 const manifest = JSON.parse(manifestBytes);
@@ -22,6 +29,8 @@ if (manifest.commit !== sha || manifest.version !== pkg.version)
   throw Error("Pages has a different release");
 for (const name of [
   "app.js",
+  "terrain-worker.js",
+  "thumbs/celestial-archipelago.jpg",
   "index.html",
   "guide.html",
   "contracts/manifest.json",

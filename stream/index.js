@@ -7,10 +7,13 @@ import {archipelago} from './islands.js';
 import {tidalArch} from './tideway.js';
 export {tideway} from './tideway.js';
 export {size};
+import {parameters} from './genesis.js';
+export {controls, limits, parameters} from './genesis.js';
 import {strata} from './karst.js';
-export function karstHeights(seed) {
-  const f=field(seed);
-  return (x,z)=>strata(f,x/size,z/size);
+export function karstHeights(seed,rules) {
+  validate(themes[2],seed);
+  const f=field(seed), settings=parameters(themes[2],rules);
+  return (x,z)=>strata(f,x/size,z/size,settings);
 }
 export const themes = Object.freeze(['celestial-archipelago','silk-expanse','luminous-subterra']);
 export const recipe = 'v2w-stream/1';
@@ -26,21 +29,21 @@ export function streamSpawn(theme,seed) {
 
 // The socket belongs to the global edge, never to whichever neighbour loads first.
 // A high ridge carries a causeway. The adjacent basin is open for flight.
-function crossing(f,x,z) {
-  return f.ridge(x,z+.5) + .32*f.unit(x,z,811) > .64;
+function crossing(f,x,z,links) {
+  return f.ridge(x,z+.5) + .32*f.unit(x,z,811) > 1.32-1.36*links;
 }
 
-export function generateTile(theme,seed,x,z) {
-  return build(theme,seed,x,z,false);
+export function generateTile(theme,seed,x,z,rules) {
+  return build(theme,seed,x,z,false,rules);
 }
 
 // Render proxy only. Keep the exact edge sockets, well contours and island
 // footprints. The client swaps the whole cell once collision is resident.
-export function generateOutlook(theme,seed,x,z) {
-  return build(theme,seed,x,z,true);
+export function generateOutlook(theme,seed,x,z,rules) {
+  return build(theme,seed,x,z,true,rules);
 }
 
-function build(theme,seed,x,z,outlook) {
+function build(theme,seed,x,z,outlook,rules) {
   validate(theme,seed);
   if(![x,z].every(k=>Number.isSafeInteger(k) && Math.abs(k)<2**40))
     throw new RangeError('Tile exceeds sub-metre precision');
@@ -49,7 +52,8 @@ function build(theme,seed,x,z,outlook) {
   const r=tag=>f.unit(x,z,tag), region=f.noise(x+.5,z+.5,3,39);
   const station=t=>spine(f,x,z,t,cloth);
   const basin=f.basin(x,z);
-  const context={x,z,f,m,r,region,station,basin,outlook};
+  const settings=parameters(theme,rules);
+  const context={x,z,f,m,r,region,station,basin,outlook,settings};
   if(!cave) tidalArch(context, cloth);
   if(cloth) return silk(context);
   const edge=cave ? 0x64fff4 : 0xffca66;
@@ -62,7 +66,7 @@ function build(theme,seed,x,z,outlook) {
   ] : [[-1,0,edge,1.7],[-.93,0,flank],[-.87,0,path],[.87,0,flank],
     [.93,0,edge,1.7],[1,0,flank],[.88,-2.2,edge],[.86,-2.7,flank],[.54,-4.6,flank],
     [-.54,-4.6,flank],[-.86,-2.7,edge],[-.88,-2.2,flank]];
-  const width=cave ? 17 : 13;
+  const width=(cave ? 17 : 13)*settings.width;
   const rows=Array.from({length:33},(_,i)=>{
     const t=i/32, p=station(t);
     if(i%8===0 && i!==32) m.hint(p,i ? 'route' : 'socket');
@@ -76,7 +80,7 @@ function build(theme,seed,x,z,outlook) {
     for(const side of [-1,1]) {
       const key=side===1? x+1:x;
       // The two banks share the same choice at a cut through the ridge.
-      if(!crossing(f,key,z) || [key-1,key].some(k=>f.basin(k,z).port)) continue;
+      if(!crossing(f,key,z,settings.links) || [key-1,key].some(k=>f.basin(k,z).port)) continue;
       const end=[side===1?size:0,(spine(f,key-1,z,.5,false)[1]+spine(f,key,z,.5,false)[1])/2-1,
         110+(f.unit(key,z,431)-.5)*58];
       // Some paired arms end short of the joint. A flared lip frames a

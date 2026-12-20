@@ -29,7 +29,7 @@ export function mesh(theme,seed,x,z,outlook=false) {
   // Loft between arbitrary nested polygon rings. Points may lean or flare
   // independently, producing faceted strata, basalt fins and wind-bent crowns.
   function loft(rings,palette,glow=1) {
-    if(outlook && rings.length>4) rings=[rings[0],rings.at(-3),rings.at(-1)];
+    if(outlook && rings.length>4) rings=[rings[0],rings[1],rings.at(-3),rings.at(-1)];
     const n=rings[0].length;
     for(let k=1;k<rings.length;k++) {
       const a=rings[k-1], b=rings[k], color=palette[(k-1)%palette.length];

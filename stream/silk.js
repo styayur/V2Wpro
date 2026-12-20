@@ -1,7 +1,7 @@
 import {tau,ease,mix,spine} from './field.js';
 import {tint} from './mesh.js';
 
-export function silk({x,z,m,r,f,region,station,basin}) {
+export function silk({x,z,m,r,f,region,station,basin,settings}) {
   const ink=tint(0x583579,0x1c3c70,region);
   const coral=tint(0xff627b,0xff9e62,region);
   const pearl=tint(0xffccbc,0x6de6e5,region);
@@ -14,7 +14,7 @@ export function silk({x,z,m,r,f,region,station,basin}) {
   ];
   const azure=profile(tint(0x4f67aa,0x459eba,region),0x99fffd,0xffd99d);
   const rose=profile(coral,0xffedc9,0xff527e);
-  const width=k=>21+12*f.unit(x,k,222);
+  const width=k=>(21+12*f.unit(x,k,222))*settings.width;
   const lift=f.noise(x+.5,z+.5,2.4,716);
   const steep=!basin.port && basin.dz!==-1 && lift>.54;
   const camber=steep ? 22 : 13;

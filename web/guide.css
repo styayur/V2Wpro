@@ -1,0 +1,46 @@
+* {
+  box-sizing: border-box;
+}
+.study-guide {max-width: 56rem; padding-bottom: 4rem;}
+.study-guide article {line-height: 1.65;}
+.study-guide h1 {font-size: clamp(2rem,5vw,3.5rem); line-height: 1.07;}
+.study-guide h2 {margin-top: 2rem;}
+.study-guide code {overflow-wrap: anywhere;}
+body {
+  margin: 0;
+  background: #f4f3ed;
+  color: #223733;
+  font:
+    16px "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+header,
+main {
+  max-width: 1440px;
+  margin: auto;
+  padding: 0 5vw;
+}
+header {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #bdc8bd;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 750;
+  text-decoration: none;
+  font-size: 21px;
+}
+.brand img {
+  width: 34px;
+}
+:focus-visible {outline:2px solid #37685b;outline-offset:3px;}

@@ -1,0 +1,142 @@
+{
+  "format": "v2w-project/1",
+  "generator": "v2w-stream/1@0.8.0",
+  "theme": "celestial-archipelago",
+  "name": "Reference 2043198299",
+  "seed": 2043198299,
+  "rules": {
+    "scale": 1,
+    "relief": 0.8411764705882353,
+    "valley": 1.4,
+    "forest": 1,
+    "settlement": 0.4125,
+    "links": 0.5,
+    "width": 1,
+    "water": 0,
+    "sunlight": 1.258888888888889,
+    "mist": 1,
+    "warmth": -0.01019607843137255,
+    "speed": 66,
+    "radius": 3.2
+  },
+  "sources": [
+    {
+      "kind": "measured",
+      "file": "reference.mp4",
+      "sha256": "91d375a5fdec44d0689158bb6acef486f2bb522c6301acc82a3a48ad39fc328f",
+      "bytes": 82484,
+      "frames": [
+        {
+          "rgb": [
+            138,
+            151,
+            149
+          ],
+          "contrast": 8,
+          "strongestRow": 27,
+          "grid": [
+            96,
+            54
+          ],
+          "seconds": 0.2
+        },
+        {
+          "rgb": [
+            137,
+            149,
+            146
+          ],
+          "contrast": 9,
+          "strongestRow": 27,
+          "grid": [
+            96,
+            54
+          ],
+          "seconds": 2.88
+        },
+        {
+          "rgb": [
+            138,
+            153,
+            151
+          ],
+          "contrast": 7,
+          "strongestRow": 27,
+          "grid": [
+            96,
+            54
+          ],
+          "seconds": 3.72
+        }
+      ]
+    },
+    {
+      "kind": "measured",
+      "file": "canopy.jpg",
+      "sha256": "77b70911ca412dc06c938d96f33d47dac6babb303e89d3727c92747038ae3676",
+      "bytes": 6005,
+      "frames": [
+        {
+          "rgb": [
+            135,
+            147,
+            128
+          ],
+          "contrast": 3,
+          "strongestRow": 34,
+          "grid": [
+            96,
+            54
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "measured",
+      "file": "gate.jpg",
+      "sha256": "50290ca3e0a30bc34710cbedbdf59510ac4ccdaedd957a313e543fdcf9438cd5",
+      "bytes": 7807,
+      "frames": [
+        {
+          "rgb": [
+            42,
+            38,
+            42
+          ],
+          "contrast": 4,
+          "strongestRow": 33,
+          "grid": [
+            96,
+            54
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "measured",
+      "file": "district.glb",
+      "sha256": "a707d463ce3279c9517d51b3dccde296c461eea2131b214315923b58b4f383d0",
+      "bytes": 18928,
+      "meshes": 2,
+      "nodes": 95
+    },
+    {
+      "kind": "authored",
+      "brief": "forest valley"
+    },
+    {
+      "kind": "procedural",
+      "method": "reference-map/1",
+      "theme": "celestial-archipelago",
+      "rules": {
+        "warmth": -0.01019607843137255,
+        "sunlight": 1.258888888888889,
+        "relief": 0.8411764705882353,
+        "forest": 1,
+        "valley": 1.4,
+        "settlement": 0.4125
+      }
+    }
+  ],
+  "view": null
+}

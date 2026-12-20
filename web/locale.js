@@ -1,4 +1,5 @@
-export const chinese = /^zh(?:-|$)/i.test(navigator.language);
+export let chinese = /^zh(?:-|$)/i.test(new URLSearchParams(location.protocol==='file:'&&location.hash.startsWith('#?')?location.hash.slice(1):location.search).get('lang')??navigator.language);
+export function switchLocale(){chinese=!chinese;document.documentElement.lang=chinese?'zh-CN':'en'}
 export const local = (en, zh) => chinese ? zh : en;
 
 const labels = {
@@ -22,7 +23,7 @@ export const label = text => chinese ? (labels[text] ?? text) : text;
 export function localizeControls() {
   if (!chinese) return;
   document.documentElement.lang="zh-CN";
-  document.title="V2Wpro · 世界研究";
+  document.title="V2Wpro · 世界创生";
   const nodes=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   while (nodes.nextNode()) {
     const node=nodes.currentNode, original=node.textContent.trim();

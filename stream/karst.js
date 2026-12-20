@@ -1,30 +1,32 @@
+import {grove} from './genesis.js';
 import {size, mix, ease} from './field.js';
 import {tint} from './mesh.js';
 
 // One shared bed, a vaulted underside and a weathered plateau. Only the
 // annulus is reparameterised at a sinkhole. Tile edges are never displaced.
-export function strata(f, x, z) {
+export function strata(f, x, z, {scale,relief:amplitude,valley:cut}) {
+  x/=scale; z/=scale;
   const regional = f.noise(x,z,1.6,443);
   const detail = f.noise(x,z,.38,92);
   const relief = regional + .41*detail + .12*f.noise(x,z,.125,93);
   const valley = Math.abs(f.noise(x,z,2.4,801)-.51);
-  const divide = ease(Math.min(1,3.2*valley));
+  const divide = ease(Math.min(1,3.2*valley/cut));
   const scarp = 22*ease(Math.min(1,Math.max(0,(detail-.48)*6)));
   const vault = 248+42*relief;
-  return {bed:-46+48*relief, vault, surface:vault+45+divide*(86+scarp)+18*detail};
+  return {bed:-46+48*relief, vault, surface:vault+45+amplitude*(divide*(86+scarp)+18*detail)};
 }
 
-export function karst({f,x,z,r,basin,m}) {
+export function karst({f,x,z,r,basin,m,settings,outlook}) {
   // The departure well and the next sink one catchment upstream form a
   // climb, a crossing over the watershed and a separate return dive.
   const main = basin.dx===0 && (basin.port || basin.dz===-2);
   // Satellite dolines follow drainage depressions. Sideways take-off
   // clearance in a transfer basin need not imply three parallel shafts.
   const drainage=f.noise(x+.5,z+.5,1.55,801);
-  const shaft=main || (!basin.port && r(38)>.56+.32*drainage);
+  const shaft=main || (!basin.port && r(38)>1-settings.shafts*(.88-.64*drainage));
   const wide=main || (shaft && r(39)>.70);
   const n=16;
-  const sample=(u,v)=>strata(f,x+u/size,z+v/size);
+  const sample=(u,v)=>strata(f,x+u/size,z+v/size,settings);
   const grid=Array.from({length:n+1},(_,i)=>Array.from({length:n+1},(_,j)=>{
     const u=i*size/n,v=j*size/n;
     return {u,v,...sample(u,v)};
@@ -46,6 +48,8 @@ export function karst({f,x,z,r,basin,m}) {
     if(!shaft || i<start || j<start || i>=end || j>=end){
       skin(...points,'vault');
       skin(...points,'surface');
+      if (!outlook && i>0 && j>0 && i<n-1 && j<n-1)
+        grove(m,points[0],points[1],points[2],f,x,z,size,settings.forest);
     }
   }
   if(shaft) {
