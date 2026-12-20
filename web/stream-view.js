@@ -185,6 +185,8 @@ export function streamView(canvas,events) {
     for(const slot of workers){
       if(slot.job||!queue.length)continue;
       const job=queue.shift();slot.job=job;
+      // A stalled decoder or terminated worker may never emit an error.
+      slot.deadline=setTimeout(()=>slot.fail('Terrain timeout'),15000);
       slot.worker.postMessage({...job,generator:project.generator,seed:project.seed,theme:project.theme,rules:geometryRules(project.rules)});
     }
     stats.pending=queue.length+workers.filter(w=>w.job).length;
@@ -196,19 +198,23 @@ export function streamView(canvas,events) {
   function launchWorker(){
     const worker=new Worker(window.v2wFiles?.worker??new URL('./terrain-worker.js',document.baseURI));
     const slot={worker};workers.push(slot);
-    worker.onerror=e=>{
-      e.preventDefault();
+    worker.onerror=e=>{e.preventDefault();slot.fail(e.message)};
+    worker.onmessageerror=()=>slot.fail('Terrain message error');
+    slot.fail=message=>{
+      clearTimeout(slot.deadline);
       if(!workers.includes(slot)||disposed)return;
       slot.job=null;
       worker.terminate();
       workers.splice(workers.indexOf(slot),1);
       if(!disposed&&stats.workerRestarts<2){
         stats.workerRestarts++;launchWorker();
-      }else events.error(e.message||'Terrain worker failed');
+      }else events.error(message||'Terrain worker failed');
       if(workers.length&&!disposed){center='';stream()}
       else {stats.lastFailure='worker';stats.pending=wanted.size;events.progress(0,0,false)}
     };
     worker.onmessage=({data})=>{
+      if(disposed||!workers.includes(slot)||!slot.job)return;
+      clearTimeout(slot.deadline);
       const {id,far,epoch}=slot.job;slot.job=null;
       if(epoch===generation&&wanted.get(id)===far){
         if(data.error){
@@ -435,7 +441,7 @@ export function streamView(canvas,events) {
     const ms=lastTime?now-lastTime:0,dt=Math.min(.075,ms/1000);lastTime=now;
     if(quality==='auto'&&keys.size&&!software&&ms>0){
       slow=ms>32?slow+1:Math.max(0,slow-1);
-      stable=ms<16?stable+1:0;
+      stable=ms<19?stable+1:0;
       if(slow>=24&&scale>.7){scale=Math.max(.7,scale-.15);slow=0;resolution()}
       if(stable>=180&&scale<1){scale=Math.min(1,scale+.15);stable=0;resolution()}
     }
@@ -517,12 +523,14 @@ export function streamView(canvas,events) {
       keys.add(key);wake();
     },
     retry(){
-      if(!workers.length){stats.workerRestarts=0;launchWorker();launchWorker()}
+      if(disposed)return;
+      stats.workerRestarts=0;
+      while(workers.length<2)launchWorker();
       stats.lastFailure=null;center='';stream();redraw();
     },
     glb(){
       const ready=[...tiles.values()].filter(t=>!t.tile.far);
-      if(lost||stats.pending||ready.length!==(nearRadius*2+1)**2)throw Error('Incomplete physical coverage');
+      if(lost||stats.pending||stats.lastFailure||ready.some(t=>wanted.get(key(t.tile.x,t.tile.z))!==false)||ready.length!==(nearRadius*2+1)**2)throw Error('Incomplete physical coverage');
       return exportTiles(ready.map(t=>t.tile),project);
     },
     dispose(){
@@ -530,9 +538,11 @@ export function streamView(canvas,events) {
       for(const g of pool)g.dispose();pool.length=0;
       canvas.removeEventListener('webglcontextlost',contextLost);
       canvas.removeEventListener('webglcontextrestored',restored);window.removeEventListener('resize',resize);
-      for(const s of workers)s.worker.terminate();
+      for(const s of workers){clearTimeout(s.deadline);s.worker.terminate()}
+      workers.length=queue.length=0;
       scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose()});
-      river.dispose();renderer.dispose();
+      scene.traverse(o=>o.shadow?.dispose());
+      river.dispose();material.dispose();wire.dispose();renderer.dispose();
     }
   };
 }

@@ -52,6 +52,7 @@ export function readProject(data) {
   check(ir?!rules:!Object.hasOwn(data,'ir'),'interpreter');
   // Preserve historical producing identities for GLB-bound diagnostics.
   if(!ir&&isStreamTheme(theme)&&[recipe+'@0.8.0',recipe+'@0.8.1'].includes(data.generator))p.generator=data.generator;
+  if(!ir&&data.generator===(isGeo(theme)?geoVersion:recipe)+'@0.9.0')p.generator=data.generator;
   check(data.generator===p.generator&&theme===p.theme&&seed===p.seed,'generator / seed');
   if(!ir)check(rules&&Object.keys(rules).length===Object.keys(p.rules).length,'rule set');
   if(view!==null){

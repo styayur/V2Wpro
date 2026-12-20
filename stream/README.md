@@ -1,4 +1,4 @@
-# V2W Stream 0.9.0 · Geogenesis
+# V2W Stream 0.9.1 · Integration
 
 The existing three-entry themes array and v2w-stream/1 entry points remain stable. For catchments and towns import the separate geography contract. The package runs offline without dependencies.
 
@@ -71,3 +71,13 @@ supplies physical triangles and hints for flight planning.
 Satellite sinkholes vary with the local watershed. Each opening reports
 its own centre in the route hints. The two main wells retain the launch
 and return corridors.
+
+## Integration
+
+For a separate bridge variant use `crossingTile(theme, seed, x, z, far)` and
+`crossingSpawn(theme, seed)` with snowmelt or estuary. Its recipe is
+`v2w-crossing/1`. This adds an open-ended viaduct over the main river and
+physical piers. Never substitute it for a saved geography project. Treat
+`liquid` as visual only. The unsigned tile signature detects stale packets.
+Authenticate the archive separately against a trusted release digest.
+Static GLB imports have no generator authority or streaming entitlement.

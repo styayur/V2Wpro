@@ -19,7 +19,8 @@ const hash=async()=>{
   return glb;
 };
 try{
-  for(const [theme,seed] of [['celestial-archipelago',24757],['silk-expanse',507816],['luminous-subterra',16838]]){
+  for(const [theme,seed] of [['celestial-archipelago',24757],['silk-expanse',507816],['luminous-subterra',16838],
+    ...(version==='0.9.0'?[['snowmelt',66107],['estuary',8131]]:[])]){
     const q='/?world='+theme+'&seed='+seed;
     await page.goto(old.url+q);
     const original=await hash();
