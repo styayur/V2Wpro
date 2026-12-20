@@ -1,0 +1,978 @@
+{
+  "version": "0.6.0",
+  "source": "a979610adef2a5d4e4e42e570b7ba1ca76dfddc9fcd39fd0fe04338b33ec8e18",
+  "cpu": "AMD Ryzen 7 H 255 w/ Radeon 780M Graphics",
+  "node": "v24.24.0",
+  "host": "c080ee42558874be7b5368a5a8a4a6e5d113e0f0",
+  "mesh": [
+    {
+      "speed": 66,
+      "yaw": -0.45,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.3682490760892625,
+      "maxChord": 0.6358849093842427,
+      "maxAcceleration": 95.91663046625446,
+      "atRelease": "FLIGHT",
+      "afterRelease": "FLIGHT",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          239,
+          "REACQUIRE"
+        ],
+        [
+          249,
+          "RECOVERY"
+        ],
+        [
+          250,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "73ae087d01c01ecddc4297189eda852e64332ae6985cafb097f00de41a3c7979",
+      "motionUs": {
+        "count": 399,
+        "p50": 43.8,
+        "p95": 681.5,
+        "p99": 2623.5
+      }
+    },
+    {
+      "speed": 66,
+      "yaw": -0.4,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.47454825465545,
+      "maxChord": 0.6358845425930544,
+      "maxAcceleration": 95.9166304662545,
+      "atRelease": "FLIGHT",
+      "afterRelease": "FLIGHT",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          247,
+          "REACQUIRE"
+        ],
+        [
+          257,
+          "RECOVERY"
+        ],
+        [
+          258,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "7b6ab893ff1619cf2e2505ee1134114a736b49607d770962d7dcaf0a77ca3623",
+      "motionUs": {
+        "count": 399,
+        "p50": 23.2,
+        "p95": 218.9,
+        "p99": 426.8
+      }
+    },
+    {
+      "speed": 66,
+      "yaw": -0.425,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.488106489804178,
+      "maxChord": 0.6358847414845102,
+      "maxAcceleration": 95.91663046625447,
+      "atRelease": "FLIGHT",
+      "afterRelease": "FLIGHT",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          247,
+          "REACQUIRE"
+        ],
+        [
+          257,
+          "RECOVERY"
+        ],
+        [
+          258,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "f3e3051f8349c191729890b4a8a01ec6856398dd28ba2027bb3deb3bcd1e438a",
+      "motionUs": {
+        "count": 399,
+        "p50": 18.8,
+        "p95": 145.1,
+        "p99": 492.1
+      }
+    },
+    {
+      "speed": 66,
+      "yaw": -0.475,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.3821391377145122,
+      "maxChord": 0.6358849088647934,
+      "maxAcceleration": 95.9166304662544,
+      "atRelease": "FLIGHT",
+      "afterRelease": "FLIGHT",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          239,
+          "REACQUIRE"
+        ],
+        [
+          249,
+          "RECOVERY"
+        ],
+        [
+          250,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "98d9128d63efb7b764c3219c082f58eeccf454461a42df4602275a7db290f592",
+      "motionUs": {
+        "count": 399,
+        "p50": 7.5,
+        "p95": 111.3,
+        "p99": 355.2
+      }
+    },
+    {
+      "speed": 66,
+      "yaw": -0.5,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.4023368488680106,
+      "maxChord": 0.6358845575011983,
+      "maxAcceleration": 95.91663046625447,
+      "atRelease": "FLIGHT",
+      "afterRelease": "FLIGHT",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          231,
+          "REACQUIRE"
+        ],
+        [
+          241,
+          "RECOVERY"
+        ],
+        [
+          242,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "df05a4ad6c8dd59b2902de919630d04769ca5744f3738885a24ecb4d1469e81e",
+      "motionUs": {
+        "count": 399,
+        "p50": 4.8,
+        "p95": 62.4,
+        "p99": 136.1
+      }
+    },
+    {
+      "speed": 34,
+      "yaw": -0.45,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.379246012130186,
+      "maxChord": 0.5475120585096199,
+      "maxAcceleration": 95.91663046625452,
+      "atRelease": "GLIDING",
+      "afterRelease": "DETACHING",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          277,
+          "DETACHING"
+        ],
+        [
+          307,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "78c3c95b31a71f4570770f763405ff315aeaaae592a3225abe5759b108f9f1ed",
+      "motionUs": {
+        "count": 399,
+        "p50": 5.2,
+        "p95": 75,
+        "p99": 135.9
+      }
+    },
+    {
+      "speed": 34,
+      "yaw": -0.4,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.3620301085937054,
+      "maxChord": 0.5475056519520707,
+      "maxAcceleration": 95.91663046625445,
+      "atRelease": "GLIDING",
+      "afterRelease": "DETACHING",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          277,
+          "DETACHING"
+        ],
+        [
+          307,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "da32e086b8a961874ef0d50baa72d318278b98d263690edef08c1c3cab0f1ab4",
+      "motionUs": {
+        "count": 399,
+        "p50": 9.6,
+        "p95": 115.5,
+        "p99": 300.2
+      }
+    },
+    {
+      "speed": 34,
+      "yaw": -0.425,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.3674296769603673,
+      "maxChord": 0.5475083939452835,
+      "maxAcceleration": 95.91663046625443,
+      "atRelease": "GLIDING",
+      "afterRelease": "DETACHING",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          277,
+          "DETACHING"
+        ],
+        [
+          307,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "0bf60ae78170a1b12f009c4c04e0ed0a4666ccece21070400f3c9c6b7d962632",
+      "motionUs": {
+        "count": 399,
+        "p50": 8.4,
+        "p95": 110.2,
+        "p99": 228.7
+      }
+    },
+    {
+      "speed": 34,
+      "yaw": -0.475,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.3976256328962977,
+      "maxChord": 0.5475150254858181,
+      "maxAcceleration": 95.91663046625449,
+      "atRelease": "GLIDING",
+      "afterRelease": "DETACHING",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          277,
+          "DETACHING"
+        ],
+        [
+          307,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "eea6ffcb27c1efdef2ef9dcacd678b20cb39880ac58921a4cdbc38fc5f104280",
+      "motionUs": {
+        "count": 399,
+        "p50": 5.6,
+        "p95": 66.6,
+        "p99": 272.4
+      }
+    },
+    {
+      "speed": 34,
+      "yaw": -0.5,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.4164886274691515,
+      "maxChord": 0.5475186733785711,
+      "maxAcceleration": 95.91663046625442,
+      "atRelease": "GLIDING",
+      "afterRelease": "DETACHING",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          277,
+          "DETACHING"
+        ],
+        [
+          307,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "ceeeffbea7ce45ed2bd8a7b82e0ee01d26d2fd0dc38231044461676f3db77eb1",
+      "motionUs": {
+        "count": 399,
+        "p50": 11.7,
+        "p95": 103.2,
+        "p99": 254.5
+      }
+    },
+    {
+      "speed": 102,
+      "yaw": -0.45,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.3977914513072056,
+      "maxChord": 0.9158589915266581,
+      "maxAcceleration": 95.91663046625442,
+      "atRelease": "FLIGHT",
+      "afterRelease": "FLIGHT",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          167,
+          "REACQUIRE"
+        ],
+        [
+          173,
+          "RECOVERY"
+        ],
+        [
+          174,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "ee9185ae5b2371342fad3ce6348b86550a705c78379c296ec5fd7b9ee20b9eb3",
+      "motionUs": {
+        "count": 399,
+        "p50": 8,
+        "p95": 96.8,
+        "p99": 266.1
+      }
+    },
+    {
+      "speed": 102,
+      "yaw": -0.4,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.385498406145434,
+      "maxChord": 0.9158579649963842,
+      "maxAcceleration": 230.00000000000009,
+      "atRelease": "GLIDING",
+      "afterRelease": "DETACHING",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          277,
+          "DETACHING"
+        ],
+        [
+          307,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "df452cc20ad24254366e5ec96c13b177b32557595f68bcb32fac01467e44de17",
+      "motionUs": {
+        "count": 399,
+        "p50": 12.1,
+        "p95": 189.5,
+        "p99": 452.8
+      }
+    },
+    {
+      "speed": 102,
+      "yaw": -0.425,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.4003107427396326,
+      "maxChord": 0.9158585391855129,
+      "maxAcceleration": 95.91663046625446,
+      "atRelease": "FLIGHT",
+      "afterRelease": "FLIGHT",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          167,
+          "REACQUIRE"
+        ],
+        [
+          173,
+          "RECOVERY"
+        ],
+        [
+          174,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "a557713bbc63aa9d7944bafb494277f90e8d86815bc8cc0bd076a0ba80477cd2",
+      "motionUs": {
+        "count": 399,
+        "p50": 4,
+        "p95": 79.6,
+        "p99": 274
+      }
+    },
+    {
+      "speed": 102,
+      "yaw": -0.475,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.405972403026129,
+      "maxChord": 0.9158590620815339,
+      "maxAcceleration": 95.91663046625446,
+      "atRelease": "FLIGHT",
+      "afterRelease": "FLIGHT",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          167,
+          "REACQUIRE"
+        ],
+        [
+          173,
+          "RECOVERY"
+        ],
+        [
+          174,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "48ff516bdf505c8cc9b5daf15d7aa34ec5738e29d4582bd4309d6b1865c7d3af",
+      "motionUs": {
+        "count": 399,
+        "p50": 5.2,
+        "p95": 79.2,
+        "p99": 239.3
+      }
+    },
+    {
+      "speed": 102,
+      "yaw": -0.5,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.299559181176069,
+      "maxChord": 0.9158584104944948,
+      "maxAcceleration": 95.91663046625445,
+      "atRelease": "FLIGHT",
+      "afterRelease": "FLIGHT",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          159,
+          "REACQUIRE"
+        ],
+        [
+          165,
+          "RECOVERY"
+        ],
+        [
+          166,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "5b1cfdcc6a7b7f1e642409d9c98eef40b8c78107f3183375c16cbde087cad4aa",
+      "motionUs": {
+        "count": 399,
+        "p50": 3.8,
+        "p95": 57.3,
+        "p99": 158
+      }
+    },
+    {
+      "speed": 116,
+      "yaw": -0.45,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.435332431621915,
+      "maxChord": 0.9677675663523295,
+      "maxAcceleration": 95.91663046625445,
+      "atRelease": "FLIGHT",
+      "afterRelease": "FLIGHT",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          159,
+          "REACQUIRE"
+        ],
+        [
+          165,
+          "RECOVERY"
+        ],
+        [
+          166,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "3726ab500150560d817e3ed52f30332cc0f12cf48ab303ac8da7d1883cd64120",
+      "motionUs": {
+        "count": 399,
+        "p50": 4.7,
+        "p95": 108.4,
+        "p99": 379.1
+      }
+    },
+    {
+      "speed": 116,
+      "yaw": -0.4,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.362420155622135,
+      "maxChord": 0.9677637896140595,
+      "maxAcceleration": 230.00000000000003,
+      "atRelease": "GLIDING",
+      "afterRelease": "DETACHING",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          277,
+          "DETACHING"
+        ],
+        [
+          307,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "c24ad4d495f6c4c23da8bb8d72095087f7f3c37d05733605452ba04636a10288",
+      "motionUs": {
+        "count": 399,
+        "p50": 12.4,
+        "p95": 193.7,
+        "p99": 396.7
+      }
+    },
+    {
+      "speed": 116,
+      "yaw": -0.425,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.4356724347781684,
+      "maxChord": 0.9677655294266545,
+      "maxAcceleration": 95.91663046625443,
+      "atRelease": "FLIGHT",
+      "afterRelease": "FLIGHT",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          159,
+          "REACQUIRE"
+        ],
+        [
+          165,
+          "RECOVERY"
+        ],
+        [
+          166,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "cb5039e42bebb085c59ee0c1d6cdebb73d6749f5cf605721495c243ac61e1194",
+      "motionUs": {
+        "count": 399,
+        "p50": 1.7,
+        "p95": 35.8,
+        "p99": 103.8
+      }
+    },
+    {
+      "speed": 116,
+      "yaw": -0.475,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.2346216125151432,
+      "maxChord": 0.9677697641147538,
+      "maxAcceleration": 95.91663046625445,
+      "atRelease": "FLIGHT",
+      "afterRelease": "FLIGHT",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          151,
+          "REACQUIRE"
+        ],
+        [
+          157,
+          "RECOVERY"
+        ],
+        [
+          158,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "bd515c7672e00c95634e11f558f2d02e6da9a7f140ccd31545a284502549f504",
+      "motionUs": {
+        "count": 399,
+        "p50": 3.3,
+        "p95": 75.9,
+        "p99": 301.7
+      }
+    },
+    {
+      "speed": 116,
+      "yaw": -0.5,
+      "impacts": 0,
+      "blocked": 0,
+      "minBound": 2.227921334553253,
+      "maxChord": 0.9677719283278621,
+      "maxAcceleration": 95.91663046625445,
+      "atRelease": "FLIGHT",
+      "afterRelease": "FLIGHT",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          151,
+          "REACQUIRE"
+        ],
+        [
+          157,
+          "RECOVERY"
+        ],
+        [
+          158,
+          "FLIGHT"
+        ]
+      ],
+      "traceSha256": "5e955e1f5edeb9d3c12038547f7a7c8e91390e4d1c0e00941b9a598f876956ae",
+      "motionUs": {
+        "count": 399,
+        "p50": 4.4,
+        "p95": 63.7,
+        "p99": 207.8
+      }
+    }
+  ],
+  "streams": [
+    {
+      "theme": "celestial-archipelago",
+      "traceSha256": "8962c86ede77f3a04ef5e47fedc24b02c3f4238a26cdf9b152b3a7f1bf14d806",
+      "stats": {
+        "stepUs": {
+          "count": 1188,
+          "p50": 21,
+          "p95": 268,
+          "p99": 894.8
+        },
+        "queryUs": {
+          "count": 1188,
+          "p50": 9.9,
+          "p95": 28.9,
+          "p99": 63.4
+        },
+        "planningStepUs": {
+          "count": 54,
+          "p50": 462.9,
+          "p95": 1232.5,
+          "p99": 3666.3
+        },
+        "streamUs": {
+          "count": 9,
+          "p50": 920452,
+          "p95": 969509,
+          "p99": 969509
+        },
+        "heapBytes": {
+          "count": 9,
+          "p50": 69482208,
+          "p95": 131250688,
+          "p99": 131250688
+        },
+        "geometryBytes": {
+          "count": 9,
+          "p50": 16578336,
+          "p95": 16791288,
+          "p99": 16791288
+        },
+        "triangles": {
+          "count": 9,
+          "p50": 145424,
+          "p95": 147292,
+          "p99": 147292
+        },
+        "chunks": {
+          "count": 9,
+          "p50": 25,
+          "p95": 26,
+          "p99": 26
+        }
+      }
+    },
+    {
+      "theme": "silk-expanse",
+      "traceSha256": "4c84d1e51a5f93a917569c078ae531686adc6f5fa8868c082fd2357279b72b28",
+      "stats": {
+        "stepUs": {
+          "count": 1188,
+          "p50": 9.1,
+          "p95": 118.6,
+          "p99": 457.3
+        },
+        "queryUs": {
+          "count": 1188,
+          "p50": 3.7,
+          "p95": 9.4,
+          "p99": 20.5
+        },
+        "planningStepUs": {
+          "count": 54,
+          "p50": 194.5,
+          "p95": 709.3,
+          "p99": 1893.7
+        },
+        "streamUs": {
+          "count": 9,
+          "p50": 1124554.3,
+          "p95": 1501480.3,
+          "p99": 1501480.3
+        },
+        "heapBytes": {
+          "count": 9,
+          "p50": 86910368,
+          "p95": 125021136,
+          "p99": 125021136
+        },
+        "geometryBytes": {
+          "count": 9,
+          "p50": 16675008,
+          "p95": 17901648,
+          "p99": 17901648
+        },
+        "triangles": {
+          "count": 9,
+          "p50": 146272,
+          "p95": 157032,
+          "p99": 157032
+        },
+        "chunks": {
+          "count": 9,
+          "p50": 25,
+          "p95": 26,
+          "p99": 26
+        }
+      }
+    },
+    {
+      "theme": "luminous-subterra",
+      "traceSha256": "fe2470eda03977afe880d7f47883b696029d2426ec5b617c8cba9189b1af5636",
+      "stats": {
+        "stepUs": {
+          "count": 1188,
+          "p50": 14.2,
+          "p95": 107.4,
+          "p99": 296.3
+        },
+        "queryUs": {
+          "count": 1188,
+          "p50": 5.2,
+          "p95": 12.1,
+          "p99": 17.4
+        },
+        "planningStepUs": {
+          "count": 54,
+          "p50": 205.7,
+          "p95": 418.1,
+          "p99": 487.9
+        },
+        "streamUs": {
+          "count": 9,
+          "p50": 803522.1,
+          "p95": 891764.2,
+          "p99": 891764.2
+        },
+        "heapBytes": {
+          "count": 9,
+          "p50": 57010048,
+          "p95": 109924104,
+          "p99": 109924104
+        },
+        "geometryBytes": {
+          "count": 9,
+          "p50": 16514040,
+          "p95": 16764384,
+          "p99": 16764384
+        },
+        "triangles": {
+          "count": 9,
+          "p50": 144860,
+          "p95": 147056,
+          "p99": 147056
+        },
+        "chunks": {
+          "count": 9,
+          "p50": 25,
+          "p95": 25,
+          "p99": 25
+        }
+      }
+    }
+  ],
+  "matrixSha256": "bd3de62c690c93043608e1f451cfc0e879f338bfc1d4f65ff16a559c6ab11cce",
+  "seeds": [
+    16838,
+    80190,
+    507816,
+    721629,
+    72271,
+    278165,
+    32676,
+    642439,
+    927523,
+    1022551,
+    1093822,
+    1236364,
+    1000,
+    8919,
+    24757,
+    40595,
+    48514,
+    56433,
+    64352,
+    290000047,
+    290105990,
+    290211933,
+    290317876,
+    290423819,
+    290529762,
+    290635705,
+    290741648,
+    290847591,
+    290953534
+  ],
+  "passed": 870
+}
