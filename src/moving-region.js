@@ -35,6 +35,8 @@ function equal(a,b){
 export function consumeRegion(input,tick=0){
   if(!Number.isInteger(tick)||tick<0||tick>=240||input?.format!==movement)throw RangeError('region / tick');
   const data=movingRegion(input.seed,input.surface?.linear?.x);
+  // Preserve the original digest-bound translation specimen.
+  if(input.producer==='v2w-stream/1@0.9.0')data.region.producer=input.producer;
   if(!equal(data.region,input))throw RangeError('region binding');
   const {linear,origin}=input.surface;
   return {...data,offset:xyz(origin.x+linear.x*tick/input.clock.hz,0,0)};

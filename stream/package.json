@@ -4,8 +4,8 @@
   "description": "Deterministic, camera-independent Morphogenesis mesh tiles in local metres",
   "type": "module",
   "license": "MIT",
-  "exports": { ".": { "types": "./index.d.ts", "import": "./index.js" } },
-  "files": ["*.js", "index.d.ts", "LICENSE", "README.md"],
+  "exports": { ".": { "types": "./index.d.ts", "import": "./index.js" }, "./flight": { "types": "./flight.d.ts", "import": "./flight.js" } },
+  "files": ["*.js", "index.d.ts", "flight.d.ts", "LICENSE", "README.md"],
   "repository": "github:styayur/V2Wpro"
 }
 

@@ -102,4 +102,3 @@ function build(theme,seed,x,z,outlook,rules,replay) {
   return subterra(context,center);
 }
 export {watershed,network} from './drainage.js';
-export {crossingRecipe,crossingTile,crossingSpawn,tileSignature} from './flight.js';

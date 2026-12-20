@@ -74,7 +74,7 @@ and return corridors.
 
 ## Integration
 
-For a separate bridge variant use `crossingTile(theme, seed, x, z, far)` and
+For a separate bridge variant import from `v2w-stream/flight` and use `crossingTile(theme, seed, x, z, far)` and
 `crossingSpawn(theme, seed)` with snowmelt or estuary. Its recipe is
 `v2w-crossing/1`. This adds an open-ended viaduct over the main river and
 physical piers. Never substitute it for a saved geography project. Treat
