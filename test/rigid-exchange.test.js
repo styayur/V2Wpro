@@ -11,6 +11,9 @@ test('reproduce migration deck from WorldIR, retaining separate collision triang
   assert.notDeepEqual(a.resources['study-deck/display'],a.resources['study-deck/hull']);
   for(const body of a.bodies){
     const mesh=a.resources[body.collision];
+    const render=a.resources[body.render];
+    const triangles=m=>m.indices.flatMap(i=>m.positions.slice(i*3,i*3+3));
+    assert.deepEqual(triangles(render),triangles(mesh),body.id);
     assert.ok(mesh.indices.every(i=>i>=0&&3*i<mesh.positions.length));
     for(const tick of [0,3600,7200])for(let j=0;j<mesh.positions.length;j++){
       const k=j%3;

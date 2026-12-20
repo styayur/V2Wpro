@@ -4,7 +4,7 @@ Run `node tools/export-rigid.js migration.json 8131` at reference tick 0.
 The optional v2w-rigid/1 file accompanies WorldIR 2 and v2w-stream/1.
 The compiler emits the ribbon, both aprons, two markers and a crossing ferry.
 Positions use right-handed Y-up metres. Indexed local triangles for display and collision
-have separate keys. A pose maps local triangles into world coordinates with xyzw orientation,
+have separate keys. In world 1.0.1 (revision 2) the display uses independent vertices for flat shading. Both meshes expand to identical ordered triangles. A pose maps local triangles into world coordinates with xyzw orientation,
 world-axis spin (rad/s), initial pivot (m), velocity (m/s) and constant acceleration (m/s²).
 Time is absolute since tick zero at 120 Hz, including for later revisions.
 
