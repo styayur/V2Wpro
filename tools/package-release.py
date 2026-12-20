@@ -2,6 +2,7 @@
 Use a clean checkout. Pack the stream package with npm before running.
 """
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 import subprocess
@@ -51,6 +52,22 @@ def tree(archive, folder, prefix):
 for name, expected in files.items():
     assert (site/name).resolve().is_relative_to(site.resolve())
     assert digest(site/name) == expected, name
+
+# A clean Git status can hide a mixed line ending in the npm pack input.
+# Check the committed bytes independently of the candidate digest, both before
+# packaging and after downloading. No extraction to the filesystem is needed.
+snapshot = subprocess.check_output(["git", "-c", "core.autocrlf=false", "archive",
+                                    "--format=zip", revision, "stream/"])
+with ZipFile(BytesIO(snapshot)) as src, tarfile.open(stream) as archive:
+    expected = {"package/" + n[len("stream/"):]: n for n in src.namelist()
+                if n.startswith("stream/") and not n.endswith("/")}
+    for member in archive:
+        assert member.isfile() and member.name in expected, member.name
+        original = expected.pop(member.name)
+        assert member.size == src.getinfo(original).file_size, original
+        assert archive.extractfile(member).read() == src.read(original), original
+    assert not expected, list(expected)
+    assert json.loads(src.read("stream/package.json"))["version"] == version
 
 if action == "build":
     series, pr, run, proof, expected_stream = options
@@ -111,8 +128,9 @@ with ZipFile(evidence) as archive:
         links = json.loads(archive.read("verification/all-online/report.json"))
         assert live["source"] == "https://styayur.github.io/V2Wpro/"
         assert len(live["cases"]) == 4 and not live["errors"]
-        assert len(links["results"]) >= 14 and not links["errors"]
-with tarfile.open(stream) as archive:
-    assert json.load(archive.extractfile("package/package.json"))["version"] == version
+        required = set(json.loads((site/"worlds.json").read_bytes()))
+        required.update(("celestial-archipelago", "silk-expanse", "luminous-subterra",
+                         "snowmelt", "estuary"))
+        assert required <= {row["id"] for row in links["results"]} and not links["errors"]
 print(checks.read_text())
 print("Seven verified assets for", revision)
