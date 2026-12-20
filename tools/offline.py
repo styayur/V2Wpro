@@ -42,7 +42,7 @@ files['README.txt'] = ('Extract the entire ZIP and open Open.html in a WebGL2 br
                        'Export projects to files before moving the folder.\n'
                        '完整解压后，用支持 WebGL2 的浏览器打开 Open.html。移动目录前请先导出工程。\n'
                        +manifest['version']+' '+manifest['commit']+'\n').encode()
-for file in ['docs/manual.md','docs/manual.zh-CN.md','docs/release-0.8.1.md','docs/consolidation.md']:
+for file in ['docs/manual.md','docs/manual.zh-CN.md','docs/release-'+manifest['version']+'.md','docs/geogenesis.md','docs/consolidation.md']:
     files[file]=(root/file).read_bytes().replace(b'../web/guide.html',b'../guide.html')
 files['docs/compiler.md']=(root/'docs/compiler.md').read_bytes()
 archive = out/('V2Wpro-v'+manifest['version']+'-offline.zip')

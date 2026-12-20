@@ -6,10 +6,11 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {serve} from '../src/server.js';
 import {readDiagnostic} from '../src/flight-diagnostic.js';
-import {themes} from '../stream/index.js';
+import {themes as legacy,geoThemes,geoEntry} from '../stream/index.js';
+const themes=[...legacy,...geoThemes];
 const [hostDir,folder,caseId,output,goalText='10100']=process.argv.slice(2);
 const pin=JSON.parse(fs.readFileSync(path.join(folder,'pins.json')));
-const [theme,seed]=({isles:[0,16838],silk:[1,507816],vault:[2,16838],return:[2,16838]})[caseId];
+const [theme,seed]=({snowmelt:[3,66107],estuary:[4,8131],isles:[0,16838],silk:[1,507816],vault:[2,16838],return:[2,16838]})[caseId];
 const goal=Number(goalText),file=path.join(folder,caseId+'.glb');
 const digest=createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 assert.equal(pin.pins[caseId].sha256,digest);
@@ -49,12 +50,17 @@ try{
   obs.entry=await now();
   console.log('Imported',obs.entry);
   assert.equal(obs.entry.engine,'jielliuq/0.6.0');
-  if(theme!==2)assert.ok((theme===1?obs.entry.x:obs.entry.z)>5300,'Host declined the authored takeoff');
+  if(theme>=3){
+    const p=geoEntry(themes[theme]),offset=pin.pins[caseId].offset;
+    for(const [i,key] of ['x','y','z'].entries())
+      assert.ok(Math.abs(obs.entry[key]-p[i]-offset[i])<.25,'Host declined high entry on '+key);
+  }
+  if(theme<2)assert.ok((theme===1?obs.entry.x:obs.entry.z)>5300,'Host declined the authored takeoff');
   await page.click('#start-button');
   await page.evaluate(()=>document.activeElement.blur());
   await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__.snapshot().runTime>0);
   if(theme===2)await key('s','down');
-  else await key('Space');
+  else if(theme<2)await key('Space');
   const start=performance.now();
   let last='',boost=false,release=false,climbing=true,leg=0,correction=0,mark=0,capture=0;
   while(performance.now()-start<400000){
@@ -67,7 +73,9 @@ try{
       save();
     }
     if(r.mode!=='running'||r.impacts||r.t>164)break;
-    if(theme===2){
+    if(theme>=3){
+      if(dist>=goal)break;
+    }else if(theme===2){
       if(climbing&&r.pitch>1.43){await key('s','up');climbing=false}
       if(r.t>capture){await shot('shaft-'+capture);capture+=2}
       if(caseId==='vault'){
@@ -92,9 +100,14 @@ try{
         const error=drift+delta*.7;
         if(Math.abs(error)>1.7){
           const k=error>0?'q':'e';
-          await key(k,'down');
-          await page.waitForTimeout(Math.min(70,Math.sqrt(Math.abs(error))*18));
-          await key(k,'up');
+          const delay=Math.min(70,Math.sqrt(Math.abs(error))*18);
+          if(process.env.TAP){
+            // Do not make a CDP snapshot round trip with the key held down.
+            obs.keys.push({time:r.t,phase:r.phase,k,action:'press',delay});
+            await page.keyboard.press(k,{delay});
+          }else{
+            await key(k,'down');await page.waitForTimeout(delay);await key(k,'up');
+          }
           correction=r.t+.55;
         }
       }
@@ -122,12 +135,16 @@ try{
   console.log('Report',obs.result.longestContinuousMeters,obs.result.impacts);save();
   await page.goto(producer.url+'/?world='+themes[theme]+'&seed='+seed+'&lang=zh');
   await page.waitForFunction(()=>window.v2w?.stats.tiles===81&&!v2w.stats.pending);
+  if(theme>=3){
+    await page.evaluate(()=>v2w.pose('flight'));
+    await page.waitForFunction(()=>v2w.stats.tiles===81&&v2w.stats.near===9&&!v2w.stats.pending);
+  }
   if(caseId==='return'){
     await page.evaluate(()=>v2w.pose('flight',{mode:'flight',position:[110,135,-110],target:[110,135,-170],cut:135}));
     await page.waitForFunction(()=>v2w.stats.tiles===81&&v2w.stats.near===9&&!v2w.stats.pending);
   }
   await page.click('#actions');await page.click('#exchange');
-  if(theme!==2)await page.check('#use-transect');
+  if(theme<2)await page.check('#use-transect');
   await page.setInputFiles('#stream-report',filename);
   await page.waitForFunction(()=>document.querySelector('#stream-result').textContent||document.querySelector('#notice').textContent);
   obs.readback=await page.innerText('#stream-result');
@@ -139,6 +156,8 @@ try{
   if(caseId==='return'){
     assert.ok(leg===6&&end.y<obs.entry.y+25&&end.dist>520);
     assert.ok(Math.max(...obs.rows.map(r=>r.y))>obs.entry.y+380);
+   }else if(theme>=3){
+    assert.ok(end.dist>=goal&&end.dist<=390&&end.phase==='FLIGHT');
   }else if(theme===2)assert.ok(end.y-obs.entry.y>400);
   else {
     assert.ok(end.dist>=goal);

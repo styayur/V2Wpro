@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-const [base,dir,out]=process.argv.slice(2);
+const [base,dir,out,version='0.8.0']=process.argv.slice(2);
 const old=await serve(base),next=await serve(dir);
 const browser=await chromium.launch({channel:'chromium',args:['--use-angle=d3d11','--enable-webgl','--ignore-gpu-blocklist']});
 const page=await browser.newPage({locale:'zh-CN'});
@@ -31,7 +31,7 @@ try{
     assert.notEqual(current.digest,original.digest);
     await page.keyboard.press('b');await page.click('#import');
     await page.locator('#menu input[type=file]').setInputFiles({name:'archive.json',mimeType:'application/json',buffer});
-    await page.waitForFunction(()=>v2w.project.generator.endsWith('@0.8.0'));
+    await page.waitForFunction(v=>v2w.project.generator.endsWith('@'+v),version);
     const migrated=await hash();
     assert.deepEqual(migrated,original);
     await page.reload();await ready();

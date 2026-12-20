@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {generateTile,streamSpawn,themes} from '../stream/index.js';
+import {consumeRegion,movingRegion} from '../src/moving-region.js';
 const [dir,out]=process.argv.slice(2);
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const archive=hash(fs.readFileSync(path.join(dir,'jielliuq-0.7.0-alpha.1.tgz')));
@@ -14,13 +14,15 @@ const {BufferGeometry,BufferAttribute}=await load('three/build/three.module.js')
 const {VERSION,SOURCE,createRigidWorld,createRigidRuntime}=await load('jielliuq/dist/index.js');
 assert.equal(VERSION,'0.7.0-alpha.1');
 assert.equal(SOURCE,'add6cd3ca5403ae39fe1b3f2c6d8f6ad2ca9a888462cf9788cd5b5fb2461bfa2');
-const theme=themes[0],seed=24757;
-const tile=generateTile(theme,seed,0,0);
-const id=theme+'.'+seed+'.0.0';
+const encoded=JSON.stringify(movingRegion().region);
+const tile=consumeRegion(JSON.parse(encoded));
+const {theme,seed,surface:{id,revision,origin,linear},spawn}=tile.region;
+assert.equal(consumeRegion(tile.region,120).offset.x,8);
+assert.throws(()=>consumeRegion(tile.region,240));
 const geometry=new BufferGeometry().setAttribute('position',new BufferAttribute(tile.positions,3));
-const body={id,revision:1,geometry,origin:{x:0,y:0,z:0},linear:{x:8,y:0,z:0}};
+const body={id,revision,geometry,origin,linear};
 const world=await createRigidWorld([body]);
-const spawn={position:streamSpawn(theme,seed).position,velocity:{x:8,y:0,z:-66}};
+
 const runtime=createRigidRuntime(world,spawn);
 const samples=[];
 for(let tick=0;tick<192;tick++){
@@ -40,6 +42,6 @@ assert.deepEqual(restored,runtime.observe());
 assert.equal(restored.tick,192);
 fs.writeFileSync(out,JSON.stringify({scope:'one finite translating tile, isolated consumer',VERSION,SOURCE,
   archive,theme,seed,id,triangles:tile.positions.length/9,sha256:hash(tile.positions),linear:body.linear,
-  samples,restored,exactReplay:true},null,2)+'\n');
+  region:tile.region,samples,restored,exactReplay:true},null,2)+'\n');
 geometry.dispose();
 console.log(VERSION,restored.tick,restored.phase,restored.position);

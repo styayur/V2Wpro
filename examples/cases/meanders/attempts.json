@@ -1,0 +1,754 @@
+[
+  {
+    "k": 0,
+    "options": {},
+    "metrics": {
+      "score": 94.843,
+      "failures": [],
+      "anchors": [
+        {
+          "id": "n1",
+          "kind": "bend",
+          "x": 4.233,
+          "z": -288,
+          "vertices": 0,
+          "shore": -27.28,
+          "actual": true
+        },
+        {
+          "id": "n2",
+          "kind": "bend",
+          "x": 42.233,
+          "z": -240,
+          "vertices": 0,
+          "shore": -27.28,
+          "actual": true
+        },
+        {
+          "id": "n3",
+          "kind": "bend",
+          "x": 95.433,
+          "z": -192,
+          "vertices": 0,
+          "shore": -40.92,
+          "actual": true
+        },
+        {
+          "id": "n4",
+          "kind": "bend",
+          "x": 57.433,
+          "z": -144,
+          "vertices": 0,
+          "shore": -20.46,
+          "actual": true
+        },
+        {
+          "id": "n5",
+          "kind": "bend",
+          "x": 8.033,
+          "z": -96,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n6",
+          "kind": "bend",
+          "x": 66.033,
+          "z": -48,
+          "vertices": 0,
+          "shore": -20.46,
+          "actual": true
+        },
+        {
+          "id": "n7",
+          "kind": "bend",
+          "x": 122.033,
+          "z": 0,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n8",
+          "kind": "bend",
+          "x": 129.633,
+          "z": 48,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n9",
+          "kind": "bend",
+          "x": 144.833,
+          "z": 96,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n10",
+          "kind": "bend",
+          "x": 167.633,
+          "z": 144,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n11",
+          "kind": "bend",
+          "x": 190.433,
+          "z": 192,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n12",
+          "kind": "bend",
+          "x": 209.433,
+          "z": 240,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n13",
+          "kind": "grove",
+          "x": -68,
+          "z": -68,
+          "vertices": 2304,
+          "shore": 90.866,
+          "actual": true
+        },
+        {
+          "id": "n14",
+          "kind": "grove",
+          "x": 282,
+          "z": 82,
+          "vertices": 2304,
+          "shore": 122.6,
+          "actual": true
+        }
+      ],
+      "confirmedDirectionalEdges": 11,
+      "edges": 13,
+      "triangles": 134748,
+      "trees": 1329,
+      "wet": 1054,
+      "biomes": [
+        "sand",
+        "larch",
+        "bed",
+        "scree",
+        "woodland",
+        "steppe",
+        "fir"
+      ],
+      "downhill": 21,
+      "areas": {
+        "channel": 352800,
+        "lake": 0,
+        "tributary": 69600,
+        "boundary": 67600
+      },
+      "filled": 3,
+      "cave": {
+        "clear": true,
+        "margin": 7.3,
+        "tested": 538,
+        "metres": 1441.863,
+        "tightest": [
+          -191.366,
+          30.131,
+          -110
+        ]
+      },
+      "transit": null,
+      "overview": {
+        "position": [
+          117,
+          865,
+          286
+        ],
+        "target": [
+          110,
+          80,
+          70
+        ],
+        "cut": 32.19738154710815
+      }
+    }
+  },
+  {
+    "k": 1,
+    "options": {
+      "seed": 16050,
+      "rules": {
+        "erosion": 0.76,
+        "rain": 0.9
+      },
+      "dz": 0
+    },
+    "metrics": {
+      "score": 94.321,
+      "failures": [],
+      "anchors": [
+        {
+          "id": "n1",
+          "kind": "bend",
+          "x": 4.233,
+          "z": -288,
+          "vertices": 0,
+          "shore": -27.28,
+          "actual": true
+        },
+        {
+          "id": "n2",
+          "kind": "bend",
+          "x": 42.233,
+          "z": -240,
+          "vertices": 0,
+          "shore": -27.28,
+          "actual": true
+        },
+        {
+          "id": "n3",
+          "kind": "bend",
+          "x": 95.433,
+          "z": -192,
+          "vertices": 0,
+          "shore": -40.92,
+          "actual": true
+        },
+        {
+          "id": "n4",
+          "kind": "bend",
+          "x": 57.433,
+          "z": -144,
+          "vertices": 0,
+          "shore": -20.46,
+          "actual": true
+        },
+        {
+          "id": "n5",
+          "kind": "bend",
+          "x": 8.033,
+          "z": -96,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n6",
+          "kind": "bend",
+          "x": 66.033,
+          "z": -48,
+          "vertices": 0,
+          "shore": -20.46,
+          "actual": true
+        },
+        {
+          "id": "n7",
+          "kind": "bend",
+          "x": 122.033,
+          "z": 0,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n8",
+          "kind": "bend",
+          "x": 129.633,
+          "z": 48,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n9",
+          "kind": "bend",
+          "x": 144.833,
+          "z": 96,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n10",
+          "kind": "bend",
+          "x": 167.633,
+          "z": 144,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n11",
+          "kind": "bend",
+          "x": 190.433,
+          "z": 192,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n12",
+          "kind": "bend",
+          "x": 209.433,
+          "z": 240,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n13",
+          "kind": "grove",
+          "x": -68,
+          "z": -68,
+          "vertices": 2304,
+          "shore": 90.866,
+          "actual": true
+        },
+        {
+          "id": "n14",
+          "kind": "grove",
+          "x": 282,
+          "z": 82,
+          "vertices": 2304,
+          "shore": 122.6,
+          "actual": true
+        }
+      ],
+      "confirmedDirectionalEdges": 11,
+      "edges": 13,
+      "triangles": 126188,
+      "trees": 1161,
+      "wet": 1011,
+      "biomes": [
+        "woodland",
+        "scree",
+        "sand",
+        "bed",
+        "larch",
+        "steppe",
+        "fir"
+      ],
+      "downhill": 21,
+      "areas": {
+        "channel": 330000,
+        "lake": 0,
+        "tributary": 66800,
+        "boundary": 93200
+      },
+      "filled": 3,
+      "cave": {
+        "clear": true,
+        "margin": 7.3,
+        "tested": 564,
+        "metres": 1524.058,
+        "tightest": [
+          -191.366,
+          30.131,
+          -110
+        ]
+      },
+      "transit": null,
+      "overview": {
+        "position": [
+          117,
+          865,
+          286
+        ],
+        "target": [
+          110,
+          80,
+          70
+        ],
+        "cut": 32.19738154710815
+      }
+    }
+  },
+  {
+    "k": 2,
+    "options": {
+      "seed": 23969,
+      "rules": {
+        "erosion": 0.89,
+        "rain": 0.74
+      },
+      "dz": 0
+    },
+    "metrics": {
+      "score": 92.272,
+      "failures": [],
+      "anchors": [
+        {
+          "id": "n1",
+          "kind": "bend",
+          "x": 4.233,
+          "z": -288,
+          "vertices": 0,
+          "shore": -27.28,
+          "actual": true
+        },
+        {
+          "id": "n2",
+          "kind": "bend",
+          "x": 42.233,
+          "z": -240,
+          "vertices": 0,
+          "shore": -27.28,
+          "actual": true
+        },
+        {
+          "id": "n3",
+          "kind": "bend",
+          "x": 95.433,
+          "z": -192,
+          "vertices": 0,
+          "shore": -40.92,
+          "actual": true
+        },
+        {
+          "id": "n4",
+          "kind": "bend",
+          "x": 57.433,
+          "z": -144,
+          "vertices": 0,
+          "shore": -20.46,
+          "actual": true
+        },
+        {
+          "id": "n5",
+          "kind": "bend",
+          "x": 8.033,
+          "z": -96,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n6",
+          "kind": "bend",
+          "x": 66.033,
+          "z": -48,
+          "vertices": 0,
+          "shore": -20.46,
+          "actual": true
+        },
+        {
+          "id": "n7",
+          "kind": "bend",
+          "x": 122.033,
+          "z": 0,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n8",
+          "kind": "bend",
+          "x": 129.633,
+          "z": 48,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n9",
+          "kind": "bend",
+          "x": 144.833,
+          "z": 96,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n10",
+          "kind": "bend",
+          "x": 167.633,
+          "z": 144,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n11",
+          "kind": "bend",
+          "x": 190.433,
+          "z": 192,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n12",
+          "kind": "bend",
+          "x": 209.433,
+          "z": 240,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n13",
+          "kind": "grove",
+          "x": -68,
+          "z": -68,
+          "vertices": 2304,
+          "shore": 90.866,
+          "actual": true
+        },
+        {
+          "id": "n14",
+          "kind": "grove",
+          "x": 282,
+          "z": 82,
+          "vertices": 2304,
+          "shore": 122.6,
+          "actual": true
+        }
+      ],
+      "confirmedDirectionalEdges": 11,
+      "edges": 13,
+      "triangles": 126940,
+      "trees": 1185,
+      "wet": 933,
+      "biomes": [
+        "larch",
+        "woodland",
+        "scree",
+        "sand",
+        "steppe",
+        "bed"
+      ],
+      "downhill": 21,
+      "areas": {
+        "channel": 366800,
+        "lake": 0,
+        "tributary": 27600,
+        "boundary": 95600
+      },
+      "filled": 5,
+      "cave": {
+        "clear": true,
+        "margin": 7.3,
+        "tested": 559,
+        "metres": 1506.573,
+        "tightest": [
+          -191.366,
+          30.131,
+          -110
+        ]
+      },
+      "transit": null,
+      "overview": {
+        "position": [
+          117,
+          865,
+          286
+        ],
+        "target": [
+          110,
+          80,
+          70
+        ],
+        "cut": 32.19738154710815
+      }
+    }
+  },
+  {
+    "k": 3,
+    "options": {
+      "seed": 31888,
+      "rules": {
+        "erosion": 0.57,
+        "rain": 0.82
+      },
+      "dz": 0
+    },
+    "metrics": {
+      "score": 93.627,
+      "failures": [],
+      "anchors": [
+        {
+          "id": "n1",
+          "kind": "bend",
+          "x": 4.233,
+          "z": -288,
+          "vertices": 0,
+          "shore": -27.28,
+          "actual": true
+        },
+        {
+          "id": "n2",
+          "kind": "bend",
+          "x": 42.233,
+          "z": -240,
+          "vertices": 0,
+          "shore": -27.28,
+          "actual": true
+        },
+        {
+          "id": "n3",
+          "kind": "bend",
+          "x": 95.433,
+          "z": -192,
+          "vertices": 0,
+          "shore": -40.92,
+          "actual": true
+        },
+        {
+          "id": "n4",
+          "kind": "bend",
+          "x": 57.433,
+          "z": -144,
+          "vertices": 0,
+          "shore": -20.46,
+          "actual": true
+        },
+        {
+          "id": "n5",
+          "kind": "bend",
+          "x": 8.033,
+          "z": -96,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n6",
+          "kind": "bend",
+          "x": 66.033,
+          "z": -48,
+          "vertices": 0,
+          "shore": -20.46,
+          "actual": true
+        },
+        {
+          "id": "n7",
+          "kind": "bend",
+          "x": 122.033,
+          "z": 0,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n8",
+          "kind": "bend",
+          "x": 129.633,
+          "z": 48,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n9",
+          "kind": "bend",
+          "x": 144.833,
+          "z": 96,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n10",
+          "kind": "bend",
+          "x": 167.633,
+          "z": 144,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n11",
+          "kind": "bend",
+          "x": 190.433,
+          "z": 192,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n12",
+          "kind": "bend",
+          "x": 209.433,
+          "z": 240,
+          "vertices": 0,
+          "shore": -19,
+          "actual": true
+        },
+        {
+          "id": "n13",
+          "kind": "grove",
+          "x": -68,
+          "z": -68,
+          "vertices": 2304,
+          "shore": 90.866,
+          "actual": true
+        },
+        {
+          "id": "n14",
+          "kind": "grove",
+          "x": 282,
+          "z": 82,
+          "vertices": 2304,
+          "shore": 122.6,
+          "actual": true
+        }
+      ],
+      "confirmedDirectionalEdges": 11,
+      "edges": 13,
+      "triangles": 135944,
+      "trees": 1320,
+      "wet": 1029,
+      "biomes": [
+        "woodland",
+        "larch",
+        "sand",
+        "steppe",
+        "scree",
+        "bed",
+        "fir"
+      ],
+      "downhill": 21,
+      "areas": {
+        "channel": 305600,
+        "lake": 0,
+        "tributary": 57200,
+        "boundary": 127200
+      },
+      "filled": 9,
+      "cave": {
+        "clear": true,
+        "margin": 7.3,
+        "tested": 515,
+        "metres": 1375.094,
+        "tightest": [
+          -191.366,
+          30.131,
+          -110
+        ]
+      },
+      "transit": null,
+      "overview": {
+        "position": [
+          117,
+          865,
+          286
+        ],
+        "target": [
+          110,
+          80,
+          70
+        ],
+        "cut": 32.19738154710815
+      }
+    }
+  }
+]

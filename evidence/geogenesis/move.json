@@ -1,0 +1,703 @@
+{
+  "browser": "160.0.8195.19",
+  "viewport": [
+    960,
+    600
+  ],
+  "samples": [
+    {
+      "theme": "celestial-archipelago",
+      "loaded": 141,
+      "unloaded": 60,
+      "geometries": 76,
+      "bytes": 8587296,
+      "peakBytes": 9881568,
+      "position": [
+        110,
+        334.94333676008495,
+        -837.5473575997282
+      ],
+      "stalls": 0,
+      "hits": 0,
+      "tiles": 81,
+      "near": 9,
+      "frames": 972,
+      "p95Ms": 8.5,
+      "heap": 34689958,
+      "seconds": 9.593
+    },
+    {
+      "theme": "silk-expanse",
+      "loaded": 345,
+      "unloaded": 264,
+      "geometries": 74,
+      "bytes": 8213760,
+      "peakBytes": 9881568,
+      "position": [
+        1680,
+        334.9473217305813,
+        -837.5347734823545
+      ],
+      "stalls": 0,
+      "hits": 0,
+      "tiles": 81,
+      "near": 9,
+      "frames": 1938,
+      "p95Ms": 8.400000000001455,
+      "heap": 27760795,
+      "seconds": 17.904
+    },
+    {
+      "theme": "luminous-subterra",
+      "loaded": 552,
+      "unloaded": 471,
+      "geometries": 66,
+      "bytes": 14791104,
+      "peakBytes": 14878080,
+      "position": [
+        -3030,
+        432.427670149676,
+        -529.7020942641701
+      ],
+      "stalls": 0,
+      "hits": 296,
+      "tiles": 81,
+      "near": 9,
+      "frames": 2909,
+      "p95Ms": 8.5,
+      "heap": 33076500,
+      "seconds": 26.337
+    },
+    {
+      "theme": "celestial-archipelago",
+      "loaded": 774,
+      "unloaded": 693,
+      "geometries": 71,
+      "bytes": 9623952,
+      "peakBytes": 14878080,
+      "position": [
+        4820,
+        329.623401139959,
+        -854.3471542948594
+      ],
+      "stalls": 0,
+      "hits": 296,
+      "tiles": 81,
+      "near": 9,
+      "frames": 3890,
+      "p95Ms": 8.5,
+      "heap": 23570340,
+      "seconds": 34.953
+    },
+    {
+      "theme": "silk-expanse",
+      "loaded": 996,
+      "unloaded": 915,
+      "geometries": 75,
+      "bytes": 7862544,
+      "peakBytes": 14878080,
+      "position": [
+        -6170,
+        334.28581662725503,
+        -839.6237369665425
+      ],
+      "stalls": 0,
+      "hits": 296,
+      "tiles": 81,
+      "near": 9,
+      "frames": 4876,
+      "p95Ms": 8.5,
+      "heap": 24986236,
+      "seconds": 43.946
+    },
+    {
+      "theme": "luminous-subterra",
+      "loaded": 1203,
+      "unloaded": 1122,
+      "geometries": 64,
+      "bytes": 14450112,
+      "peakBytes": 14878080,
+      "position": [
+        7960,
+        460.2068995188793,
+        -441.9782120456247
+      ],
+      "stalls": 0,
+      "hits": 675,
+      "tiles": 81,
+      "near": 9,
+      "frames": 5856,
+      "p95Ms": 16.599999999998545,
+      "heap": 29890176,
+      "seconds": 52.826
+    },
+    {
+      "theme": "celestial-archipelago",
+      "loaded": 1425,
+      "unloaded": 1344,
+      "geometries": 73,
+      "bytes": 9587520,
+      "peakBytes": 14878080,
+      "position": [
+        -9310,
+        333.93513922308273,
+        -840.7311392955089
+      ],
+      "stalls": 0,
+      "hits": 675,
+      "tiles": 81,
+      "near": 9,
+      "frames": 6844,
+      "p95Ms": 8.599999999998545,
+      "heap": 26238568,
+      "seconds": 62.628
+    },
+    {
+      "theme": "silk-expanse",
+      "loaded": 1647,
+      "unloaded": 1566,
+      "geometries": 73,
+      "bytes": 7823952,
+      "peakBytes": 14878080,
+      "position": [
+        11100,
+        332.1239701299457,
+        -846.4506206422787
+      ],
+      "stalls": 0,
+      "hits": 675,
+      "tiles": 81,
+      "near": 9,
+      "frames": 7820,
+      "p95Ms": 8.5,
+      "heap": 41367562,
+      "seconds": 71.246
+    },
+    {
+      "theme": "luminous-subterra",
+      "loaded": 1854,
+      "unloaded": 1773,
+      "geometries": 65,
+      "bytes": 14380992,
+      "peakBytes": 14878080,
+      "position": [
+        -12450,
+        422.1105815200958,
+        -562.2823741470861
+      ],
+      "stalls": 0,
+      "hits": 957,
+      "tiles": 81,
+      "near": 9,
+      "frames": 8816,
+      "p95Ms": 8.60000000000582,
+      "heap": 27842404,
+      "seconds": 80.239
+    },
+    {
+      "theme": "celestial-archipelago",
+      "loaded": 2076,
+      "unloaded": 1995,
+      "geometries": 71,
+      "bytes": 10860336,
+      "peakBytes": 14878080,
+      "position": [
+        14240,
+        334.28183165676467,
+        -839.6363210839188
+      ],
+      "stalls": 0,
+      "hits": 957,
+      "tiles": 81,
+      "near": 9,
+      "frames": 9760,
+      "p95Ms": 8.69999999999709,
+      "heap": 26698444,
+      "seconds": 90.097
+    },
+    {
+      "theme": "silk-expanse",
+      "loaded": 2298,
+      "unloaded": 2217,
+      "geometries": 74,
+      "bytes": 7497648,
+      "peakBytes": 14878080,
+      "position": [
+        -15590,
+        333.9391241935962,
+        -840.7185551781349
+      ],
+      "stalls": 0,
+      "hits": 957,
+      "tiles": 81,
+      "near": 9,
+      "frames": 10725,
+      "p95Ms": 8.60000000000582,
+      "heap": 22609272,
+      "seconds": 98.605
+    },
+    {
+      "theme": "luminous-subterra",
+      "loaded": 2520,
+      "unloaded": 2439,
+      "geometries": 72,
+      "bytes": 13704480,
+      "peakBytes": 14950080,
+      "position": [
+        17380,
+        349.90690099497357,
+        -790.2939968579943
+      ],
+      "stalls": 0,
+      "hits": 1004,
+      "tiles": 81,
+      "near": 9,
+      "frames": 11689,
+      "p95Ms": 8.60000000000582,
+      "heap": 34604076,
+      "seconds": 106.975
+    },
+    {
+      "theme": "celestial-archipelago",
+      "loaded": 2742,
+      "unloaded": 2661,
+      "geometries": 72,
+      "bytes": 10690128,
+      "peakBytes": 14950080,
+      "position": [
+        -18730,
+        333.9470941345999,
+        -840.6933869433859
+      ],
+      "stalls": 0,
+      "hits": 1004,
+      "tiles": 81,
+      "near": 9,
+      "frames": 12632,
+      "p95Ms": 8.60000000000582,
+      "heap": 30494596,
+      "seconds": 115.335
+    },
+    {
+      "theme": "silk-expanse",
+      "loaded": 2964,
+      "unloaded": 2883,
+      "geometries": 73,
+      "bytes": 8328384,
+      "peakBytes": 14950080,
+      "position": [
+        20520,
+        334.9592766420991,
+        -837.4970211302306
+      ],
+      "stalls": 0,
+      "hits": 1004,
+      "tiles": 81,
+      "near": 9,
+      "frames": 13601,
+      "p95Ms": 8.5,
+      "heap": 27775444,
+      "seconds": 123.992
+    },
+    {
+      "theme": "luminous-subterra",
+      "loaded": 3186,
+      "unloaded": 3105,
+      "geometries": 73,
+      "bytes": 14228352,
+      "peakBytes": 14950080,
+      "position": [
+        -21870,
+        359.89722204340177,
+        -758.7456145997991
+      ],
+      "stalls": 0,
+      "hits": 1085,
+      "tiles": 81,
+      "near": 9,
+      "frames": 14575,
+      "p95Ms": 8.60000000000582,
+      "heap": 41719090,
+      "seconds": 133.512
+    },
+    {
+      "theme": "celestial-archipelago",
+      "loaded": 3408,
+      "unloaded": 3327,
+      "geometries": 71,
+      "bytes": 9348624,
+      "peakBytes": 14950080,
+      "position": [
+        23660,
+        334.10848543992813,
+        -840.1837301897118
+      ],
+      "stalls": 0,
+      "hits": 1085,
+      "tiles": 81,
+      "near": 9,
+      "frames": 15552,
+      "p95Ms": 8.60000000000582,
+      "heap": 29713056,
+      "seconds": 142.537
+    },
+    {
+      "theme": "silk-expanse",
+      "loaded": 3630,
+      "unloaded": 3549,
+      "geometries": 74,
+      "bytes": 8276256,
+      "peakBytes": 14950080,
+      "position": [
+        -25010,
+        331.6158863909479,
+        -848.0550956075443
+      ],
+      "stalls": 0,
+      "hits": 1085,
+      "tiles": 81,
+      "near": 9,
+      "frames": 16540,
+      "p95Ms": 8.60000000000582,
+      "heap": 31177622,
+      "seconds": 151.269
+    },
+    {
+      "theme": "luminous-subterra",
+      "loaded": 3852,
+      "unloaded": 3771,
+      "geometries": 71,
+      "bytes": 15054912,
+      "peakBytes": 15252192,
+      "position": [
+        26800,
+        338.7868408092354,
+        -825.4099763919008
+      ],
+      "stalls": 0,
+      "hits": 1142,
+      "tiles": 81,
+      "near": 9,
+      "frames": 17561,
+      "p95Ms": 8.700000000011642,
+      "heap": 29646912,
+      "seconds": 161.726
+    },
+    {
+      "theme": "celestial-archipelago",
+      "loaded": 4074,
+      "unloaded": 3993,
+      "geometries": 70,
+      "bytes": 10646928,
+      "peakBytes": 15252192,
+      "position": [
+        -28150,
+        331.94464645735957,
+        -847.0169059241383
+      ],
+      "stalls": 0,
+      "hits": 1142,
+      "tiles": 81,
+      "near": 9,
+      "frames": 18530,
+      "p95Ms": 8.5,
+      "heap": 50448502,
+      "seconds": 170.896
+    },
+    {
+      "theme": "silk-expanse",
+      "loaded": 4296,
+      "unloaded": 4215,
+      "geometries": 74,
+      "bytes": 7935264,
+      "peakBytes": 15252192,
+      "position": [
+        29940,
+        329.1232873419679,
+        -855.9264610253755
+      ],
+      "stalls": 0,
+      "hits": 1142,
+      "tiles": 81,
+      "near": 9,
+      "frames": 19513,
+      "p95Ms": 8.5,
+      "heap": 27451412,
+      "seconds": 179.789
+    },
+    {
+      "theme": "luminous-subterra",
+      "loaded": 4503,
+      "unloaded": 4422,
+      "geometries": 65,
+      "bytes": 14226624,
+      "peakBytes": 15252192,
+      "position": [
+        -31290,
+        414.45545318581776,
+        -586.4564636237468
+      ],
+      "stalls": 0,
+      "hits": 1416,
+      "tiles": 81,
+      "near": 9,
+      "frames": 20526,
+      "p95Ms": 8.5,
+      "heap": 51328262,
+      "seconds": 189.073
+    },
+    {
+      "theme": "celestial-archipelago",
+      "loaded": 4725,
+      "unloaded": 4644,
+      "geometries": 68,
+      "bytes": 9587952,
+      "peakBytes": 15252192,
+      "position": [
+        33080,
+        333.28160406077023,
+        -842.7949345449466
+      ],
+      "stalls": 0,
+      "hits": 1416,
+      "tiles": 81,
+      "near": 9,
+      "frames": 21501,
+      "p95Ms": 8.5,
+      "heap": 30490488,
+      "seconds": 198.413
+    },
+    {
+      "theme": "silk-expanse",
+      "loaded": 4947,
+      "unloaded": 4866,
+      "geometries": 74,
+      "bytes": 8262144,
+      "peakBytes": 15252192,
+      "position": [
+        -34430,
+        334.4472079325954,
+        -839.114080212869
+      ],
+      "stalls": 0,
+      "hits": 1416,
+      "tiles": 81,
+      "near": 9,
+      "frames": 22440,
+      "p95Ms": 16.699999999982538,
+      "heap": 42671094,
+      "seconds": 207.499
+    },
+    {
+      "theme": "luminous-subterra",
+      "loaded": 5154,
+      "unloaded": 5073,
+      "geometries": 67,
+      "bytes": 13906080,
+      "peakBytes": 15252192,
+      "position": [
+        36220,
+        439.4093384691297,
+        -507.65472062381616
+      ],
+      "stalls": 0,
+      "hits": 1748,
+      "tiles": 81,
+      "near": 9,
+      "frames": 23414,
+      "p95Ms": 8.60000000000582,
+      "heap": 31390185,
+      "seconds": 217.022
+    },
+    {
+      "theme": "celestial-archipelago",
+      "loaded": 5376,
+      "unloaded": 5295,
+      "geometries": 76,
+      "bytes": 8527536,
+      "peakBytes": 15252192,
+      "position": [
+        -37570,
+        329.4480624378792,
+        -854.9008554593424
+      ],
+      "stalls": 0,
+      "hits": 1748,
+      "tiles": 81,
+      "near": 9,
+      "frames": 24384,
+      "p95Ms": 25,
+      "heap": 44358675,
+      "seconds": 226.859
+    },
+    {
+      "theme": "silk-expanse",
+      "loaded": 5598,
+      "unloaded": 5517,
+      "geometries": 72,
+      "bytes": 8276256,
+      "peakBytes": 15252192,
+      "position": [
+        39360,
+        334.4492004178452,
+        -839.1077881541835
+      ],
+      "stalls": 0,
+      "hits": 1748,
+      "tiles": 81,
+      "near": 9,
+      "frames": 25362,
+      "p95Ms": 8.5,
+      "heap": 42229347,
+      "seconds": 237.003
+    },
+    {
+      "theme": "luminous-subterra",
+      "loaded": 5805,
+      "unloaded": 5724,
+      "geometries": 64,
+      "bytes": 14185152,
+      "peakBytes": 15252192,
+      "position": [
+        -40710,
+        429.434957302709,
+        -539.152766412513
+      ],
+      "stalls": 0,
+      "hits": 2039,
+      "tiles": 81,
+      "near": 9,
+      "frames": 26345,
+      "p95Ms": 8.5,
+      "heap": 50709035,
+      "seconds": 245.834
+    },
+    {
+      "theme": "celestial-archipelago",
+      "loaded": 6027,
+      "unloaded": 5946,
+      "geometries": 73,
+      "bytes": 10226160,
+      "peakBytes": 15252192,
+      "position": [
+        42500,
+        332.9468665386038,
+        -843.8520004044192
+      ],
+      "stalls": 0,
+      "hits": 2039,
+      "tiles": 81,
+      "near": 9,
+      "frames": 27315,
+      "p95Ms": 8.599999999976717,
+      "heap": 23952809,
+      "seconds": 256.42
+    },
+    {
+      "theme": "silk-expanse",
+      "loaded": 6249,
+      "unloaded": 6168,
+      "geometries": 74,
+      "bytes": 8291376,
+      "peakBytes": 15252192,
+      "position": [
+        -43850,
+        330.9503963171147,
+        -850.156643209114
+      ],
+      "stalls": 0,
+      "hits": 2039,
+      "tiles": 81,
+      "near": 9,
+      "frames": 28312,
+      "p95Ms": 8.599999999976717,
+      "heap": 43909879,
+      "seconds": 265.271
+    },
+    {
+      "theme": "luminous-subterra",
+      "loaded": 6456,
+      "unloaded": 6375,
+      "geometries": 65,
+      "bytes": 13675104,
+      "peakBytes": 15252192,
+      "position": [
+        45640,
+        426.1055144483116,
+        -549.6667964790154
+      ],
+      "stalls": 0,
+      "hits": 2282,
+      "tiles": 81,
+      "near": 9,
+      "frames": 29284,
+      "p95Ms": 17.29999999998836,
+      "heap": 50153427,
+      "seconds": 275.675
+    },
+    {
+      "theme": "celestial-archipelago",
+      "loaded": 6678,
+      "unloaded": 6597,
+      "geometries": 70,
+      "bytes": 11197152,
+      "peakBytes": 15252192,
+      "position": [
+        -46990,
+        333.27363411975875,
+        -842.8201027797065
+      ],
+      "stalls": 0,
+      "hits": 2282,
+      "tiles": 81,
+      "near": 9,
+      "frames": 30261,
+      "p95Ms": 8.5,
+      "heap": 47412215,
+      "seconds": 284.366
+    },
+    {
+      "theme": "silk-expanse",
+      "loaded": 6900,
+      "unloaded": 6819,
+      "geometries": 72,
+      "bytes": 8142048,
+      "peakBytes": 15252192,
+      "position": [
+        48780,
+        328.9499411251258,
+        -856.4738701311811
+      ],
+      "stalls": 0,
+      "hits": 2282,
+      "tiles": 81,
+      "near": 9,
+      "frames": 31262,
+      "p95Ms": 8.599999999976717,
+      "heap": 31192209,
+      "seconds": 293.823
+    },
+    {
+      "theme": "luminous-subterra",
+      "loaded": 7122,
+      "unloaded": 7041,
+      "geometries": 71,
+      "bytes": 14606208,
+      "peakBytes": 15252192,
+      "position": [
+        -50130,
+        361.0648184004716,
+        -755.0584682090341
+      ],
+      "stalls": 0,
+      "hits": 2354,
+      "tiles": 81,
+      "near": 9,
+      "frames": 32269,
+      "p95Ms": 16.599999999976717,
+      "heap": 25762097,
+      "seconds": 303.959
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,564 @@
+{
+  "format": "v2w-project/1",
+  "generator": "v2w-geography/1@0.9.0",
+  "theme": "snowmelt",
+  "name": "Geogenesis · reference.mp4",
+  "seed": 8131,
+  "rules": {
+    "relief": 1,
+    "erosion": 0.62,
+    "discharge": 1,
+    "forest": 0.79,
+    "temperature": 0,
+    "settlement": 0,
+    "rain": 0.73,
+    "meander": 1,
+    "plan": [
+      {
+        "id": "n1",
+        "kind": "waypoint",
+        "x": 49.494,
+        "z": 325,
+        "w": 49.62,
+        "d": 5,
+        "h": 42,
+        "yaw": 0
+      },
+      {
+        "id": "n2",
+        "kind": "waypoint",
+        "x": 79.494,
+        "z": 245.195,
+        "w": 59.24,
+        "d": 5,
+        "h": 42,
+        "yaw": 0
+      },
+      {
+        "id": "n3",
+        "kind": "waypoint",
+        "x": 109.494,
+        "z": 165.391,
+        "w": 62.2,
+        "d": 5,
+        "h": 42,
+        "yaw": 0
+      },
+      {
+        "id": "n4",
+        "kind": "waypoint",
+        "x": 109.961,
+        "z": 85.586,
+        "w": 65.9,
+        "d": 5,
+        "h": 42,
+        "yaw": 0
+      },
+      {
+        "id": "n5",
+        "kind": "waypoint",
+        "x": 109.15,
+        "z": 5.781,
+        "w": 57.76,
+        "d": 5,
+        "h": 42,
+        "yaw": 0
+      },
+      {
+        "id": "n6",
+        "kind": "waypoint",
+        "x": 108.339,
+        "z": -74.023,
+        "w": 59.98,
+        "d": 5,
+        "h": 42,
+        "yaw": 0
+      },
+      {
+        "id": "n7",
+        "kind": "waypoint",
+        "x": 107.528,
+        "z": -153.828,
+        "w": 63.68,
+        "d": 5,
+        "h": 42,
+        "yaw": 0
+      },
+      {
+        "id": "n8",
+        "kind": "waypoint",
+        "x": 108.417,
+        "z": -233.633,
+        "w": 68.12,
+        "d": 5,
+        "h": 42,
+        "yaw": 0
+      }
+    ],
+    "sunlight": 1,
+    "mist": 1,
+    "warmth": 0,
+    "speed": 66,
+    "radius": 3.2
+  },
+  "sources": [
+    {
+      "kind": "scene",
+      "graph": {
+        "version": "v2w-scene/1",
+        "theme": "snowmelt",
+        "seed": 8131,
+        "sources": [
+          {
+            "file": "reference.mp4",
+            "sha256": "91d375a5fdec44d0689158bb6acef486f2bb522c6301acc82a3a48ad39fc328f",
+            "bytes": 82484,
+            "kind": "video",
+            "grid": [
+              128,
+              80
+            ],
+            "matches": 74,
+            "direction": "expanding",
+            "divergence": 0.08,
+            "dx": 0.296
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n1",
+            "kind": "waypoint",
+            "position": [
+              49.494,
+              0,
+              325
+            ],
+            "scale": [
+              49.62,
+              42,
+              5
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "expanding · 0.25 s · interval 34 to 26",
+            "confidence": 0.62,
+            "unknown": [
+              "metric velocity",
+              "camera or subject"
+            ]
+          },
+          {
+            "id": "n2",
+            "kind": "waypoint",
+            "position": [
+              79.494,
+              0,
+              245.195
+            ],
+            "scale": [
+              59.24,
+              42,
+              5
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "expanding · 0.5 s · interval 50 to 52",
+            "confidence": 0.62,
+            "unknown": [
+              "metric velocity",
+              "camera or subject"
+            ]
+          },
+          {
+            "id": "n3",
+            "kind": "waypoint",
+            "position": [
+              109.494,
+              0,
+              165.391
+            ],
+            "scale": [
+              62.2,
+              42,
+              5
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "expanding · 1 s · interval 56 to 60",
+            "confidence": 0.62,
+            "unknown": [
+              "metric velocity",
+              "camera or subject"
+            ]
+          },
+          {
+            "id": "n4",
+            "kind": "waypoint",
+            "position": [
+              109.961,
+              0,
+              85.586
+            ],
+            "scale": [
+              65.9,
+              42,
+              5
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "expanding · 1.5 s · interval 64 to 70",
+            "confidence": 0.62,
+            "unknown": [
+              "metric velocity",
+              "camera or subject"
+            ]
+          },
+          {
+            "id": "n5",
+            "kind": "waypoint",
+            "position": [
+              109.15,
+              0,
+              5.781
+            ],
+            "scale": [
+              57.76,
+              42,
+              5
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "expanding · 2.25 s · interval 46 to 48",
+            "confidence": 0.62,
+            "unknown": [
+              "metric velocity",
+              "camera or subject"
+            ]
+          },
+          {
+            "id": "n6",
+            "kind": "waypoint",
+            "position": [
+              108.339,
+              0,
+              -74.023
+            ],
+            "scale": [
+              59.98,
+              42,
+              5
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "expanding · 2.75 s · interval 52 to 54",
+            "confidence": 0.62,
+            "unknown": [
+              "metric velocity",
+              "camera or subject"
+            ]
+          },
+          {
+            "id": "n7",
+            "kind": "waypoint",
+            "position": [
+              107.528,
+              0,
+              -153.828
+            ],
+            "scale": [
+              63.68,
+              42,
+              5
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "expanding · 3.25 s · interval 58 to 64",
+            "confidence": 0.62,
+            "unknown": [
+              "metric velocity",
+              "camera or subject"
+            ]
+          },
+          {
+            "id": "n8",
+            "kind": "waypoint",
+            "position": [
+              108.417,
+              0,
+              -233.633
+            ],
+            "scale": [
+              68.12,
+              42,
+              5
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "expanding · 3.75 s · interval 70 to 76",
+            "confidence": 0.62,
+            "unknown": [
+              "metric velocity",
+              "camera or subject"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "route",
+            "confidence": 0.78
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "route",
+            "confidence": 0.78
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "relation": "route",
+            "confidence": 0.78
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "route",
+            "confidence": 0.78
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "route",
+            "confidence": 0.78
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "relation": "route",
+            "confidence": 0.78
+          },
+          {
+            "from": "n7",
+            "to": "n8",
+            "relation": "route",
+            "confidence": 0.78
+          }
+        ],
+        "shots": [
+          {
+            "start": 0,
+            "key": 0,
+            "end": 3.75,
+            "delta": 1,
+            "matches": [
+              {
+                "t": 0.25,
+                "from": [
+                  38.5,
+                  19.5,
+                  34
+                ],
+                "to": [
+                  30.5,
+                  19.5,
+                  26
+                ],
+                "fit": 11.756
+              },
+              {
+                "t": 0.25,
+                "from": [
+                  88.5,
+                  19.5,
+                  34
+                ],
+                "to": [
+                  97.5,
+                  19.5,
+                  28
+                ],
+                "fit": 11.718
+              },
+              {
+                "t": 0.25,
+                "from": [
+                  63.5,
+                  33.5,
+                  24
+                ],
+                "to": [
+                  63.5,
+                  33,
+                  20
+                ],
+                "fit": 3.053
+              },
+              {
+                "t": 0.25,
+                "from": [
+                  61.5,
+                  26.5,
+                  40
+                ],
+                "to": [
+                  64.5,
+                  25.5,
+                  50
+                ],
+                "fit": 6.286
+              },
+              {
+                "t": 0.25,
+                "from": [
+                  63.5,
+                  24,
+                  16
+                ],
+                "to": [
+                  62.5,
+                  25.5,
+                  22
+                ],
+                "fit": 6.261
+              },
+              {
+                "t": 0.5,
+                "from": [
+                  97.5,
+                  19.5,
+                  28
+                ],
+                "to": [
+                  105.5,
+                  19.5,
+                  24
+                ],
+                "fit": 10.158
+              },
+              {
+                "t": 0.5,
+                "from": [
+                  30.5,
+                  19.5,
+                  26
+                ],
+                "to": [
+                  24.5,
+                  19.5,
+                  22
+                ],
+                "fit": 8.339
+              },
+              {
+                "t": 0.5,
+                "from": [
+                  64.5,
+                  25.5,
+                  50
+                ],
+                "to": [
+                  65.5,
+                  25,
+                  52
+                ],
+                "fit": 1.667
+              },
+              {
+                "t": 0.5,
+                "from": [
+                  63.5,
+                  33,
+                  20
+                ],
+                "to": [
+                  65.5,
+                  33.5,
+                  24
+                ],
+                "fit": 4.614
+              },
+              {
+                "t": 0.5,
+                "from": [
+                  62.5,
+                  25.5,
+                  22
+                ],
+                "to": [
+                  67.5,
+                  26,
+                  24
+                ],
+                "fit": 6.243
+              },
+              {
+                "t": 0.5,
+                "from": [
+                  64.5,
+                  26.5,
+                  10
+                ],
+                "to": [
+                  65.5,
+                  27.5,
+                  16
+                ],
+                "fit": 7.994
+              },
+              {
+                "t": 0.75,
+                "from": [
+                  105.5,
+                  19.5,
+                  24
+                ],
+                "to": [
+                  115.5,
+                  19.5,
+                  20
+                ],
+                "fit": 12.553
+              },
+              {
+                "t": 0.75,
+                "from": [
+                  24.5,
+                  19.5,
+                  22
+                ],
+                "to": [
+                  15.5,
+                  19.5,
+                  20
+                ],
+                "fit": 10.334
+              },
+              {
+                "t": 0.75,
+                "from": [
+                  65.5,
+                  25,
+                  52
+                ],
+                "to": [
+                  65.5,
+                  24,
+                  56
+                ],
+                "fit": 2.038
+              }
+            ]
+          }
+        ],
+        "intent": {}
+      },
+      "placement": [
+        0,
+        0
+      ]
+    }
+  ],
+  "view": null
+}

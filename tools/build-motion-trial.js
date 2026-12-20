@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import {transect} from '../src/transect.js';
 import {packet,exportTiles} from '../src/landscape.js';
 import {makeProject,geometryRules} from '../src/project.js';
-import {themes} from '../stream/index.js';
+import {themes,geoThemes} from '../stream/index.js';
 
 const root=path.resolve(process.argv[2]),out=path.resolve(process.argv[3]);
 assert(!fs.existsSync(path.join(root,'.git')));
@@ -34,6 +34,13 @@ function add(name,bytes){
 for(const [name,id,seed] of [['isles',0,16838],['silk',1,507816]]){
   add(name,transect(makeProject(themes[id],seed)));
 }
+if(process.env.GEOGRAPHY)for(const [i,name] of geoThemes.entries()){
+  const q=makeProject(name,i?8131:66107),land=[];
+  for(let x=-1;x<=1;x++)for(let z=-1;z<=1;z++)land.push(packet({
+    x,z,theme:name,seed:q.seed,rules:geometryRules(q.rules),far:false
+  }));
+  add(name,exportTiles(land,q));
+}
 const p=makeProject(themes[2],16838),tiles=[];
 for(let x=-1;x<=1;x++)for(let z=-1;z<=1;z++)tiles.push(packet({x,z,theme:p.theme,seed:p.seed,rules:geometryRules(p.rules),far:false}));
 add('vault',exportTiles(tiles,p));
@@ -57,6 +64,7 @@ export default env=>{
   }});
   return cfg;
 }`;
+const dest=process.env.GEOGRAPHY==='2'?'dist-geo':'dist-v2w';
 const config=path.join(root,'v2w-trial.config.mjs');
 const revFile=path.join(root,'SOURCE_REVISION.json');
 const initial=fs.readFileSync(revFile);
@@ -64,8 +72,8 @@ assert(!fs.existsSync(config));
 fs.writeFileSync(config,plugin,{flag:'wx'});
 try{
   fs.writeFileSync(revFile,JSON.stringify({...revision,dirty:true}));
-  execFileSync(process.execPath,['node_modules/vite/bin/vite.js','build','--mode','morphogenesis','--config','v2w-trial.config.mjs','--outDir','dist-v2w'],{cwd:root,stdio:'inherit'});
-  const host=JSON.parse(fs.readFileSync(path.join(root,'dist-v2w/build-info.json')));
+  execFileSync(process.execPath,['node_modules/vite/bin/vite.js','build','--mode','morphogenesis','--config','v2w-trial.config.mjs','--outDir',dest],{cwd:root,stdio:'inherit'});
+  const host=JSON.parse(fs.readFileSync(path.join(root,dest,'build-info.json')));
   assert(host.dirty&&host.experiment==='morphogenesis');
   fs.writeFileSync(path.join(out,'pins.json'),JSON.stringify({host,motion,pins},null,2));
 } finally{

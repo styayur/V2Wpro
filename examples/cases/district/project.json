@@ -1,0 +1,703 @@
+{
+  "format": "v2w-project/1",
+  "generator": "v2w-geography/1@0.9.0",
+  "theme": "estuary",
+  "name": "Geogenesis · district.glb",
+  "seed": 16050,
+  "rules": {
+    "relief": 1,
+    "erosion": 0.76,
+    "discharge": 1,
+    "forest": 0.79,
+    "temperature": 0,
+    "settlement": 0.94,
+    "rain": 0.9,
+    "meander": 1,
+    "plan": [
+      {
+        "id": "n1",
+        "kind": "hall",
+        "x": 412.639,
+        "z": -85.337,
+        "w": 38.434,
+        "d": 43,
+        "h": 73.373,
+        "yaw": 0
+      },
+      {
+        "id": "n2",
+        "kind": "hall",
+        "x": 525.843,
+        "z": -1.482,
+        "w": 8,
+        "d": 8,
+        "h": 36.337,
+        "yaw": 0
+      },
+      {
+        "id": "n3",
+        "kind": "hall",
+        "x": 507.669,
+        "z": -78.756,
+        "w": 11.181,
+        "d": 11.181,
+        "h": 6,
+        "yaw": 0
+      },
+      {
+        "id": "n4",
+        "kind": "hall",
+        "x": 339.23,
+        "z": -127.265,
+        "w": 8,
+        "d": 8.386,
+        "h": 50.313,
+        "yaw": 0
+      },
+      {
+        "id": "n5",
+        "kind": "hall",
+        "x": 261,
+        "z": -102.108,
+        "w": 9.783,
+        "d": 26.554,
+        "h": 33.542,
+        "yaw": 0
+      },
+      {
+        "id": "n6",
+        "kind": "hall",
+        "x": 538.422,
+        "z": -169.193,
+        "w": 27.952,
+        "d": 8,
+        "h": 6,
+        "yaw": 0
+      },
+      {
+        "id": "n7",
+        "kind": "hall",
+        "x": 298.735,
+        "z": -169.193,
+        "w": 9.783,
+        "d": 26.554,
+        "h": 41.928,
+        "yaw": 0
+      },
+      {
+        "id": "n8",
+        "kind": "hall",
+        "x": 490.873,
+        "z": -92.037,
+        "w": 11.181,
+        "d": 11.181,
+        "h": 6,
+        "yaw": 0
+      },
+      {
+        "id": "n9",
+        "kind": "hall",
+        "x": 338.528,
+        "z": -85.337,
+        "w": 8,
+        "d": 8.386,
+        "h": 50.313,
+        "yaw": 0
+      },
+      {
+        "id": "n10",
+        "kind": "hall",
+        "x": 344.437,
+        "z": -219.506,
+        "w": 8,
+        "d": 8.386,
+        "h": 50.313,
+        "yaw": 0
+      },
+      {
+        "id": "n11",
+        "kind": "hall",
+        "x": 480.71,
+        "z": -73.19,
+        "w": 11.181,
+        "d": 11.181,
+        "h": 6,
+        "yaw": 0
+      },
+      {
+        "id": "n12",
+        "kind": "hall",
+        "x": 346.535,
+        "z": -43.41,
+        "w": 8,
+        "d": 8.386,
+        "h": 50.313,
+        "yaw": 0
+      },
+      {
+        "id": "n13",
+        "kind": "hall",
+        "x": 525.843,
+        "z": -102.108,
+        "w": 8,
+        "d": 8,
+        "h": 36.337,
+        "yaw": 0
+      },
+      {
+        "id": "n14",
+        "kind": "hall",
+        "x": 348.041,
+        "z": -177.578,
+        "w": 8,
+        "d": 8.386,
+        "h": 50.313,
+        "yaw": 0
+      },
+      {
+        "id": "n15",
+        "kind": "hall",
+        "x": 346.769,
+        "z": -1.482,
+        "w": 8,
+        "d": 8.386,
+        "h": 50.313,
+        "yaw": 0
+      }
+    ],
+    "sunlight": 1,
+    "mist": 1,
+    "warmth": 0,
+    "speed": 66,
+    "radius": 3.2
+  },
+  "sources": [
+    {
+      "kind": "scene",
+      "graph": {
+        "version": "v2w-scene/1",
+        "theme": "estuary",
+        "seed": 8131,
+        "sources": [
+          {
+            "file": "district.glb",
+            "sha256": "a707d463ce3279c9517d51b3dccde296c461eea2131b214315923b58b4f383d0",
+            "bytes": 18928,
+            "kind": "glb",
+            "solids": 95,
+            "vertices": 3420
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n1",
+            "kind": "hall",
+            "position": [
+              412.639,
+              52.5,
+              -121.337
+            ],
+            "scale": [
+              38.434,
+              73.373,
+              43
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "node 0 · 36 vertices",
+            "confidence": 0.84,
+            "unknown": [
+              "building function",
+              "foundation"
+            ]
+          },
+          {
+            "id": "n2",
+            "kind": "hall",
+            "position": [
+              525.843,
+              26,
+              -37.482
+            ],
+            "scale": [
+              8,
+              36.337,
+              8
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "node 57 · 36 vertices",
+            "confidence": 0.84,
+            "unknown": [
+              "building function",
+              "foundation"
+            ]
+          },
+          {
+            "id": "n3",
+            "kind": "hall",
+            "position": [
+              507.669,
+              100,
+              -114.756
+            ],
+            "scale": [
+              11.181,
+              6,
+              11.181
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "node 46 · 36 vertices",
+            "confidence": 0.84,
+            "unknown": [
+              "building function",
+              "foundation"
+            ]
+          },
+          {
+            "id": "n4",
+            "kind": "hall",
+            "position": [
+              339.23,
+              36,
+              -163.265
+            ],
+            "scale": [
+              8,
+              50.313,
+              8.386
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "node 16 · 36 vertices",
+            "confidence": 0.84,
+            "unknown": [
+              "building function",
+              "foundation"
+            ]
+          },
+          {
+            "id": "n5",
+            "kind": "hall",
+            "position": [
+              261,
+              24,
+              -138.108
+            ],
+            "scale": [
+              9.783,
+              33.542,
+              26.554
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "node 84 · 36 vertices",
+            "confidence": 0.84,
+            "unknown": [
+              "building function",
+              "foundation"
+            ]
+          },
+          {
+            "id": "n6",
+            "kind": "hall",
+            "position": [
+              538.422,
+              54,
+              -205.193
+            ],
+            "scale": [
+              27.952,
+              6,
+              8
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "node 74 · 36 vertices",
+            "confidence": 0.84,
+            "unknown": [
+              "building function",
+              "foundation"
+            ]
+          },
+          {
+            "id": "n7",
+            "kind": "hall",
+            "position": [
+              298.735,
+              30,
+              -205.193
+            ],
+            "scale": [
+              9.783,
+              41.928,
+              26.554
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "node 89 · 36 vertices",
+            "confidence": 0.84,
+            "unknown": [
+              "building function",
+              "foundation"
+            ]
+          },
+          {
+            "id": "n8",
+            "kind": "hall",
+            "position": [
+              490.873,
+              75,
+              -128.037
+            ],
+            "scale": [
+              11.181,
+              6,
+              11.181
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "node 41 · 36 vertices",
+            "confidence": 0.84,
+            "unknown": [
+              "building function",
+              "foundation"
+            ]
+          },
+          {
+            "id": "n9",
+            "kind": "hall",
+            "position": [
+              338.528,
+              36,
+              -121.337
+            ],
+            "scale": [
+              8,
+              50.313,
+              8.386
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "node 11 · 36 vertices",
+            "confidence": 0.84,
+            "unknown": [
+              "building function",
+              "foundation"
+            ]
+          },
+          {
+            "id": "n10",
+            "kind": "hall",
+            "position": [
+              344.437,
+              36,
+              -255.506
+            ],
+            "scale": [
+              8,
+              50.313,
+              8.386
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "node 27 · 36 vertices",
+            "confidence": 0.84,
+            "unknown": [
+              "building function",
+              "foundation"
+            ]
+          },
+          {
+            "id": "n11",
+            "kind": "hall",
+            "position": [
+              480.71,
+              50,
+              -109.19
+            ],
+            "scale": [
+              11.181,
+              6,
+              11.181
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "node 36 · 36 vertices",
+            "confidence": 0.84,
+            "unknown": [
+              "building function",
+              "foundation"
+            ]
+          },
+          {
+            "id": "n12",
+            "kind": "hall",
+            "position": [
+              346.535,
+              36,
+              -79.41
+            ],
+            "scale": [
+              8,
+              50.313,
+              8.386
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "node 6 · 36 vertices",
+            "confidence": 0.84,
+            "unknown": [
+              "building function",
+              "foundation"
+            ]
+          },
+          {
+            "id": "n13",
+            "kind": "hall",
+            "position": [
+              525.843,
+              26,
+              -138.108
+            ],
+            "scale": [
+              8,
+              36.337,
+              8
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "node 66 · 36 vertices",
+            "confidence": 0.84,
+            "unknown": [
+              "building function",
+              "foundation"
+            ]
+          },
+          {
+            "id": "n14",
+            "kind": "hall",
+            "position": [
+              348.041,
+              36,
+              -213.578
+            ],
+            "scale": [
+              8,
+              50.313,
+              8.386
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "node 22 · 36 vertices",
+            "confidence": 0.84,
+            "unknown": [
+              "building function",
+              "foundation"
+            ]
+          },
+          {
+            "id": "n15",
+            "kind": "hall",
+            "position": [
+              346.769,
+              36,
+              -37.482
+            ],
+            "scale": [
+              8,
+              50.313,
+              8.386
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "node 1 · 36 vertices",
+            "confidence": 0.84,
+            "unknown": [
+              "building function",
+              "foundation"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "adjacent",
+            "confidence": 0.8
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "west",
+            "confidence": 0.97
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "adjacent",
+            "confidence": 0.8
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "south",
+            "confidence": 0.97
+          },
+          {
+            "from": "n1",
+            "to": "n4",
+            "relation": "adjacent",
+            "confidence": 0.8
+          },
+          {
+            "from": "n1",
+            "to": "n4",
+            "relation": "east",
+            "confidence": 0.97
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "adjacent",
+            "confidence": 0.8
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "east",
+            "confidence": 0.97
+          },
+          {
+            "from": "n3",
+            "to": "n6",
+            "relation": "adjacent",
+            "confidence": 0.8
+          },
+          {
+            "from": "n3",
+            "to": "n6",
+            "relation": "south",
+            "confidence": 0.97
+          },
+          {
+            "from": "n4",
+            "to": "n7",
+            "relation": "adjacent",
+            "confidence": 0.8
+          },
+          {
+            "from": "n4",
+            "to": "n7",
+            "relation": "south",
+            "confidence": 0.97
+          },
+          {
+            "from": "n3",
+            "to": "n8",
+            "relation": "adjacent",
+            "confidence": 0.8
+          },
+          {
+            "from": "n3",
+            "to": "n8",
+            "relation": "east",
+            "confidence": 0.97
+          },
+          {
+            "from": "n4",
+            "to": "n9",
+            "relation": "adjacent",
+            "confidence": 0.8
+          },
+          {
+            "from": "n4",
+            "to": "n9",
+            "relation": "north",
+            "confidence": 0.97
+          },
+          {
+            "from": "n7",
+            "to": "n10",
+            "relation": "adjacent",
+            "confidence": 0.8
+          },
+          {
+            "from": "n7",
+            "to": "n10",
+            "relation": "south",
+            "confidence": 0.97
+          },
+          {
+            "from": "n8",
+            "to": "n11",
+            "relation": "adjacent",
+            "confidence": 0.8
+          },
+          {
+            "from": "n8",
+            "to": "n11",
+            "relation": "north",
+            "confidence": 0.97
+          },
+          {
+            "from": "n9",
+            "to": "n12",
+            "relation": "adjacent",
+            "confidence": 0.8
+          },
+          {
+            "from": "n9",
+            "to": "n12",
+            "relation": "north",
+            "confidence": 0.97
+          },
+          {
+            "from": "n3",
+            "to": "n13",
+            "relation": "adjacent",
+            "confidence": 0.8
+          },
+          {
+            "from": "n3",
+            "to": "n13",
+            "relation": "south",
+            "confidence": 0.97
+          },
+          {
+            "from": "n10",
+            "to": "n14",
+            "relation": "adjacent",
+            "confidence": 0.8
+          },
+          {
+            "from": "n10",
+            "to": "n14",
+            "relation": "north",
+            "confidence": 0.97
+          },
+          {
+            "from": "n12",
+            "to": "n15",
+            "relation": "adjacent",
+            "confidence": 0.8
+          },
+          {
+            "from": "n12",
+            "to": "n15",
+            "relation": "north",
+            "confidence": 0.97
+          }
+        ],
+        "shots": [],
+        "intent": {}
+      },
+      "placement": [
+        0,
+        36
+      ]
+    }
+  ],
+  "view": null
+}

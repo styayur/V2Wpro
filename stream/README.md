@@ -1,4 +1,19 @@
-# V2W Stream 0.8.1 · Consolidation
+# V2W Stream 0.9.0 · Geogenesis
+
+The existing three-entry themes array and v2w-stream/1 entry points remain stable. For catchments and towns import the separate geography contract. The package runs offline without dependencies.
+
+```js
+import {geography, geoRules, network, watershed} from 'v2w-stream'
+const r = geoRules('estuary', {settlement: .93})
+const tile = geography('estuary', 8131, -1, 0, r)
+console.log(tile.fingerprint, tile.lots, tile.biomes)
+console.log(network('estuary', 8131, r).edges)
+console.log(watershed('estuary', 8131, r).areas)
+```
+
+Use 'snowmelt' for a wild catchment. Positive X points east, positive Z south. Translate a tile by its signed indices times 220 metres in X and Z. Pass true in the sixth parameter for a visual proxy. Only near positions are solid. Liquid contains clipped water triangles with no motion role. Fingerprints cover local positions and do not authenticate assets. Pin the tarball and complete project separately. The 22 × 22 surface grid retains boundary samples at both resolutions. Survey fill and catchment areas cover the requested local window. The river profile is an analytic design. Erosion and ecology are approximations.
+
+## Historical identity
 
 0.8.1 trims high crowns on transfer mesas to keep the exit clear. For the original near mesh use generateTile(theme, seed, x, z, rules, '0.8.0'). The far proxy is unchanged. The workshop preserves this distinction when reopening saved projects.
 

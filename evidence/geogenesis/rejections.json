@@ -1,0 +1,237 @@
+{
+  "conflict": {
+    "g": {
+      "version": "v2w-scene/1",
+      "theme": "estuary",
+      "seed": 8131,
+      "sources": [
+        {
+          "file": "brief",
+          "kind": "text",
+          "text": "3 towers west of the river"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "n1",
+          "kind": "bend",
+          "position": [
+            110,
+            0,
+            -260
+          ],
+          "scale": [
+            50,
+            1,
+            22
+          ],
+          "yaw": 0,
+          "source": 0,
+          "evidence": "river",
+          "confidence": 0.9,
+          "unknown": [
+            "survey"
+          ]
+        },
+        {
+          "id": "n2",
+          "kind": "bend",
+          "position": [
+            110,
+            0,
+            0
+          ],
+          "scale": [
+            50,
+            1,
+            22
+          ],
+          "yaw": 0,
+          "source": 0,
+          "evidence": "river",
+          "confidence": 0.9,
+          "unknown": [
+            "survey"
+          ]
+        },
+        {
+          "id": "n3",
+          "kind": "bend",
+          "position": [
+            110,
+            0,
+            260
+          ],
+          "scale": [
+            50,
+            1,
+            22
+          ],
+          "yaw": 0,
+          "source": 0,
+          "evidence": "river",
+          "confidence": 0.9,
+          "unknown": [
+            "survey"
+          ]
+        },
+        {
+          "id": "n4",
+          "kind": "hall",
+          "position": [
+            -125,
+            0,
+            55
+          ],
+          "scale": [
+            22,
+            52,
+            19
+          ],
+          "yaw": 0,
+          "source": 0,
+          "evidence": "count and bank",
+          "confidence": 0.92,
+          "unknown": [
+            "facade"
+          ]
+        },
+        {
+          "id": "n5",
+          "kind": "hall",
+          "position": [
+            -125,
+            0,
+            107
+          ],
+          "scale": [
+            22,
+            52,
+            19
+          ],
+          "yaw": 0,
+          "source": 0,
+          "evidence": "count and bank",
+          "confidence": 0.92,
+          "unknown": [
+            "facade"
+          ]
+        },
+        {
+          "id": "n6",
+          "kind": "hall",
+          "position": [
+            380,
+            0,
+            159
+          ],
+          "scale": [
+            22,
+            52,
+            19
+          ],
+          "yaw": 0,
+          "source": 0,
+          "evidence": "count and bank",
+          "confidence": 0.92,
+          "unknown": [
+            "facade"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2",
+          "relation": "flows",
+          "confidence": 0.8
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "relation": "flows",
+          "confidence": 0.8
+        },
+        {
+          "from": "n4",
+          "to": "n1",
+          "relation": "west",
+          "confidence": 0.96
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "relation": "north",
+          "confidence": 0.98
+        },
+        {
+          "from": "n5",
+          "to": "n1",
+          "relation": "west",
+          "confidence": 0.96
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "relation": "north",
+          "confidence": 0.98
+        },
+        {
+          "from": "n6",
+          "to": "n1",
+          "relation": "west",
+          "confidence": 0.96
+        }
+      ],
+      "shots": [],
+      "intent": {}
+    },
+    "trial": {
+      "history": [
+        {
+          "k": 0,
+          "failures": [
+            "Scene · west of n1"
+          ]
+        },
+        {
+          "k": 1,
+          "failures": [
+            "Scene · west of n1"
+          ]
+        },
+        {
+          "k": 2,
+          "failures": [
+            "Scene · west of n1"
+          ]
+        },
+        {
+          "k": 3,
+          "failures": [
+            "Scene · west of n1"
+          ]
+        }
+      ]
+    }
+  },
+  "room": {
+    "source": {
+      "file": "canopy-source.mp4",
+      "sha256": "5ed2430d8c757b3ed9b70f41b66766799c4ffa18a74eccf37d2d47c652e87a08",
+      "bytes": 1250945,
+      "kind": "video",
+      "grid": [
+        128,
+        80
+      ],
+      "matches": 136,
+      "direction": "right",
+      "divergence": 0,
+      "dx": 2.696
+    },
+    "proposed": 8,
+    "accepted": false,
+    "reason": "Warm contours from an interior were misclassified as route gates. There is no independent support for this interpretation."
+  }
+}

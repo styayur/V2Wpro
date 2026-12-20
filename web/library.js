@@ -1,13 +1,15 @@
 import {local as t,chinese} from './locale.js';
 import {el,box,alertUser,safe,button,field,save} from './popover.js';
 import {makeProject,readProject,loadLibrary,writeLibrary} from '../src/project.js';
-import {themes} from '../stream/index.js';
+import {themes as original,geoThemes} from '../stream/index.js';
 import {readDiagnostic} from '../src/flight-diagnostic.js';
 
+const themes=[...original,...geoThemes];
 const catalog={
   'celestial-archipelago':['Celestial Isles','天穹群岛',16838],
   'silk-expanse':['Silk Expanse','流光织野',507816],
   'luminous-subterra':['Luminous Subterra','琥珀天井',16838],
+  snowmelt:['Snowmelt Reach','雪融长谷',66107],estuary:['Copper Quays','铜岸港',8131],
   topogenesis:['Switchyard','转辙场'],continuum:['Continuum','连续街区'],
   's-curve-study':['S-curve study','S 弯研究'],contact:['Contact deck','接触甲板'],
   district:['Relay District','接力街区'],canopy:['Canopy','林冠阅览室'],
@@ -132,7 +134,7 @@ export function setupLibrary(state,menu,openWorld){
     }
     if(tab===0)for(const theme of themes)tile(theme,nameOf(theme),catalog[theme][2],()=>openWorld(builtin(theme)));
     else if(tab===3){
-      for(const id of Object.keys(catalog).slice(3))
+      for(const id of Object.keys(catalog).filter(name=>!themes.includes(name)))
         tile(id,nameOf(id),['arcade','island','gate'].includes(id)?'WorldIR 1.0':'WorldIR 2.0',()=>{location.assign(urlFor({world:id}))});
     }else for(const row of entries.filter(r=>tab===4?r.deleted:!r.deleted&&(tab!==2||r.star))){
       const p=row.project;

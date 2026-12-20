@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {size,streamSpawn,themes,tideway} from '../stream/index.js';
+import {size,streamSpawn,themes,tideway,isGeo,geoThemes,geoPose,stage} from '../stream/index.js';
 import {geometryRules} from '../src/project.js';
 import {exportTiles} from '../src/landscape.js';
 import {coordinatesPerGroup,outside} from '../src/tile-index.js';
@@ -10,7 +10,9 @@ const v=(...args)=>new T.Vector3(...args);
 const palette=[
   [0xffecda,0x3d95d6,0x315e73,0xffe2bb],
   [0xffdbdf,0x715db6,0x43344f,0xffdab6],
-  [0xffe3b8,0x529eb6,0x244559,0xffeabe]
+  [0xffe3b8,0x529eb6,0x244559,0xffeabe],
+  [0xffedcf,0x467fa6,0x273843,0xffe3bb],
+  [0xffe2bb,0x377d95,0x263448,0xffddb3]
 ];
 const key=(x,z)=>x+','+z;
 const coord=n=>Math.floor(n/size);
@@ -57,9 +59,9 @@ function atmosphere(scene) {
   scene.fog=new T.FogExp2(0xffebd8,.0018);
   scene.add(light,sun,target,sky,water);
   return (world,camera,mode,focus,refresh)=>{
-    const i=themes.indexOf(world.theme),r=world.rules;
+    const geo=isGeo(world.theme),i=geo?3+geoThemes.indexOf(world.theme):themes.indexOf(world.theme),r=world.rules;
     const [horizon,zenith,depth,warm]=palette[i];
-    const inside=i===2?T.MathUtils.smoothstep(camera.position.y,194,338):1;
+    const inside=geo?T.MathUtils.smoothstep(camera.position.y,20,76):i===2?T.MathUtils.smoothstep(camera.position.y,194,338):1;
     if(refresh){
       target.position.copy(focus);
       sun.position.copy(focus).add(v(-265,470,-310));
@@ -70,10 +72,11 @@ function atmosphere(scene) {
     low.value.setHex(depth).lerp(new T.Color(horizon),distance?1:inside);
     high.value.setHex(zenith); sky.position.copy(camera.position);
     scene.fog.color.copy(low.value);
-    scene.fog.density=(distance?.0011:i===2?.0038-.0018*inside:.00186)*r.mist;
-    water.position.set(camera.position.x,(i===2?-17:i===0?-460:-558)+r.water,camera.position.z);
+    scene.fog.density=(geo?(distance?.00078:.0034-.00225*inside):distance?.0011:i===2?.0038-.0018*inside:.00186)*r.mist;
+    water.visible=!geo;
+    water.position.set(camera.position.x,geo?stage(camera.position.z):(i===2?-17:i===0?-460:-558)+r.water,camera.position.z);
     water.material.color.setHex(i===1?0x8a82df:0x269ca0);
-    light.intensity=(i===2?2.3:1.24)*r.sunlight;
+    light.intensity=(geo?2.46-.93*inside:i===2?2.3:1.24)*r.sunlight;
     sun.color.setHex(warm);sun.intensity=2.04*r.sunlight;
   };
 }
@@ -100,6 +103,13 @@ export function streamView(canvas,events) {
   const water=scene.children.find(o=>o.geometry?.type==='PlaneGeometry');
   const clip=new T.Plane(v(0,-1,0),240);
   const material=new T.MeshStandardMaterial({side:T.DoubleSide,flatShading:true,vertexColors:true,roughness:.83});
+  const river=new T.MeshPhongMaterial({color:0x179eac,emissive:0x0d383c,shininess:24,specular:0x254a44,side:T.DoubleSide});
+  river.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec3 worldV;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nworldV = (modelMatrix*vec4(position,1.)).xyz;');
+    shader.fragmentShader='varying vec3 worldV;\n'+shader.fragmentShader.replace('#include <normal_fragment_maps>',
+      '#include <normal_fragment_maps>\nnormal=normalize(normal+.046*vec3(sin(worldV.z*.89+worldV.x*.29+sin(worldV.x*.21)*4.),0.,sin(worldV.x*.37+worldV.z*.75+cos(worldV.z*.45))));');
+  };
   const wire=new T.MeshBasicMaterial({wireframe:true,color:0x3ee2da,transparent:true,opacity:.55});
   const layers={render:true,collision:false,routes:false,bounds:false,tunnels:false,clearance:false};
 
@@ -131,6 +141,7 @@ export function streamView(canvas,events) {
   const clearKeys=()=>{keys.clear();drag=null};
   function clearTile(id){
     const {mesh,tile,proxy}=tiles.get(id);
+    if(tile.liquid)stats.bytes-=tile.liquid.byteLength;
     scene.remove(mesh,proxy);
     const bytes=tile.positions.byteLength+tile.colors.byteLength;
     // Keep at most four exact-size GPU allocations. Never expose trailing
@@ -164,6 +175,7 @@ export function streamView(canvas,events) {
     mesh.visible=layers.render;proxy.visible=layers.collision&&!tile.far;
     mesh.castShadow=!tile.far;mesh.receiveShadow=!tile.far;
     mesh.userData.id=id;scene.add(mesh,proxy);mesh.updateMatrixWorld();
+    if(tile.liquid)stats.bytes+=tile.liquid.byteLength;
     tiles.set(id,{tile,mesh,proxy});
     stats.bytes+=positions.byteLength+colors.byteLength;
     stats.peakBytes=Math.max(stats.peakBytes,stats.bytes);stats.loaded++;
@@ -240,13 +252,17 @@ export function streamView(canvas,events) {
   }
   function pose(next,saved){
     const {theme,seed}=project,cave=theme===themes[2];
-    const {x,y,z}=streamSpawn(theme,seed).position;
+    const geo=isGeo(theme);
+    const {x,y,z}=geo?{x:110,y:360,z:185}:streamSpawn(theme,seed).position;
     const look=v(110,cave?159:y-5,80);
     shadowDirty=true;mode=next;orbit.enabled=!flight();clearKeys();
     if(saved){
       camera.position.fromArray(saved.position);look.fromArray(saved.target);clip.constant=saved.cut;
     }else if(next==='detail'&&selected){
       look.copy(selected.point);camera.position.copy(look).add(v(26,18,26));
+    }else if(geo){
+      const p=geoPose(theme,seed,geometryRules(project.rules),next);
+      camera.position.fromArray(p.position);look.fromArray(p.target);clip.constant=p.cut;
     }else if(next==='overview'){
       look.y=cave?330:90;camera.position.copy(look).add(v(15,770,90));
     }else if(next==='section'){
@@ -332,7 +348,39 @@ export function streamView(canvas,events) {
     return selected;
   }
 
+  // One draw for the clipped water skin. Use a local origin so the GPU
+  // retains short-distance precision even a long way from the home basin.
+  let rivers,waterBytes=0;
+  function batchWater(){
+    const wet=[...tiles.values()].filter(t=>t.tile.liquid?.length);
+    if(!wet.length){
+      if(rivers){scene.remove(rivers);rivers.geometry.dispose();rivers=null;stats.bytes-=waterBytes;waterBytes=0}
+      return;
+    }
+    const len=wet.reduce((n,t)=>n+t.tile.liquid.length,0);
+    if(!rivers||rivers.geometry.attributes.position.array.length<len){
+      if(rivers){scene.remove(rivers);rivers.geometry.dispose();stats.bytes-=waterBytes}
+      const geom=new T.BufferGeometry(),capacity=9*Math.ceil(len/9216)*1024;
+      const positions=new Float32Array(capacity),normals=new Float32Array(capacity);
+      for(let i=1;i<capacity;i+=3)normals[i]=1;
+      geom.setAttribute('position',new T.BufferAttribute(positions,3).setUsage(T.DynamicDrawUsage));
+      geom.setAttribute('normal',new T.BufferAttribute(normals,3));
+      rivers=new T.Mesh(geom,river);rivers.frustumCulled=false;rivers.receiveShadow=true;
+      waterBytes=capacity*8;stats.bytes+=waterBytes;stats.peakBytes=Math.max(stats.bytes,stats.peakBytes);
+      scene.add(rivers);
+    }
+    const origin=rivers.position.copy(wet[0].mesh.position),g=rivers.geometry;
+    const p=g.attributes.position;
+    let i=0;
+    for(const {tile,mesh} of wet){
+      const a=tile.liquid,dx=mesh.position.x-origin.x,dz=mesh.position.z-origin.z;
+      for(let k=0;k<a.length;k+=3){p.array[i++]=a[k]+dx;p.array[i++]=a[k+1];p.array[i++]=a[k+2]+dz}
+    }
+    p.clearUpdateRanges();p.addUpdateRange(0,len);p.needsUpdate=true;
+    g.setDrawRange(0,len/3);rivers.visible=layers.render;
+  }
   function overlayLines(){
+    batchWater();
     for(const item of [...overlay.children]){overlay.remove(item);item.geometry.dispose();item.material.dispose();if(item.isInstancedMesh)item.dispose()}
     const paths=[],tunnels=[],spheres=[];
     for(const {tile,mesh,proxy} of tiles.values()){
@@ -341,6 +389,15 @@ export function streamView(canvas,events) {
       if(layers.bounds){
         const box=new T.Box3(v(tile.x*size,-660,tile.z*size),v((tile.x+1)*size,520,(tile.z+1)*size));
         overlay.add(new T.Box3Helper(box,0xff9035));
+      }
+      if(tile.trace){
+        for(const part of tile.trace){
+          if(!part.kind)continue;
+          const a=v(...part.a),b=v(...part.b);
+          if(layers[part.kind])(part.kind==='routes'?paths:tunnels).push(a,b);
+          if(layers.clearance)spheres.push(a);
+        }
+        continue;
       }
       const hints=tile.hints.map(h=>v().copy(h.position));
       const count=project.theme===themes[1]?6:4;
@@ -443,6 +500,13 @@ export function streamView(canvas,events) {
     changeQuality,
     change,pose,view,pick,stats,layers,keys,clearKeys,snapshot,redraw,
     refresh(){lastOverlay=true;shadowDirty=true;redraw()},
+    get ecosystem(){
+      const values=[0,0,0];
+      for(const {tile} of tiles.values())if(tile.details){
+        values[0]+=tile.details.trees;values[1]+=tile.buildings;values[2]+=tile.details.waterCells;
+      }
+      return values;
+    },
     get selected(){return selected},get project(){return project},
     get clearance(){return nearest(camera.position,100)-project.rules.radius},
     set cut(value){clip.constant=value;redraw()},
@@ -468,7 +532,7 @@ export function streamView(canvas,events) {
       canvas.removeEventListener('webglcontextrestored',restored);window.removeEventListener('resize',resize);
       for(const s of workers)s.worker.terminate();
       scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose()});
-      renderer.dispose();
+      river.dispose();renderer.dispose();
     }
   };
 }
