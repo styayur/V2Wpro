@@ -36,7 +36,15 @@ async function check(locale,mobile){
     await page.goto(url);await ready();await page.waitForTimeout(240);
     assert.equal(await page.getAttribute('html','lang'),locale==='zh-CN'?'zh-CN':'en');
     await shot(name);await layout();
-    if(mobile)await library();else await key('b');
+    if(!mobile){
+      await page.mouse.click(620,544);
+      await page.waitForSelector('#menu.context');
+      assert.ok(await page.evaluate(()=>v2w.selected?.id&&Number.isInteger(v2w.selected.face)));
+      await key('i');await page.waitForSelector('#menu.manual');
+      await key('Escape');await page.waitForSelector('#menu.context');
+      await key('Escape');assert.equal(await page.evaluate(()=>document.activeElement.id),'world-view');
+      await key('b');
+    }else await library();
     await page.waitForSelector('.slot img');
     await page.waitForFunction(()=>[...document.images].every(m=>m.complete&&m.naturalWidth>0));
     await layout();await shot(name+'-library');
@@ -58,6 +66,10 @@ async function check(locale,mobile){
     }
     await click('#info');await layout();await shot(name+'-manual');await key('Escape');
     await menu();await click('#genesis');await layout();
+    const loads=await page.evaluate(()=>v2w.stats.loaded);
+    await page.fill('#gen-sunlight','1.28');
+    await page.waitForFunction(()=>v2w.project.rules.sunlight===1.28);
+    assert.equal(loads,await page.evaluate(()=>v2w.stats.loaded));
     await page.fill('#gen-forest','0.11');await ready();
     await page.waitForFunction(()=>v2w.project.rules.forest===.11);
     await click('#undo');await page.waitForFunction(()=>v2w.project.rules.forest===.72);

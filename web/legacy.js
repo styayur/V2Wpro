@@ -26,18 +26,21 @@ export async function legacy(imported) {
   const index = offline?.index??await (await fetch("./worlds.json")).json();
   if (!imported && !Object.hasOwn(index, id)) throw Error("Unknown example");
   const worldUrl = new URL(imported?'./examples/local-'+params.get('project')+'.json':index[id], document.baseURI);
-  const data = imported??offline?.worlds[id]??await (await fetch(worldUrl)).json();
+  // Work on a private document, including when the offline catalog is reused.
+  const source = imported ?? (offline && Object.hasOwn(offline.worlds, id)
+    ? offline.worlds[id] : await (await fetch(worldUrl)).json());
+  let data = { ...source };
   if (params.has("seed")) {
     if (!/^\d{1,10}$/.test(params.get("seed"))) throw Error("Invalid seed");
-    data.seed = Number(params.get("seed"));
+    data = { ...data, seed: Number(params.get("seed")) };
   }
   if (data.version === "2.0") {
     const saved = sessionStorage.getItem("rules:" + worldUrl.href);
-    if (saved) data.prototypes = JSON.parse(saved);
+    if (saved) data = { ...data, prototypes: JSON.parse(saved) };
   }
   if (data.extensions?.kineticRecipe) {
     const saved=sessionStorage.getItem("kinetic:"+worldUrl.href);
-    if (saved) data.extensions.kineticRecipe=JSON.parse(saved);
+    if (saved) data = { ...data, extensions: { ...data.extensions, kineticRecipe: JSON.parse(saved) } };
   }
   const w = data.version === "2.0" ? refreshKineticPorts(data) : validate(data);
   const spatial = w.version === "2.0";

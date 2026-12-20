@@ -137,7 +137,14 @@ export function streamView(canvas,events) {
   for(let i=0;i<2;i++){
     const worker=new Worker(window.v2wFiles?.worker??new URL('./terrain-worker.js',document.baseURI));
     const slot={worker};workers.push(slot);
-    worker.onerror=e=>{events.progress(0,0,false);events.error(e.message||'Terrain worker failed')};
+    worker.onerror=e=>{
+      slot.job=null;
+      worker.terminate();
+      workers.splice(workers.indexOf(slot),1);
+      events.error(e.message||'Terrain worker failed');
+      if(workers.length){center='';stream()}
+      else {stats.pending=wanted.size;events.progress(0,0,false)}
+    };
     worker.onmessage=({data})=>{
       const {id,far,epoch}=slot.job;slot.job=null;
       if(epoch===generation&&wanted.get(id)===far){
@@ -351,7 +358,7 @@ export function streamView(canvas,events) {
   });
   canvas.addEventListener('lostpointercapture',()=>{drag=null});
   canvas.addEventListener('wheel',e=>{
-    if(flight()){e.preventDefault();travel(camera.getWorldDirection(v()).multiplyScalar(Math.sign(-e.deltaY)*6));redraw()}
+    if(flight()){e.preventDefault();travel(camera.getWorldDirection(v()).multiplyScalar(Math.sign(-e.deltaY)*6));stream();redraw()}
   },{passive:false});
   function snapshot(width=0){
     renderer.render(scene,camera);
@@ -374,7 +381,11 @@ export function streamView(canvas,events) {
       }
       keys.add(key);
     },
-    glb(){return exportTiles([...tiles.values()].map(t=>t.tile),project)},
+    glb(){
+      const ready=[...tiles.values()].filter(t=>!t.tile.far);
+      if(stats.pending||ready.length!==(nearRadius*2+1)**2)throw Error('Incomplete physical coverage');
+      return exportTiles(ready.map(t=>t.tile),project);
+    },
     dispose(){
       cancelAnimationFrame(frame);orbit.dispose();window.removeEventListener('resize',resize);
       for(const s of workers)s.worker.terminate();

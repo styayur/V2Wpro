@@ -43,6 +43,11 @@
       document.documentElement.lang=zh ? "zh-CN":"en";
       document.title=zh ? "V2Wpro · 飞行研究教程":"V2Wpro · Flight study guide";
     }
+    if (location.protocol === "file:") {
+      document.querySelector(".brand").href = "./Open.html";
+      for (const link of document.querySelectorAll('a[href="./?world=topogenesis"]'))
+        link.href = "./Open.html?world=topogenesis";
+    }
     addEventListener("hashchange",language);
     language();
   </script>

@@ -34,16 +34,21 @@ function once(el,type){
     el.addEventListener(type,ok);el.addEventListener('error',bad);
   });
 }
-async function frames(file){
+async function frames(file,buffer){
   if(file.type.startsWith('image/')){
     const bitmap=await createImageBitmap(file);
     try{return [measure(bitmap)]}finally{bitmap.close()}
   }
-  if(!file.type.startsWith('video/'))throw Error(t('Expected an image or video','请选择图像或视频'));
-  const video=el('video','',{muted:true,playsInline:true,preload:'auto'});
-  const url=URL.createObjectURL(file);
+  const types=['video/mp4','video/webm','video/ogg','video/quicktime','video/x-m4v'];
+  const type=types.find(mime=>mime===file.type);
+  if(!type)throw Error(t('Expected an image or supported video','请选择图像或支持的视频'));
+  const video=document.createElement('video');
+  video.muted=true;video.playsInline=true;video.preload='auto';
+  // The decoder receives only the local bytes under a known media type.
+  const url=URL.createObjectURL(new Blob([buffer],{type}));
   try{
-    video.src=url;await once(video,'loadeddata');
+    const loaded=once(video,'loadeddata');
+    video.src=url;await loaded;
     if(!Number.isFinite(video.duration)||video.duration<=0)throw Error('duration');
     const samples=[];
     for(const portion of [.05,.26,.49,.72,.93]){
@@ -72,7 +77,7 @@ async function analyze(file){
     if(file.size>6000)throw Error('6 kB');
     return {...source,kind:'authored',brief:await file.text()};
   }
-  return {...source,frames:await frames(file)};
+  return {...source,frames:await frames(file,buffer)};
 }
 export function referencePanel(menu,start){
   const input=el('input','',{type:'file',multiple:true,accept:'image/*,video/*,.glb,.txt'});
