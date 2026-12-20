@@ -17,10 +17,22 @@ const save=(name,value)=>fs.writeFileSync(path.join(out,name+'.json'),JSON.strin
 function fingerprint(p){
   const h=createHash('sha256');
   const cells=new Set(p.rules.plan.map(a=>[Math.floor(a.x/220),Math.floor(a.z/220)].join(',')));
+  for(const g of p.rules.galleries??[]){
+    for(let i=Math.floor(g.x0/220);i<=Math.floor(g.x1/220);i++)
+      for(let j=Math.floor((g.z0-12)/220);j<=Math.floor((g.z1+12)/220);j++)cells.add(i+','+j);
+  }
+  for(const {from,to} of p.rules.paths??[]){
+    const [a,b]=[from,to].map(id=>p.rules.plan.find(o=>o.id===id));
+    const n=Math.ceil(Math.hypot(a.x-b.x,a.z-b.z)/8);
+    for(let i=0;i<n;i++){
+      const t=(i+.5)/n;
+      cells.add(Math.floor((a.x+(b.x-a.x)*t)/220)+','+Math.floor((a.z+(b.z-a.z)*t)/220));
+    }
+  }
   for(const key of [...cells].sort()){
     const [x,z]=key.split(',').map(Number);
     const tile=geography(p.theme,p.seed,x,z,geometryRules(p.rules));
-    h.update(tile.positions);h.update(tile.colors);
+    h.update(key);h.update(tile.positions);h.update(tile.colors);h.update(tile.liquid);
   }
   return h.digest('hex');
 }
@@ -43,6 +55,15 @@ async function play(best){
       v2w.project.seed===p.seed&&v2w.project.theme===p.theme,best.project);
     if(!same)throw Error('Import identity mismatch');
     await page.screenshot({path:path.join(out,'start.png')});
+    for(const [i,g] of (best.metrics.galleries??[]).entries()){
+      const [x,y,z]=g.corridor.tightest;
+      const a=best.project.rules.galleries[i];
+      await page.evaluate(({x,y,z,a})=>{
+        v2w.pose('flight',{mode:'flight',position:[a.x1-65,y,z],target:[a.x0+15,y,z],cut:200});
+      },{x,y,z,a});
+      await ready();
+      await page.screenshot({path:path.join(out,'gallery-'+i+'.png')});
+    }
     await page.evaluate(()=>v2w.pose('flight'));
     await ready();
     const sample=()=>page.evaluate(()=>{

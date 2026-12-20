@@ -23,14 +23,16 @@ function ready(el,what){
   });
 }
 export async function input(file,info,bytes,analyzer){
+  let bestEnergy=-1;
   function reference(image,time){
-    if(analyzer&&!info.preview){
+    const measurement=frame(image,time,analyzer);
+    if(analyzer&&measurement.energy>bestEnergy){
       const c=document.createElement('canvas');c.width=240;c.height=135;
       c.getContext('2d').drawImage(image,0,0,240,135);
       const url=c.toDataURL('image/jpeg',.54);
-      if(url.length<14000)info.preview=url;
+      if(url.length<14000){info.preview=url;info.previewSeconds=time;bestEnergy=measurement.energy}
     }
-    return frame(image,time,analyzer);
+    return measurement;
   }
   const g=scene();
   if(/\.json$/i.test(file.name)){

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.0-alpha.1 — Toposemantics / 空间语义
+
+Introduce spatial plans, measured local observations, two-level galleries, physical connectors, a separate library and bounded candidate studies. See [Alpha boundaries](docs/toposemantics.md).
+
 ## v0.9.1 — Integration / 融合
 
 Preserve earlier project identities, recover stalled terrain jobs, add a separate stream crossing variant and report two neutral departure horizons. See [measurements and limitations](docs/integration.md).

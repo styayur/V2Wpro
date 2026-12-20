@@ -1,6 +1,6 @@
-# Integration
+# Toposemantics Alpha
 
-The workshop, CLI and stream package target 0.9.1. See the [acceptance record](docs/integration.md), [user manual](docs/manual.md) and [published versions](https://github.com/styayur/V2Wpro/releases). The downstream host remains responsible for motion validation. A generator version, seed, rules and camera region identify the static export.
+The workshop, CLI and stream package target 0.10.0-alpha.1. See the [acceptance record](docs/toposemantics.md), [user manual](docs/manual.md) and [published versions](https://github.com/styayur/V2Wpro/releases). The downstream host remains responsible for motion validation. A generator version, seed, rules and camera region identify the static export.
 
 ## Colorful Worlds Alpha history
 

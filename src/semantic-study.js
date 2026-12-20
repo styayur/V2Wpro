@@ -61,8 +61,18 @@ export function verifySemantic(project){
     if(!flight.clear)failures.push('blocked flyover '+a.id);
     links.push({...edge,pieces,count,flight});
   }
+  const galleries=[];
+  for(const {id,layer,x0,z0,z1} of project.rules.galleries??[]){
+    const z=(z0+z1)/2,y=model.level(z,layer)+18;
+    const main=model.cave(-194,z),x=layer?main.b:main.a;
+    const corridor=path([[x,y,z],[x0+25,y,z]]);
+    // Intersecting the end wall is an independent positive control.
+    const wall=path([[x0+25,y,z],[x0-25,y,z]]);
+    if(!corridor.clear||wall.clear)failures.push('gallery '+id);
+    galleries.push({id,corridor,wall});
+  }
   const score=Math.round((base.score-20*warnings.length-100*(failures.length-base.failures.length))*1000)/1000;
-  return {...base,score,bindings,links,failures,warnings};
+  return {...base,score,bindings,links,galleries,failures,warnings};
 }
 
 // Repair only unlocked design coordinates after a failed candidate. Keep

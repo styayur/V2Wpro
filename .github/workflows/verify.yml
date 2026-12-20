@@ -81,6 +81,8 @@ jobs:
             playtest/morph/recordings
       - run: npm run build
       - run: node tools/geo-play.js dist playtest/geography touch
+      - run: node tools/semantic-compare.js playtest/cuts.json
+      - run: node tools/toposemantics.js examples/toposemantics/harbor.txt playtest/harbor 3 8131 dist
       - run: node tools/stamp-site.js
       - name: Stage isolated Toposemantics preview
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.expected_sha == github.sha && inputs.preview_sha != ''

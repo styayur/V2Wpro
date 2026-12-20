@@ -38,7 +38,7 @@ export function validateSemantic(d){
   for(const [k,max] of Object.entries({objects:40,relations:128,constraints:64,regions:24,measurements:200}))
     check(Array.isArray(d[k])&&d[k].length<=max,k);
   readScene(graph(d));
-  check(!Object.hasOwn(d.intent,'paths'),'paths require relations');
+  check(!Object.hasOwn(d.intent,'galleries')&&!Object.hasOwn(d.intent,'paths'),'paths require relations');
   const objectIds=new Set(d.objects.map(o=>o.id)),ids=new Set(objectIds);
   for(const o of d.objects){
     check(typeof o.subtype==='string'&&o.subtype.length<=80&&typeof o.locked==='boolean'&&
@@ -150,7 +150,9 @@ export function compileSemantic(input){
   g.edges=g.edges.filter(e=>doc.relations.some(r=>r.strength==='hard'&&r.from===e.from&&r.to===e.to&&r.relation===e.relation));
   const paths=doc.relations.filter(e=>e.relation==='connects'&&e.strength==='hard')
     .map(({from,to,gap})=>({from,to,width:gap||10}));
-  const project=compileScene(g,{rules:paths.length?{paths}:{}});
+  const galleries=doc.regions.filter(r=>r.strength==='hard'&&['upper-gallery','lower-gallery'].includes(r.kind))
+    .map(r=>({id:r.id,x0:r.min[0],x1:r.max[0],z0:r.min[2],z1:r.max[2],layer:r.kind==='upper-gallery'?0:1}));
+  const project=compileScene(g,{rules:{...(paths.length?{paths}:{}),...(galleries.length?{galleries}:{})}});
   project.name='Toposemantics · '+doc.sources[0].file.slice(0,64);
   project.sources=[{kind:'semantic',graph:doc}];
   return {project:readProject(project),warnings};
@@ -161,6 +163,11 @@ export function brief(text,seed=8131){
   if(g.nodes[0].evidence==='fallback marker')throw Error('Unknown brief');
   const d=migrate(g),houses=d.objects.filter(n=>n.kind==='hall');
   d.sources[0].text=text;
+  if(/双层支洞|two.level branch caves/i.test(text))for(const [i,level] of ['upper','lower'].entries())
+    d.regions.push({id:'spur-'+i,kind:level+'-gallery',strength:'hard',members:[],
+      min:[-440-i*70,-140,164-i*260],max:[-120,70,236-i*260]});
+  if(/冷杉林|dense forest|密林/i.test(text))d.intent.forest=.96;
+  if(/峭壁|steep cliffs/i.test(text))d.intent.relief=1.38;
   const count=/(\d+)\s*(?:座|栋|towers|houses)/i.exec(norm);
   if(count)d.constraints.push({kind:'count',target:'hall',value:+count[1],strength:'hard'});
   if(/禁止.*塔|不要.*塔|no towers/i.test(text))d.constraints.push({kind:'exclude',target:'hall',value:0,strength:'hard'});

@@ -137,7 +137,7 @@ export function geography(theme,seed,x,z,rules,far=false){
         }
         const a=corners[0],u=i*10+5,v=j*10+5;
         const edge=abs(a.x-(layer?cave.b:cave.a));
-        if(edge>37&&unit(a.x,a.z,layer,91)>.68&&!cave.skylight&&!cave.drop){
+        if(!cave.branch?.some(g=>g.layer===layer&&abs(Z+v-(g.z0+g.z1)*.5)<16)&&edge>37&&unit(a.x,a.z,layer,91)>.68&&!cave.skylight&&!cave.drop){
           const H=3+unit(a.x,a.z,layer,55)**2*19;
           const radius=2+unit(a.x,a.z,1)*4;
           const glowing=unit(a.x,a.z,443)>.72;

@@ -64,9 +64,9 @@ export function editing(state,menu,saveCurrent){
       doc.seed=p.seed;
       menu.show('Toposemantics α',semanticEditor(doc,q=>{
         if(q.theme!==p.theme)throw Error('Theme mismatch');
-        const {paths,plan,...rest}=p.rules;
+        const {galleries,paths,plan,...rest}=p.rules;
         edit({...p,sources:q.sources,rules:settings(p.theme,{...rest,...q.sources[0].graph.intent,
-          plan:q.rules.plan,...(q.rules.paths?{paths:q.rules.paths}:{})})});
+          plan:q.rules.plan,...(q.rules.galleries?{galleries:q.rules.galleries}:{}),...(q.rules.paths?{paths:q.rules.paths}:{})})});
         editor(true);
       }));
     },'edit-semantic'));
@@ -93,7 +93,7 @@ export function editing(state,menu,saveCurrent){
     body.append(field(t('Seed','种子'),seed),apply);
     const json=el('textarea','',{rows:8,value:JSON.stringify(p.rules,null,2),spellcheck:false,id:'rule-json'});
     for(const [k,value] of Object.entries(p.rules)){
-      if(k==='plan'||k==='paths')continue;
+      if(k==='plan'||k==='paths'||k==='galleries')continue;
       body.append(slider('gen-'+k,k==='settlement'&&isGeo(p.theme)?t('Town density','聚落密度'):t(...ruleNames[k]),value,limitsGeo[k]&&isGeo(p.theme)?limitsGeo[k]:limits[k]??looks[k],n=>{
         edit({...state.p,rules:settings(p.theme,{...state.p.rules,[k]:n})});
         json.value=JSON.stringify(state.p.rules,null,2);tools.children[0].disabled=!state.undo.length;tools.children[1].disabled=true;

@@ -1,7 +1,19 @@
 ---
 name: v2wpro
-description: Translate a video, keyframe sequence or motion concept into an evidence-linked WorldIR and a playable procedural world using V2Wpro. Use for video-driven game prototyping and adapting an existing game from visual references.
+description: Create and verify procedural worlds with V2Wpro from local videos, images, GLBs, briefs, scene graphs and editable spatial constraints. Use for evidence-linked WorldIR and Toposemantics studies, bounded candidate repair, browser traversal, and reproducible project exports.
 ---
+
+## Study spatial relationships in Toposemantics Alpha
+
+Run commands from an Alpha checkout using Node 24, npm ci, a local FFmpeg and npx playwright install chromium. Choose a new directory for every invocation. Preserve user projects and old runs.
+
+1. Identify the supplied file, rights, requested interpretation and non-negotiable constraints. Keep all media local. Use the original frame order. Reject remote dependencies. Read the three version fields before modifying a project.
+2. Build with `npm run build`. Use `node tools/toposemantics.js examples/toposemantics/harbor.txt playtest/harbor-01 4 8131 dist` with the actual input, new output directory, candidate count, seed and built site. Use D3D=1 only on a compatible Windows machine. The browser argument enables actual import and flight. A run without it leaves motion NOT_VERIFIED.
+3. Review semantic.json against the input. Identify each observation, approximate shape, inferred relation, confidence, unknown and explicit design choice. Keep unsupported depth, scale and cross-cut identities unknown. Validate against schema/semantic-1.json and the SDK. See docs/toposemantics.md for supported constraints. Never convert a speculative relation into a hard fact silently.
+4. For edits import migrate, solve and compileSemantic from src/semantic.js. Use revise, verifySemantic and searchSemantic from src/semantic-study.js. Read sources with analyzeFile(path,seed,true) from src/scene-input.js. Inspect the solved document and preserve source IDs. Export a revised graph under a fresh name. Rerun the CLI on that JSON. Respect locked anchors and evidence. Ask for a design choice only if hard constraints remain irreconcilable.
+5. Set a total budget in advance, at most eight candidates per invocation. Each trial preserves the seed and attempts a bounded shift of unlocked building groups. Reject any hard failure. Compare measured anchor bindings, actual deck pieces, cave and flight margins and penalties. Keep all rejected candidates, warnings and observations. On failure read failure.json and any result.json and candidates.json. Identify the implicated IDs before proposing a revision. Never choose a failed candidate based on appearance.
+6. Inspect start.png, flight.png, gallery images when present and tour.webm. Read browser.json for displacement, frame progress, stalls, errors and hits. Check the winning plan and replay digest in result.json. Use `node tools/semantic-play.js dist playtest/ui-01` to check actual editing, reload and exchange. A short workshop flight does not establish game admission.
+7. Deliver project.json, semantic.json, all trials, the measured results and the source and version provenance. Report missing tests. Avoid sharing local reference material or derived previews without permission. Stop when the agreed budget is exhausted.
 
 ## Build an editable spatial plan
 

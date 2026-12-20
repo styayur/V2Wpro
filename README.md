@@ -1,6 +1,8 @@
-# V2Wpro · Integration
+# V2Wpro · Toposemantics Alpha
 
-[Open the workshop](https://styayur.github.io/V2Wpro/) · [Offline downloads](https://github.com/styayur/V2Wpro/releases) · [Field manual](docs/manual.md) · [Release notes](docs/release-0.9.1.md)
+[Open the workshop](https://styayur.github.io/V2Wpro/preview/toposemantics/) · [Offline downloads](https://github.com/styayur/V2Wpro/releases) · [Field manual](docs/manual.md) · [Release notes](docs/release-0.10.0-alpha.1.md)
+
+Use B → From references → Spatial relationships. Try examples/toposemantics/acadia.mp4. Alpha projects have a separate library. [Measurements and limits](docs/toposemantics.md) · [Stable site](https://styayur.github.io/V2Wpro/)
 
 Start above a floating archipelago. Select a terrace, follow a winding route or cut through a cavern. Use **B** for the library, **E** for actions and **i** for the field manual. Change a rule in Genesis, compare the result and export a project or a static GLB of the nine physical tiles. The local reference tool suggests rules from sampled video, images, GLB metadata and a brief. Review every suggestion before treating it as a design decision.
 
@@ -8,7 +10,7 @@ Start above a floating archipelago. Select a terrace, follow a winding route or 
 
 ![Copper Quays at the crossing](evidence/geogenesis/art/estuary-orbit.jpg)
 
-Run `node tools/geogenesis.js examples/reference.mp4 playtest/arches 4` with FFmpeg installed. Import playtest/arches/project.json from B. The selected scene, measured scores, failures and source digests stay in the output directory. See [generation, experiments and limitations](docs/integration.md) and the [agent workflow](skills/v2wpro/SKILL.md).
+Run `node tools/geogenesis.js examples/reference.mp4 playtest/arches 4` with FFmpeg installed. Import playtest/arches/project.json from B. The selected scene, measured scores, failures and source digests stay in the output directory. See [generation, experiments and limitations](docs/toposemantics.md) and the [agent workflow](skills/v2wpro/SKILL.md).
 
 ![Celestial Isles at seed 16838](evidence/cosmogenesis/desktop-en.jpg)
 
@@ -65,4 +67,4 @@ Three.js is the shipped renderer. Streamed views keep a moving window of nine ph
 
 [Vertical Core](docs/urbanogenesis.md) · [Continuum District](docs/continuum.md) · [Flight qualification](docs/contact-study.md) · [Verdant Abyss](docs/verdant-abyss.md)
 
-This checkout targets 0.9.1. See [published releases](https://github.com/styayur/V2Wpro/releases) for packaged versions.
+This checkout targets 0.10.0-alpha.1. See [published releases](https://github.com/styayur/V2Wpro/releases) for packaged versions.

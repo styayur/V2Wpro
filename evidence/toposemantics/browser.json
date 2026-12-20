@@ -1,0 +1,15 @@
+{
+  "offline": false,
+  "errors": [],
+  "steps": [
+    "conflict",
+    "plan",
+    "city",
+    "reference",
+    "basin",
+    "restored"
+  ],
+  "browser": "160.0.8195.19",
+  "shots": 13,
+  "pass": true
+}

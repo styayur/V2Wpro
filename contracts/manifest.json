@@ -114,6 +114,11 @@
       "sha256": "cd97b81f2d81b89c97c62a3745a912743c7621629c66f975b21e75f702f67e98"
     },
     {
+      "path": "examples/toposemantics/gallery.txt",
+      "bytes": 61,
+      "sha256": "b0b6c1ea0b9057bbfda8b4d79cd196e465c0f10a4d697c27898073734f073335"
+    },
+    {
       "path": "contracts/geography.json",
       "bytes": 813,
       "sha256": "7840adb1279edac69e63a6e468f7d6865472b77ebcff972d2e14246aac753014"

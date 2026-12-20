@@ -20,11 +20,18 @@ export function semanticEditor(source,start){
     const node=d.objects[objects.selectedIndex],edge=d.relations[edges.selectedIndex];
     const index=new Map(d.objects.map(o=>[o.id,o]));
     const xs=d.objects.map(o=>o.position[0]),zs=d.objects.map(o=>o.position[2]);
+    for(const r of d.regions){xs.push(r.min[0],r.max[0]);zs.push(r.min[2],r.max[2])}
     const cx=(Math.max(...xs)+Math.min(...xs))/2,cz=(Math.max(...zs)+Math.min(...zs))/2;
     const k=Math.min(1.6,500/(Math.max(...xs)-Math.min(...xs)||1),220/(Math.max(...zs)-Math.min(...zs)||1));
     const X=o=>310+(o.position[0]-cx)*k,Z=o=>150+(o.position[2]-cz)*k;
     ctx.fillStyle='#edf3ef';ctx.fillRect(0,0,620,300);
     ctx.font='16px sans-serif';ctx.fillStyle='#325753';ctx.fillText('↑ N',16,28);
+    for(const r of d.regions){
+      const x=310+(r.min[0]-cx)*k,z=150+(r.min[2]-cz)*k;
+      ctx.fillStyle=r.kind.endsWith('gallery')?'#d3c6db':'#cfdfdd';
+      ctx.fillRect(x,z,(r.max[0]-r.min[0])*k,(r.max[2]-r.min[2])*k);
+      ctx.fillStyle='#344c56';ctx.fillText(r.id,x,z-4);
+    }
     for(const e of d.relations){
       const a=index.get(e.from),b=index.get(e.to);
       ctx.strokeStyle=e===edge?'#b55132':'#74a6a1';ctx.lineWidth=e===edge?3:1;

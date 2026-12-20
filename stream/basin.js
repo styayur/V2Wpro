@@ -9,7 +9,7 @@ export const limitsGeo={
 };
 export function geoRules(theme,rules={}){
   if(!isGeo(theme)||!rules||typeof rules!=='object'||Array.isArray(rules)||
-    Object.keys(rules).some(k=>!Object.hasOwn(limitsGeo,k)&&k!=='plan'&&k!=='paths'))throw RangeError('geography');
+    Object.keys(rules).some(k=>!Object.hasOwn(limitsGeo,k)&&k!=='plan'&&k!=='paths'&&k!=='galleries'))throw RangeError('geography');
   const out={};
   for(const [key,[lo,hi,d]] of Object.entries(limitsGeo)){
     const value=Object.hasOwn(rules,key)?rules[key]:key==='settlement'&&theme===geoThemes[1]?.94:d;
@@ -45,6 +45,16 @@ export function geoRules(theme,rules={}){
       if(length<1||edges.has(key)||pieces>512)throw RangeError('duplicate or excessive path');
       edges.add(key);
       return {from,to,width};
+    });
+  }
+  if(Object.hasOwn(rules,'galleries')){
+    if(theme!=='snowmelt'||!Array.isArray(rules.galleries)||rules.galleries.length>6)throw RangeError('galleries');
+    out.galleries=rules.galleries.map(({id,x0,x1,z0,z1,layer})=>{
+      if(typeof id!=='string'||!/^[a-z][a-z0-9_-]{0,36}$/i.test(id)||ids.has(id)||
+        ![x0,x1,z0,z1].every(Number.isFinite)||x0< -650||x0> -330||x1< -145||x1> -105||
+        z0< -720||z1>720||z1-z0<50||z1-z0>120||![0,1].includes(layer))throw RangeError('gallery bounds');
+      ids.add(id);
+      return {id,x0,x1,z0,z1,layer};
     });
   }
   return out;
@@ -137,9 +147,16 @@ export function basin(theme,seed,rules){
     const a=base+upper,b=base+lower;
     const wide=16*cos(z*.018);
     const portal=shaft(z),pit=shaft(z,true);
-    const top=abs(x-a)<70+wide||abs(x-b)<58;
-    const bottom=abs(x-b)<59-wide*.6;
-    return {a,b,top,bottom,
+    // Route only into the western bedrock. Reconstruct occupancy on both
+    // owners from world coordinates so the old cave wall opens at the joint.
+    const branch=r.galleries?.filter(g=>{
+      const fold=sin(x*.048+g.layer)*5+sin(x*.097)*2;
+      const width=(g.z1-g.z0)*.5+cos(x*.067+g.layer)*5;
+      return x>=g.x0&&x<g.x1&&abs(z-(g.z0+g.z1)*.5-fold)<width;
+    });
+    const top=abs(x-a)<70+wide||abs(x-b)<58||!!branch?.some(g=>g.layer===0);
+    const bottom=abs(x-b)<59-wide*.6||!!branch?.some(g=>g.layer===1);
+    return {a,b,top,bottom,...(branch?.length?{branch}:{}),
       skylight:top&&Math.hypot((x-a)*.91,z-portal)<38&&(!town||abs(z-station(z))>50),
       drop:bottom&&top&&Math.hypot(x-b,z-pit)<30};
   }

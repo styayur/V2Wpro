@@ -79,3 +79,20 @@ test('blank and unordered frames cannot establish motion or cuts',()=>{
   assert.throws(()=>film(Array(4).fill(frame),{},8131),/Frame order/);
   assert.throws(()=>film([0,1,2,3].map(time=>({...frame,time})),{},8131),/Insufficient/);
 });
+
+test('two natural side galleries remove walls at the joint and retain end caps on both levels',()=>{
+  const d=brief('河流西岸密林，雪融峡谷，峭壁与双层支洞');
+  const {project}=compileSemantic(d);
+  assert.equal(project.rules.galleries.length,2);
+  const m=verifySemantic(project);
+  assert.deepEqual(m.failures,[]);
+  for(const g of m.galleries){
+    assert(g.corridor.clear&&g.corridor.metres>200&&g.corridor.margin>0);
+    assert(!g.wall.clear);
+  }
+  const q=structuredClone(project);
+  q.generator='v2w-geography/1@0.9.1';
+  assert.throws(()=>readProject(q));
+  d.regions[0].min[0]=-10000;
+  assert.throws(()=>compileSemantic(d),/gallery/);
+});
