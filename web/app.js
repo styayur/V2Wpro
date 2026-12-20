@@ -138,9 +138,9 @@ function controls(){
   addEventListener('blur',stop);
   addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   try{
-    if(!localStorage.getItem('v2w.intro')){
+    if(!localStorage.getItem('v2w.toposemantics.intro')){
       $('hint').textContent=coarse?t('Drag to orbit · Pinch to zoom · Long press for actions','拖动环绕 · 双指缩放 · 长按操作'):t('Drag to explore · B Library · E Actions · i Manual','拖动探索 · B 世界库 · E 操作 · i 手册');
-      localStorage.setItem('v2w.intro','1');
+      localStorage.setItem('v2w.toposemantics.intro','1');
     }
   }catch{}
 }

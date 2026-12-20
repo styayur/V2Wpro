@@ -52,7 +52,9 @@ export function readProject(data) {
   check(ir?!rules:!Object.hasOwn(data,'ir'),'interpreter');
   // Preserve historical producing identities for GLB-bound diagnostics.
   if(!ir&&isStreamTheme(theme)&&[recipe+'@0.8.0',recipe+'@0.8.1'].includes(data.generator))p.generator=data.generator;
-  if(!ir&&data.generator===(isGeo(theme)?geoVersion:recipe)+'@0.9.0')p.generator=data.generator;
+  if(!ir&&['0.9.0','0.9.1'].some(v=>data.generator===(isGeo(theme)?geoVersion:recipe)+'@'+v))p.generator=data.generator;
+  if(!ir&&p.generator!==(isGeo(theme)?geoVersion:recipe)+'@'+pkg.version)
+    check(!Object.hasOwn(rules,'paths')&&!sources.some(s=>s?.kind==='semantic'),'historical capabilities');
   check(data.generator===p.generator&&theme===p.theme&&seed===p.seed,'generator / seed');
   if(!ir)check(rules&&Object.keys(rules).length===Object.keys(p.rules).length,'rule set');
   if(view!==null){
@@ -63,7 +65,7 @@ export function readProject(data) {
   return {...p,name,view};
 }
 
-export const libraryKey='v2w.library.1';
+export const libraryKey='v2w.library.toposemantics.1';
 function decode(text) {
   const entries=JSON.parse(text);
   check(Array.isArray(entries)&&entries.length<=100,'library');

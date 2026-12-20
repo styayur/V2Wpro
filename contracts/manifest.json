@@ -1,6 +1,6 @@
 {
   "format": "v2w-contract-manifest-1",
-  "version": "0.9.1",
+  "version": "0.10.0-alpha.1",
   "base": "../",
   "files": [
     {
@@ -47,6 +47,11 @@
       "path": "schema/scene-graph-1.json",
       "bytes": 4495,
       "sha256": "40bcda4540b659c8c3c02575b11bb750b09492868f53dc3c83d544b1ee9a60aa"
+    },
+    {
+      "path": "schema/semantic-1.json",
+      "bytes": 9688,
+      "sha256": "796d2a7292d4bfa59b50a536c8af23f870e45c46106638e8b46dd93b78db33e0"
     },
     {
       "path": "schema/worldir-1.0.json",
@@ -104,14 +109,19 @@
       "sha256": "a707d463ce3279c9517d51b3dccde296c461eea2131b214315923b58b4f383d0"
     },
     {
+      "path": "examples/toposemantics/acadia.mp4",
+      "bytes": 967641,
+      "sha256": "cd97b81f2d81b89c97c62a3745a912743c7621629c66f975b21e75f702f67e98"
+    },
+    {
       "path": "contracts/geography.json",
       "bytes": 813,
       "sha256": "7840adb1279edac69e63a6e468f7d6865472b77ebcff972d2e14246aac753014"
     },
     {
       "path": "contracts/rigid-region-experimental.json",
-      "bytes": 1322,
-      "sha256": "9e35cb0ded71c34e01fe6e44b267e9d526d9c858b8a1aee80c350a430bbf2cf8"
+      "bytes": 1331,
+      "sha256": "1480ca2e2d19109f88ed4a9c8d7e2b7cc6bf293c69c5645b7d30187f9b519bea"
     },
     {
       "path": "examples/meanders.jpg",

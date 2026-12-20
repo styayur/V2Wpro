@@ -2,6 +2,7 @@ import {local as t} from './locale.js';
 import {el,box,safe,button,field} from './popover.js';
 import {geometryRules,settings,looks,modes} from '../src/project.js';
 import {limits,limitsGeo,isGeo,basin,watershed,generateTile} from '../stream/index.js';
+import {semanticEditor} from './semantics.js';
 import {graphEditor} from './spatial.js';
 import {compileScene} from '../src/scene.js';
 import {seedOf} from './library.js';
@@ -57,6 +58,18 @@ export function editing(state,menu,saveCurrent){
         edit({...state.p,rules:settings(p.theme)});editor(true);
       },'defaults'));
     body.append(tools);
+    const semantic=p.sources.find(s=>s?.kind==='semantic');
+    if(semantic&&isGeo(p.theme))body.append(button(t('Spatial relationships · Alpha','空间语义 · Alpha'),()=>{
+      const doc=structuredClone(semantic.graph);
+      doc.seed=p.seed;
+      menu.show('Toposemantics α',semanticEditor(doc,q=>{
+        if(q.theme!==p.theme)throw Error('Theme mismatch');
+        const {paths,plan,...rest}=p.rules;
+        edit({...p,sources:q.sources,rules:settings(p.theme,{...rest,...q.sources[0].graph.intent,
+          plan:q.rules.plan,...(q.rules.paths?{paths:q.rules.paths}:{})})});
+        editor(true);
+      }));
+    },'edit-semantic'));
     const scene=p.sources.find(s=>s.kind==='scene'&&s.graph);
     if(scene&&isGeo(p.theme))body.append(button(t('Scene graph','场景图'),()=>{
       menu.show(t('Scene graph','场景图'),graphEditor(scene.graph,g=>{
@@ -80,7 +93,7 @@ export function editing(state,menu,saveCurrent){
     body.append(field(t('Seed','种子'),seed),apply);
     const json=el('textarea','',{rows:8,value:JSON.stringify(p.rules,null,2),spellcheck:false,id:'rule-json'});
     for(const [k,value] of Object.entries(p.rules)){
-      if(k==='plan')continue;
+      if(k==='plan'||k==='paths')continue;
       body.append(slider('gen-'+k,k==='settlement'&&isGeo(p.theme)?t('Town density','聚落密度'):t(...ruleNames[k]),value,limitsGeo[k]&&isGeo(p.theme)?limitsGeo[k]:limits[k]??looks[k],n=>{
         edit({...state.p,rules:settings(p.theme,{...state.p.rules,[k]:n})});
         json.value=JSON.stringify(state.p.rules,null,2);tools.children[0].disabled=!state.undo.length;tools.children[1].disabled=true;

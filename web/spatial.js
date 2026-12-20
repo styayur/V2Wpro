@@ -3,13 +3,13 @@ import {el,box,button,field,save} from './popover.js';
 import {scene,addBuilding,addBrief,addFilm,addImage,observe,frameSize,readScene} from '../src/vision.js';
 import {localVideo} from './local-video.js';
 import {compileScene} from '../src/scene.js';
-const frame=(image,seconds)=>{
+const frame=(image,seconds,analyzer=observe)=>{
   const c=document.createElement('canvas'),[w,h]=frameSize;
   c.width=w;c.height=h;
   const ctx=c.getContext('2d');
   ctx.drawImage(image,0,0,w,h);
   const bytes=ctx.getImageData(0,0,w,h).data;
-  return observe(bytes.filter((_,i)=>i%4!==3),seconds);
+  return analyzer(bytes.filter((_,i)=>i%4!==3),seconds);
 };
 function ready(el,what){
   return new Promise((resolve,reject)=>{
@@ -22,7 +22,16 @@ function ready(el,what){
     el.addEventListener(what,success);el.addEventListener('error',fail);
   });
 }
-async function input(file,info,bytes){
+export async function input(file,info,bytes,analyzer){
+  function reference(image,time){
+    if(analyzer&&!info.preview){
+      const c=document.createElement('canvas');c.width=240;c.height=135;
+      c.getContext('2d').drawImage(image,0,0,240,135);
+      const url=c.toDataURL('image/jpeg',.54);
+      if(url.length<14000)info.preview=url;
+    }
+    return frame(image,time,analyzer);
+  }
   const g=scene();
   if(/\.json$/i.test(file.name)){
     if(file.size>160000)throw Error('160 kB');
@@ -34,7 +43,7 @@ async function input(file,info,bytes){
     const bitmap=await createImageBitmap(file);
     try{
       if(bitmap.width*bitmap.height>16777216)throw Error('16 MP');
-      return addImage(g,frame(bitmap,0),info);
+      const f=reference(bitmap,0);return analyzer?f:addImage(g,f,info);
     }finally{bitmap.close()}
   }
   const media=localVideo(bytes,file.type);
@@ -45,11 +54,15 @@ async function input(file,info,bytes){
     const open=ready(video,'loadeddata');video.src=url;await open;
     if(!Number.isFinite(video.duration)||video.duration<=0||video.videoWidth*video.videoHeight>16777216)throw Error('duration / resolution');
     const samples=[];
-    for(let i=0;i<Math.min(36,video.duration*4);i++){
-      const seek=ready(video,'seeked');video.currentTime=Math.min(video.duration*.99,(i+.5)/4);await seek;
-      samples.push(frame(video,video.currentTime));
+    const duration=video.duration;
+    for(let i=0;i<Math.min(analyzer?144:36,duration*4);i++){
+      const time=Math.min(duration-.001,(i+.5)/4);
+      if(analyzer&&samples.length&&time<=samples.at(-1).time)break;
+      const seek=ready(video,'seeked');video.currentTime=Math.max(0,time);await seek;
+      if(analyzer&&Math.abs(video.currentTime-time)>.25)throw Error('Video seek mismatch');
+      samples.push(reference(video,analyzer?time:video.currentTime));
     }
-    return addFilm(g,samples,info);
+    return analyzer?samples:addFilm(g,samples,info);
   }finally{video.removeAttribute('src');video.load();URL.revokeObjectURL(url)}
 }
 

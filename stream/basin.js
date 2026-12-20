@@ -9,7 +9,7 @@ export const limitsGeo={
 };
 export function geoRules(theme,rules={}){
   if(!isGeo(theme)||!rules||typeof rules!=='object'||Array.isArray(rules)||
-    Object.keys(rules).some(k=>!Object.hasOwn(limitsGeo,k)&&k!=='plan'))throw RangeError('geography');
+    Object.keys(rules).some(k=>!Object.hasOwn(limitsGeo,k)&&k!=='plan'&&k!=='paths'))throw RangeError('geography');
   const out={};
   for(const [key,[lo,hi,d]] of Object.entries(limitsGeo)){
     const value=Object.hasOwn(rules,key)?rules[key]:key==='settlement'&&theme===geoThemes[1]?.94:d;
@@ -31,6 +31,22 @@ export function geoRules(theme,rules={}){
   const bends=out.plan.filter(p=>p.kind===role).sort((a,b)=>a.z-b.z);
   if(bends.some((p,i)=>Math.abs(p.x-110)>145||i&&(p.z-bends[i-1].z<15||
     Math.abs(p.x-bends[i-1].x)>(p.z-bends[i-1].z)*1.4)))throw RangeError('river gradient');
+  if(Object.hasOwn(rules,'paths')){
+    if(!Array.isArray(rules.paths)||rules.paths.length>24)throw RangeError('links');
+    const edges=new Set();
+    let pieces=0;
+    out.paths=rules.paths.map(({from,to,width})=>{
+      if(!ids.has(from)||!ids.has(to)||from===to||!Number.isFinite(width)||width<4||width>22)
+        throw RangeError('connection');
+      const key=[from,to].sort().join('.');
+      const [a,b]=[from,to].map(id=>out.plan.find(p=>p.id===id));
+      const length=Math.hypot(a.x-b.x,a.z-b.z);
+      pieces+=Math.ceil(length/8);
+      if(length<1||edges.has(key)||pieces>512)throw RangeError('duplicate or excessive path');
+      edges.add(key);
+      return {from,to,width};
+    });
+  }
   return out;
 }
 export const sat=x=>Math.min(1,Math.max(0,x));

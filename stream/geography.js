@@ -164,6 +164,27 @@ export function geography(theme,seed,x,z,rules,far=false){
     }
   });
   s.settlement();
+  // Compile explicit graph edges into decks. Stations in absolute space
+  // give a single owner per segment even across signed tile boundaries.
+  for(const {from,to,width} of r.paths??[]){
+    const a=r.plan.find(o=>o.id===from),d=r.plan.find(o=>o.id===to);
+    if(max(a.x,d.x)<X||min(a.x,d.x)>=X+size||max(a.z,d.z)<Z||min(a.z,d.z)>=Z+size)continue;
+    const dx=d.x-a.x,dz=d.z-a.z,len=Math.hypot(dx,dz);
+    if(len<1)throw RangeError('coincident endpoints');
+    const count=Math.ceil(len/8),route=[];
+    const point=i=>[a.x+dx*i/count,a.z+dz*i/count];
+    for(let i=0;i<=count;i++){
+      const [x,z]=point(i),p=b.sample(x,z);
+      const y=max(p.h,p.flow.level)+3;
+      route.push({p:[x-X,y,z-Z],w:width/2,dx:dz/len,dz:-dx/len});
+    }
+    for(let i=1;i<=count;i++){
+      const [x,z]=point(i-.5);
+      if(x<X||x>=X+size||z<Z||z>=Z+size)continue;
+      m.patch('link.'+from+'.'+to+'.'+i,()=>m.ribbon([route[i-1],route[i]],
+        [[-1,0,0xe9c684],[1,0,0x855f4f],[1,-2,0x513947],[-1,-2,0x855f4f]]));
+    }
+  }
   for(const a of r.plan){
     if(a.x<X||a.x>=X+size||a.z<Z||a.z>=Z+size)continue;
     const p=b.sample(a.x,a.z),y=max(p.h,p.flow.level);

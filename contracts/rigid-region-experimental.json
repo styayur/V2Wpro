@@ -1,6 +1,6 @@
 {
   "format": "v2w-rigid-region/1-experimental",
-  "producer": "v2w-stream/1@0.9.1",
+  "producer": "v2w-stream/1@0.10.0-alpha.1",
   "theme": "celestial-archipelago",
   "seed": 24757,
   "cell": [
