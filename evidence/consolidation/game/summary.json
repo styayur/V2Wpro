@@ -1,0 +1,1112 @@
+[
+  {
+    "name": "isles",
+    "id": "isles4",
+    "pass": true,
+    "engine": "jielliuq/0.6.0",
+    "host": {
+      "version": "0.17.0",
+      "sourceCommit": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "sourceCommitTime": "2026-12-20T19:46:22+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "experiment": "morphogenesis"
+    },
+    "seed": 16838,
+    "theme": "isles",
+    "sha256": "dae4eb55a96169511640527f74c36803a280629234328eb933919e5e121c4ecb",
+    "seconds": 103.09166666669478,
+    "wall": 103.2007378,
+    "entry": {
+      "t": 0,
+      "x": 0,
+      "y": 92.3306884765625,
+      "z": 5362.5,
+      "v": 66,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "title",
+      "yaw": 0,
+      "pitch": 0,
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "clearance": 7.975459241152656,
+      "engine": "jielliuq/0.6.0"
+    },
+    "end": {
+      "t": 103.09166666669478,
+      "x": -0.9664571537708249,
+      "y": 57.71307784075427,
+      "z": -5044.145137632373,
+      "v": 101.56289139285782,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "running",
+      "yaw": 0.005340497629368958,
+      "pitch": 0.06925572447176019,
+      "velocity": {
+        "x": -0.5410935655560125,
+        "y": 7.028190194452897,
+        "z": -101.31797801190736
+      },
+      "clearance": 6.942467331188836,
+      "engine": "jielliuq/0.6.0",
+      "dist": 10406.645137632373,
+      "wall": 103.2007378
+    },
+    "highest": 105.05997967646454,
+    "lowest": 40.1960885659036,
+    "minSpeed": 66,
+    "maxSpeed": 102.85622997174195,
+    "minYaw": -0.08746852965139976,
+    "maxYaw": 0.07842130261898912,
+    "commands": 52,
+    "impacts": 0,
+    "samples": 1549,
+    "phases": [
+      "ARMED",
+      "ATTACHING",
+      "GLIDING",
+      "DETACHING",
+      "FLIGHT"
+    ],
+    "longitudinalDisplacement": 10406.645137632373,
+    "readback": "player-observation · 0 次撞击 · 10156.8 米连续滑行",
+    "glide": 10156.79974457701,
+    "buffering": 0,
+    "errors": []
+  },
+  {
+    "name": "isles-before-pruning",
+    "id": "isles3",
+    "pass": true,
+    "engine": "jielliuq/0.6.0",
+    "host": {
+      "version": "0.17.0",
+      "sourceCommit": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "sourceCommitTime": "2026-12-20T19:46:22+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "experiment": "morphogenesis"
+    },
+    "seed": 16838,
+    "theme": "isles",
+    "sha256": "77eec27bbbe53d5cf878da6eeadc6652fb4f6a8a0d7a933c4e45a4599e18a4ad",
+    "seconds": 103.05833333336142,
+    "wall": 103.146303,
+    "entry": {
+      "t": 0,
+      "x": 0,
+      "y": 92.3306884765625,
+      "z": 5362.5,
+      "v": 66,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "title",
+      "yaw": 0,
+      "pitch": 0,
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "clearance": 7.975459241152656,
+      "engine": "jielliuq/0.6.0"
+    },
+    "end": {
+      "t": 103.05833333336142,
+      "x": -0.6508140919922557,
+      "y": 57.76774723599064,
+      "z": -5038.302664569153,
+      "v": 101.5653992250705,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "running",
+      "yaw": 0.005437264580278049,
+      "pitch": 0.0689702585023644,
+      "velocity": {
+        "x": -0.5509222844061086,
+        "y": 6.9994394899495935,
+        "z": -101.32242916161766
+      },
+      "clearance": 7.376298258377568,
+      "engine": "jielliuq/0.6.0",
+      "dist": 10400.802664569153,
+      "wall": 103.146303
+    },
+    "highest": 105.17861161003394,
+    "lowest": 40.12571986675219,
+    "minSpeed": 66,
+    "maxSpeed": 102.89910032227084,
+    "minYaw": -0.0630919886163779,
+    "maxYaw": 0.17822562052756186,
+    "commands": 54,
+    "impacts": 0,
+    "samples": 1548,
+    "phases": [
+      "ARMED",
+      "ATTACHING",
+      "GLIDING",
+      "DETACHING",
+      "FLIGHT"
+    ],
+    "longitudinalDisplacement": 10400.802664569153,
+    "readback": "player-observation · 0 次撞击 · 10148.4 米连续滑行",
+    "glide": 10148.385977883896,
+    "buffering": 0,
+    "errors": []
+  },
+  {
+    "name": "silk",
+    "id": "silk2",
+    "pass": true,
+    "engine": "jielliuq/0.6.0",
+    "host": {
+      "version": "0.17.0",
+      "sourceCommit": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "sourceCommitTime": "2026-12-20T19:46:22+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "experiment": "morphogenesis"
+    },
+    "seed": 507816,
+    "theme": "silk",
+    "sha256": "d7b3e1fa25f4e0e33fc93fa04f3af4b734f35afdebd92f075e43eb621a36d43c",
+    "seconds": 103.22500000002822,
+    "wall": 103.1679503,
+    "entry": {
+      "t": 0,
+      "x": 5362.5,
+      "y": 83.096923828125,
+      "z": 0,
+      "v": 66,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "title",
+      "yaw": 1.5707963267948966,
+      "pitch": 0,
+      "velocity": {
+        "x": -66,
+        "y": 0,
+        "z": -4.0413344371862654e-15
+      },
+      "clearance": 14.886944533462874,
+      "engine": "jielliuq/0.6.0"
+    },
+    "end": {
+      "t": 103.22500000002822,
+      "x": -5047.62295414447,
+      "y": 70.48166102013504,
+      "z": -2.1592758258974794,
+      "v": 102.44655245558484,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "running",
+      "yaw": 1.5690020395867923,
+      "pitch": -0.06624103544558696,
+      "velocity": {
+        "x": -102.22170875728418,
+        "y": -6.781203993623453,
+        "z": -0.1834153012469474
+      },
+      "clearance": 7.65628008046113,
+      "engine": "jielliuq/0.6.0",
+      "dist": 10410.12295414447,
+      "wall": 103.1679503
+    },
+    "highest": 106.41848741683113,
+    "lowest": 40.27220124338949,
+    "minSpeed": 65.00052348125075,
+    "maxSpeed": 102.99974608624953,
+    "minYaw": 1.5167596395992933,
+    "maxYaw": 1.5865160367607993,
+    "commands": 38,
+    "impacts": 0,
+    "samples": 1550,
+    "phases": [
+      "ARMED",
+      "REDIRECT",
+      "GLIDING",
+      "DETACHING",
+      "FLIGHT"
+    ],
+    "longitudinalDisplacement": 10410.12295414447,
+    "readback": "player-observation · 0 次撞击 · 10141.9 米连续滑行",
+    "glide": 10141.869862512012,
+    "buffering": 0,
+    "errors": []
+  },
+  {
+    "name": "vault",
+    "id": "vault1",
+    "pass": true,
+    "engine": "jielliuq/0.6.0",
+    "host": {
+      "version": "0.17.0",
+      "sourceCommit": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "sourceCommitTime": "2026-12-20T19:46:22+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "experiment": "morphogenesis"
+    },
+    "seed": 16838,
+    "theme": "vault",
+    "sha256": "b4366078fab258cf23ec9a2a740ff1ab494266ba82e662ced74d48724b011686",
+    "seconds": 7.675000000000171,
+    "wall": 7.7542659,
+    "entry": {
+      "t": 0,
+      "x": -4.653585423975528,
+      "y": 172.75612320350484,
+      "z": 82.5,
+      "v": 66,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "title",
+      "yaw": 0,
+      "pitch": 0,
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "clearance": 7.999989170301717,
+      "engine": "jielliuq/0.6.0"
+    },
+    "end": {
+      "t": 7.675000000000171,
+      "x": -4.653585423975528,
+      "y": 593.3317493729759,
+      "z": 19.765031703473912,
+      "v": 59.200875856515815,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "running",
+      "yaw": 0,
+      "pitch": 1.580182387222039,
+      "velocity": {
+        "x": 0,
+        "y": 59.19826813242175,
+        "z": 0.5556548393530826
+      },
+      "clearance": 87.00038340437729,
+      "engine": "jielliuq/0.6.0",
+      "dist": 62.73496829652609,
+      "wall": 7.7542659
+    },
+    "highest": 593.3317493729759,
+    "lowest": 172.75612320350484,
+    "minSpeed": 59.200875856515815,
+    "maxSpeed": 66,
+    "minYaw": 0,
+    "maxYaw": 0,
+    "commands": 2,
+    "impacts": 0,
+    "samples": 116,
+    "phases": [
+      "FLIGHT"
+    ],
+    "longitudinalDisplacement": 62.73496829652609,
+    "readback": "player-observation · 0 次撞击 · 0.0 米连续滑行",
+    "glide": 0,
+    "buffering": 0,
+    "errors": []
+  },
+  {
+    "name": "return",
+    "id": "return2",
+    "pass": true,
+    "engine": "jielliuq/0.6.0",
+    "host": {
+      "version": "0.17.0",
+      "sourceCommit": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "sourceCommitTime": "2026-12-20T19:46:22+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "experiment": "morphogenesis"
+    },
+    "seed": 16838,
+    "theme": "return",
+    "sha256": "aecd0031b66647f4a34b4fcce48f3caac02eb2e614771c001c38d61e9bebeaed",
+    "seconds": 20.774999999999462,
+    "wall": 20.8614798,
+    "entry": {
+      "t": 0,
+      "x": -4.653585423975528,
+      "y": 172.75696625160055,
+      "z": 302.5,
+      "v": 66,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "title",
+      "yaw": 0,
+      "pitch": 0,
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "clearance": 7.999992984998983,
+      "engine": "jielliuq/0.6.0"
+    },
+    "end": {
+      "t": 20.774999999999462,
+      "x": -4.653585423975528,
+      "y": 174.4422537212542,
+      "z": -250.68518970095295,
+      "v": 70.23741396810941,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "running",
+      "yaw": 0,
+      "pitch": -0.12432323681219545,
+      "velocity": {
+        "x": 0,
+        "y": -8.709665639047222,
+        "z": -69.69530863252972
+      },
+      "clearance": 32.118323069193046,
+      "engine": "jielliuq/0.6.0",
+      "dist": 553.185189700953,
+      "wall": 20.8614798
+    },
+    "highest": 611.7736852274264,
+    "lowest": 172.75696625160055,
+    "minSpeed": 59.20393509234698,
+    "maxSpeed": 72.78214811320366,
+    "minYaw": 0,
+    "maxYaw": 0,
+    "commands": 8,
+    "impacts": 0,
+    "samples": 314,
+    "phases": [
+      "FLIGHT"
+    ],
+    "longitudinalDisplacement": 553.185189700953,
+    "readback": "player-observation · 0 次撞击 · 0.0 米连续滑行",
+    "glide": 0,
+    "buffering": 0,
+    "errors": []
+  },
+  {
+    "name": "failed-drift",
+    "id": "isles2",
+    "pass": false,
+    "engine": "jielliuq/0.6.0",
+    "host": {
+      "version": "0.17.0",
+      "sourceCommit": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "sourceCommitTime": "2026-12-20T19:46:22+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "experiment": "morphogenesis"
+    },
+    "seed": 16838,
+    "theme": "isles",
+    "sha256": "77eec27bbbe53d5cf878da6eeadc6652fb4f6a8a0d7a933c4e45a4599e18a4ad",
+    "seconds": 30.12499999999893,
+    "wall": 30.228588999999996,
+    "entry": {
+      "t": 0,
+      "x": 0,
+      "y": 92.3306884765625,
+      "z": 5362.5,
+      "v": 66,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "title",
+      "yaw": 0,
+      "pitch": 0,
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "clearance": 7.975459241152656,
+      "engine": "jielliuq/0.6.0"
+    },
+    "end": {
+      "t": 30.12499999999893,
+      "x": -25.06404624542542,
+      "y": 46.9443754948283,
+      "z": 2396.5376660814713,
+      "v": 64.75885206961412,
+      "phase": "FLIGHT",
+      "impacts": 1,
+      "mode": "running",
+      "yaw": -0.3819567966592812,
+      "pitch": 0.20470227546854572,
+      "velocity": {
+        "x": 23.634053590830412,
+        "y": 13.163898422110922,
+        "z": -58.837506835115526
+      },
+      "clearance": 6.0476601276478075,
+      "engine": "jielliuq/0.6.0",
+      "dist": 2965.9623339185287,
+      "wall": 30.228588999999996
+    },
+    "highest": 99.39569810608154,
+    "lowest": 40.10777497815766,
+    "minSpeed": 64.75885206961412,
+    "maxSpeed": 102.77492706859252,
+    "minYaw": -0.3819567966592812,
+    "maxYaw": 0.0229708227553155,
+    "commands": 3,
+    "impacts": 1,
+    "samples": 454,
+    "phases": [
+      "ARMED",
+      "ATTACHING",
+      "GLIDING",
+      "RECOVERY",
+      "FLIGHT"
+    ],
+    "longitudinalDisplacement": 2965.9623339185287,
+    "readback": "player-observation · 1 次撞击 · 2902.7 米连续滑行",
+    "glide": 2902.652064338163,
+    "buffering": 0,
+    "errors": [
+      "Expected values to be strictly equal:\n\n1 !== 0\n"
+    ]
+  },
+  {
+    "name": "failed-approach",
+    "id": "silk1",
+    "pass": false,
+    "engine": "jielliuq/0.6.0",
+    "host": {
+      "version": "0.17.0",
+      "sourceCommit": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "sourceCommitTime": "2026-12-20T19:46:22+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "experiment": "morphogenesis"
+    },
+    "seed": 507816,
+    "theme": "silk",
+    "sha256": "8a0cb5b50fb77405f8e800e32fb75156592e27e9a48a39974e3919b726225aeb",
+    "seconds": 164.01666666668183,
+    "wall": 164.2766837,
+    "entry": {
+      "t": 0,
+      "x": 0,
+      "y": 958.5872955322266,
+      "z": 120,
+      "v": 66,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "title",
+      "yaw": 0,
+      "pitch": 0,
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "clearance": null,
+      "engine": "jielliuq/0.6.0"
+    },
+    "end": {
+      "t": 164.01666666668183,
+      "x": 0,
+      "y": 958.5872955322266,
+      "z": -16508.483052088784,
+      "v": 101.99999999999937,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "running",
+      "yaw": 0,
+      "pitch": 0,
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -101.99999999999937
+      },
+      "clearance": null,
+      "engine": "jielliuq/0.6.0",
+      "dist": 0,
+      "wall": 164.2766837
+    },
+    "highest": 958.5872955322266,
+    "lowest": 958.5872955322266,
+    "minSpeed": 66,
+    "maxSpeed": 101.99999999999937,
+    "minYaw": 0,
+    "maxYaw": 0,
+    "commands": 3,
+    "impacts": 0,
+    "samples": 1801,
+    "phases": [
+      "ARMED",
+      "FLIGHT"
+    ],
+    "longitudinalDisplacement": 0,
+    "readback": "",
+    "glide": 0,
+    "buffering": 0,
+    "errors": [
+      "The expression evaluated to a falsy value:\n\n  assert.ok(obs.readback.includes('player-observation'))\n"
+    ]
+  },
+  {
+    "name": "failed-return",
+    "id": "return1",
+    "pass": false,
+    "engine": "jielliuq/0.6.0",
+    "host": {
+      "version": "0.17.0",
+      "sourceCommit": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "sourceCommitTime": "2026-12-20T19:46:22+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "experiment": "morphogenesis"
+    },
+    "seed": 16838,
+    "theme": "return",
+    "sha256": "aecd0031b66647f4a34b4fcce48f3caac02eb2e614771c001c38d61e9bebeaed",
+    "seconds": 20.924999999999454,
+    "wall": 21.0668831,
+    "entry": {
+      "t": 0,
+      "x": -4.653585423975528,
+      "y": 172.75696625160055,
+      "z": 302.5,
+      "v": 66,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "title",
+      "yaw": 0,
+      "pitch": 0,
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "clearance": 7.999992984998983,
+      "engine": "jielliuq/0.6.0"
+    },
+    "end": {
+      "t": 20.924999999999454,
+      "x": -4.65358542397553,
+      "y": 145.6917061196272,
+      "z": -252.61572228351034,
+      "v": 41.62611731691071,
+      "phase": "FLIGHT",
+      "impacts": 1,
+      "mode": "running",
+      "yaw": 8.358118816626083e-15,
+      "pitch": 0.45605230640122685,
+      "velocity": {
+        "x": -3.123583483599973e-13,
+        "y": 18.33244660896613,
+        "z": -37.37184828464629
+      },
+      "clearance": 3.5481104299988377,
+      "engine": "jielliuq/0.6.0",
+      "dist": 555.1157222835103,
+      "wall": 21.0668831
+    },
+    "highest": 613.2019628119589,
+    "lowest": 145.5928000528826,
+    "minSpeed": 41.62611731691071,
+    "maxSpeed": 72.79632462253201,
+    "minYaw": 0,
+    "maxYaw": 8.358118816626083e-15,
+    "commands": 7,
+    "impacts": 1,
+    "samples": 316,
+    "phases": [
+      "FLIGHT"
+    ],
+    "longitudinalDisplacement": 555.1157222835103,
+    "readback": "player-observation · 1 次撞击 · 0.0 米连续滑行",
+    "glide": 0,
+    "buffering": 0,
+    "errors": [
+      "Expected values to be strictly equal:\n\n1 !== 0\n"
+    ]
+  },
+  {
+    "name": "stream-stall-1",
+    "id": "stream1",
+    "pass": false,
+    "engine": "jielliuq/0.6.0",
+    "host": {
+      "version": "0.17.0",
+      "sourceCommit": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "sourceCommitTime": "2026-12-20T19:46:22+08:00",
+      "dirty": false,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "experiment": "morphogenesis"
+    },
+    "seed": "16838",
+    "theme": "celestial-archipelago",
+    "seconds": 21.158333333332774,
+    "entry": {
+      "t": 0,
+      "x": 105.34641457602447,
+      "y": 113.75741257118061,
+      "z": 192.5,
+      "v": 66,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "title",
+      "yaw": 0,
+      "pitch": -0.012,
+      "velocity": {
+        "x": 0,
+        "y": -0.7919809921368572,
+        "z": -65.99524805702373
+      },
+      "engine": "jielliuq/0.6.0",
+      "buffering": false,
+      "activeChunks": 31,
+      "generatedTotal": 31,
+      "retiredTotal": 0,
+      "coverageComplete": true,
+      "bvhCount": 31,
+      "rebaseCount": 0
+    },
+    "end": {
+      "t": 21.158333333332774,
+      "x": 643.5952469783344,
+      "y": 527.0201712600236,
+      "z": -1539.5218420967897,
+      "v": 101.69339167306646,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "running",
+      "yaw": -0.3915743999999993,
+      "pitch": 0.04510475155522674,
+      "velocity": {
+        "x": 38.77121270497701,
+        "y": 4.585300045210075,
+        "z": -93.90055377287467
+      },
+      "engine": "jielliuq/0.6.0",
+      "buffering": true,
+      "activeChunks": 32,
+      "generatedTotal": 2746,
+      "retiredTotal": 3247,
+      "coverageComplete": false,
+      "bvhCount": 32,
+      "rebaseCount": 0,
+      "distance": 1837.4788631080596
+    },
+    "highest": 527.0201712600236,
+    "lowest": 113.67820763608077,
+    "minSpeed": 60.90431157807439,
+    "maxSpeed": 101.69339167306646,
+    "minYaw": -0.3915743999999993,
+    "maxYaw": 0,
+    "commands": 7,
+    "impacts": 0,
+    "phases": [
+      "FLIGHT"
+    ],
+    "groundTrack": 1837.4788631080596,
+    "buffering": 407,
+    "errors": [
+      "page.waitForTimeout: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "name": "stream-stall-2",
+    "id": "stream2",
+    "pass": false,
+    "engine": "jielliuq/0.6.0",
+    "host": {
+      "version": "0.17.0",
+      "sourceCommit": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "sourceCommitTime": "2026-12-20T19:46:22+08:00",
+      "dirty": false,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "experiment": "morphogenesis"
+    },
+    "seed": "16838",
+    "theme": "celestial-archipelago",
+    "seconds": 93.15833333335354,
+    "entry": {
+      "t": 0,
+      "x": 105.34641457602447,
+      "y": 113.75741257118061,
+      "z": 192.5,
+      "v": 66,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "title",
+      "yaw": 0,
+      "pitch": -0.012,
+      "velocity": {
+        "x": 0,
+        "y": -0.7919809921368572,
+        "z": -65.99524805702373
+      },
+      "engine": "jielliuq/0.6.0",
+      "buffering": false,
+      "activeChunks": 30,
+      "generatedTotal": 30,
+      "retiredTotal": 0,
+      "coverageComplete": true,
+      "bvhCount": 30,
+      "rebaseCount": 0
+    },
+    "end": {
+      "t": 93.15833333335354,
+      "x": -439.9715320721956,
+      "y": 848.2693242661159,
+      "z": -7884.005536725032,
+      "v": 101.50973878550727,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "running",
+      "yaw": 0.24192000000000008,
+      "pitch": 0.048999071675753035,
+      "velocity": {
+        "x": -24.28921214123677,
+        "y": 4.971892898700973,
+        "z": -98.43546882533634
+      },
+      "engine": "jielliuq/0.6.0",
+      "buffering": true,
+      "activeChunks": 31,
+      "generatedTotal": 680,
+      "retiredTotal": 732,
+      "coverageComplete": false,
+      "bvhCount": 31,
+      "rebaseCount": 0,
+      "distance": 8291.367628721884
+    },
+    "highest": 848.2693242661159,
+    "lowest": 113.67160668429712,
+    "minSpeed": 60.94877390003646,
+    "maxSpeed": 101.66693962455494,
+    "minYaw": -0.2235744000000001,
+    "maxYaw": 0.24192000000000008,
+    "commands": 11,
+    "impacts": 0,
+    "phases": [
+      "FLIGHT"
+    ],
+    "groundTrack": 8291.367628721884,
+    "buffering": 35,
+    "errors": [
+      "The expression evaluated to a falsy value:\n\n  assert.ok(end.distance>=Number(meters)&&end.retiredTotal>10)\n"
+    ]
+  },
+  {
+    "name": "stream-weave",
+    "id": "stream3",
+    "pass": true,
+    "engine": "jielliuq/0.6.0",
+    "host": {
+      "version": "0.17.0",
+      "sourceCommit": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "sourceCommitTime": "2026-12-20T19:46:22+08:00",
+      "dirty": false,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "experiment": "morphogenesis"
+    },
+    "seed": "16838",
+    "theme": "celestial-archipelago",
+    "seconds": 112.98333333336932,
+    "entry": {
+      "t": 0,
+      "x": 105.34641457602447,
+      "y": 113.75741257118061,
+      "z": 192.5,
+      "v": 66,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "title",
+      "yaw": 0,
+      "pitch": -0.012,
+      "velocity": {
+        "x": 0,
+        "y": -0.7919809921368572,
+        "z": -65.99524805702373
+      },
+      "engine": "jielliuq/0.6.0",
+      "buffering": false,
+      "activeChunks": 27,
+      "generatedTotal": 27,
+      "retiredTotal": 0,
+      "coverageComplete": true,
+      "bvhCount": 27,
+      "rebaseCount": 0
+    },
+    "end": {
+      "t": 112.98333333336932,
+      "x": 97.83186012741287,
+      "y": 837.5856158342641,
+      "z": -10042.516903120788,
+      "v": 101.74149399478543,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "running",
+      "yaw": -0.15492936222316023,
+      "pitch": 0.03802475155522675,
+      "velocity": {
+        "x": 15.688412639958518,
+        "y": 3.8677628201604395,
+        "z": -100.45021513116005
+      },
+      "engine": "jielliuq/0.6.0",
+      "buffering": false,
+      "activeChunks": 36,
+      "generatedTotal": 723,
+      "retiredTotal": 687,
+      "coverageComplete": true,
+      "bvhCount": 36,
+      "rebaseCount": 0,
+      "distance": 10309.17923939544
+    },
+    "highest": 837.5856158342641,
+    "lowest": 113.67820763608077,
+    "minSpeed": 60.884066030888896,
+    "maxSpeed": 101.74149399478543,
+    "minYaw": -0.32282879999999986,
+    "maxYaw": 0.17241839999999994,
+    "commands": 203,
+    "impacts": 0,
+    "phases": [
+      "FLIGHT"
+    ],
+    "groundTrack": 10309.17923939544,
+    "buffering": 0,
+    "errors": []
+  },
+  {
+    "name": "corner-trial-1",
+    "id": "corner1",
+    "pass": true,
+    "engine": "jielliuq/0.6.0",
+    "host": {
+      "version": "0.17.0",
+      "sourceCommit": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "sourceCommitTime": "2026-12-20T19:46:22+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "experiment": "morphogenesis"
+    },
+    "seed": "16838",
+    "theme": "celestial-archipelago",
+    "seconds": 113.18333333336948,
+    "entry": {
+      "t": 0,
+      "x": 105.34641457602447,
+      "y": 113.75741257118061,
+      "z": 192.5,
+      "v": 66,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "title",
+      "yaw": 0,
+      "pitch": -0.012,
+      "velocity": {
+        "x": 0,
+        "y": -0.7919809921368572,
+        "z": -65.99524805702373
+      },
+      "engine": "jielliuq/0.6.0",
+      "buffering": false,
+      "activeChunks": 30,
+      "generatedTotal": 30,
+      "retiredTotal": 0,
+      "coverageComplete": true,
+      "bvhCount": 30,
+      "rebaseCount": 0
+    },
+    "end": {
+      "t": 113.18333333336948,
+      "x": -1410.6168614574465,
+      "y": 1020.4939489218658,
+      "z": -9366.542530475635,
+      "v": 101.61881337621318,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "running",
+      "yaw": 0.39311999999999925,
+      "pitch": 0.05608625660673179,
+      "velocity": {
+        "x": -38.866139935274866,
+        "y": 5.6964312329467575,
+        "z": -93.71956609870526
+      },
+      "engine": "jielliuq/0.6.0",
+      "buffering": false,
+      "activeChunks": 36,
+      "generatedTotal": 469,
+      "retiredTotal": 433,
+      "coverageComplete": true,
+      "bvhCount": 36,
+      "rebaseCount": 0,
+      "distance": 10310.836357931537
+    },
+    "highest": 1020.4939489218658,
+    "lowest": 113.67820763608077,
+    "minSpeed": 60.9383844028885,
+    "maxSpeed": 101.61881337621318,
+    "minYaw": -0.40165439999999925,
+    "maxYaw": 0.39311999999999925,
+    "commands": 11,
+    "impacts": 0,
+    "phases": [
+      "FLIGHT"
+    ],
+    "groundTrack": 10310.836357931537,
+    "buffering": 0,
+    "errors": []
+  },
+  {
+    "name": "corner-trial-2",
+    "id": "corner2",
+    "pass": true,
+    "engine": "jielliuq/0.6.0",
+    "host": {
+      "version": "0.17.0",
+      "sourceCommit": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "sourceCommitTime": "2026-12-20T19:46:22+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/84c9f6e8201387e9d1481d5391152d2a30a4057f",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "experiment": "morphogenesis"
+    },
+    "seed": "16838",
+    "theme": "celestial-archipelago",
+    "seconds": 113.15000000003612,
+    "entry": {
+      "t": 0,
+      "x": 105.34641457602447,
+      "y": 113.75741257118061,
+      "z": 192.5,
+      "v": 66,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "title",
+      "yaw": 0,
+      "pitch": -0.012,
+      "velocity": {
+        "x": 0,
+        "y": -0.7919809921368572,
+        "z": -65.99524805702373
+      },
+      "engine": "jielliuq/0.6.0",
+      "buffering": false,
+      "activeChunks": 30,
+      "generatedTotal": 30,
+      "retiredTotal": 0,
+      "coverageComplete": true,
+      "bvhCount": 30,
+      "rebaseCount": 0
+    },
+    "end": {
+      "t": 113.15000000003612,
+      "x": -844.4206726986569,
+      "y": 1050.3837146959324,
+      "z": -9851.593536346229,
+      "v": 101.59723555838676,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "running",
+      "yaw": 0.2318400000000001,
+      "pitch": 0.05926475155522681,
+      "velocity": {
+        "x": -23.302879534296153,
+        "y": 6.017610860155799,
+        "z": -98.7054326673671
+      },
+      "engine": "jielliuq/0.6.0",
+      "buffering": false,
+      "activeChunks": 36,
+      "generatedTotal": 459,
+      "retiredTotal": 423,
+      "coverageComplete": true,
+      "bvhCount": 36,
+      "rebaseCount": 0,
+      "distance": 10303.353751532466
+    },
+    "highest": 1050.3837146959324,
+    "lowest": 113.67820763608077,
+    "minSpeed": 60.89413186448072,
+    "maxSpeed": 101.59723555838676,
+    "minYaw": -0.2269344000000001,
+    "maxYaw": 0.2318400000000001,
+    "commands": 11,
+    "impacts": 0,
+    "phases": [
+      "FLIGHT"
+    ],
+    "groundTrack": 10303.353751532466,
+    "buffering": 0,
+    "errors": []
+  }
+]

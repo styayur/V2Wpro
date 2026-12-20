@@ -1,6 +1,6 @@
 {
   "name": "v2w-stream",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Deterministic, camera-independent Morphogenesis mesh tiles in local metres",
   "type": "module",
   "license": "MIT",

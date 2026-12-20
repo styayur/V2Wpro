@@ -1,4 +1,6 @@
-# V2W Stream 0.8.0 · Cosmogenesis
+# V2W Stream 0.8.1 · Consolidation
+
+0.8.1 trims high crowns on transfer mesas to keep the exit clear. For the original near mesh use generateTile(theme, seed, x, z, rules, '0.8.0'). The far proxy is unchanged. The workshop preserves this distinction when reopening saved projects.
 
 Use the package version with the recipe, theme, uint32 seed and validated rules when identifying geometry. The four-argument API still accepts signed tile indices. Existing 0.7 clients should keep their pinned generator for older replays. Matching the v2w-stream/1 protocol alone does not identify package bytes.
 

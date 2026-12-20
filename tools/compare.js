@@ -2,7 +2,7 @@ import {chromium} from 'playwright';
 import {serve} from '../src/server.js';
 import fs from 'node:fs';
 const [baseline,subject='dist',out='evidence/cosmogenesis/performance.json']=process.argv.slice(2);
-if(!baseline)throw Error('Pass a built 6db8b8c checkout followed by the candidate directory');
+if(!baseline)throw Error('Pass a built baseline checkout followed by the candidate directory');
 const browser=await chromium.launch(process.env.D3D?{channel:'chromium',args:['--use-angle=d3d11','--enable-webgl','--ignore-gpu-blocklist','--enable-precise-memory-info']}:{args:['--enable-unsafe-swiftshader','--enable-precise-memory-info']});
 const report={viewport:[1280,800],browser:browser.version(),samples:[]};
 try{
@@ -12,6 +12,7 @@ try{
   try{
    await page.goto(site.url+'/'+query);
    await page.waitForFunction(()=>window.v2w?.stats.frames>=3&&!v2w.stats.pending);
+   if(process.env.QUALITY&&label==='stream')await page.evaluate(q=>v2w.changeQuality(q),process.env.QUALITY);
    const metrics=await page.evaluate(async()=>{
      const canvas=document.querySelector('canvas');
      const gl=canvas.getContext('webgl2');

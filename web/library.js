@@ -42,6 +42,7 @@ export function setupLibrary(state,menu,openWorld){
     return {...state.runtime.project,view:state.runtime.view()};
   }
   function saveCurrent(star=false,copy=false){
+    if(state.runtime&&(state.runtime.stats.pending||state.runtime.stats.lastFailure))throw Error(t('Wait for the terrain to finish loading','请等待地形加载完成'));
     if(state.compare)throw Error(t('Return to the edited version first','请先返回编辑版本'));
     const p=active(),previous=entries.find(item=>item.id===state.id);
     if(copy)p.name=p.name.slice(0,108)+t(' copy',' 副本');
@@ -52,7 +53,16 @@ export function setupLibrary(state,menu,openWorld){
     }
     alertUser(t('Saved on this device','已保存到此设备'));
   }
-  function start(p){openWorld(p,remember(p))}
+  function start(p){
+    let id;
+    try{id=remember(p)}
+    catch(e){
+      if(!state.runtime||p.ir)throw e;
+      alertUser(t('Temporary world. Storage unavailable or full. Export to keep this project.',
+        '临时世界。本地存储不可用或已满，请导出工程以保留修改。'),9000);
+    }
+    openWorld(p,id);
+  }
   function create(){
     const theme=el('select'),seed=el('input','',{type:'number',min:0,max:4294967295,value:crypto.getRandomValues(new Uint32Array(1))[0]});
     for(const id of themes)theme.add(new Option(nameOf(id),id));
@@ -149,19 +159,49 @@ export function setupLibrary(state,menu,openWorld){
     },'export-glb'));
     const content=box('content',body);
     if(state.runtime){
+      const longRoute=el('input','',{type:'checkbox',id:'use-transect'});
+      const feedback=el('p','',{role:'status'});
+      let exporting=false;
+      async function flightFile(){
+        if(!longRoute.checked)return state.runtime.glb();
+        if(exporting)throw Error(t('Export already running','已在导出'));
+        const p=active();
+        const worker=new Worker(window.v2wFiles?.worker??new URL('./terrain-worker.js',document.baseURI));
+        exporting=true;
+        try{
+          return await new Promise((resolve,reject)=>{
+            worker.onerror=()=>reject(Error(t('Export worker failed','导出线程异常')));
+            worker.onmessage=({data})=>{
+              if(data.error)reject(Error(data.error));
+              else if(data.bytes)resolve(data.bytes);
+              else feedback.textContent=data.done+' / '+data.total;
+            };
+            worker.postMessage({transect:p});
+          });
+        }finally{worker.terminate();feedback.textContent='';exporting=false}
+      }
+      if(themes.slice(0,2).includes(state.p.theme)){
+        const line=button(t('Valley GLB · 10.8 km','河谷 GLB · 10.8 公里'),async()=>{
+          longRoute.checked=true;
+          const name=state.p.theme+'-'+state.p.seed+'-valley.glb';
+          save(name,await flightFile(),'model/gltf-binary');
+        },'export-transect');
+        body.append(line);
+        content.append(feedback,field(t('Read a valley flight report','按长河谷区域核对报告'),longRoute));
+      }
       const report=el('input','',{type:'file',id:'stream-report',accept:'.json'});
       const result=el('p','',{id:'stream-result'});
       report.onchange=safe(async()=>{
         const file=report.files[0];if(!file)return;
         result.textContent='';
         if(file.size>8*1024*1024||state.runtime.stats.pending)throw Error(t('Check file size and terrain coverage','请检查文件大小和区块加载进度'));
-        const bytes=state.runtime.glb();
+        const bytes=await flightFile();
         const hash=await crypto.subtle.digest('SHA-256',bytes);
         const digest=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
         const r=readDiagnostic(JSON.parse(await file.text()),digest,bytes.length);
-        result.textContent=r.outcome+' · '+r.impacts+t(' impacts · ',' 次撞击 · ')+r.longestContinuousMeters.toFixed(1)+t(' m glide',' 米连续滑行');
+        result.textContent=r.outcome+' · '+r.impacts+t(' impacts · ',' 次撞击 · ')+r.longestContinuousMeters.toFixed(1)+t(' m glide',' 米连续滑行')+(r.truncated?t(' · first two minutes',' · 仅前两分钟'):'');
       });
-      content.append(field(t('Skimmer report for this near GLB','此近景 GLB 的 Skimmer 报告'),report),result);
+      content.append(field(t('Skimmer report for the selected GLB','所选 GLB 的 Skimmer 报告'),report),result);
     }
     menu.show(t('Save & export','保存与导出'),content);
   }

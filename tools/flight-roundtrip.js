@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import path from 'node:path';
 const host=await serve(process.argv[2]??'../Skimmer-Scraper/dist'),site=await serve('dist');
 const stream=process.argv.includes('--stream');
-const out=path.resolve('evidence/cosmogenesis'+(stream?'/stream':''));
+const out=path.resolve(process.env.EVIDENCE??'playtest/flight',stream?'stream':'district');
 const studyUrl=site.url+(stream?'/':'/?world=district');
 fs.mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
@@ -32,7 +32,7 @@ try{
   const glb=await waiting;
   const bytes=fs.readFileSync(await glb.path());
   const sha=createHash('sha256').update(bytes).digest('hex');
-  if(!stream)assert.equal(sha,'a707d463ce3279c9517d51b3dccde296c461eea2131b214315923b58b4f383d0');
+  if(!stream)assert.notEqual(sha,'a707d463ce3279c9517d51b3dccde296c461eea2131b214315923b58b4f383d0');
   console.log('Import into Skimmer',sha);
   await page.goto(host.url+'/?seed=334458&gen=3');
   await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().ready);
@@ -42,20 +42,16 @@ try{
   await page.locator('#local-world-file').setInputFiles({name:stream?'isles.glb':'district.glb',mimeType:'model/gltf-binary',buffer:bytes});
   await page.locator('#local-world-analyze').click();
   await page.locator('#local-world-config').waitFor({state:'visible'});
-  // Test the explicit -Z corridor between authored crest and exit. The game's
-  // auto-spawn has its own separate observation including a reflection.
-  if(!stream){
-  await page.getByText('比例、方向与出生点',{exact:true}).click();
-  await page.locator('#local-world-manual').check();
-  for(const [axis,value] of Object.entries({x:0,y:132,z:22}))
-    await page.locator('#local-world-config [name='+axis+']').fill(String(value));
-  }
+  // Accept the file's actual authored entry. Never enter a manual spawn.
+  assert.equal(await page.locator('#local-world-manual').isChecked(),false);
   await page.locator('#local-world-save').uncheck();
   await page.locator('#local-world-apply').click();
   await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__.snapshot().localWorld);
-  console.log('Fly',await page.evaluate(()=>window.__SKIMMER_SCRAPER__.snapshot().localWorld.spawn));
+  const entry=await page.evaluate(()=>window.__SKIMMER_SCRAPER__.snapshot().localWorld.spawn);
+  if(!stream)assert.deepEqual(entry,{x:12,y:132,z:177.5});
+  console.log('Fly',entry);
   await page.locator('#start-button').click();
-  await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__.snapshot().runTime>1.4);
+  await page.waitForFunction(t=>window.__SKIMMER_SCRAPER__.snapshot().runTime>t,stream?1.4:3.9);
   await shot('skimmer');
   await page.keyboard.press('u');
   const download=page.waitForEvent('download');

@@ -1,6 +1,6 @@
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { createKineticIndex, inspectKineticWorld } from "../src/motion-analysis.js";
+import { createKineticIndex, inspectKineticWorld, neutralProjection } from "../src/motion-analysis.js";
 import { local } from "./locale.js";
 
 const el=id=>document.getElementById(id);
@@ -15,6 +15,7 @@ const reasonLabels={
 export function setupMotionInspector(compiled,scene,canvas,materials,flightCamera) {
   const index=createKineticIndex(compiled);
   const report=inspectKineticWorld(compiled,index);
+  const neutral=report.edges.map(edge=>edge.launches.map(l=>neutralProjection(edge.samples,l.fraction,index,report.profile)));
   const layers=Object.fromEntries(["skin","proxy","route","zone"].map(name=>[name,new T.Group()]));
   scene.add(...Object.values(layers));
   const bounds=new T.Box3();
@@ -116,11 +117,17 @@ export function setupMotionInspector(compiled,scene,canvas,materials,flightCamer
     el("station-values").textContent=(edge.length*f).toFixed(1)+" m · "+row.speed.toFixed(1)+" m/s · "+
       (row.curvature??0).toFixed(4)+local(" m⁻¹ curvature · "," m⁻¹ 曲率 · ")+row.clearance.toFixed(2)+local(" m clearance"," m 净空");
     const body=el("launches").tBodies[0];body.replaceChildren();
-    for (const launch of edge.launches) {
+    for (const [station,launch] of edge.launches.entries()) {
       const tr=body.insertRow();
       for (const label of [Math.round(launch.fraction*100)+"%",launch.minimumClearance.toFixed(2)+" m",
         launch.feasible ? local("Clear","可脱离"):local("Rejected","被拒绝")]) tr.insertCell().textContent=label;
       tr.dataset.pass=String(launch.feasible);
+      const values=neutral[i][station],cell=tr.insertCell();
+      cell.textContent=values.map(v=>v.margin.toFixed(2)).join(" / ")+" m";
+      if(values.some(v=>v.reason)){
+        cell.textContent+=local(" · hull contact"," · 触及机身");
+        cell.dataset.pass="false";
+      }
     }
     renderPlot(edge,f);
   }

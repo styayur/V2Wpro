@@ -90,7 +90,11 @@ export function editing(state,menu,saveCurrent){
       },'view-'+mode);
       b.disabled=mode==='detail'&&!runtime.selected;choices.append(b);
     });
-    content.append(choices);menu.show(t('View','观察方式'),content);
+    const quality=el('select','',{id:'quality'});
+    for(const [key,en,zh] of [['auto','Auto','自动'],['full','Full resolution','完整分辨率'],['economy','Economy','节能']])
+      quality.add(new Option(t(en,zh),key));
+    quality.value=runtime.stats.quality;quality.onchange=()=>runtime.changeQuality(quality.value);
+    content.append(choices,field(t('Resolution','分辨率'),quality));menu.show(t('View','观察方式'),content);
   }
   function inspect(){
     const body=box(),labels=[['Render','渲染几何'],['Collision mesh','碰撞网格'],['Main routes','主航路'],['Tile bounds','区块边界'],['Underground hints','地下通道提示'],['Body radius','机体半径']];
@@ -109,6 +113,8 @@ export function editing(state,menu,saveCurrent){
         [t('Triangles / draws','三角面 / 绘制'),s.triangles+' / '+s.drawCalls],
         [t('Vertex buffers · MiB','顶点缓冲 · MiB'),(s.bytes/1048576).toFixed(2)],
         [t('Hit / wait','碰撞 / 等待'),s.hits+' / '+s.stalls],
+        [t('Resolution','分辨率'),Math.round(s.scale*100)+'%'],
+        [t('Reused buffers','缓冲复用'),s.reused],
         [t('Water · m','水位 · 米'),s.water],
         [t('Camera margin · m','相机净空 · 米'),s.pending||!['surface','flight','lower'].includes(s.mode)?'—':
           (runtime.clearance>=100-state.p.rules.radius?'≥ ':'')+runtime.clearance.toFixed(2)]
@@ -118,6 +124,8 @@ export function editing(state,menu,saveCurrent){
     body.append(stats,button(t('Update sample','更新采样'),refresh),
       el('small',t('Camera margin uses nearby triangles. Routes and spheres are planning aids. Only recorded flights verify motion.',
         '净空测自近景三角面。航路和球体仅供规划，运动结果以实飞记录为准。')),description(state));
+    if(runtime.stats.lastFailure||!runtime.stats.near)
+      body.append(button(t('Retry terrain','重试地形加载'),()=>runtime.retry(),'retry-terrain'));
     const details=el('details');
     details.append(el('summary',t('Rules & evidence','规则与证据')),el('pre',JSON.stringify({rules:state.p.rules,sources:state.p.sources},null,2)));
     body.append(details);menu.show(t('World Inspector','世界检查器'),body);

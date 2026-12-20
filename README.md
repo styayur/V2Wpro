@@ -1,6 +1,6 @@
-# V2Wpro · Cosmogenesis
+# V2Wpro · Consolidation
 
-[Open the workshop](https://styayur.github.io/V2Wpro/) · [Offline downloads](https://github.com/styayur/V2Wpro/releases) · [Field manual](docs/manual.md) · [Release notes](docs/release-0.8.md)
+[Open the workshop](https://styayur.github.io/V2Wpro/) · [Offline downloads](https://github.com/styayur/V2Wpro/releases) · [Field manual](docs/manual.md) · [Release notes](docs/release-0.8.1.md)
 
 Start above a floating archipelago. Select a terrace, follow a winding route or cut through a cavern. Use **B** for the library, **E** for actions and **i** for the field manual. Change a rule in Genesis, compare the result and export a project or a static GLB of the nine physical tiles. The local reference tool suggests rules from sampled video, images, GLB metadata and a brief. Review every suggestion before treating it as a design decision.
 
@@ -21,7 +21,9 @@ node cli.js preview
 
 Open the printed address. For the downloadable edition extract the entire archive, then open **Open.html** in a WebGL2 browser. Save exported JSON before clearing the browser's local data. The media CLI uses FFmpeg. Blender is optional.
 
-Run `npm run build` and `npm test`. Install Chromium through Playwright to run `npm run test:sandbox` and the five-minute `npm run test:stream`. See [measurements and limitations](docs/cosmogenesis.md).
+Run `npm run build` and `npm test`. Install Chromium through Playwright to run `npm run test:sandbox` and the five-minute `npm run test:stream`. See [measurements and limitations](docs/consolidation.md).
+
+For a longer flight choose **E → Save & export → Valley GLB** in Celestial Isles or Silk Expanse. Save the project and match the report to the same valley export. See the [test matrix](docs/consolidation.md) for differences between standard and experimental Skimmer imports.
 
 ## Historical studies
 
@@ -51,10 +53,10 @@ For a new video, ingest local files and run `node cli.js analyze` to produce a t
 
 Run `npm test` with FFmpeg on PATH (or set FFMPEG to its executable), then `npx playwright install chromium`. `npm run evaluate` plays the legacy studies; `node tools/morph-evaluate.js` exercises the spatial worlds. The release contains screenshots, recordings, draw statistics, return-trip and memory observations. Install the agent workflow by copying skills/v2wpro into the target project's .agents/skills/ directory.
 
-Three.js is the shipped renderer. CPU realization and GPU streaming operate on a bounded finite scene. The source and original assets are MIT licensed. Preview and redistribution of third-party media follow the source-specific credits. [Credits](examples/CREDITS.md) · [MIT License](LICENSE) · [Historical WorldIR 1.0 specification](docs/worldir.md)
+Three.js is the shipped renderer. Streamed views keep a moving window of nine physical tiles and 72 visual proxies. The WorldIR interpreters render finite scenes. The source and original assets are MIT licensed. Preview and redistribution of third-party media follow the source-specific credits. [Credits](examples/CREDITS.md) · [MIT License](LICENSE) · [Historical WorldIR 1.0 specification](docs/worldir.md)
 
 ## Flight studies
 
 [Vertical Core](docs/urbanogenesis.md) · [Continuum District](docs/continuum.md) · [Flight qualification](docs/contact-study.md) · [Verdant Abyss](docs/verdant-abyss.md)
 
-This checkout is 0.7.0-rc.2. See [published releases](https://github.com/styayur/V2Wpro/releases) for packaged versions.
+This checkout targets 0.8.1. See [published releases](https://github.com/styayur/V2Wpro/releases) for packaged versions.

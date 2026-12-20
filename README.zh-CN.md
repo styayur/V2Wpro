@@ -1,6 +1,6 @@
-# V2Wpro · 世界创生
+# V2Wpro · 巩固
 
-[进入创作空间](https://styayur.github.io/V2Wpro/) · [下载离线版](https://github.com/styayur/V2Wpro/releases) · [中文手册](docs/manual.zh-CN.md) · [发行说明](docs/release-0.8.md)
+[进入创作空间](https://styayur.github.io/V2Wpro/) · [下载离线版](https://github.com/styayur/V2Wpro/releases) · [中文手册](docs/manual.zh-CN.md) · [发行说明](docs/release-0.8.1.md)
 
 从天穹群岛出发，选中台地，沿曲面漫游，或切开地形查看洞厅。按 **B** 打开世界库，**E** 操作当前世界，**i** 查看手册。在 Genesis 里修改规则、对比结果，保存工程或把九块近景导出为静态 GLB。可用本地视频抽帧、图片、文字和 GLB 统计生成规则建议，逐项复核后再用于创作。
 
@@ -8,7 +8,9 @@
 
 [运动检查器](https://styayur.github.io/V2Wpro/?world=topogenesis) · [独立中文教程](https://styayur.github.io/V2Wpro/guide.html#zh) · [生成规则与实飞证据](docs/topogenesis.md) · [English](README.md)
 
-[独立流式生成器](stream/README.md)提供天穹群岛、丝域与光脉地窟。运行 `npm pack ./stream` 得到零运行依赖的浏览器和 Node 模块。沿用[研究实验室与反例](lab/experiments/REPORT.zh-CN.md)，正式世界由按坐标请求的区块组成。
+[独立流式生成器](stream/README.md)提供天穹群岛、流光织野与琥珀天井。运行 `npm pack ./stream` 得到零运行依赖的浏览器和 Node 模块。沿用[研究实验室与反例](lab/experiments/REPORT.zh-CN.md)，正式世界由按坐标请求的区块组成。
+
+天穹群岛和流光织野支持 **E → 保存与导出 → 河谷 GLB**。请同时保存工程，回读诊断时选中“按长河谷区域核对报告”。[验收记录](docs/consolidation.md)区分标准游戏与隔离试验版。
 
 ## 快速开始
 
@@ -46,4 +48,4 @@ node cli.js preview .v2w/reading-rooms.json
 
 [垂直核心城区](docs/urbanogenesis.md) · [连续体城区](docs/continuum.md) · [飞行验证](docs/contact-study.md) · [翠渊](docs/verdant-abyss.md)
 
-当前源码为 0.7.0-rc.2。源码与原创素材采用 [MIT](LICENSE)，第三方素材按[来源说明](examples/CREDITS.md)使用。
+当前源码为 0.8.1。源码与原创素材采用 [MIT](LICENSE)，第三方素材按[来源说明](examples/CREDITS.md)使用。

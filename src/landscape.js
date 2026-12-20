@@ -3,8 +3,9 @@ import {createGlbWriter} from './glb-writer.js';
 
 // The stream consumer owns this 8x8 triangulation. Like Skimmer, use the
 // (0,1)–(1,0) diagonal and preserve every sample on distant boundaries.
-export function packet({theme,seed,rules,x,z,far}) {
-  const tile=(far?generateOutlook:generateTile)(theme,seed,x,z,rules);
+export function packet({theme,seed,rules,x,z,far,generator}) {
+  const replay=generator==='v2w-stream/1@0.8.0'?'0.8.0':undefined;
+  const tile=far?generateOutlook(theme,seed,x,z,rules):generateTile(theme,seed,x,z,rules,replay);
   if(theme!==themes[2]) {
     const {height,level}=tideway(theme,seed,rules),grid=[];
     for(let j=0;j<=8;j++)for(let i=0;i<=8;i++){
@@ -30,12 +31,13 @@ export function packet({theme,seed,rules,x,z,far}) {
   return {...tile,x,z,far};
 }
 
-export function exportTiles(tiles,project) {
+export function exportTiles(tiles,project,flightEntry) {
   const gltf={asset:{version:'2.0',generator:project.generator},extras:{theme:project.theme,seed:project.seed,rules:project.rules},
     scenes:[{nodes:[]}],scene:0,nodes:[],meshes:[],accessors:[],buffers:[],bufferViews:[],
     materials:[{doubleSided:true,pbrMetallicRoughness:{metallicFactor:0,roughnessFactor:.9}}]};
   const extras=gltf.scenes[0].extras={...gltf.extras};
-  if(tiles.some(t=>!t.far&&t.x===0&&t.z===0)){
+  if(flightEntry)extras.flightEntry=flightEntry;
+  else if(tiles.some(t=>!t.far&&t.x===0&&t.z===0)){
     const {x,y,z}=streamSpawn(project.theme,project.seed).position;
     extras.flightEntry={version:1,position:[x,y,z],toward:[x,y,z-60]};
   }

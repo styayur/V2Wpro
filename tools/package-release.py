@@ -1,0 +1,118 @@
+"""Build or verify seven V2Wpro assets from a stamped production tree.
+Use a clean checkout. Pack the stream package with npm before running.
+"""
+from hashlib import sha256
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+if not __debug__:
+    raise RuntimeError("Do not disable assertions")
+action, site_name, out_name, *options = sys.argv[1:]
+site, out = Path(site_name), Path(out_name)
+version = json.loads(Path("package.json").read_bytes())["version"]
+tag = "v" + version
+base = "V2Wpro-" + tag
+revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+manifest = json.loads((site/"build-manifest.json").read_bytes())
+assert manifest["commit"] == revision and manifest["version"] == version
+files = manifest["files"]
+assert len(files) >= 92 and "terrain-worker.js" in files
+offline, source, worlds, evidence = [out / (base + "-" + suffix + ".zip")
+                                    for suffix in ("offline", "source", "worlds-and-contracts", "evidence")]
+stream = out/("v2w-stream-" + version + ".tgz")
+assets = [offline, source, worlds, stream, evidence]
+metadata = out/"release-manifest.json"
+checks = out/"SHA256SUMS.txt"
+
+def digest(file):
+    return sha256(file.read_bytes()).hexdigest()
+
+def add(archive, file, name=None):
+    archive.writestr(ZipInfo(name or file.as_posix()), file.read_bytes(),
+                     compress_type=ZIP_DEFLATED, compresslevel=8)
+
+def record():
+    return [{"name": a.name, "sha256": digest(a), "bytes": a.stat().st_size} for a in assets]
+
+def checksums():
+    return "".join(digest(a)+"  "+a.name+"\n" for a in [*assets, metadata]).encode()
+
+def tree(archive, folder, prefix):
+    paths = sorted(p for p in folder.rglob("*") if p.is_file())
+    assert paths, folder
+    for file in paths:
+        assert not file.is_symlink()
+        add(archive, file, prefix + "/" + file.relative_to(folder).as_posix())
+
+for name, expected in files.items():
+    assert (site/name).resolve().is_relative_to(site.resolve())
+    assert digest(site/name) == expected, name
+
+if action == "build":
+    series, pr, run, proof, expected_stream = options
+    assert digest(stream) == expected_stream
+    proof = Path(proof)
+    assert not subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"])
+    subprocess.run([sys.executable, "tools/offline.py", site, out], check=True)
+    subprocess.run(["git","-c","core.autocrlf=false","archive","--format=zip",
+                    "--prefix="+base+"/","-o",source,revision], check=True)
+    with ZipFile(worlds, "w") as archive:
+        for name in sorted(files):
+            if name.startswith(("schema/","contracts/","examples/")) or name in ("LICENSE","worlds.json"):
+                add(archive, site/name, name)
+    with ZipFile(evidence, "w") as archive:
+        tree(archive, Path("evidence")/series, "evidence/"+series)
+        for name in ("manual.md", "manual.zh-CN.md", "release-"+version+".md", series+".md"):
+            add(archive, Path("docs")/name)
+        add(archive, Path("LICENSE"))
+        add(archive, site/"build-manifest.json", "build-manifest.json")
+        tree(archive, proof, "verification")
+    header = json.loads((proof/"combination.json").read_bytes())
+    header.update(project="styayur/V2Wpro", tag=tag, commit=revision, pullRequest=int(pr), pagesRun=run,
+                  siteManifestSha256=digest(site/"build-manifest.json"), siteFiles=len(files),
+                  stream=version, assets=record())
+    metadata.write_bytes((json.dumps(header, ensure_ascii=False, indent=2)+"\n").encode())
+    checks.write_bytes(checksums())
+elif action == "verify":
+    expected_dir, = options
+    for name in [*assets, metadata, checks]:
+        assert digest(name) == digest(Path(expected_dir)/name.name), name
+else:
+    raise ValueError("build or verify")
+
+assert len(list(out.iterdir())) == 7
+assert checks.read_bytes() == checksums()
+info = json.loads(metadata.read_bytes())
+assert info["commit"] == revision and info["tag"] == tag and info["assets"] == record()
+assert info["siteManifestSha256"] == digest(site/"build-manifest.json")
+for file in [source, worlds, offline, evidence]:
+    with ZipFile(file) as archive:
+        assert archive.testzip() is None
+        assert len(archive.namelist()) == len(set(archive.namelist()))
+        print(file.name, len(archive.namelist()), "entries")
+with ZipFile(source) as archive:
+    assert archive.comment.decode() == revision
+    assert json.loads(archive.read(base+"/package.json"))["version"] == version
+with ZipFile(worlds) as archive:
+    for name in archive.namelist():
+        assert sha256(archive.read(name)).hexdigest() == files[name]
+with ZipFile(offline) as archive:
+    assert revision in archive.read("README.txt").decode()
+    for name, expected in files.items():
+        assert sha256(archive.read(name)).hexdigest() == expected, name
+with ZipFile(evidence) as archive:
+    assert json.loads(archive.read("build-manifest.json")) == manifest
+    if info["pagesRun"] != "candidate":
+        live = json.loads(archive.read("verification/live/browser.json"))
+        links = json.loads(archive.read("verification/all-online/report.json"))
+        assert live["source"] == "https://styayur.github.io/V2Wpro/"
+        assert len(live["cases"]) == 4 and not live["errors"]
+        assert len(links["results"]) >= 14 and not links["errors"]
+with tarfile.open(stream) as archive:
+    assert json.load(archive.extractfile("package/package.json"))["version"] == version
+print(checks.read_text())
+print("Seven verified assets for", revision)

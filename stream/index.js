@@ -33,8 +33,9 @@ function crossing(f,x,z,links) {
   return f.ridge(x,z+.5) + .32*f.unit(x,z,811) > 1.32-1.36*links;
 }
 
-export function generateTile(theme,seed,x,z,rules) {
-  return build(theme,seed,x,z,false,rules);
+export function generateTile(theme,seed,x,z,rules,replay) {
+  if(replay!==undefined&&replay!=='0.8.0')throw new RangeError('Unknown replay version');
+  return build(theme,seed,x,z,false,rules,replay);
 }
 
 // Render proxy only. Keep the exact edge sockets, well contours and island
@@ -43,7 +44,7 @@ export function generateOutlook(theme,seed,x,z,rules) {
   return build(theme,seed,x,z,true,rules);
 }
 
-function build(theme,seed,x,z,outlook,rules) {
+function build(theme,seed,x,z,outlook,rules,replay) {
   validate(theme,seed);
   if(![x,z].every(k=>Number.isSafeInteger(k) && Math.abs(k)<2**40))
     throw new RangeError('Tile exceeds sub-metre precision');
@@ -53,7 +54,7 @@ function build(theme,seed,x,z,outlook,rules) {
   const station=t=>spine(f,x,z,t,cloth);
   const basin=f.basin(x,z);
   const settings=parameters(theme,rules);
-  const context={x,z,f,m,r,region,station,basin,outlook,settings};
+  const context={x,z,f,m,r,region,station,basin,outlook,settings,replay};
   if(!cave) tidalArch(context, cloth);
   if(cloth) return silk(context);
   const edge=cave ? 0x64fff4 : 0xffca66;

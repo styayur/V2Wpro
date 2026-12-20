@@ -26,5 +26,5 @@ export interface StreamTile {
   bridges:number; islands:number; buildings:number;
   fingerprint:number;
 }
-export function generateTile(theme:Theme, seed:number, x:number, z:number,rules?:Rules): StreamTile;
+export function generateTile(theme:Theme, seed:number, x:number, z:number,rules?:Rules,replay?:'0.8.0'): StreamTile;
 export function generateOutlook(theme:Theme, seed:number, x:number, z:number,rules?:Rules): StreamTile;

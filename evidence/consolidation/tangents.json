@@ -1,0 +1,5802 @@
+{
+  "model": "constant-speed tangent, hull margin in metres",
+  "game": false,
+  "rows": [
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.41041,
+          "margin": 1.21041,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 0,
+          "margin": -3.2,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 5.89648,
+          "margin": 2.69648,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 5.89648,
+          "margin": 2.69648,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49794,
+          "margin": 3.29794,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49794,
+          "margin": 3.29794,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 5.13347,
+          "margin": 1.93347,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 2.04047,
+          "margin": -1.15953,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.10326,
+          "margin": 2.90326,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.10326,
+          "margin": 2.90326,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.4994,
+          "margin": 3.2994,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.4994,
+          "margin": 3.2994,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.36415,
+          "margin": 1.16415,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.38445,
+          "margin": -1.81555,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.24512,
+          "margin": 3.04512,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.24512,
+          "margin": 3.04512,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49874,
+          "margin": 3.29874,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49874,
+          "margin": 3.29874,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.36723,
+          "margin": 1.16723,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.38449,
+          "margin": -1.81551,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.24599,
+          "margin": 3.04599,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.24599,
+          "margin": 3.04599,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49965,
+          "margin": 3.29965,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49965,
+          "margin": 3.29965,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 79757,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.40929,
+          "margin": 1.20929,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 0,
+          "margin": -3.2,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 5.89632,
+          "margin": 2.69632,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 5.89632,
+          "margin": 2.69632,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49777,
+          "margin": 3.29777,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49777,
+          "margin": 3.29777,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 5.03011,
+          "margin": 1.83011,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.70536,
+          "margin": -1.49464,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.07351,
+          "margin": 2.87351,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.07351,
+          "margin": 2.87351,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.4993,
+          "margin": 3.2993,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.4993,
+          "margin": 3.2993,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.36358,
+          "margin": 1.16358,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.38444,
+          "margin": -1.81556,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.24495,
+          "margin": 3.04495,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.24495,
+          "margin": 3.04495,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49857,
+          "margin": 3.29857,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49857,
+          "margin": 3.29857,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.36713,
+          "margin": 1.16713,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.38449,
+          "margin": -1.81551,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.24597,
+          "margin": 3.04597,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.24597,
+          "margin": 3.04597,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49963,
+          "margin": 3.29963,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49963,
+          "margin": 3.29963,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 140053,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.40966,
+          "margin": 1.20966,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 0,
+          "margin": -3.2,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 5.89637,
+          "margin": 2.69637,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 5.89637,
+          "margin": 2.69637,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49782,
+          "margin": 3.29782,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49782,
+          "margin": 3.29782,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 5.06373,
+          "margin": 1.86373,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.81433,
+          "margin": -1.38567,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.08319,
+          "margin": 2.88319,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.08319,
+          "margin": 2.88319,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49934,
+          "margin": 3.29934,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49934,
+          "margin": 3.29934,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.36377,
+          "margin": 1.16377,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.38444,
+          "margin": -1.81556,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.24501,
+          "margin": 3.04501,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.24501,
+          "margin": 3.04501,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49863,
+          "margin": 3.29863,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49863,
+          "margin": 3.29863,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.36716,
+          "margin": 1.16716,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.38449,
+          "margin": -1.81551,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.24598,
+          "margin": 3.04598,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.24598,
+          "margin": 3.04598,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49964,
+          "margin": 3.29964,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49964,
+          "margin": 3.29964,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 160481,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.41043,
+          "margin": 1.21043,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 0,
+          "margin": -3.2,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 5.89648,
+          "margin": 2.69648,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 5.89648,
+          "margin": 2.69648,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49794,
+          "margin": 3.29794,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49794,
+          "margin": 3.29794,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 5.1352,
+          "margin": 1.9352,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 2.04607,
+          "margin": -1.15393,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.10378,
+          "margin": 2.90378,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.10378,
+          "margin": 2.90378,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49939,
+          "margin": 3.29939,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49939,
+          "margin": 3.29939,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.36416,
+          "margin": 1.16416,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.38445,
+          "margin": -1.81555,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.24512,
+          "margin": 3.04512,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.24512,
+          "margin": 3.04512,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49874,
+          "margin": 3.29874,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49874,
+          "margin": 3.29874,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.36723,
+          "margin": 1.16723,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.38449,
+          "margin": -1.81551,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.246,
+          "margin": 3.046,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.246,
+          "margin": 3.046,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49965,
+          "margin": 3.29965,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49965,
+          "margin": 3.29965,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 170003,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.41068,
+          "margin": 1.21068,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 0,
+          "margin": -3.2,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 5.89651,
+          "margin": 2.69651,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 5.89651,
+          "margin": 2.69651,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49798,
+          "margin": 3.29798,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49798,
+          "margin": 3.29798,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 5.15945,
+          "margin": 1.95945,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 2.12479,
+          "margin": -1.07521,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.11077,
+          "margin": 2.91077,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.11077,
+          "margin": 2.91077,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49942,
+          "margin": 3.29942,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49942,
+          "margin": 3.29942,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.36429,
+          "margin": 1.16429,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.38445,
+          "margin": -1.81555,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.24516,
+          "margin": 3.04516,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.24516,
+          "margin": 3.04516,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49878,
+          "margin": 3.29878,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49878,
+          "margin": 3.29878,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.36725,
+          "margin": 1.16725,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.38449,
+          "margin": -1.81551,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.246,
+          "margin": 3.046,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.246,
+          "margin": 3.046,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49966,
+          "margin": 3.29966,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49966,
+          "margin": 3.29966,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 180043,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.40981,
+          "margin": 1.20981,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 0,
+          "margin": -3.2,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 5.89639,
+          "margin": 2.69639,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 5.89639,
+          "margin": 2.69639,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49784,
+          "margin": 3.29784,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49784,
+          "margin": 3.29784,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 5.07677,
+          "margin": 1.87677,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.85659,
+          "margin": -1.34341,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.08691,
+          "margin": 2.88691,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.08691,
+          "margin": 2.88691,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49934,
+          "margin": 3.29934,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49934,
+          "margin": 3.29934,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.36384,
+          "margin": 1.16384,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.38444,
+          "margin": -1.81556,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.24503,
+          "margin": 3.04503,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.24503,
+          "margin": 3.04503,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49865,
+          "margin": 3.29865,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49865,
+          "margin": 3.29865,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.36718,
+          "margin": 1.16718,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.38449,
+          "margin": -1.81551,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.24598,
+          "margin": 3.04598,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.24598,
+          "margin": 3.04598,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49964,
+          "margin": 3.29964,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49964,
+          "margin": 3.29964,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 247071,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.41015,
+          "margin": 1.21015,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 0,
+          "margin": -3.2,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 5.89644,
+          "margin": 2.69644,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 5.89644,
+          "margin": 2.69644,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.4979,
+          "margin": 3.2979,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.4979,
+          "margin": 3.2979,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 5.10916,
+          "margin": 1.90916,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.96164,
+          "margin": -1.23836,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.09627,
+          "margin": 2.89627,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.09627,
+          "margin": 2.89627,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49937,
+          "margin": 3.29937,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49937,
+          "margin": 3.29937,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "cruise",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 66,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.36402,
+          "margin": 1.16402,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.38445,
+          "margin": -1.81555,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.24508,
+          "margin": 3.04508,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.24508,
+          "margin": 3.04508,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.4987,
+          "margin": 3.2987,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.4987,
+          "margin": 3.2987,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 1,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "approach",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 4.3672,
+          "margin": 1.1672,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 1.38449,
+          "margin": -1.81551,
+          "reason": "hull-intersection"
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.24599,
+          "margin": 3.04599,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.24599,
+          "margin": 3.04599,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "study",
+      "module": "bowl",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.49965,
+          "margin": 3.29965,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.49965,
+          "margin": 3.29965,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.45,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.65,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "seed": 935507,
+      "profile": "boost",
+      "relief": 0.4,
+      "edge": "runout",
+      "module": "apron",
+      "fraction": 0.85,
+      "speed": 102,
+      "horizons": [
+        {
+          "seconds": 0.55,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        },
+        {
+          "seconds": 1,
+          "centerClearance": 6.5,
+          "margin": 3.3,
+          "reason": null
+        }
+      ]
+    }
+  ]
+}
