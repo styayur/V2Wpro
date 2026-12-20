@@ -41,3 +41,17 @@ heap, geometry is host-estimated CPU bytes. For the nine streaming samples,
 P95 and P99 are both the maximum. The profiles ran alongside browser tests.
 They describe load and variability only. Jielliuq's original paired test
 remains the release performance gate.
+
+## Release archive
+
+The original candidate records above keep their original hashes. For the
+0.6.0 documentation repack use the [release pins](../release.json).
+
+    node tools/check-morphogenesis.js HOST NEW_JSON ORIGINAL --release
+
+This mode checks the identical tracked host tree before accepting a new
+squash commit ID. Both modes enforce the frozen probe and harness hashes,
+both archive pins and all 870 complete records. The host ships its isolated
+0.7.0-rc.7 stream archive. The separate 0.8.0 producer retains its own
+release, rules and content identity. The seam test exercises that current
+producer and does not grant it the older archive's motion qualification.

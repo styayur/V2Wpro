@@ -6,12 +6,13 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 
-const [host, output, baseline] = process.argv.slice(2);
+const [host, output, baseline, mode] = process.argv.slice(2);
+assert(mode === undefined || mode === '--release', 'Unknown pin set');
 assert(host && output && baseline, 'Supply host directory, new output JSON and original 870-probe JSON');
 const read = file => readFileSync(file, 'utf8');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const dir = new URL('../acceptance/morphogenesis-current/', import.meta.url);
-const pin = JSON.parse(read(new URL('stable.json',dir)));
+const pin = JSON.parse(read(new URL(mode ? 'release.json' : 'stable.json',dir)));
 const test = read(new URL('rc-joint.test.ts.txt',dir)).replaceAll('\r\n','\n');
 assert.equal(digest(test),pin.harnessSha256);
 assert.equal(digest(readFileSync(baseline)),pin.originalSha256);
@@ -38,7 +39,15 @@ try {
 } finally { unlinkSync(config); }
 const result = JSON.parse(read(output)), reference = JSON.parse(read(baseline));
 assert.equal(result.rows.length,870);
-assert.equal(result.commit,pin.host);
+if (mode) {
+  // Squash merges have a different commit ID. Require an identical tracked tree.
+  const git = (...args) => execFileSync('git', args, {cwd:host, encoding:'utf8'}).trim();
+  assert.equal(result.commit,git('rev-parse','HEAD'));
+  assert.equal(git('rev-parse','HEAD^{tree}'),pin.hostTree);
+  assert.equal(git('status','--porcelain','--untracked-files=no'),'');
+} else {
+  assert.equal(result.commit,pin.host);
+}
 assert.equal(result.version,pin.version);
 assert.equal(result.source,pin.source);
 assert.deepEqual(result.seeds,reference.seeds);
