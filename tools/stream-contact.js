@@ -33,6 +33,8 @@ try{
   await page.click('#start-button');await page.evaluate(()=>document.activeElement.blur());
   await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__.snapshot().runTime>0);
   await key('Space');
+  const fast=process.env.BOOST_TURN==="1";
+  let stage=0;
   let previous=entry,contact=0,started=false,released=0,mark=100,misses=0,progress=performance.now();
   for(;;){
     const s=await sample(),dt=s.t-previous.t;
@@ -45,6 +47,15 @@ try{
     }
     rows.push({...s,contact});previous=s;
     if(s.impacts||s.mode!=='running'||s.t>185||performance.now()-progress>5000||misses>4||(!started&&s.t>4))break;
+    if(fast&&started&&!released){
+      if(!stage&&s.t>1.6){await key('Shift','down');stage++}
+      if(stage===1&&s.t>3||stage===2&&s.t>4.1){
+        const k=stage===1?'e':'q';
+        keys.push({t:s.t,k,action:'press',delay:55});
+        await page.keyboard.press(k,{delay:55});stage++;
+      }
+      if(stage===3&&s.t>7){await key('Shift','up');stage++}
+    }
     if(contact>=mark){console.log(s.t,s.phase,contact,s.p,s.generatedTotal);await shot('at-'+mark);save();mark+=1000}
     if(contact>=Number(goal)&&!released){await key('Space');released=s.t}
     if(released&&s.t>released+1.2)break;
