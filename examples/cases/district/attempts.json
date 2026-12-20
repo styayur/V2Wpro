@@ -1,0 +1,795 @@
+[
+  {
+    "k": 0,
+    "options": {},
+    "metrics": {
+      "score": 84.876,
+      "failures": [],
+      "anchors": [
+        {
+          "id": "n1",
+          "kind": "hall",
+          "x": 412.639,
+          "z": -121.337,
+          "vertices": 816,
+          "shore": 306.773,
+          "actual": true
+        },
+        {
+          "id": "n2",
+          "kind": "hall",
+          "x": 525.843,
+          "z": -37.482,
+          "vertices": 246,
+          "shore": 367.897,
+          "actual": true
+        },
+        {
+          "id": "n3",
+          "kind": "hall",
+          "x": 507.669,
+          "z": -114.756,
+          "vertices": 210,
+          "shore": 400.423,
+          "actual": true
+        },
+        {
+          "id": "n4",
+          "kind": "hall",
+          "x": 339.23,
+          "z": -163.265,
+          "vertices": 396,
+          "shore": 241.043,
+          "actual": true
+        },
+        {
+          "id": "n5",
+          "kind": "hall",
+          "x": 261,
+          "z": -138.108,
+          "vertices": 306,
+          "shore": 158.453,
+          "actual": true
+        },
+        {
+          "id": "n6",
+          "kind": "hall",
+          "x": 538.422,
+          "z": -205.193,
+          "vertices": 258,
+          "shore": 445.603,
+          "actual": true
+        },
+        {
+          "id": "n7",
+          "kind": "hall",
+          "x": 298.735,
+          "z": -205.193,
+          "vertices": 456,
+          "shore": 205.916,
+          "actual": true
+        },
+        {
+          "id": "n8",
+          "kind": "hall",
+          "x": 490.873,
+          "z": -128.037,
+          "vertices": 174,
+          "shore": 386.369,
+          "actual": true
+        },
+        {
+          "id": "n9",
+          "kind": "hall",
+          "x": 338.528,
+          "z": -121.337,
+          "vertices": 396,
+          "shore": 232.662,
+          "actual": true
+        },
+        {
+          "id": "n10",
+          "kind": "hall",
+          "x": 344.437,
+          "z": -255.506,
+          "vertices": 396,
+          "shore": 253.771,
+          "actual": true
+        },
+        {
+          "id": "n11",
+          "kind": "hall",
+          "x": 480.71,
+          "z": -109.19,
+          "vertices": 210,
+          "shore": 372.268,
+          "actual": true
+        },
+        {
+          "id": "n12",
+          "kind": "hall",
+          "x": 346.535,
+          "z": -79.41,
+          "vertices": 396,
+          "shore": 231.34,
+          "actual": true
+        },
+        {
+          "id": "n13",
+          "kind": "hall",
+          "x": 525.843,
+          "z": -138.108,
+          "vertices": 246,
+          "shore": 423.296,
+          "actual": true
+        },
+        {
+          "id": "n14",
+          "kind": "hall",
+          "x": 348.041,
+          "z": -213.578,
+          "vertices": 396,
+          "shore": 256,
+          "actual": true
+        },
+        {
+          "id": "n15",
+          "kind": "hall",
+          "x": 346.769,
+          "z": -37.482,
+          "vertices": 396,
+          "shore": 221.726,
+          "actual": true
+        }
+      ],
+      "confirmedDirectionalEdges": 14,
+      "edges": 28,
+      "triangles": 88946,
+      "trees": 382,
+      "wet": 609,
+      "biomes": [
+        "sand",
+        "larch",
+        "bed",
+        "woodland",
+        "steppe",
+        "scree",
+        "snow",
+        "fir"
+      ],
+      "downhill": 21,
+      "areas": {
+        "channel": 103200,
+        "lake": 0,
+        "tributary": 170000,
+        "boundary": 216800
+      },
+      "filled": 0,
+      "cave": {
+        "clear": true,
+        "margin": 7.3,
+        "tested": 540,
+        "metres": 1453.078,
+        "tightest": [
+          -855.517,
+          25.284,
+          330
+        ]
+      },
+      "transit": null,
+      "overview": {
+        "position": [
+          117,
+          865,
+          286
+        ],
+        "target": [
+          110,
+          80,
+          70
+        ],
+        "cut": 32.19738154710815
+      }
+    }
+  },
+  {
+    "k": 1,
+    "options": {
+      "seed": 16050,
+      "rules": {
+        "erosion": 0.76,
+        "rain": 0.9
+      },
+      "dz": 36
+    },
+    "metrics": {
+      "score": 84.892,
+      "failures": [],
+      "anchors": [
+        {
+          "id": "n1",
+          "kind": "hall",
+          "x": 412.639,
+          "z": -85.337,
+          "vertices": 816,
+          "shore": 237.502,
+          "actual": true
+        },
+        {
+          "id": "n2",
+          "kind": "hall",
+          "x": 525.843,
+          "z": -1.482,
+          "vertices": 246,
+          "shore": 281.956,
+          "actual": true
+        },
+        {
+          "id": "n3",
+          "kind": "hall",
+          "x": 507.669,
+          "z": -78.756,
+          "vertices": 210,
+          "shore": 331.988,
+          "actual": true
+        },
+        {
+          "id": "n4",
+          "kind": "hall",
+          "x": 339.23,
+          "z": -127.265,
+          "vertices": 396,
+          "shore": 169.876,
+          "actual": true
+        },
+        {
+          "id": "n5",
+          "kind": "hall",
+          "x": 261,
+          "z": -102.108,
+          "vertices": 270,
+          "shore": 87.729,
+          "actual": true
+        },
+        {
+          "id": "n6",
+          "kind": "hall",
+          "x": 538.422,
+          "z": -169.193,
+          "vertices": 222,
+          "shore": 377.607,
+          "actual": true
+        },
+        {
+          "id": "n7",
+          "kind": "hall",
+          "x": 298.735,
+          "z": -169.193,
+          "vertices": 456,
+          "shore": 137.92,
+          "actual": true
+        },
+        {
+          "id": "n8",
+          "kind": "hall",
+          "x": 490.873,
+          "z": -92.037,
+          "vertices": 210,
+          "shore": 316.401,
+          "actual": true
+        },
+        {
+          "id": "n9",
+          "kind": "hall",
+          "x": 338.528,
+          "z": -85.337,
+          "vertices": 396,
+          "shore": 163.391,
+          "actual": true
+        },
+        {
+          "id": "n10",
+          "kind": "hall",
+          "x": 344.437,
+          "z": -219.506,
+          "vertices": 396,
+          "shore": 194.714,
+          "actual": true
+        },
+        {
+          "id": "n11",
+          "kind": "hall",
+          "x": 480.71,
+          "z": -73.19,
+          "vertices": 210,
+          "shore": 304.657,
+          "actual": true
+        },
+        {
+          "id": "n12",
+          "kind": "hall",
+          "x": 346.535,
+          "z": -43.41,
+          "vertices": 396,
+          "shore": 169.954,
+          "actual": true
+        },
+        {
+          "id": "n13",
+          "kind": "hall",
+          "x": 525.843,
+          "z": -102.108,
+          "vertices": 210,
+          "shore": 352.572,
+          "actual": true
+        },
+        {
+          "id": "n14",
+          "kind": "hall",
+          "x": 348.041,
+          "z": -177.578,
+          "vertices": 396,
+          "shore": 189.09,
+          "actual": true
+        },
+        {
+          "id": "n15",
+          "kind": "hall",
+          "x": 346.769,
+          "z": -1.482,
+          "vertices": 396,
+          "shore": 173.792,
+          "actual": true
+        }
+      ],
+      "confirmedDirectionalEdges": 14,
+      "edges": 28,
+      "triangles": 91404,
+      "trees": 427,
+      "wet": 587,
+      "biomes": [
+        "woodland",
+        "larch",
+        "steppe",
+        "scree",
+        "sand",
+        "bed",
+        "fir",
+        "snow"
+      ],
+      "downhill": 21,
+      "areas": {
+        "channel": 106000,
+        "lake": 0,
+        "tributary": 168000,
+        "boundary": 216000
+      },
+      "filled": 0,
+      "cave": {
+        "clear": true,
+        "margin": 7.3,
+        "tested": 631,
+        "metres": 1726.013,
+        "tightest": [
+          -855.517,
+          25.284,
+          330
+        ]
+      },
+      "transit": null,
+      "overview": {
+        "position": [
+          117,
+          865,
+          286
+        ],
+        "target": [
+          110,
+          80,
+          70
+        ],
+        "cut": 32.19738154710815
+      }
+    }
+  },
+  {
+    "k": 2,
+    "options": {
+      "seed": 23969,
+      "rules": {
+        "erosion": 0.89,
+        "rain": 0.74
+      },
+      "dz": 83
+    },
+    "metrics": {
+      "score": 84.769,
+      "failures": [],
+      "anchors": [
+        {
+          "id": "n1",
+          "kind": "hall",
+          "x": 412.639,
+          "z": -38.337,
+          "vertices": 816,
+          "shore": 285.555,
+          "actual": true
+        },
+        {
+          "id": "n2",
+          "kind": "hall",
+          "x": 525.843,
+          "z": 45.518,
+          "vertices": 246,
+          "shore": 352.593,
+          "actual": true
+        },
+        {
+          "id": "n3",
+          "kind": "hall",
+          "x": 507.669,
+          "z": -31.756,
+          "vertices": 174,
+          "shore": 379.042,
+          "actual": true
+        },
+        {
+          "id": "n4",
+          "kind": "hall",
+          "x": 339.23,
+          "z": -80.265,
+          "vertices": 396,
+          "shore": 220.991,
+          "actual": true
+        },
+        {
+          "id": "n5",
+          "kind": "hall",
+          "x": 261,
+          "z": -55.108,
+          "vertices": 306,
+          "shore": 137.678,
+          "actual": true
+        },
+        {
+          "id": "n6",
+          "kind": "hall",
+          "x": 538.422,
+          "z": -122.193,
+          "vertices": 222,
+          "shore": 426.833,
+          "actual": true
+        },
+        {
+          "id": "n7",
+          "kind": "hall",
+          "x": 298.735,
+          "z": -122.193,
+          "vertices": 456,
+          "shore": 187.146,
+          "actual": true
+        },
+        {
+          "id": "n8",
+          "kind": "hall",
+          "x": 490.873,
+          "z": -45.037,
+          "vertices": 210,
+          "shore": 365.323,
+          "actual": true
+        },
+        {
+          "id": "n9",
+          "kind": "hall",
+          "x": 338.528,
+          "z": -38.337,
+          "vertices": 396,
+          "shore": 211.444,
+          "actual": true
+        },
+        {
+          "id": "n10",
+          "kind": "hall",
+          "x": 344.437,
+          "z": -172.506,
+          "vertices": 396,
+          "shore": 237.654,
+          "actual": true
+        },
+        {
+          "id": "n11",
+          "kind": "hall",
+          "x": 480.71,
+          "z": -26.19,
+          "vertices": 210,
+          "shore": 350.754,
+          "actual": true
+        },
+        {
+          "id": "n12",
+          "kind": "hall",
+          "x": 346.535,
+          "z": 3.59,
+          "vertices": 396,
+          "shore": 209.202,
+          "actual": true
+        },
+        {
+          "id": "n13",
+          "kind": "hall",
+          "x": 525.843,
+          "z": -55.108,
+          "vertices": 210,
+          "shore": 402.521,
+          "actual": true
+        },
+        {
+          "id": "n14",
+          "kind": "hall",
+          "x": 348.041,
+          "z": -130.578,
+          "vertices": 396,
+          "shore": 237.488,
+          "actual": true
+        },
+        {
+          "id": "n15",
+          "kind": "hall",
+          "x": 346.769,
+          "z": 45.518,
+          "vertices": 396,
+          "shore": 198.947,
+          "actual": true
+        }
+      ],
+      "confirmedDirectionalEdges": 14,
+      "edges": 28,
+      "triangles": 92140,
+      "trees": 376,
+      "wet": 565,
+      "biomes": [
+        "larch",
+        "woodland",
+        "steppe",
+        "sand",
+        "bed",
+        "scree",
+        "fir",
+        "snow"
+      ],
+      "downhill": 21,
+      "areas": {
+        "channel": 106400,
+        "lake": 0,
+        "tributary": 161600,
+        "boundary": 222000
+      },
+      "filled": 0,
+      "cave": {
+        "clear": true,
+        "margin": 7.3,
+        "tested": 642,
+        "metres": 1760.85,
+        "tightest": [
+          -855.517,
+          25.284,
+          330
+        ]
+      },
+      "transit": null,
+      "overview": {
+        "position": [
+          117,
+          865,
+          286
+        ],
+        "target": [
+          110,
+          80,
+          70
+        ],
+        "cut": 32.19738154710815
+      }
+    }
+  },
+  {
+    "k": 3,
+    "options": {
+      "seed": 31888,
+      "rules": {
+        "erosion": 0.57,
+        "rain": 0.82
+      },
+      "dz": 116
+    },
+    "metrics": {
+      "score": 84.892,
+      "failures": [],
+      "anchors": [
+        {
+          "id": "n1",
+          "kind": "hall",
+          "x": 412.639,
+          "z": -5.337,
+          "vertices": 816,
+          "shore": 247.479,
+          "actual": true
+        },
+        {
+          "id": "n2",
+          "kind": "hall",
+          "x": 525.843,
+          "z": 78.518,
+          "vertices": 246,
+          "shore": 251.393,
+          "actual": true
+        },
+        {
+          "id": "n3",
+          "kind": "hall",
+          "x": 507.669,
+          "z": 1.244,
+          "vertices": 174,
+          "shore": 332.815,
+          "actual": true
+        },
+        {
+          "id": "n4",
+          "kind": "hall",
+          "x": 339.23,
+          "z": -47.265,
+          "vertices": 396,
+          "shore": 172.862,
+          "actual": true
+        },
+        {
+          "id": "n5",
+          "kind": "hall",
+          "x": 261,
+          "z": -22.108,
+          "vertices": 306,
+          "shore": 94.786,
+          "actual": true
+        },
+        {
+          "id": "n6",
+          "kind": "hall",
+          "x": 538.422,
+          "z": -89.193,
+          "vertices": 258,
+          "shore": 375.383,
+          "actual": true
+        },
+        {
+          "id": "n7",
+          "kind": "hall",
+          "x": 298.735,
+          "z": -89.193,
+          "vertices": 456,
+          "shore": 135.696,
+          "actual": true
+        },
+        {
+          "id": "n8",
+          "kind": "hall",
+          "x": 490.873,
+          "z": -12.037,
+          "vertices": 174,
+          "shore": 325.201,
+          "actual": true
+        },
+        {
+          "id": "n9",
+          "kind": "hall",
+          "x": 338.528,
+          "z": -5.337,
+          "vertices": 396,
+          "shore": 173.368,
+          "actual": true
+        },
+        {
+          "id": "n10",
+          "kind": "hall",
+          "x": 344.437,
+          "z": -139.506,
+          "vertices": 396,
+          "shore": 189.879,
+          "actual": true
+        },
+        {
+          "id": "n11",
+          "kind": "hall",
+          "x": 480.71,
+          "z": 6.81,
+          "vertices": 210,
+          "shore": 316.778,
+          "actual": true
+        },
+        {
+          "id": "n12",
+          "kind": "hall",
+          "x": 346.535,
+          "z": 36.59,
+          "vertices": 396,
+          "shore": 187.144,
+          "actual": true
+        },
+        {
+          "id": "n13",
+          "kind": "hall",
+          "x": 525.843,
+          "z": -22.108,
+          "vertices": 246,
+          "shore": 352.166,
+          "actual": true
+        },
+        {
+          "id": "n14",
+          "kind": "hall",
+          "x": 348.041,
+          "z": -97.578,
+          "vertices": 396,
+          "shore": 186.137,
+          "actual": true
+        },
+        {
+          "id": "n15",
+          "kind": "hall",
+          "x": 346.769,
+          "z": 78.518,
+          "vertices": 396,
+          "shore": 196.682,
+          "actual": true
+        }
+      ],
+      "confirmedDirectionalEdges": 14,
+      "edges": 28,
+      "triangles": 92154,
+      "trees": 367,
+      "wet": 607,
+      "biomes": [
+        "woodland",
+        "larch",
+        "steppe",
+        "sand",
+        "scree",
+        "bed",
+        "fir",
+        "snow"
+      ],
+      "downhill": 21,
+      "areas": {
+        "channel": 108800,
+        "lake": 0,
+        "tributary": 165200,
+        "boundary": 216000
+      },
+      "filled": 0,
+      "cave": {
+        "clear": true,
+        "margin": 7.3,
+        "tested": 604,
+        "metres": 1646.52,
+        "tightest": [
+          -855.517,
+          25.284,
+          330
+        ]
+      },
+      "transit": null,
+      "overview": {
+        "position": [
+          117,
+          865,
+          286
+        ],
+        "target": [
+          110,
+          80,
+          70
+        ],
+        "cut": 32.19738154710815
+      }
+    }
+  }
+]

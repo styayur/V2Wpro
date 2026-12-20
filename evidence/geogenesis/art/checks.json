@@ -1,0 +1,889 @@
+{
+  "browser": "160.0.8195.19",
+  "offline": false,
+  "live": false,
+  "kind": "full",
+  "shots": [
+    {
+      "name": "snowmelt-orbit",
+      "world": "snowmelt",
+      "seed": 66107,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          365,
+          371,
+          487.99999999999994
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          58,
+          112,
+          15
+        ]
+      },
+      "triangles": 143711,
+      "tiles": 81,
+      "bytes": 14243508
+    },
+    {
+      "name": "snowmelt-survey",
+      "world": "snowmelt",
+      "seed": 66107,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          365,
+          371,
+          487.99999999999994
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          58,
+          112,
+          15
+        ]
+      },
+      "triangles": 143711,
+      "tiles": 81,
+      "bytes": 14243508
+    },
+    {
+      "name": "snowmelt-solid",
+      "world": "snowmelt",
+      "seed": 66107,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          365,
+          371,
+          487.99999999999994
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          58,
+          112,
+          15
+        ]
+      },
+      "triangles": 143711,
+      "tiles": 81,
+      "bytes": 14243508
+    },
+    {
+      "name": "snowmelt-overview",
+      "world": "snowmelt",
+      "seed": 66107,
+      "camera": {
+        "mode": "overview",
+        "position": [
+          117,
+          865,
+          285.9999999999999
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          110,
+          80,
+          70
+        ]
+      },
+      "triangles": 136097,
+      "tiles": 81,
+      "bytes": 14243508
+    },
+    {
+      "name": "snowmelt-surface",
+      "world": "snowmelt",
+      "seed": 66107,
+      "camera": {
+        "mode": "surface",
+        "position": [
+          153.79546053048097,
+          105,
+          80
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          168.79589021926253,
+          98.10849644809625,
+          22.31556286184272
+        ]
+      },
+      "triangles": 82127,
+      "tiles": 81,
+      "bytes": 14243508
+    },
+    {
+      "name": "snowmelt-lower",
+      "world": "snowmelt",
+      "seed": 66107,
+      "camera": {
+        "mode": "lower",
+        "position": [
+          -169.31601391260503,
+          30.19738154710815,
+          110
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          -175.83484258387605,
+          26.688703644098474,
+          50.458467838595666
+        ]
+      },
+      "triangles": 100878,
+      "tiles": 81,
+      "bytes": 14478120
+    },
+    {
+      "name": "snowmelt-section",
+      "world": "snowmelt",
+      "seed": 66107,
+      "camera": {
+        "mode": "section",
+        "position": [
+          95.68398608739497,
+          250,
+          370
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          -169.31601391260503,
+          5,
+          109.99999999999999
+        ]
+      },
+      "triangles": 131812,
+      "tiles": 81,
+      "bytes": 14478120
+    },
+    {
+      "name": "snowmelt-lake",
+      "world": "snowmelt",
+      "seed": 66107,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          208.2848991347904,
+          278,
+          -140.00000000000003
+        ],
+        "cut": 42,
+        "target": [
+          124.28489913479042,
+          79,
+          -386
+        ]
+      },
+      "triangles": 111024,
+      "tiles": 81,
+      "bytes": 13678776
+    },
+    {
+      "name": "snowmelt-mouth",
+      "world": "snowmelt",
+      "seed": 66107,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          290,
+          296,
+          586
+        ],
+        "cut": 42,
+        "target": [
+          110.00000000000001,
+          75,
+          423.00000000000006
+        ]
+      },
+      "triangles": 115291,
+      "tiles": 81,
+      "bytes": 13829436
+    },
+    {
+      "name": "snowmelt-deep",
+      "world": "snowmelt",
+      "seed": 66107,
+      "camera": {
+        "mode": "lower",
+        "position": [
+          -173.0433237260249,
+          -27.80261845289185,
+          110
+        ],
+        "cut": 42,
+        "target": [
+          -173.15506884839155,
+          -32.37501207800445,
+          50.17458124204514
+        ]
+      },
+      "triangles": 103190,
+      "tiles": 81,
+      "bytes": 14478120
+    },
+    {
+      "name": "snowmelt-shaft",
+      "world": "snowmelt",
+      "seed": 66107,
+      "camera": {
+        "mode": "lower",
+        "position": [
+          -169.31601391260503,
+          38.19738154710815,
+          118
+        ],
+        "cut": 42,
+        "target": [
+          -169.31601391260503,
+          98.15926251316077,
+          115.86158212387384
+        ]
+      },
+      "triangles": 79350,
+      "tiles": 81,
+      "bytes": 14478120
+    },
+    {
+      "name": "snowmelt-other",
+      "world": "snowmelt",
+      "seed": 721823,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          365,
+          371,
+          487.99999999999994
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          58,
+          112,
+          15
+        ]
+      },
+      "triangles": 140595,
+      "tiles": 81,
+      "bytes": 14274756
+    },
+    {
+      "name": "estuary-orbit",
+      "world": "estuary",
+      "seed": 8131,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          -71,
+          274,
+          397
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          209,
+          82.99999999999999,
+          46.99999999999999
+        ]
+      },
+      "triangles": 87581,
+      "tiles": 81,
+      "bytes": 11997900
+    },
+    {
+      "name": "estuary-survey",
+      "world": "estuary",
+      "seed": 8131,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          -71,
+          274,
+          397
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          209,
+          82.99999999999999,
+          46.99999999999999
+        ]
+      },
+      "triangles": 87581,
+      "tiles": 81,
+      "bytes": 11997900
+    },
+    {
+      "name": "estuary-solid",
+      "world": "estuary",
+      "seed": 8131,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          -71,
+          274,
+          397
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          209,
+          82.99999999999999,
+          46.99999999999999
+        ]
+      },
+      "triangles": 87581,
+      "tiles": 81,
+      "bytes": 11997900
+    },
+    {
+      "name": "estuary-overview",
+      "world": "estuary",
+      "seed": 8131,
+      "camera": {
+        "mode": "overview",
+        "position": [
+          117,
+          865,
+          285.9999999999999
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          110,
+          80,
+          70
+        ]
+      },
+      "triangles": 113945,
+      "tiles": 81,
+      "bytes": 11997900
+    },
+    {
+      "name": "estuary-surface",
+      "world": "estuary",
+      "seed": 8131,
+      "camera": {
+        "mode": "surface",
+        "position": [
+          159,
+          105,
+          125
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          218.625458069998,
+          103.07659812677426,
+          118.58866042258087
+        ]
+      },
+      "triangles": 57227,
+      "tiles": 81,
+      "bytes": 11997900
+    },
+    {
+      "name": "estuary-lower",
+      "world": "estuary",
+      "seed": 8131,
+      "camera": {
+        "mode": "lower",
+        "position": [
+          -885.0229213755365,
+          25.446485313748,
+          550
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          -872.4424968007801,
+          21.961668882177097,
+          491.4373073368623
+        ]
+      },
+      "triangles": 63751,
+      "tiles": 81,
+      "bytes": 11018988
+    },
+    {
+      "name": "estuary-section",
+      "world": "estuary",
+      "seed": 8131,
+      "camera": {
+        "mode": "section",
+        "position": [
+          -620.0229213755365,
+          250,
+          810
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          -885.0229213755365,
+          5,
+          550
+        ]
+      },
+      "triangles": 88555,
+      "tiles": 81,
+      "bytes": 11018988
+    },
+    {
+      "name": "estuary-lake",
+      "world": "estuary",
+      "seed": 8131,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          156.86713519288446,
+          278,
+          -140.00000000000003
+        ],
+        "cut": 42,
+        "target": [
+          72.86713519288449,
+          78.99999999999999,
+          -386
+        ]
+      },
+      "triangles": 97948,
+      "tiles": 81,
+      "bytes": 12801456
+    },
+    {
+      "name": "estuary-mouth",
+      "world": "estuary",
+      "seed": 8131,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          290,
+          296,
+          586
+        ],
+        "cut": 42,
+        "target": [
+          110.00000000000001,
+          75,
+          423.00000000000006
+        ]
+      },
+      "triangles": 91169,
+      "tiles": 81,
+      "bytes": 11799900
+    },
+    {
+      "name": "estuary-deep",
+      "world": "estuary",
+      "seed": 8131,
+      "camera": {
+        "mode": "lower",
+        "position": [
+          -862.0008187262317,
+          -32.553514686252,
+          550
+        ],
+        "cut": 42,
+        "target": [
+          -865.7133605681863,
+          -37.15280099776892,
+          490.29184646552505
+        ]
+      },
+      "triangles": 61698,
+      "tiles": 81,
+      "bytes": 11610576
+    },
+    {
+      "name": "estuary-shaft",
+      "world": "estuary",
+      "seed": 8131,
+      "camera": {
+        "mode": "lower",
+        "position": [
+          -885.0229213755365,
+          33.446485313748,
+          558
+        ],
+        "cut": 42,
+        "target": [
+          -885.0229213755365,
+          93.39942545529678,
+          555.6240857793539
+        ]
+      },
+      "triangles": 44407,
+      "tiles": 81,
+      "bytes": 11018988
+    },
+    {
+      "name": "estuary-market",
+      "world": "estuary",
+      "seed": 8131,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          231,
+          149,
+          258
+        ],
+        "cut": 42,
+        "target": [
+          340,
+          102.99999999999999,
+          161
+        ]
+      },
+      "triangles": 72458,
+      "tiles": 81,
+      "bytes": 10313784
+    },
+    {
+      "name": "estuary-portal",
+      "world": "estuary",
+      "seed": 8131,
+      "camera": {
+        "mode": "surface",
+        "position": [
+          773,
+          104,
+          110
+        ],
+        "cut": 42,
+        "target": [
+          832.9989113375125,
+          103.63856077507522,
+          110
+        ]
+      },
+      "triangles": 53798,
+      "tiles": 81,
+      "bytes": 10282392
+    },
+    {
+      "name": "estuary-other",
+      "world": "estuary",
+      "seed": 721823,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          -71,
+          274,
+          397
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          209,
+          82.99999999999999,
+          46.99999999999999
+        ]
+      },
+      "triangles": 96426,
+      "tiles": 81,
+      "bytes": 12935088
+    },
+    {
+      "name": "library",
+      "world": "estuary",
+      "seed": 721823,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          -71,
+          274,
+          397
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          209,
+          82.99999999999999,
+          46.99999999999999
+        ]
+      },
+      "triangles": 96426,
+      "tiles": 81,
+      "bytes": 12935088
+    },
+    {
+      "name": "meanders-graph",
+      "world": "estuary",
+      "seed": 721823,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          -71,
+          274,
+          397
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          209,
+          82.99999999999999,
+          46.99999999999999
+        ]
+      },
+      "triangles": 96846,
+      "tiles": 81,
+      "bytes": 12982608
+    },
+    {
+      "name": "meanders-compiled",
+      "world": "snowmelt",
+      "seed": 8131,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          365,
+          371,
+          487.99999999999994
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          58,
+          112,
+          15
+        ]
+      },
+      "triangles": 150058,
+      "tiles": 81,
+      "bytes": 15352128
+    },
+    {
+      "name": "district-graph",
+      "world": "snowmelt",
+      "seed": 8131,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          365,
+          371,
+          487.99999999999994
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          58,
+          112,
+          15
+        ]
+      },
+      "triangles": 150054,
+      "tiles": 81,
+      "bytes": 15351696
+    },
+    {
+      "name": "district-compiled",
+      "world": "estuary",
+      "seed": 8131,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          -71,
+          274,
+          397
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          209,
+          82.99999999999999,
+          46.99999999999999
+        ]
+      },
+      "triangles": 87053,
+      "tiles": 81,
+      "bytes": 12033612
+    },
+    {
+      "name": "reference-graph",
+      "world": "estuary",
+      "seed": 8131,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          -71,
+          274,
+          397
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          209,
+          82.99999999999999,
+          46.99999999999999
+        ]
+      },
+      "triangles": 87073,
+      "tiles": 81,
+      "bytes": 11961324
+    },
+    {
+      "name": "reference-compiled",
+      "world": "snowmelt",
+      "seed": 8131,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          365,
+          371,
+          487.99999999999994
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          58,
+          112,
+          15
+        ]
+      },
+      "triangles": 127792,
+      "tiles": 81,
+      "bytes": 12966552
+    },
+    {
+      "name": "meanders-agent",
+      "world": "snowmelt",
+      "seed": 8131,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          365,
+          371,
+          487.99999999999994
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          58,
+          112,
+          15
+        ]
+      },
+      "triangles": 148828,
+      "tiles": 81,
+      "bytes": 15262776
+    },
+    {
+      "name": "meanders-plan",
+      "world": "snowmelt",
+      "seed": 8131,
+      "camera": {
+        "mode": "overview",
+        "position": [
+          117,
+          865,
+          285.9999999999999
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          110,
+          80,
+          70
+        ]
+      },
+      "triangles": 145946,
+      "tiles": 81,
+      "bytes": 15262776
+    },
+    {
+      "name": "district-agent",
+      "world": "estuary",
+      "seed": 16050,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          -71,
+          274,
+          397
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          209,
+          82.99999999999999,
+          46.99999999999999
+        ]
+      },
+      "triangles": 93388,
+      "tiles": 81,
+      "bytes": 12680712
+    },
+    {
+      "name": "district-plan",
+      "world": "estuary",
+      "seed": 16050,
+      "camera": {
+        "mode": "overview",
+        "position": [
+          117,
+          865,
+          285.9999999999999
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          110,
+          80,
+          70
+        ]
+      },
+      "triangles": 119866,
+      "tiles": 81,
+      "bytes": 12680712
+    },
+    {
+      "name": "reference-agent",
+      "world": "snowmelt",
+      "seed": 8131,
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          365,
+          371,
+          487.99999999999994
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          58,
+          112,
+          15
+        ]
+      },
+      "triangles": 130138,
+      "tiles": 81,
+      "bytes": 13109760
+    },
+    {
+      "name": "reference-plan",
+      "world": "snowmelt",
+      "seed": 8131,
+      "camera": {
+        "mode": "overview",
+        "position": [
+          117,
+          865,
+          285.9999999999999
+        ],
+        "cut": 32.19738154710815,
+        "target": [
+          110,
+          80,
+          70
+        ]
+      },
+      "triangles": 124612,
+      "tiles": 81,
+      "bytes": 13109760
+    }
+  ],
+  "errors": [],
+  "results": [
+    {
+      "file": "meanders.jpg",
+      "objects": 14,
+      "edges": 13,
+      "shots": 0
+    },
+    {
+      "file": "district.glb",
+      "objects": 15,
+      "edges": 28,
+      "shots": 0
+    },
+    {
+      "file": "reference.mp4",
+      "objects": 8,
+      "edges": 7,
+      "shots": 1,
+      "direction": "expanding"
+    }
+  ],
+  "pass": true
+}

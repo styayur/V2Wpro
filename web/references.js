@@ -1,6 +1,7 @@
 import {local as t} from './locale.js';
 import {el,field,button,box} from './popover.js';
 import {makeProject} from '../src/project.js';
+import {spatialAction} from './spatial.js';
 import {themes} from '../stream/index.js';
 
 function measure(frame){
@@ -80,10 +81,10 @@ async function analyze(file){
   return {...source,frames:await frames(file,buffer)};
 }
 export function referencePanel(menu,start){
-  const input=el('input','',{type:'file',multiple:true,accept:'image/*,video/*,.glb,.txt'});
+  const input=el('input','',{type:'file',multiple:true,accept:'image/*,video/*,.glb,.txt,.json'});
   const text=el('textarea','',{rows:3,maxLength:1200,id:'brief'});
-  const report=el('pre'),result=box('bar');
-  const run=button(t('Analyze locally','本地分析'),async()=>{
+  const report=el('pre'),result=box('content');
+  const run=button(t('Colour study','配色研究'),async()=>{
     if(!input.files.length&&!text.value.trim())throw Error(t('Add a reference','请添加素材'));
     if(input.files.length>6)throw Error('≤ 6');
     run.disabled=true;result.replaceChildren();report.textContent=t('Reading…','分析中…');
@@ -114,7 +115,9 @@ export function referencePanel(menu,start){
     }finally{run.disabled=false}
   },'analyze-source','primary');
   menu.show(t('References','从素材生成'),box('content',
+    el('p',t('A spatial plan uses one aerial photo, perspective-gate clip, static GLB, graph or brief. Edit measured relations before generation. The colour study below accepts up to six inputs.',
+      '空间布局适合一张航拍图、一段透视航门短片、一个静态 GLB、场景图或文字。生成前可修订空间关系。下方配色研究支持最多六份输入。')),
     el('p',t('Local measurements guide colour and relief. Keywords include cave, silk, forest and valley. GLB mesh counts influence settlement. This is an approximation.',
     '本地测量影响颜色与起伏。关键词包括洞、丝、林、谷。GLB 网格数影响聚落。生成结果是近似表达。')),
-    field(t('Images, video, text or GLB · up to 6','图像、视频、文本或 GLB · 最多 6 个'),input),field(t('Design brief','设计说明'),text),run,result,report));
+    field(t('Images, video, text or GLB · up to 6','图像、视频、文本或 GLB · 最多 6 个'),input),field(t('Design brief','设计说明'),text),spatialAction(input,text,result,report,start),result,report,run));
 }

@@ -1,4 +1,20 @@
-# Consolidation · Field manual
+# Geogenesis · Field manual
+
+## Follow a watershed
+
+B → Snowmelt Reach opens seed 66107. E → View offers Lake, Confluence, Skylight and Lower stream. Switch to Section and move the cut to see the two stacked galleries. At Copper Quays, seed 8131, follow the bridge through the market to the tunnel. The three historical worlds have upstream and downstream observation stops. A view switch places the camera directly. Use the movement controls for continuous travel.
+
+Click the terrain and open Inspector. Height, estimated humidity and heat use the surface sample at the selected XZ or at the view target. The D8 figure estimates how much of a 580 m square drains into a channel before reaching its perimeter. Water has a visual surface only. The ground, roads, plants, tunnel lining and riverbed are solid in the nine near tiles. The survey does not predict floods.
+
+## Create from a spatial plan
+
+In B → From references, choose one image (JPEG, PNG or WebP), video, text, static GLB or scene JSON and optionally add a short brief. Select Extract spatial plan. Use the plan or the accessible list to select a feature and adjust east, south and size. Review unknowns and confidence. Export the graph to retain edits. Generate, then use E → Genesis → Scene graph to adjust it again. Changing a position against an ordered edge produces an error. Inspect relations under JSON, or use a different interpretation. Undo and compare before saving. Keep scene and project JSON files separate.
+
+The local video sampler reads up to nine seconds at four samples per second. Motion proposals use coloured contours and relative expansion. River order and distances inferred from a single photo are design assumptions. The GLB path reads static triangle positions and node matrices. Unsupported codecs, sparse, skinned and externally referenced geometry need conversion. No upload or account is needed.
+
+Try importing the project.json files under examples/cases/meanders, district and reference. The corresponding scene.json opens in the spatial plan editor. For a reproducible run, use Node 24, FFmpeg and `node tools/geogenesis.js examples/meanders.jpg playtest/river 4`. The output directory must have unused filenames. Existing work is preserved. A failed run writes failure.json. Only an accepted iteration produces project.json.
+
+Projects created in 0.8.0 and 0.8.1 retain the original stream generator identity. To match a diagnostic, use the same version, seed, settings and camera tile. The GLB contains physical triangles only. Use Fly to return to the original entry before checking a flight from that location.
 
 Open [the workshop](https://styayur.github.io/V2Wpro/) or extract the full offline ZIP and open **Open.html**. Use a current WebGL2 browser. The local edition needs no account, network or package install. If your browser restricts file access, run `python -m http.server 8080 --bind 127.0.0.1` in the extracted folder and visit http://127.0.0.1:8080/.
 
@@ -33,6 +49,6 @@ Under **E → View**, Auto starts at 65% per axis when a software renderer is id
 
 ## Local references and studies
 
-B → From references accepts up to six files, each up to 64 MB, plus a brief. The local sampler selects three video frames from five times. Pixels guide warmth, light and relief. Keywords such as forest, valley, cave and silk select design rules. GLB mesh counts guide settlement. Review the measurements, generate and adjust the result. The reference log stores filenames, hashes and the entered brief. Review these before sharing. The generated geography is approximate.
+B → From references → Colour study accepts up to six files, each up to 64 MB, plus a brief. The local sampler selects three video frames from five times. Pixels guide warmth, light and relief. Keywords such as forest, valley, cave and silk select design rules. GLB mesh counts guide settlement. Review the measurements, generate and adjust the result. The reference log stores filenames, hashes and the entered brief. Review these before sharing. The generated geography is approximate.
 
 B → Studies keeps the original WorldIR interpreters. E → Research opens seed controls, the Motion Inspector where supported, sources, prototype or recipe editing, exports and report readback. Tap I for help or hold I/K to pitch in spatial studies. Import a bundled-asset WorldIR through B. Use `node cli.js preview path/to/world.json` for a custom GLB project. See the [flight study tutorial](../web/guide.html#en) and [rule compiler](compiler.md).

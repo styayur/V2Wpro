@@ -14,7 +14,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-function boundedRead(file, limit) {
+export function boundedRead(file, limit) {
   const fd = openSync(file, "r");
   try {
     const stat = fstatSync(fd);

@@ -7,7 +7,8 @@ import {performance} from 'node:perf_hooks';
 import path from 'node:path';
 import {chromium} from 'playwright';
 import {serve} from '../src/server.js';
-import {themes} from '../stream/index.js';
+import {themes as legacy,geoThemes} from '../stream/index.js';
+const themes=process.env.GEOGRAPHY?[...geoThemes,...legacy]:legacy;
 const [dir='dist',profile='mixed',duration='3600',out='playtest/'+profile+'.json']=process.argv.slice(2);
 assert.ok(['continuous','mixed'].includes(profile));
 const seconds=Number(duration);
@@ -18,7 +19,7 @@ const browser=await chromium.launch({channel:'chromium',args:['--enable-precise-
   ...(process.env.D3D?['--use-angle=d3d11','--enable-webgl','--ignore-gpu-blocklist']:['--enable-unsafe-swiftshader'])]});
 const page=await browser.newPage({viewport:{width:960,height:600}});
 const errors=[],samples=[];
-const report={profile,seconds,started:new Date().toISOString(),browser:browser.version(),
+const report={profile,seconds,themes,started:new Date().toISOString(),browser:browser.version(),
   manifest:Object.fromEntries(['app.js','terrain-worker.js'].map(f=>[f,createHash('sha256').update(fs.readFileSync(path.join(dir,f))).digest('hex')])),samples,errors};
 const log=()=>fs.writeFileSync(out,JSON.stringify(report,null,2));
 page.on('pageerror',err=>errors.push(err.message));
@@ -54,7 +55,7 @@ try{
     if(switchWorld){
       if(held)await page.keyboard.up('w');
       const theme=uninterrupted?0:i%themes.length;
-      await page.click('#browse');await page.locator('.slot button').nth(theme).click();
+      await page.click('#browse');await page.locator('.slot button').nth([...legacy,...geoThemes].indexOf(themes[theme])).click();
       await page.waitForFunction(t=>v2w.project.theme===t,themes[theme]);await ready();
       await page.evaluate(({i,seed})=>{
         const {project}=v2w;

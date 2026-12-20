@@ -10,6 +10,8 @@ const paths=[...schemas.map(name=>"schema/"+name),"examples/profiles/skimmer-cru
   "examples/profiles/skimmer-boost.json","examples/kinetic-flight-modules.json",
   "examples/switchyard.json","examples/switchyard.glb","examples/s-curve-study.json",
   "examples/s-curve-study.glb","examples/contact.glb","examples/district.glb",
+  "contracts/geography.json","contracts/rigid-region-experimental.json","examples/meanders.jpg",
+  ...["meanders","district","reference"].flatMap(k=>["scene","project"].map(s=>"examples/cases/"+k+"/"+s+".json")),
   "contracts/jielliuq-surface-flow.json","examples/continuum.json",
   "examples/continuum.glb","examples/continuum.manifest.json","examples/vertical-core/manifest.json",
   "examples/verdant-abyss/manifest.json"];

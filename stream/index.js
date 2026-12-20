@@ -1,3 +1,4 @@
+export * from './geography.js';
 import {size, field, spine, ease, mix, tau} from './field.js';
 import {mesh, tint} from './mesh.js';
 import {subterra} from './subterra.js';
@@ -100,3 +101,4 @@ function build(theme,seed,x,z,outlook,rules,replay) {
   }
   return subterra(context,center);
 }
+export {watershed,network} from './drainage.js';

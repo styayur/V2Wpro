@@ -1,0 +1,40 @@
+{
+  "format": "v2w-geography/1",
+  "version": "0.9.0",
+  "scene": "../schema/scene-graph-1.json",
+  "entry": "v2w-stream.geography(theme,seed,x,z,rules,far)",
+  "surface": [
+    "snowmelt",
+    "estuary"
+  ],
+  "stream": {
+    "metres": 220,
+    "subdivisions": 22,
+    "axes": "X east, Y up, Z south",
+    "level": "stage(z)",
+    "visualOnly": [
+      "liquid",
+      "far"
+    ],
+    "authority": "positions",
+    "collision": "triangle-f32le/1"
+  },
+  "controls": [
+    "relief",
+    "erosion",
+    "discharge",
+    "forest",
+    "temperature",
+    "settlement",
+    "rain",
+    "meander",
+    "plan"
+  ],
+  "wet": "Water skin clipped against the same bed. No fluid dynamics.",
+  "limits": {
+    "plan": 40,
+    "edges": 128,
+    "attempts": 8
+  },
+  "motion": "../contracts/rigid-region-experimental.json"
+}

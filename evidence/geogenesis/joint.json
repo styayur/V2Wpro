@@ -1,0 +1,414 @@
+{
+  "fixedStep": {
+    "rows": 870,
+    "failed": 0,
+    "seeds": 29,
+    "minimum": 2.3758667574059693,
+    "static": true,
+    "equals": "evidence/consolidation/routes.json"
+  },
+  "imports": [
+    {
+      "id": "isles",
+      "seed": 16838,
+      "entry": {
+        "t": 0,
+        "x": 0,
+        "y": 92.3306884765625,
+        "z": 5362.5,
+        "v": 66,
+        "phase": "FLIGHT",
+        "impacts": 0,
+        "mode": "title",
+        "yaw": 0,
+        "pitch": 0,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": -66
+        },
+        "clearance": 7.975459241152656,
+        "engine": "jielliuq/0.6.0"
+      },
+      "sha256": "9ad55abc09de4a733c1600aab97943861660e60acd8e62a556c8ab606e4a9e62",
+      "triangles": 264066,
+      "last": {
+        "t": 103.06666666669476,
+        "x": -0.9404563042408121,
+        "y": 57.84672495412536,
+        "z": -5039.362554404856,
+        "v": 101.56444171520374,
+        "phase": "FLIGHT",
+        "impacts": 0,
+        "mode": "running",
+        "yaw": 0.004679301925434953,
+        "pitch": 0.06889891687694391,
+        "velocity": {
+          "x": -0.4741213816724553,
+          "y": 6.992144939292894,
+          "z": -101.32236149530063
+        },
+        "clearance": 7.381533473946466,
+        "engine": "jielliuq/0.6.0",
+        "dist": 10401.862554404855,
+        "wall": 103.2335803
+      },
+      "result": {
+        "sha256": "9ad55abc09de4a733c1600aab97943861660e60acd8e62a556c8ab606e4a9e62",
+        "consumer": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+        "outcome": "player-observation",
+        "sampledGlideMeters": 10143.36670646643,
+        "sampledGlideSeconds": 100.1333333333595,
+        "longestContinuousSeconds": 100.1333333333595,
+        "longestContinuousMeters": 10143.36670646643,
+        "minimumGlideClearance": 5.902646901111039,
+        "impacts": 0,
+        "phases": [
+          "FLIGHT",
+          "ATTACHING",
+          "GLIDING",
+          "DETACHING"
+        ],
+        "minimumSampledSolidDistance": null,
+        "peakSampledAcceleration": 125.43736633245452,
+        "level": "player-observation",
+        "truncated": false,
+        "layoutReopened": false
+      },
+      "readback": "player-observation · 0 次撞击 · 10143.4 米连续滑行"
+    },
+    {
+      "id": "silk",
+      "seed": 507816,
+      "entry": {
+        "t": 0,
+        "x": 5362.5,
+        "y": 83.096923828125,
+        "z": 0,
+        "v": 66,
+        "phase": "FLIGHT",
+        "impacts": 0,
+        "mode": "title",
+        "yaw": 1.5707963267948966,
+        "pitch": 0,
+        "velocity": {
+          "x": -66,
+          "y": 0,
+          "z": -4.0413344371862654e-15
+        },
+        "clearance": 14.886944533462874,
+        "engine": "jielliuq/0.6.0"
+      },
+      "sha256": "1ee0fadbaf372c5e7b6d749938294f10fd16fd1cdaa0252d61ecaa3e35d5788a",
+      "triangles": 294934,
+      "last": {
+        "t": 103.1583333333615,
+        "x": -5041.217637370108,
+        "y": 70.7938137620046,
+        "z": 0.6087416458160058,
+        "v": 102.44783367252445,
+        "phase": "FLIGHT",
+        "impacts": 0,
+        "mode": "running",
+        "yaw": 1.574853421437815,
+        "pitch": -0.06646964256425376,
+        "velocity": {
+          "x": -102.22075750874717,
+          "y": -6.804657563479616,
+          "z": 0.41472156312760483
+        },
+        "clearance": 7.83884091187915,
+        "engine": "jielliuq/0.6.0",
+        "dist": 10403.717637370108,
+        "wall": 103.2610851
+      },
+      "result": {
+        "sha256": "1ee0fadbaf372c5e7b6d749938294f10fd16fd1cdaa0252d61ecaa3e35d5788a",
+        "consumer": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+        "outcome": "player-observation",
+        "sampledGlideMeters": 10135.35259700639,
+        "sampledGlideSeconds": 100.06666666669295,
+        "longestContinuousSeconds": 100.06666666669295,
+        "longestContinuousMeters": 10135.35259700639,
+        "minimumGlideClearance": 5.7347430491336375,
+        "impacts": 0,
+        "phases": [
+          "FLIGHT",
+          "REDIRECT",
+          "GLIDING",
+          "DETACHING"
+        ],
+        "minimumSampledSolidDistance": null,
+        "peakSampledAcceleration": 129.1321593603818,
+        "level": "player-observation",
+        "truncated": false,
+        "layoutReopened": false
+      },
+      "readback": "player-observation · 0 次撞击 · 10135.4 米连续滑行"
+    },
+    {
+      "id": "snowmelt",
+      "seed": 66107,
+      "entry": {
+        "t": 0,
+        "x": 0.21844863891601562,
+        "y": 409.0588912963867,
+        "z": 73.3497543334961,
+        "v": 66,
+        "phase": "FLIGHT",
+        "impacts": 0,
+        "mode": "title",
+        "yaw": 0,
+        "pitch": 0,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": -66
+        },
+        "clearance": null,
+        "engine": "jielliuq/0.6.0"
+      },
+      "sha256": "9c314c33d904cca81956392b081204768128d5d3797400d11e4b781cf02f5bf0",
+      "triangles": 71040,
+      "last": {
+        "t": 4.608333333333352,
+        "x": 0.21844863891601562,
+        "y": 409.0588912963867,
+        "z": -230.8002456665054,
+        "v": 66,
+        "phase": "FLIGHT",
+        "impacts": 0,
+        "mode": "running",
+        "yaw": 0,
+        "pitch": 0,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": -66
+        },
+        "clearance": null,
+        "engine": "jielliuq/0.6.0",
+        "dist": 304.15000000000146,
+        "wall": 4.484528
+      },
+      "result": {
+        "sha256": "9c314c33d904cca81956392b081204768128d5d3797400d11e4b781cf02f5bf0",
+        "consumer": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+        "outcome": "player-observation",
+        "sampledGlideMeters": 0,
+        "sampledGlideSeconds": 0,
+        "longestContinuousSeconds": 0,
+        "longestContinuousMeters": 0,
+        "minimumGlideClearance": null,
+        "impacts": 0,
+        "phases": [
+          "FLIGHT"
+        ],
+        "minimumSampledSolidDistance": null,
+        "peakSampledAcceleration": 0,
+        "level": "player-observation",
+        "truncated": false,
+        "layoutReopened": false
+      },
+      "readback": "player-observation · 0 次撞击 · 0.0 米连续滑行"
+    },
+    {
+      "id": "estuary",
+      "seed": 8131,
+      "entry": {
+        "t": 0,
+        "x": 0,
+        "y": 166.23079681396484,
+        "z": 75.53999948501587,
+        "v": 66,
+        "phase": "FLIGHT",
+        "impacts": 0,
+        "mode": "title",
+        "yaw": 0,
+        "pitch": 0,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": -66
+        },
+        "clearance": null,
+        "engine": "jielliuq/0.6.0"
+      },
+      "sha256": "f0e622e4dee6e16734b267630f397ec71d2c9e7216b2d02ad892911a3b8deced",
+      "triangles": 36598,
+      "last": {
+        "t": 4.641666666666687,
+        "x": 0,
+        "y": 166.23079681396484,
+        "z": -230.8100005149856,
+        "v": 66,
+        "phase": "FLIGHT",
+        "impacts": 0,
+        "mode": "running",
+        "yaw": 0,
+        "pitch": 0,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": -66
+        },
+        "clearance": null,
+        "engine": "jielliuq/0.6.0",
+        "dist": 306.3500000000015,
+        "wall": 4.512263000000001
+      },
+      "result": {
+        "sha256": "f0e622e4dee6e16734b267630f397ec71d2c9e7216b2d02ad892911a3b8deced",
+        "consumer": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+        "outcome": "player-observation",
+        "sampledGlideMeters": 0,
+        "sampledGlideSeconds": 0,
+        "longestContinuousSeconds": 0,
+        "longestContinuousMeters": 0,
+        "minimumGlideClearance": null,
+        "impacts": 0,
+        "phases": [
+          "FLIGHT"
+        ],
+        "minimumSampledSolidDistance": null,
+        "peakSampledAcceleration": 0,
+        "level": "player-observation",
+        "truncated": false,
+        "layoutReopened": false
+      },
+      "readback": "player-observation · 0 次撞击 · 0.0 米连续滑行"
+    },
+    {
+      "id": "vault",
+      "seed": 16838,
+      "entry": {
+        "t": 0,
+        "x": -4.653585423975528,
+        "y": 172.75612320350484,
+        "z": 82.5,
+        "v": 66,
+        "phase": "FLIGHT",
+        "impacts": 0,
+        "mode": "title",
+        "yaw": 0,
+        "pitch": 0,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": -66
+        },
+        "clearance": 7.999989170301717,
+        "engine": "jielliuq/0.6.0"
+      },
+      "sha256": "9d0c10f6a2c62c60c67ed44ac817a0f8211fbc42e8a4c98b0de681171caa9393",
+      "triangles": 61304,
+      "last": {
+        "t": 8.675000000000148,
+        "x": -4.653585423975528,
+        "y": 594.2029799241527,
+        "z": 79.26795916917908,
+        "v": 59.50101706559522,
+        "phase": "FLIGHT",
+        "impacts": 0,
+        "mode": "running",
+        "yaw": 0,
+        "pitch": 1.8692823872220368,
+        "velocity": {
+          "x": 0,
+          "y": 56.870048328972565,
+          "z": 17.497675128444325
+        },
+        "clearance": 77.34964523032943,
+        "engine": "jielliuq/0.6.0",
+        "dist": 3.232040830820921,
+        "wall": 7.568982899999999
+      },
+      "result": {
+        "sha256": "9d0c10f6a2c62c60c67ed44ac817a0f8211fbc42e8a4c98b0de681171caa9393",
+        "consumer": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+        "outcome": "player-observation",
+        "sampledGlideMeters": 0,
+        "sampledGlideSeconds": 0,
+        "longestContinuousSeconds": 0,
+        "longestContinuousMeters": 0,
+        "minimumGlideClearance": null,
+        "impacts": 0,
+        "phases": [
+          "FLIGHT"
+        ],
+        "minimumSampledSolidDistance": null,
+        "peakSampledAcceleration": 77.95998389947373,
+        "level": "player-observation",
+        "truncated": false,
+        "layoutReopened": false
+      },
+      "readback": "player-observation · 0 次撞击 · 0.0 米连续滑行"
+    },
+    {
+      "id": "return",
+      "seed": 16838,
+      "entry": {
+        "t": 0,
+        "x": -4.653585423975528,
+        "y": 172.75696625160055,
+        "z": 302.5,
+        "v": 66,
+        "phase": "FLIGHT",
+        "impacts": 0,
+        "mode": "title",
+        "yaw": 0,
+        "pitch": 0,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": -66
+        },
+        "clearance": 7.999992984998983,
+        "engine": "jielliuq/0.6.0"
+      },
+      "sha256": "718fc46bc2364c00cca0fbe181b4d4b237b7ff6993724e5e52a420fc0d427576",
+      "triangles": 61016,
+      "last": {
+        "t": 31.591666666665514,
+        "x": -4.653585423975528,
+        "y": 176.5557306433792,
+        "z": -298.87785820530206,
+        "v": 70.27362496631096,
+        "phase": "FLIGHT",
+        "impacts": 0,
+        "mode": "running",
+        "yaw": 0,
+        "pitch": -0.13252698084496164,
+        "velocity": {
+          "x": 0,
+          "y": -9.28591351219378,
+          "z": -69.6574057523662
+        },
+        "clearance": 36.469513669607664,
+        "engine": "jielliuq/0.6.0",
+        "dist": 601.3778582053021,
+        "wall": 31.8049945
+      },
+      "result": {
+        "sha256": "718fc46bc2364c00cca0fbe181b4d4b237b7ff6993724e5e52a420fc0d427576",
+        "consumer": "84c9f6e8201387e9d1481d5391152d2a30a4057f",
+        "outcome": "player-observation",
+        "sampledGlideMeters": 0,
+        "sampledGlideSeconds": 0,
+        "longestContinuousSeconds": 0,
+        "longestContinuousMeters": 0,
+        "minimumGlideClearance": null,
+        "impacts": 0,
+        "phases": [
+          "FLIGHT"
+        ],
+        "minimumSampledSolidDistance": null,
+        "peakSampledAcceleration": 77.99924135244119,
+        "level": "player-observation",
+        "truncated": false,
+        "layoutReopened": false
+      },
+      "readback": "player-observation · 0 次撞击 · 0.0 米连续滑行"
+    }
+  ]
+}
