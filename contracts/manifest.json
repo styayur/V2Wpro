@@ -1,6 +1,6 @@
 {
   "format": "v2w-contract-manifest-1",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "base": "../",
   "files": [
     {
@@ -42,6 +42,11 @@
       "path": "schema/motion-topology-1.json",
       "bytes": 2462,
       "sha256": "4a4cd92f23ab166446aae728330eec9e84b25b8cc5280fcd8054c2a2e564feb3"
+    },
+    {
+      "path": "schema/scene-graph-1.json",
+      "bytes": 4495,
+      "sha256": "40bcda4540b659c8c3c02575b11bb750b09492868f53dc3c83d544b1ee9a60aa"
     },
     {
       "path": "schema/worldir-1.0.json",
@@ -97,6 +102,51 @@
       "path": "examples/district.glb",
       "bytes": 18928,
       "sha256": "a707d463ce3279c9517d51b3dccde296c461eea2131b214315923b58b4f383d0"
+    },
+    {
+      "path": "contracts/geography.json",
+      "bytes": 813,
+      "sha256": "7840adb1279edac69e63a6e468f7d6865472b77ebcff972d2e14246aac753014"
+    },
+    {
+      "path": "contracts/rigid-region-experimental.json",
+      "bytes": 1322,
+      "sha256": "49f0ee13b182d07eea4740236e42615e0c90a5af05fe64f7b521180314399703"
+    },
+    {
+      "path": "examples/meanders.jpg",
+      "bytes": 147391,
+      "sha256": "6d766c8358ab074035ea0a0b1e48abb26f523bf7ab01e04bd6874a6393b4c762"
+    },
+    {
+      "path": "examples/cases/meanders/scene.json",
+      "bytes": 8869,
+      "sha256": "55174c2b6a860f6afe7634d2135af38e0dcd946e32bfd155db2e90ce6bddc728"
+    },
+    {
+      "path": "examples/cases/meanders/project.json",
+      "bytes": 15016,
+      "sha256": "9e08396710c597261b4a3b0bd2237354625b6d855b4e452719bfcef1ede534ed"
+    },
+    {
+      "path": "examples/cases/district/scene.json",
+      "bytes": 8943,
+      "sha256": "285cfb6295b3cadb9d5ae08c40af4b7550742320899e11fc64aa6cfe395e1a34"
+    },
+    {
+      "path": "examples/cases/district/project.json",
+      "bytes": 15314,
+      "sha256": "3c297979d2f6e77d1604c2cb0d452214ad16368ccc084ba3605bbb7f683a68be"
+    },
+    {
+      "path": "examples/cases/reference/scene.json",
+      "bytes": 7697,
+      "sha256": "b7c3e01f1154582ee661b20a273434339ebc30eece01d11fa78338f8585ff247"
+    },
+    {
+      "path": "examples/cases/reference/project.json",
+      "bytes": 12383,
+      "sha256": "7ebb1e445e8ee2cd2bbc39c941c38583b4bee0d55e8cf5df497c4eac25f6f668"
     },
     {
       "path": "contracts/jielliuq-surface-flow.json",

@@ -1,9 +1,13 @@
 import {local as t} from './locale.js';
 import {el,box,safe,button,field} from './popover.js';
-import {settings,looks,modes} from '../src/project.js';
-import {limits} from '../stream/index.js';
+import {geometryRules,settings,looks,modes} from '../src/project.js';
+import {limits,limitsGeo,isGeo,basin,watershed,generateTile} from '../stream/index.js';
+import {graphEditor} from './spatial.js';
+import {compileScene} from '../src/scene.js';
 import {seedOf} from './library.js';
 const ruleNames={
+  erosion:['Incision','侵蚀近似'],discharge:['Flow width','河道流量尺度'],meander:['Meander','河曲弯度'],
+  rain:['Rainfall','降水'],temperature:['Temperature','气温'],
   scale:['Terrain scale','地貌尺度'],relief:['Relief','地形起伏'],valley:['Valley width','河谷宽度'],
   shafts:['Secondary shafts','次级天井'],forest:['Vegetation','植被密度'],settlement:['Terraces','聚落密度'],
   links:['Crossings','支路连通'],width:['Road width','主路宽度'],water:['Water level offset · m','水位偏移 · 米'],
@@ -36,7 +40,7 @@ export function editing(state,menu,saveCurrent){
   const {runtime}=state;
   function edit(p){
     if(state.compare){state.compare=false;runtime.change(state.p)}
-    if(JSON.stringify(p.rules)===JSON.stringify(state.p.rules)&&p.seed===state.p.seed)return;
+    if(JSON.stringify(p.rules)===JSON.stringify(state.p.rules)&&p.seed===state.p.seed&&p.sources===state.p.sources)return;
     state.undo.push(state.p);if(state.undo.length>40)state.undo.shift();state.redo=[];state.p=p;
     runtime.change(p);
   }
@@ -53,7 +57,19 @@ export function editing(state,menu,saveCurrent){
         edit({...state.p,rules:settings(p.theme)});editor(true);
       },'defaults'));
     body.append(tools);
-    if(p.theme!=='luminous-subterra')body.append(
+    const scene=p.sources.find(s=>s.kind==='scene'&&s.graph);
+    if(scene&&isGeo(p.theme))body.append(button(t('Scene graph','场景图'),()=>{
+      menu.show(t('Scene graph','场景图'),graphEditor(scene.graph,g=>{
+        const [dx,dz]=scene.placement??[0,0];
+        const q=compileScene(g,{dx,dz,seed:p.seed});
+        if(q.theme!==p.theme)throw Error(t('Import a new theme from the library','请从世界库导入其他主题'));
+        edit({...p,sources:q.sources,rules:settings(p.theme,{...p.rules,...g.intent,plan:q.rules.plan})});
+        editor(true);
+      },t('Apply layout','应用布局')));
+    },'edit-scene'));
+    if(isGeo(p.theme))body.append(el('small',t('The river cuts the terrain. Water has no collision.','水系切开河床，水面仅用于显示。')),
+      button(t('River','查看河谷'),()=>runtime.pose('surface')),button(t('Cavern','进入洞厅'),()=>runtime.pose('lower')));
+    else if(p.theme!=='luminous-subterra')body.append(
       el('small',t('Scale, relief and width shape the lower valleys.','尺度、起伏与河谷宽度作用于下方的沟谷。')),
       button(t('See valley','前往谷底'),()=>runtime.pose('lower')),
       button(t('Return to islands','返回上层'),()=>runtime.pose('orbit')));
@@ -64,7 +80,8 @@ export function editing(state,menu,saveCurrent){
     body.append(field(t('Seed','种子'),seed),apply);
     const json=el('textarea','',{rows:8,value:JSON.stringify(p.rules,null,2),spellcheck:false,id:'rule-json'});
     for(const [k,value] of Object.entries(p.rules)){
-      body.append(slider('gen-'+k,t(...ruleNames[k]),value,limits[k]??looks[k],n=>{
+      if(k==='plan')continue;
+      body.append(slider('gen-'+k,k==='settlement'&&isGeo(p.theme)?t('Town density','聚落密度'):t(...ruleNames[k]),value,limitsGeo[k]&&isGeo(p.theme)?limitsGeo[k]:limits[k]??looks[k],n=>{
         edit({...state.p,rules:settings(p.theme,{...state.p.rules,[k]:n})});
         json.value=JSON.stringify(state.p.rules,null,2);tools.children[0].disabled=!state.undo.length;tools.children[1].disabled=true;
       },['speed','water'].includes(k)?1:.01));
@@ -94,7 +111,35 @@ export function editing(state,menu,saveCurrent){
     for(const [key,en,zh] of [['auto','Auto','自动'],['full','Full resolution','完整分辨率'],['economy','Economy','节能']])
       quality.add(new Option(t(en,zh),key));
     quality.value=runtime.stats.quality;quality.onchange=()=>runtime.changeQuality(quality.value);
-    content.append(choices,field(t('Resolution','分辨率'),quality));menu.show(t('View','观察方式'),content);
+    const stops=box('choices'),p=state.p,r=geometryRules(p.rules);
+    function stop(id,label,position,target,mode='orbit'){
+      stops.append(button(label,()=>{
+        runtime.pose(mode,{mode,position,target,cut:42});menu.close();
+      },'stop-'+id));
+    }
+    if(isGeo(p.theme)){
+      const b=basin(p.theme,p.seed,r),x=b.bank(110,-380),z=b.town?550:110;
+      stop('lake',t('Lake','湖盆'),[x+84,278,-140],[x,79,-386]);
+      stop('mouth',t('Confluence','支流汇口'),[290,296,586],[110,75,423]);
+      const c=b.cave(b.town?-845:-194,z);
+      stop('deep',t('Lower stream','底层暗河'),[c.b,b.level(z,1)+15,z],[b.cave(c.b,z-80).b,b.level(z-80,1)+8,z-80],'lower');
+      stop('shaft',t('Skylight','天井'),[c.a,b.level(z,0)+24,z+8],[c.a,b.sample(c.a,z).h+38,z],'lower');
+      if(b.town){
+        stop('portal',t('Tunnel','山口隧道'),[773,104,110],[939,103,110],'surface');
+        stop('market',t('Market','广场'),[231,149,258],[340,103,161]);
+      }
+    }else{
+      // Reuse actual sockets on legacy tiles without changing their meshes.
+      for(const [k,label] of [[-6,t('Upstream','上游站')],[6,t('Downstream','下游站')]]){
+        const tile=generateTile(p.theme,p.seed,0,k,r,p.generator.endsWith('@0.8.0')?'0.8.0':undefined);
+        const anchor=tile.hints.find(h=>h.kind==='socket')??tile.hints[0];
+        if(anchor){
+          const {x,y,z}=anchor.position;
+          stop('socket'+k,label,[x+52,y+43,z+86],[x,y,z]);
+        }
+      }
+    }
+    content.append(choices,stops,field(t('Resolution','分辨率'),quality));menu.show(t('View','观察方式'),content);
   }
   function inspect(){
     const body=box(),labels=[['Render','渲染几何'],['Collision mesh','碰撞网格'],['Main routes','主航路'],['Tile bounds','区块边界'],['Underground hints','地下通道提示'],['Body radius','机体半径']];
@@ -121,6 +166,18 @@ export function editing(state,menu,saveCurrent){
       ])stats.append(el('dt',name),el('dd',String(n)));
     }
     refresh();
+    if(isGeo(state.p.theme)){
+      const p=runtime.selected?.point??Object.fromEntries(['x','y','z'].map((k,i)=>[k,runtime.view().target[i]]));
+      const b=basin(state.p.theme,state.p.seed,geometryRules(state.p.rules)),a=b.sample(p.x,p.z);
+      const catchment=watershed(state.p.theme,state.p.seed,b.r,p.x,p.z,14);
+      const portion=Math.round(100*(1-catchment.areas.boundary/catchment.total));
+      body.append(el('small',t('D8 runoff to mapped channels within 580 m square','580 米方区内 D8 汇入已知水系的面积占比')+' · '+portion+'%'));
+      const kind={channel:t('Channel','主河'),lake:t('Lake','湖段'),tributary:t('Tributary','支流')};
+      body.append(el('strong',t('Catchment','流域')+' · '+kind[a.flow.kind]),
+        el('small',t('Height / stage','海拔 / 水位')+' '+a.h.toFixed(1)+' / '+a.flow.level.toFixed(1)+' m · '+
+          t('Moisture / heat','湿度 / 温度')+' '+a.wet.toFixed(2)+' / '+a.heat.toFixed(2)),
+        el('small',t('Trees / buildings / water cells','树木 / 房屋 / 涉水格')+' '+runtime.ecosystem.join(' / ')));
+    }
     body.append(stats,button(t('Update sample','更新采样'),refresh),
       el('small',t('Camera margin uses nearby triangles. Routes and spheres are planning aids. Only recorded flights verify motion.',
         '净空测自近景三角面。航路和球体仅供规划，运动结果以实飞记录为准。')),description(state));

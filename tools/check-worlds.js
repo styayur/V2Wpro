@@ -2,7 +2,8 @@ import { chromium } from 'playwright'
 import { serve } from '../src/server.js'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { themes } from '../stream/index.js'
+import { themes as legacy, geoThemes } from '../stream/index.js'
+const themes=[...legacy,...geoThemes];
 const remote = process.argv[2]
 const source = remote ? {url:remote,close(){}} : await serve('dist')
 const output = process.argv[3] ?? (remote ? '.v2w/all-online' : '.v2w/all-local')

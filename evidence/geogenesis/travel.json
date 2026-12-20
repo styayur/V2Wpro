@@ -1,0 +1,226 @@
+[
+  {
+    "theme": "snowmelt",
+    "seed": 66107,
+    "goal": 10200,
+    "preflight": [
+      {
+        "clear": true,
+        "margin": 7.304,
+        "tested": 284,
+        "metres": 850,
+        "tightest": [
+          110,
+          247.991,
+          206.504
+        ]
+      },
+      {
+        "clear": true,
+        "margin": 7.304,
+        "tested": 284,
+        "metres": 850,
+        "tightest": [
+          110,
+          242.991,
+          -643.482
+        ]
+      },
+      {
+        "clear": true,
+        "margin": 7.304,
+        "tested": 284,
+        "metres": 850,
+        "tightest": [
+          110,
+          237.991,
+          -1493.467
+        ]
+      },
+      {
+        "clear": true,
+        "margin": 7.304,
+        "tested": 284,
+        "metres": 850,
+        "tightest": [
+          110,
+          232.991,
+          -2343.452
+        ]
+      },
+      {
+        "clear": true,
+        "margin": 7.304,
+        "tested": 284,
+        "metres": 850,
+        "tightest": [
+          110,
+          227.992,
+          -3193.438
+        ]
+      },
+      {
+        "clear": true,
+        "margin": 7.304,
+        "tested": 284,
+        "metres": 850,
+        "tightest": [
+          110,
+          222.992,
+          -4043.423
+        ]
+      },
+      {
+        "clear": true,
+        "margin": 7.304,
+        "tested": 284,
+        "metres": 850,
+        "tightest": [
+          110,
+          217.992,
+          -4893.408
+        ]
+      },
+      {
+        "clear": true,
+        "margin": 7.304,
+        "tested": 284,
+        "metres": 850,
+        "tightest": [
+          110,
+          212.992,
+          -5743.394
+        ]
+      },
+      {
+        "clear": true,
+        "margin": 6.227,
+        "tested": 284,
+        "metres": 850,
+        "tightest": [
+          110,
+          207.763,
+          -6632.287
+        ]
+      },
+      {
+        "clear": true,
+        "margin": 7.304,
+        "tested": 284,
+        "metres": 850,
+        "tightest": [
+          110,
+          202.992,
+          -7443.364
+        ]
+      },
+      {
+        "clear": true,
+        "margin": 7.304,
+        "tested": 284,
+        "metres": 850,
+        "tightest": [
+          110,
+          197.992,
+          -8293.349
+        ]
+      },
+      {
+        "clear": true,
+        "margin": 7.304,
+        "tested": 284,
+        "metres": 850,
+        "tightest": [
+          110,
+          192.992,
+          -9143.335
+        ]
+      }
+    ],
+    "last": {
+      "position": [
+        110,
+        187.75876928562715,
+        -10033.009221442999
+      ],
+      "loaded": 771,
+      "unloaded": 690,
+      "near": 9,
+      "hits": 0,
+      "stalls": 0,
+      "frames": 7599,
+      "bytes": 13620888,
+      "distance": 10241.186400000663,
+      "seconds": 63.2236452
+    },
+    "pass": true
+  },
+  {
+    "theme": "estuary",
+    "seed": 8131,
+    "goal": 1810,
+    "preflight": [
+      {
+        "clear": false,
+        "margin": -0.229,
+        "tested": 202,
+        "metres": 603.333,
+        "tightest": [
+          -630.206,
+          104,
+          110
+        ]
+      },
+      {
+        "clear": true,
+        "margin": 3.448,
+        "tested": 202,
+        "metres": 603.333,
+        "tightest": [
+          119.48,
+          104,
+          110
+        ]
+      },
+      {
+        "clear": false,
+        "margin": -0.107,
+        "tested": 202,
+        "metres": 603.333,
+        "tightest": [
+          1018.507,
+          104,
+          110
+        ]
+      }
+    ],
+    "last": {
+      "position": [
+        1033.6060000000157,
+        104,
+        110
+      ],
+      "loaded": 249,
+      "unloaded": 168,
+      "near": 9,
+      "hits": 0,
+      "stalls": 0,
+      "frames": 3557,
+      "bytes": 11216232,
+      "distance": 1823.6060000000157,
+      "seconds": 29.4216869
+    },
+    "pass": true,
+    "finer": {
+      "clear": true,
+      "margin": 1.021,
+      "tested": 7295,
+      "metres": 1823.606,
+      "tightest": [
+        1033.481,
+        104,
+        110
+      ]
+    }
+  }
+]

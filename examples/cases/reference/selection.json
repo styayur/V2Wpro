@@ -1,0 +1,139 @@
+{
+  "k": 0,
+  "metrics": {
+    "score": 97.136,
+    "failures": [],
+    "anchors": [
+      {
+        "id": "n1",
+        "kind": "waypoint",
+        "x": 49.494,
+        "z": 325,
+        "vertices": 168,
+        "shore": -27.291,
+        "actual": true
+      },
+      {
+        "id": "n2",
+        "kind": "waypoint",
+        "x": 79.494,
+        "z": 245.195,
+        "vertices": 168,
+        "shore": -32.582,
+        "actual": true
+      },
+      {
+        "id": "n3",
+        "kind": "waypoint",
+        "x": 109.494,
+        "z": 165.391,
+        "vertices": 168,
+        "shore": -34.21,
+        "actual": true
+      },
+      {
+        "id": "n4",
+        "kind": "waypoint",
+        "x": 109.961,
+        "z": 85.586,
+        "vertices": 168,
+        "shore": -36.245,
+        "actual": true
+      },
+      {
+        "id": "n5",
+        "kind": "waypoint",
+        "x": 109.15,
+        "z": 5.781,
+        "vertices": 168,
+        "shore": -31.768,
+        "actual": true
+      },
+      {
+        "id": "n6",
+        "kind": "waypoint",
+        "x": 108.339,
+        "z": -74.023,
+        "vertices": 168,
+        "shore": -32.989,
+        "actual": true
+      },
+      {
+        "id": "n7",
+        "kind": "waypoint",
+        "x": 107.528,
+        "z": -153.828,
+        "vertices": 168,
+        "shore": -35.024,
+        "actual": true
+      },
+      {
+        "id": "n8",
+        "kind": "waypoint",
+        "x": 108.417,
+        "z": -233.633,
+        "vertices": 168,
+        "shore": -37.466,
+        "actual": true
+      }
+    ],
+    "confirmedDirectionalEdges": 7,
+    "edges": 7,
+    "triangles": 111004,
+    "trees": 944,
+    "wet": 1210,
+    "biomes": [
+      "sand",
+      "larch",
+      "scree",
+      "bed",
+      "woodland",
+      "steppe",
+      "fir",
+      "snow"
+    ],
+    "downhill": 21,
+    "areas": {
+      "channel": 319600,
+      "lake": 0,
+      "tributary": 97600,
+      "boundary": 72800
+    },
+    "filled": 6,
+    "cave": {
+      "clear": true,
+      "margin": 7.3,
+      "tested": 566,
+      "metres": 1526.704,
+      "tightest": [
+        -191.366,
+        30.131,
+        -110
+      ]
+    },
+    "transit": {
+      "clear": true,
+      "margin": 7.322,
+      "tested": 193,
+      "metres": 569.59,
+      "tightest": [
+        107.544,
+        94.129,
+        -155.306
+      ]
+    },
+    "overview": {
+      "position": [
+        117,
+        865,
+        286
+      ],
+      "target": [
+        110,
+        80,
+        70
+      ],
+      "cut": 32.19738154710815
+    }
+  }
+}

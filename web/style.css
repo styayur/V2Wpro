@@ -88,3 +88,4 @@ video,#speed-plot{display:block;width:100%}
  label:has(input[type=checkbox]){min-height:36px}
 }
 @media(prefers-reduced-motion:reduce){#hint{animation-duration:.01s;animation-delay:6s}}
+.graph-map{width:100%;height:auto;display:block;border-radius:8px;cursor:crosshair;margin-block:10px}

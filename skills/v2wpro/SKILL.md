@@ -3,6 +3,17 @@ name: v2wpro
 description: Translate a video, keyframe sequence or motion concept into an evidence-linked WorldIR and a playable procedural world using V2Wpro. Use for video-driven game prototyping and adapting an existing game from visual references.
 ---
 
+## Build an editable spatial plan
+
+Use this path for terrain, waterways, settlements or a path inferred from motion. From the checkout run `node tools/geogenesis.js INPUT NEW_DIRECTORY 4 8131` with Node 24, installed dependencies and FFmpeg. The attempt limit is 1–8. Input can be a local still, clip, static GLB, brief or a previously exported v2w-scene/1 graph. Do not overwrite earlier attempts.
+
+1. Inspect scene.json and the source. Check its digest, transforms, sampled intervals, unknowns and confidence. Treat pixel coordinates, depth and flow direction as hypotheses until supported. Adjust positions, dimensions and edges on a copy. Keep the source and change record. Set the reviewer type to human, agent or model for added evidence.
+2. Compile that JSON by passing its path as INPUT. Read attempts.json. Each trial regenerates near tiles, checks binding, floodplain, the road corridor, changes in elevation, a swept camera path down both cave levels, a local drainage survey and motion gates where applicable. Review the failed constraints before selecting a candidate. No accepted project means report the failure and retain its record.
+3. Import project.json with B. In E check the surveyed terrain, barriers, overhead, surface and section views. Capture the same camera in each alternative. Compare visible relationships with the original image, GLB bounds or time-coded samples. When editing from the browser, use E → Genesis → Scene graph. Save both the graph and project.
+4. Keep the highest passing measured candidate in selection.json. If evidence reveals a false positive, retain the reason and rerun the corrected graph in a fresh directory within the remaining budget. A score cannot establish artistic quality, motion admission, camera scale or the missing depth. Test physical flight in the consumer separately.
+
+For the shipped three cases run `npm run build` then `node tools/geo-play.js dist playtest/geo`. Use `node tools/geo-tour.js dist playtest/tour` for recorded, real-time keyboard traversal. The reference graph uses a designed top-down projection with X east, Z south and Y up.
+
 ## Choose the interpreter
 
 For continuous worlds use the versioned sandbox from a V2Wpro checkout. For a finite reviewed shot, use the WorldIR commands below. Run `npm ci` and `node cli.js preview` from the checkout. B → From references reads local clips, stills, briefs and GLB structure. Inspect the table before generating. Recover exact frame times, sample dimensions and SHA-256 values from the exported project. The colour samples and mesh counts are measurements. Theme, relief, vegetation and inferred structure need review. Keep a contributor's design choices separate from model inferences. Do not describe the result as metric reconstruction.

@@ -20,7 +20,7 @@ page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
 page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,200))});
 const url=pathToFileURL(join(dir,'Open.html')).href;
 try{
- for(const id of ['','silk-expanse','luminous-subterra','arcade','canopy','topogenesis']){
+ for(const id of ['','silk-expanse','luminous-subterra','snowmelt','estuary','arcade','canopy','topogenesis']){
    await page.goto(url+(id?'?world='+id:''));
    await page.waitForFunction(()=>window.v2w?.stats.frames>=3&&!v2w.stats.pending);
    if(!id){

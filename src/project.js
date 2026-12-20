@@ -1,6 +1,6 @@
 import {boundDocument} from './morph.js';
 import {validate} from './validate.js';
-import {recipe,parameters,isStreamTheme} from '../stream/index.js';
+import {recipe,parameters,isStreamTheme,isGeo,geoRules,geoVersion} from '../stream/index.js';
 import pkg from '../stream/package.json' with {type:'json'};
 
 export const generator = recipe+'@'+pkg.version;
@@ -15,8 +15,9 @@ export function settings(theme,input={}) {
   check(input && typeof input==='object' && !Array.isArray(input),'rules');
   const geom=Object.create(null), result={};
   for(const [k,v] of Object.entries(input)) if(!Object.hasOwn(looks,k)) geom[k]=v;
-  Object.assign(result,parameters(theme,geom));
+  Object.assign(result,isGeo(theme)?geoRules(theme,geom):parameters(theme,geom));
   for(const [k,[min,max,initial]] of Object.entries(looks)) {
+    if(isGeo(theme)&&k==='water'){check(!Object.hasOwn(input,k),'river stage');continue}
     const value=Object.hasOwn(input,k)?input[k]:initial;
     check(Number.isFinite(value) && value>=min && value<=max,k);
     result[k]=value;
@@ -27,8 +28,8 @@ export function geometryRules(rules) {
   return Object.fromEntries(Object.entries(rules).filter(([k])=>!Object.hasOwn(looks,k)));
 }
 export function makeProject(theme,seed,name=theme,rules={},sources=[]) {
-  check(isStreamTheme(theme) && seed===(seed>>>0),'theme / seed');
-  return {format,generator,theme,name,seed,rules:settings(theme,rules),sources,view:null};
+  check((isGeo(theme)||isStreamTheme(theme)) && seed===(seed>>>0),'theme / seed');
+  return {format,generator:isGeo(theme)?geoVersion+'@'+pkg.version:generator,theme,name,seed,rules:settings(theme,rules),sources,view:null};
 }
 function irProject(data) {
   validate(data);
@@ -49,9 +50,8 @@ export function readProject(data) {
   check(Array.isArray(sources)&&sources.length<=32&&JSON.stringify(sources).length<=65536,'sources');
   const p=ir?irProject(ir):makeProject(theme,seed,name,rules,sources);
   check(ir?!rules:!Object.hasOwn(data,'ir'),'interpreter');
-  // 0.8.1 changes the consumer only. Keep the producing identity, including
-  // for a subsequent diagnostic bound to the old GLB header.
-  if(!ir&&data.generator===recipe+'@0.8.0')p.generator=data.generator;
+  // Preserve historical producing identities for GLB-bound diagnostics.
+  if(!ir&&isStreamTheme(theme)&&[recipe+'@0.8.0',recipe+'@0.8.1'].includes(data.generator))p.generator=data.generator;
   check(data.generator===p.generator&&theme===p.theme&&seed===p.seed,'generator / seed');
   if(!ir)check(rules&&Object.keys(rules).length===Object.keys(p.rules).length,'rule set');
   if(view!==null){
