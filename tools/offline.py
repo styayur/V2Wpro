@@ -45,6 +45,11 @@ files['README.txt'] = ('Extract the entire ZIP and open Open.html in a WebGL2 br
 for file in ['docs/toposemantics.md','docs/integration.md','docs/manual.md','docs/manual.zh-CN.md','docs/release-'+manifest['version']+'.md','docs/geogenesis.md','docs/consolidation.md']:
     files[file]=(root/file).read_bytes().replace(b'../web/guide.html',b'../guide.html')
 files['docs/compiler.md']=(root/'docs/compiler.md').read_bytes()
+for folder in ['evidence/toposemantics', 'evidence/integration']:
+    for file in sorted((root/folder).iterdir()):
+        if file.is_file() and file.suffix in ['.jpg','.png','.json']:
+            files[file.relative_to(root).as_posix()] = file.read_bytes()
+files['skills/v2wpro/SKILL.md'] = (root/'skills/v2wpro/SKILL.md').read_bytes()
 archive = out/('V2Wpro-v'+manifest['version']+'-offline.zip')
 with ZipFile(archive,'w') as z:
     for name, content in sorted(files.items()):
