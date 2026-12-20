@@ -7,7 +7,8 @@ import {serve} from '../src/server.js';
 const [dir,theme,seed,out,meters='10300']=process.argv.slice(2);
 const host=await serve(dir);
 const build=JSON.parse(fs.readFileSync(path.join(dir,'build-info.json')));
-assert.equal(build.experiment,'morphogenesis');
+if(theme.startsWith('v2w091-'))assert(!build.experiment);
+else assert.equal(build.experiment,'morphogenesis');
 const browser=await chromium.launch({channel:'chromium',args:['--use-angle=d3d11','--enable-webgl','--ignore-gpu-blocklist']});
 fs.mkdirSync(out,{recursive:true});
 const save=name=>path.join(out,name);
@@ -40,7 +41,7 @@ try{
   await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__.snapshot().runTime>0);
   await input('s','down');
   const start=performance.now();
-  let stage=0,mark=0,distance=0,prior=entry,advanced=start,nextTurn=0;
+  let stage=0,mark=1000,distance=0,prior=entry,advanced=start,nextTurn=0;
   while(performance.now()-start<280000){
     const s=await sample(),dt=s.t-prior.t;
     const length=Math.hypot(s.x-prior.x,s.z-prior.z);

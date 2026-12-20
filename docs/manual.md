@@ -1,4 +1,4 @@
-# Geogenesis · Field manual
+# Integration · Field manual
 
 ## Follow a watershed
 
@@ -52,3 +52,7 @@ Under **E → View**, Auto starts at 65% per axis when a software renderer is id
 B → From references → Colour study accepts up to six files, each up to 64 MB, plus a brief. The local sampler selects three video frames from five times. Pixels guide warmth, light and relief. Keywords such as forest, valley, cave and silk select design rules. GLB mesh counts guide settlement. Review the measurements, generate and adjust the result. The reference log stores filenames, hashes and the entered brief. Review these before sharing. The generated geography is approximate.
 
 B → Studies keeps the original WorldIR interpreters. E → Research opens seed controls, the Motion Inspector where supported, sources, prototype or recipe editing, exports and report readback. Tap I for help or hold I/K to pitch in spatial studies. Import a bundled-asset WorldIR through B. Use `node cli.js preview path/to/world.json` for a custom GLB project. See the [flight study tutorial](../web/guide.html#en) and [rule compiler](compiler.md).
+
+## Integration 0.9.1
+
+Open 0.9.0 projects directly. Export before changing device. Neutral departure margins at 0.55 s and 1 s screen the tangent for possible impact. Crossing tiles require a host using the separate flight entry point. For offline use extract the entire archive and open Open.html.

@@ -1,0 +1,430 @@
+{
+  "VERSION": "0.7.0",
+  "SOURCE": "b115482756a571bd9aba412c862fcc5686e96726690babcaec1f1cd702f1f715",
+  "archive": "3a2c73156c78f20c372795fde536d48f267b0d2240b56b9d50b4dc5c72e2303d",
+  "identity": {
+    "worldId": "migration-deck",
+    "worldVersion": "1.0.1",
+    "seed": 8131,
+    "validUntil": 7200,
+    "digest": "705b2cf52ab2dfc0c37f551abbe9aaa63c7262496ddbc106fec0682c6c9a22c9",
+    "fingerprint": "8216ff191eff7a6e10223d0ac57885799a38e7da027748d23a1ec5edcda01b12",
+    "source": "b115482756a571bd9aba412c862fcc5686e96726690babcaec1f1cd702f1f715",
+    "version": "0.7.0"
+  },
+  "pose": {
+    "id": "runout-deck",
+    "revision": 2,
+    "active": true,
+    "origin": {
+      "x": 0,
+      "y": 0,
+      "z": 290
+    },
+    "linear": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "angular": {
+      "x": 0,
+      "y": 0.012,
+      "z": 0
+    },
+    "quaternion": {
+      "x": 0,
+      "y": 0.0059999640000648,
+      "z": 0,
+      "w": 0.999982000054
+    }
+  },
+  "contacts": [
+    {
+      "id": "study-deck",
+      "revision": 2,
+      "local": {
+        "x": 0.9657558383879508,
+        "y": 0.7976738351332617,
+        "z": 89.81364272985228
+      },
+      "distance": 5.29448872859074,
+      "triangle": 279,
+      "normal": {
+        "x": -0.1866170009848132,
+        "y": 0.9824224726769277,
+        "z": 0.004492229155495002
+      },
+      "point": {
+        "x": 1.6157558383879507,
+        "y": 0.7976738351332617,
+        "z": 89.81364272985228
+      },
+      "velocity": {
+        "x": 0.65,
+        "y": 0,
+        "z": 0
+      }
+    }
+  ],
+  "collision": {
+    "id": "ferry",
+    "revision": 2,
+    "start": 1.99,
+    "end": 2,
+    "inflation": 0.000001,
+    "estimate": 1.99,
+    "relativeVelocity": {
+      "x": -16,
+      "y": 0,
+      "z": 0
+    },
+    "normal": {
+      "x": 0.04429968112804336,
+      "y": -0.019934856507619215,
+      "z": -0.9988193729338526
+    }
+  },
+  "trace": [
+    {
+      "ok": true,
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 6,
+          "z": -69.43333333333334
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 68
+        },
+        "tick": 1,
+        "phase": "GLIDING",
+        "contact": {
+          "id": "approach-deck",
+          "revision": 2,
+          "local": {
+            "x": 0,
+            "y": 0,
+            "z": -69.43333333333334
+          },
+          "distance": 6,
+          "triangle": 9,
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "point": {
+            "x": 0,
+            "y": 0,
+            "z": -69.43333333333334
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "events": [
+        "CAPTURED",
+        "GLIDING"
+      ]
+    },
+    {
+      "ok": true,
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 6,
+          "z": -55.83333333333332
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 68
+        },
+        "tick": 25,
+        "phase": "GLIDING",
+        "contact": {
+          "id": "approach-deck",
+          "revision": 2,
+          "local": {
+            "x": 0,
+            "y": 0,
+            "z": -55.83333333333332
+          },
+          "distance": 6,
+          "triangle": 9,
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "point": {
+            "x": 0,
+            "y": 0,
+            "z": -55.83333333333332
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "events": []
+    },
+    {
+      "ok": true,
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 6,
+          "z": -42.23333333333324
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 68
+        },
+        "tick": 49,
+        "phase": "GLIDING",
+        "contact": {
+          "id": "approach-deck",
+          "revision": 2,
+          "local": {
+            "x": -3.552713678800501e-15,
+            "y": 0,
+            "z": -42.23333333333324
+          },
+          "distance": 6,
+          "triangle": 8,
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "point": {
+            "x": -3.552713678800501e-15,
+            "y": 0,
+            "z": -42.23333333333324
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "events": []
+    },
+    {
+      "ok": true,
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 6,
+          "z": -28.633333333333184
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 68
+        },
+        "tick": 73,
+        "phase": "GLIDING",
+        "contact": {
+          "id": "approach-deck",
+          "revision": 2,
+          "local": {
+            "x": 0,
+            "y": 0,
+            "z": -28.63333333333319
+          },
+          "distance": 6,
+          "triangle": 8,
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "point": {
+            "x": 0,
+            "y": 0,
+            "z": -28.63333333333319
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "events": []
+    },
+    {
+      "ok": true,
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 6,
+          "z": -16.166666666666522
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 68
+        },
+        "tick": 95,
+        "phase": "GLIDING",
+        "contact": {
+          "id": "approach-deck",
+          "revision": 2,
+          "local": {
+            "x": 0,
+            "y": 0,
+            "z": -16.166666666666533
+          },
+          "distance": 6,
+          "triangle": 8,
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "point": {
+            "x": 0,
+            "y": 0,
+            "z": -16.166666666666533
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "events": []
+    },
+    {
+      "ok": true,
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 6,
+          "z": -15.599999999999856
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 68
+        },
+        "tick": 96,
+        "phase": "FLIGHT",
+        "contact": null
+      },
+      "events": [
+        "RELEASED",
+        "FLIGHT"
+      ]
+    },
+    {
+      "ok": true,
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 6,
+          "z": -15.03333333333319
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 68
+        },
+        "tick": 97,
+        "phase": "FLIGHT",
+        "contact": null
+      },
+      "events": []
+    },
+    {
+      "ok": true,
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 6,
+          "z": -1.4333333333331946
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 68
+        },
+        "tick": 121,
+        "phase": "FLIGHT",
+        "contact": null
+      },
+      "events": []
+    },
+    {
+      "ok": true,
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 6,
+          "z": 12.166666666666801
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 68
+        },
+        "tick": 145,
+        "phase": "FLIGHT",
+        "contact": null
+      },
+      "events": []
+    },
+    {
+      "ok": true,
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 6,
+          "z": 25.766666666666797
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 68
+        },
+        "tick": 169,
+        "phase": "FLIGHT",
+        "contact": null
+      },
+      "events": []
+    },
+    {
+      "ok": true,
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 6,
+          "z": 38.80000000000017
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 68
+        },
+        "tick": 192,
+        "phase": "FLIGHT",
+        "contact": null
+      },
+      "events": []
+    }
+  ],
+  "replay": true
+}

@@ -113,6 +113,15 @@ for file in [source, worlds, offline, evidence]:
         print(file.name, len(archive.namelist()), "entries")
 with ZipFile(source) as archive:
     assert archive.comment.decode() == revision
+    # Check every member, including binary assets, against a fresh archive
+    # of the accepted Git tree. Do not trust a ZIP comment as provenance.
+    original = subprocess.check_output(["git", "-c", "core.autocrlf=false", "archive",
+                                        "--format=zip", "--prefix="+base+"/", revision])
+    with ZipFile(BytesIO(original)) as reference:
+        assert archive.namelist() == reference.namelist()
+        for member in archive.namelist():
+            assert archive.read(member) == reference.read(member), member
+    print("Verified source members", len(archive.namelist()))
     assert json.loads(archive.read(base+"/package.json"))["version"] == version
 with ZipFile(worlds) as archive:
     for name in archive.namelist():

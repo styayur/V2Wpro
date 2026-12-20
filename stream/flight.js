@@ -14,12 +14,29 @@ export function tileSignature(seed,x,z,positions) {
 // Open-ended viaduct following a smoothed projection of the central river.
 // The centre never leaves the owning column. Re-evaluate shared stations in
 // absolute coordinates, including the final station of each negative tile.
-function viaduct(b,z){
-  const x=110+.16*(b.bank(110,z)-110);
-  return [x,stage(z)+(b.town?73:54)+5*Math.sin(z/270),z];
+// Envelope the sampled banks and mature canopy instead of trimming the
+// vegetation. Two adjacent 110 m stations share most of the survey window.
+function alignment(b){
+  const peaks=new Map(),levels=new Map();
+  function station(i){
+    if(!levels.has(i)){
+      let y=stage(i*110)+(b.town?78:60);
+      for(let j=i*5-35;j<=i*5+35;j++){
+        if(!peaks.has(j))peaks.set(j,Math.max(...[60,85,110,135,160].map(x=>b.sample(x,j*22).h)));
+        y=Math.max(y,peaks.get(j)+46-.052*Math.abs(j*22-i*110));
+      }
+      levels.set(i,y);
+    }
+    return levels.get(i);
+  }
+  return z=>{
+    const u=z/110,i=Math.floor(u),t=u-i;
+    const y=station(i)*(1-t)+station(i+1)*t;
+    return [110+.12*(b.bank(110,z)-110),y+4*Math.sin(z/270),z];
+  };
 }
 export function crossingSpawn(theme,seed){
-  const b=basin(theme,seed),[x,y,z]=viaduct(b,180);
+  const b=basin(theme,seed),[x,y,z]=alignment(b)(180);
   return {position:{x,y:y+8,z},yaw:0,pitch:-.008,speed:66};
 }
 export function crossingTile(theme,seed,x,z,far=false){
@@ -28,8 +45,9 @@ export function crossingTile(theme,seed,x,z,far=false){
   t.spans=t.spans.filter(s=>s.end>s.first).map(s=>({...s,id:s.id+'.cell.'+x+'.'+z}));
   if(x!==0)return t;
   const b=basin(theme,seed),m=mesh(theme,seed,x,z,far);
+  const viaduct=alignment(b);
   const stations=Array.from({length:23},(_,i)=>{
-    const p=viaduct(b,z*size+i*10);
+    const p=viaduct(z*size+i*10);
     p[2]=i*10;
     if(i===0||i===11)m.hint(p,i?'route':'socket');
     return {p,w:27+3*Math.cos((z*size+i*10)/88)};

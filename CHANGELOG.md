@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.9.1 — Integration / 融合
+
+Preserve earlier project identities, recover stalled terrain jobs, add a separate stream crossing variant and report two neutral departure horizons. See [measurements and limitations](docs/integration.md).
+
+## v0.9.0 — Geogenesis / 地貌创生
+
+Two geographic generators, local scene analysis and verified spatial studies. See [release notes](docs/release-0.9.0.md).
+
 ## v0.8.1 — Consolidation / 巩固
 
 Corrected the Relay District flight export, preserved the archived approach and added long valley exports. The workshop recovers failed terrain jobs and lost WebGL contexts, bounds reusable GPU geometry and offers resolution controls. Projects retain their producer identity. See [release notes / 发行说明](docs/release-0.8.1.md) and [verification / 验收记录](docs/consolidation.md).
