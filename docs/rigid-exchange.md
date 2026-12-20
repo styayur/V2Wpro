@@ -1,0 +1,16 @@
+# Migration Deck
+
+Run `node tools/export-rigid.js migration.json 8131` at reference tick 0.
+The optional v2w-rigid/1 file accompanies WorldIR 2 and v2w-stream/1.
+The compiler emits the ribbon, both aprons, two markers and a crossing ferry.
+Positions use right-handed Y-up metres. Indexed local triangles for display and collision
+have separate keys. A pose maps local triangles into world coordinates with xyzw orientation,
+world-axis spin (rad/s), initial pivot (m), velocity (m/s) and constant acceleration (m/s²).
+Time is absolute since tick zero at 120 Hz, including for later revisions.
+
+Load geometry before firstTick, replace the same logical id with a higher revision in a
+disjoint interval and retire at exclusive endTick. Missing bytes are a coverage failure.
+A validUntil boundary requires another certified interval or a session end.
+Bounds enclose the pivot path plus all rotations. Limits apply to collision vertices.
+Only a host-owned replay bound to the actual engine, content and profile can qualify the result.
+The exchange is experimental and does not change any static generator or playback.
