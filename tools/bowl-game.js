@@ -1,5 +1,6 @@
 // Run from the repository. Use the stock Pages client or a locally served stock build.
-// The Playwright clock fixes input timing. This is not a real-time flight.
+// Default timing uses Playwright clock. REAL_BOWL runs with actual browser timing.
+const realtime=process.env.REAL_BOWL==='1';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -7,19 +8,32 @@ import {chromium} from 'playwright';
 import {makeKineticWorld,compileKineticWorld} from '../src/kinetic-world.js';
 import {createKineticIndex,inspectKineticWorld,neutralProjection} from '../src/motion-analysis.js';
 import {exportExchange} from '../src/exchange.js';
+const feedback=process.env.BOWL_FEEDBACK;
+if(feedback&&!realtime)throw Error('Feedback requires real clock');
 const [out,site='https://styayur.github.io/Skimmer-Scraper/']=process.argv.slice(2);
 fs.mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({channel:'chromium',args:['--use-angle=d3d11','--ignore-gpu-blocklist']});
 
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 try{
-for(const seed of [79757,140053,490033,490037,490043])for(const profile of ['cruise','boost'])for(const relief of [1,.4]){
+for(const seed of [79757,140053,490033,490037,490043])for(const profile of realtime?['cruise']:['cruise','boost'])for(const relief of feedback?[.7,.55,.4]:[1,.4]){
+  let correction;
+  if(feedback){
+    const prev=relief===.7?1:relief===.55?.7:.55;
+    const file=(prev===1?feedback:out)+'/'+[seed,profile,prev,.45].join('-')+'.json';
+    if(!fs.existsSync(file))continue;
+    const observed=JSON.parse(fs.readFileSync(file));
+    assert(observed.seed===seed&&observed.profile===profile&&observed.relief===prev&&observed.fraction===.45&&
+      observed.active&&observed.release&&observed.realtime&&observed.origin!==undefined&&observed.measured[1].seconds===1);
+    if(!observed.measured[1].impacts)continue;
+    correction={from:observed.id,reason:'observed 1 s impact',property:'kineticRecipe.relief',before:prev,after:relief};
+  }
   const w=makeKineticWorld('bowl',seed,profile,2);
   w.extensions.kineticRecipe.relief=relief;
   const c=compileKineticWorld(w),index=createKineticIndex(c);
   const edge=inspectKineticWorld(c,index).edges.find(e=>e.id==='study');
   const bytes=Buffer.from(exportExchange(w));
-  for(const fraction of [.45,.65,.85]){
+  for(const fraction of realtime?[.45]:[.45,.65,.85]){
     const file=out+'/'+[seed,profile,relief,fraction].join('-')+'.json';
     if(fs.existsSync(file))continue;
     const predicted=neutralProjection(edge.samples,fraction,index,c.profile);
@@ -30,7 +44,8 @@ for(const seed of [79757,140053,490033,490037,490043])for(const profile of ['cru
     page.setDefaultTimeout(45000);
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    await page.clock.install();
+    if(!realtime)await page.clock.install();
+    const advance=ms=>realtime?page.waitForTimeout(ms):page.clock.runFor(ms);
     await page.goto(site+'?seed=334458&gen=2');
     await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().ready);
     const build=await page.evaluate(async()=>await (await fetch('build-info.json')).json());
@@ -48,34 +63,49 @@ for(const seed of [79757,140053,490033,490037,490043])for(const profile of ['cru
       return {t:s.runTime,p:s.position,v:s.velocity,speed:s.speed,att:s.attitude,phase:s.glide.phase,
         n:s.glide.normal,clearance:hit?.distance??null,impacts:s.shieldImpacts,engine:s.motion.engine};
     });
-    await page.clock.pauseAt(await page.evaluate(()=>Date.now()+750));
+    const title=await snap();
+    if(!realtime)await page.clock.pauseAt(await page.evaluate(()=>Date.now()+750));
     await page.locator('#start-button').focus();await page.keyboard.press('Enter');
     await page.evaluate(()=>document.activeElement.blur());
     const entry=await snap(),rows=[entry];
+    // In real time focus/Enter/blur can already consume several frames.
+    // Use the title spawn as the origin and record the first detach sample.
+    const origin=realtime?title.p.z:entry.p.z;
+    if(realtime)assert(title.t===0&&Math.abs(entry.p.z-origin)<25);
     if(profile==='boost')await page.keyboard.down('Shift');
-    await page.clock.runFor(256);await page.keyboard.press('Space');
+    await advance(256);await page.keyboard.press('Space');
     let before;
     for(let k=0;k<160;k++){
       const s=await snap();rows.push(s);
-      const remaining=target+82-(s.p.z-entry.p.z);
+      const remaining=target+82-(s.p.z-origin);
       if(remaining<=s.speed*.008){before=s;break}
-      await page.clock.runFor(remaining>15?96:16);
+      await advance(remaining>15?96:realtime?3:16);
     }
     assert(before,JSON.stringify([entry,rows.at(-1)]));
     if(profile==='boost')await page.keyboard.up('Shift');
     const active=before.phase==='GLIDING';
     if(active)await page.keyboard.press('Space');
     const tail=[];
-    for(let k=0;k<65;k++){await page.clock.runFor(16);tail.push(await snap())}
+    for(let k=0;k<(realtime?180:65);k++){
+      await advance(16);tail.push(await snap());
+      if(realtime&&tail.at(-1).t-before.t>=1.08)break;
+    }
+    if(realtime)assert(tail.at(-1).t-before.t>=1);
     const measured=predicted.map(({seconds})=>{
       const window=[before,...tail.filter(r=>r.t-before.t<=seconds+1e-6)];
       const margin=Math.min(...window.map(r=>r.clearance??90))-c.profile.hullRadius;
       return {seconds,margin,impacts:window.at(-1).impacts-before.impacts,lastTime:window.at(-1).t-before.t};
     });
     const release=tail.some(r=>r.phase==='DETACHING');
-    const offset=before.p.z-entry.p.z-82-target;
-    const record={seed,profile,relief,fraction,target,offset,id,build,site,predicted,active,release,measured,errors,rows,tail};
+    const offset=before.p.z-origin-82-target;
+    const detach=tail.find(s=>s.phase==='DETACHING');
+    const firstDetachedOffset=detach?detach.p.z-origin-82-target:null;
+    const record={correction,realtime,origin,firstDetachedOffset,seed,profile,relief,fraction,target,offset,id,build,site,predicted,active,release,measured,errors,rows,tail};
     fs.writeFileSync(file,JSON.stringify(record));
+    if(feedback){
+      assert(active&&release);
+      fs.writeFileSync(file+'.world',JSON.stringify(w,null,2));
+    }
     console.log(seed,profile,relief,fraction,offset,before.phase,release,measured[1].impacts,before.engine);
     assert.deepEqual(errors,[]);
     await page.close();

@@ -1,0 +1,32 @@
+{
+  "version": "160.0.8195.19",
+  "before": {
+    "frames": 29,
+    "hits": 0,
+    "position": [
+      110,
+      216,
+      185
+    ],
+    "loaded": 162,
+    "stalls": 0,
+    "tiles": 81,
+    "bytes": 11940372
+  },
+  "after": {
+    "frames": 457,
+    "hits": 0,
+    "position": [
+      110,
+      181.62224860582864,
+      -50.55125955267049
+    ],
+    "loaded": 177,
+    "stalls": 0,
+    "tiles": 81,
+    "bytes": 12222144
+  },
+  "distance": 238.04668799999928,
+  "errors": [],
+  "pass": true
+}

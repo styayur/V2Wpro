@@ -89,3 +89,12 @@ video,#speed-plot{display:block;width:100%}
 }
 @media(prefers-reduced-motion:reduce){#hint{animation-duration:.01s;animation-delay:6s}}
 .graph-map{width:100%;height:auto;display:block;border-radius:8px;cursor:crosshair;margin-block:10px}
+
+.semantic-fields{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:4px 10px}
+.semantic-fields label{min-width:0;margin:2px 0}
+.semantic-fields label:has(input[type=checkbox]),.semantic-fields button{grid-column:1/-1}
+.source-facts{padding:7px 10px;border-left:2px solid #88a79f;background:#edf3ef;overflow-wrap:anywhere;font-size:13px}
+.source-facts small{display:block;color:var(--muted);font-size:12px}
+#semantic-plan{touch-action:manipulation}
+#semantic-status{font-size:13px;overflow-wrap:anywhere}
+@media(pointer:coarse){.semantic-fields input,.semantic-fields select{min-height:40px}}

@@ -1,6 +1,6 @@
 {
   "format": "v2w-contract-manifest-1",
-  "version": "0.10.0-alpha.1",
+  "version": "0.10.0-alpha.2",
   "base": "../",
   "files": [
     {
@@ -50,8 +50,8 @@
     },
     {
       "path": "schema/semantic-1.json",
-      "bytes": 9688,
-      "sha256": "796d2a7292d4bfa59b50a536c8af23f870e45c46106638e8b46dd93b78db33e0"
+      "bytes": 12524,
+      "sha256": "c10d90897b463921427090d34b3fef5493f0d933a0555ea0ccf8de74718b4a22"
     },
     {
       "path": "schema/worldir-1.0.json",
@@ -126,7 +126,7 @@
     {
       "path": "contracts/rigid-region-experimental.json",
       "bytes": 1331,
-      "sha256": "1480ca2e2d19109f88ed4a9c8d7e2b7cc6bf293c69c5645b7d30187f9b519bea"
+      "sha256": "461ee2af913bb20f4a2a1869ebdbe82da6eefc3f84709d6dd60670ecbdf0a38f"
     },
     {
       "path": "examples/meanders.jpg",

@@ -1,0 +1,46 @@
+import {geometryRules} from './project.js';
+import {isGeo,size} from '../stream/index.js';
+
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const key=(x,z)=>x+','+z;
+
+// A cell owns vegetation and lots sampled outside its bounds, and links
+// by segment midpoint. Invalidate both footprints including their halo.
+// A changed watercourse affects downstream terrain and tributary mouths.
+export function dirtyTiles(before,after){
+  if(!before||before.generator!==after.generator||before.seed!==after.seed||
+    before.theme!==after.theme||!isGeo(after.theme))return null;
+  const {plan:a,paths:p=[],...old}=geometryRules(before.rules);
+  const {plan:b,paths:q=[],...next}=geometryRules(after.rules);
+  if(!same(old,next))return null;
+  const ids=new Set([...a,...b].map(o=>o.id)),dirty=new Set();
+  const rect=(u,v,margin)=>{
+    for(let x=Math.floor((Math.min(u.x,v.x)-margin)/size);x<=Math.floor((Math.max(u.x,v.x)+margin)/size);x++)
+      for(let z=Math.floor((Math.min(u.z,v.z)-margin)/size);z<=Math.floor((Math.max(u.z,v.z)+margin)/size);z++)
+        dirty.add(key(x,z));
+  };
+  let changed=false;
+  for(const id of ids){
+    const u=a.find(n=>n.id===id),v=b.find(n=>n.id===id);
+    if(same(u,v))continue;
+    changed=true;
+    for(const n of [u,v])if(n){
+      if(['bend','waypoint'].includes(n.kind))return null;
+      rect(n,n,190);
+    }
+  }
+  if(!changed&&!same(a,b))return null;
+  // A pad may change the elevation of a passing deck without being an endpoint.
+  if(changed||!same(p,q))for(const [plan,paths] of [[a,p],[b,q]])
+    for(const e of paths)rect(...[e.from,e.to].map(id=>plan.find(o=>o.id===id)),12);
+  return dirty;
+}
+
+// Diagnostic only. Hash every transmitted visual and physical buffer.
+export function tileDigest(tile){
+  let h=2166136261;
+  for(const a of [tile.positions,tile.colors,tile.liquid,tile.groups])if(a){
+    for(const v of new Uint32Array(a.buffer,a.byteOffset,a.length))h=Math.imul(h^v,16777619);
+  }
+  return (h>>>0).toString(16).padStart(8,'0');
+}

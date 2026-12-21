@@ -3,14 +3,24 @@ import {el,box,button,field,save} from './popover.js';
 import {brief,migrate,validateSemantic,solve,compileSemantic} from '../src/semantic.js';
 import {verifySemantic} from '../src/semantic-study.js';
 import {inspectFrame,structure,photograph,film} from '../src/observations.js';
+import {fuse} from '../src/fusion.js';
 import {input} from './spatial.js';
 
-export function semanticEditor(source,start){
+const terms={hall:'建筑',plaza:'平台',bend:'河曲',grove:'林地',rock:'岩体',waypoint:'航点',beacon:'标记',
+  west:'在西侧',east:'在东侧',north:'在北侧',south:'在南侧',contains:'包含',separate:'分离',overlaps:'相交',
+  adjacent:'邻接',above:'位于上方',below:'位于下方',crosses:'跨越河流',connects:'桥面连接',route:'航路',
+  flows:'流向',bank:'河岸',distance:'距离',disconnected:'桥面不连通',inferred:'推断',procedural:'程序补全',
+  specified:'指定',observed:'观测',unknown:'未知',depth:'深度',distanceUnknown:'距离',scale:'尺度',
+  'flow direction':'流向',survey:'测绘',species:'物种',position:'位置',extent:'范围',function:'用途',
+  occlusion:'遮挡',facade:'立面',river:'河流',vegetation:'植被','count and bank':'数量及河岸'};
+const term=key=>Object.hasOwn(terms,key)?t(key,terms[key]):key;
+
+export function semanticEditor(source,start,selected){
   let d=structuredClone(validateSemantic(source));
   const panel=box(),map=el('canvas','',{width:620,height:300,className:'graph-map',id:'semantic-plan'});
   const ctx=map.getContext('2d');
   const objects=el('select','',{id:'semantic-object'}),edges=el('select','',{id:'semantic-edge'});
-  const form=box(),facts=el('small'),status=el('p','',{role:'status',id:'semantic-status'});
+  const form=box('semantic-fields'),facts=el('div','',{className:'source-facts'}),status=el('p','',{role:'status',id:'semantic-status'});
   const raw=el('textarea','',{rows:10,spellcheck:false,id:'semantic-json'});
   const details=el('details');
   details.append(el('summary',t('Edit constraints and evidence','修订约束与证据')),raw,
@@ -43,8 +53,20 @@ export function semanticEditor(source,start){
       ctx.fillStyle=o===node?'#bf552e':o.kind==='bend'?'#4191ac':'#466555';
       ctx.fillRect(X(o)-w/2,Z(o)-h/2,w,h);ctx.fillStyle='#233e3b';ctx.fillText(o.id,X(o)+w/2+4,Z(o));
     }
-    facts.textContent=[d.sources[node.source].file,node.evidence,t('Confidence ','置信度 ')+Math.round(100*node.confidence)+'%',
-      t('Unknown ','未知 ')+node.unknown.join(' / ')].join(' · ');
+    facts.replaceChildren();
+    for(const s of node.support??[node]){
+      const line=el('small',[d.sources[s.source].file,term(s.origin??'unknown'),Math.round(100*s.confidence)+'%'].join(' · '));
+      const row=/^row (\d+) · x ([\d.]+) · width (\d+)$/.exec(s.evidence);
+      const value=row?t(s.evidence,'第 '+row[1]+' 行 · X '+row[2]+' · 宽 '+row[3]+' px'):term(s.evidence);
+      facts.append(line,el('div',value));
+    }
+    if(node.unknown.length)facts.append(el('small',t('Unknown · ','未知 · ')+node.unknown.map(term).join(' / ')));
+    map.onclick=event=>{
+      const b=map.getBoundingClientRect(),x=(event.clientX-b.left)*620/b.width,z=(event.clientY-b.top)*300/b.height;
+      const near=o=>Math.hypot(X(o)-x,Z(o)-z);
+      const target=d.objects.slice().sort((a,b)=>near(a)-near(b))[0];
+      if(near(target)<=34){objects.value=target.id;choose()}
+    };
     form.replaceChildren();
     for(const [label,arr,i,key] of [[t('East · m','东 · 米'),node.position,0,'x'],[t('South · m','南 · 米'),node.position,2,'z'],
       [t('Width · m','宽 · 米'),node.scale,0,'w'],[t('Height · m','高 · 米'),node.scale,1,'h']]){
@@ -57,27 +79,39 @@ export function semanticEditor(source,start){
     form.append(field(t('Lock position','锁定位置'),fixed));
     if(edge){
       const rel=el('select','',{id:'semantic-relation'});
-      for(const op of new Set([edge.relation,'west','east','north','south','adjacent','contains','separate','connects']))
-        rel.add(new Option(op,op,false,op===edge.relation));
+      for(const op of new Set([edge.relation,'west','east','north','south','adjacent','contains','separate','connects','distance','above','below','crosses','disconnected']))
+        rel.add(new Option(term(op),op,false,op===edge.relation));
       rel.onchange=()=>{edge.relation=rel.value;edge.strength='hard';mark();refresh()};
+      const gap=el('input','',{type:'number',min:0,max:600,step:.1,value:edge.gap,id:'semantic-gap'});
+      gap.onchange=()=>{if(Number.isFinite(gap.valueAsNumber)){edge.gap=gap.valueAsNumber;mark();draw()}};
+      form.append(field(['crosses','connects'].includes(edge.relation)?t('Deck · m','桥宽 · 米'):t('Gap · m','间距 · 米'),gap));
       form.append(field(edge.from+' → '+edge.to,rel));
     }
     try{
       const result=solve(d);
+      const conflict=result.conflicts.find(c=>c.edges.length);
+      if(conflict)form.append(button(t('Inspect conflict','定位冲突'),()=>{
+        edges.selectedIndex=conflict.edges[0];draw();
+      },'semantic-conflict'));
       status.textContent=[...result.failures,...result.warnings].slice(0,3).join(' · ')||
         t('Plan ready for geometry checks','布局可进入几何验证');
     }catch(e){status.textContent=e.message}
   };
   function refresh(){
-    const key=objects.value,i=edges.selectedIndex;
+    const key=objects.value||selected,i=edges.selectedIndex;
     objects.replaceChildren();edges.replaceChildren();
-    for(const n of d.objects)objects.add(new Option(n.id+' · '+n.subtype,n.id,false,key===n.id));
-    for(const [j,e] of d.relations.entries())edges.add(new Option([e.from,e.relation,e.to].join(' '),String(j),false,i===j));
+    for(const n of d.objects)objects.add(new Option(n.id+' · '+term(n.subtype),n.id,false,key===n.id));
+    for(const [j,e] of d.relations.entries())edges.add(new Option([e.from,term(e.relation),e.to].join(' '),String(j),false,i===j));
     edges.disabled=!d.relations.length;
     mark();draw();
   }
-  objects.onchange=edges.onchange=draw;
-  panel.append(el('strong','Toposemantics α · '+d.sources[0].file));
+  function choose(){
+    const index=d.relations.findIndex(e=>[e.from,e.to].includes(objects.value));
+    if(index>=0)edges.selectedIndex=index;
+    draw();
+  }
+  objects.onchange=choose;edges.onchange=draw;
+  panel.append(el('strong',t('Evidence · ','观测来源 · ')+d.sources.length+t(' sources',' 份素材')));
   const preview=d.sources[0].preview;
   if(typeof preview==='string'&&/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]{1,14000}$/.test(preview))
     panel.append(el('img','',{src:preview,alt:t('Source sample','素材采样'),className:'graph-map'}));
@@ -86,23 +120,35 @@ export function semanticEditor(source,start){
       status.textContent=t('Checking triangles…','正在检查三角网格…');
       await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
       try{
-        const {project}=compileSemantic(d),metrics=verifySemantic(project);
+        const revision=structuredClone(d);
+        const changed=revision.objects.filter((n,i)=>JSON.stringify(n)!==JSON.stringify(source.objects[i])).map(n=>n.id);
+        const edges=revision.relations.flatMap((e,i)=>JSON.stringify(e)===JSON.stringify(source.relations[i])?[]:[i]);
+        if(changed.length||edges.length)revision.measurements.push({kind:'manual-edit',changed,edges});
+        const {project}=compileSemantic(revision),metrics=verifySemantic(project);
         if(metrics.failures.length)throw Error(metrics.failures.join(' · '));
         await start(project);
       }catch(e){status.textContent=e.message}
     },'semantic-compile','primary'),
     button(t('Export plan','导出语义图'),()=>save('semantic.json',JSON.stringify(validateSemantic(d),null,2)),'semantic-export'));
-  refresh();return panel;
+  refresh();if(selected)choose();return panel;
 }
 
 export function semanticAction(files,text,result,status,start){
+  let controller;
   const run=button(t('Spatial relationships · Alpha','空间语义 · Alpha'),async()=>{
-    run.disabled=true;result.replaceChildren();status.textContent=t('Reading local evidence…','正在读取本机素材…');
+    if(controller){controller.abort();return}
+    controller=new AbortController();
+    const {signal}=controller;
+    run.disabled=true;
+    const cancel=button(t('Cancel','取消'),()=>controller?.abort(),'semantic-cancel');
+    run.after(cancel);
+    result.replaceChildren();status.textContent=t('Reading local evidence…','正在读取本机素材…');
     try{
-      if(files.files.length>1)throw Error(t('Choose one file','请选择一份素材'));
-      const f=files.files[0];let doc;
-      if(!f)doc=brief(text.value);
-      else{
+      const batch=Array.from(files.files),notes=text.value.trim(),parts=[];
+      if(batch.length+Number(!!notes)>6||batch.reduce((n,f)=>n+f.size,0)>96000000)throw Error('6 · 96 MB');
+      for(const f of batch){
+        signal.throwIfAborted();
+        let doc;
         if(f.size>64000000)throw Error('64 MB');
         const bytes=await f.arrayBuffer();
         const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -113,14 +159,18 @@ export function semanticAction(files,text,result,status,start){
         }else if(/\.glb$/i.test(f.name))doc=structure(new Uint8Array(bytes),info,8131);
         else if(/\.txt$/i.test(f.name)){doc=brief(await f.text());Object.assign(doc.sources[0],info)}
         else{
-          const observations=await input(f,info,bytes,inspectFrame);
+          const observations=await input(f,info,bytes,inspectFrame,signal);
           doc=Array.isArray(observations)?film(observations,info,8131):photograph(observations,info,8131);
         }
+        parts.push(doc);
       }
+      signal.throwIfAborted();
+      if(notes)parts.push(brief(notes,parts[0]?.seed));
+      const doc=fuse(parts);
       status.textContent='';
       result.append(semanticEditor(doc,start));result.scrollIntoView({block:'nearest'});
     }catch(e){status.textContent=e.message}
-    finally{run.disabled=false}
+    finally{controller=null;run.disabled=false;cancel.remove()}
   },'semantic-analyze');
   return run;
 }

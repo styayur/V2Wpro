@@ -1,5 +1,5 @@
 import {scene,glbSolids,addBuilding} from './scene.js';
-import {frameSize} from './vision.js';
+import {frameSize,observe,addImage,darkChannel} from './vision.js';
 import {migrate,validateSemantic} from './semantic.js';
 const [w,h]=frameSize;
 const round=n=>Math.round(n*1000)/1000;
@@ -17,6 +17,37 @@ function link(g,a,b,relation,confidence){
 
 // Segment by local luminance and chroma. Connected pixels must also stay
 // near the seed colour to avoid walking all the way across a gradient.
+// In cool tree shadows the wide cyan runs can be wider than the stream.
+// Search for a thin blue core separately. Accept only a long, smooth trace
+// through consecutive rows, with a substantial span in the image.
+function thinChannel(rgb){
+  let prev=[],best=[];
+  for(let y=4;y<h-4;y+=6){
+    const blue=x=>{
+      const i=3*at(x,y),b=rgb[i+2];
+      return b-rgb[i]>6&&b-rgb[i+1]>3;
+    };
+    const next=[];
+    for(let x=0;x<w;){
+      if(!blue(x)){x++;continue}
+      const start=x;
+      while(x<w&&blue(x))x++;
+      if(x-start<2||x-start>8)continue;
+      const p={x:(x+start)/2,y,w:x-start};
+      let path=[p];
+      for(const a of prev){
+        const delta=p.x-a.at(-1).x;
+        if(Math.abs(delta)>18||a.length>1&&Math.abs(delta-a.at(-1).x+a.at(-2).x)>10)continue;
+        if(a.length>=path.length)path=[...a,p];
+      }
+      if(path.length>best.length)best=path;
+      next.push(path);
+    }
+    prev=next;
+  }
+  return best.length>=7&&Math.abs(best.at(-1).x-best[0].x)>=w/4?best:null;
+}
+
 export function inspectFrame(rgb,time=0){
   if(rgb.length!==w*h*3||!Number.isFinite(time))throw Error('Invalid RGB sample');
   const l=new Uint8Array(w*h),seen=new Uint8Array(w*h);
@@ -54,11 +85,33 @@ export function inspectFrame(rgb,time=0){
   }
   regions.sort((a,b)=>b.area-a.area);
   features.sort((a,b)=>b.strength-a.strength);
-  return {time,l,features:features.slice(0,72),regions:regions.slice(0,12),energy:round(energy/l.length),
+  return {time,l,mask:observe(rgb,time),thin:thinChannel(rgb),dark:()=>darkChannel(rgb,time),features:features.slice(0,72),regions:regions.slice(0,12),energy:round(energy/l.length),
     lines:lines.slice(0,20),vertical,horizontal};
 }
 
 export function photograph(f,info,seed){
+  // A sky strip and isolated lakes can supply many blue runs without a
+  // channel. Require longitudinal component support AND row continuity.
+  for(const alternate of [false,true]){
+    const mask=alternate?f.dark?.():f.mask;
+    if(!mask)continue;
+    const rows=(!alternate&&f.thin)||mask.water;
+    const contiguous=rows.filter((p,i)=>i&&Math.abs(p.x-rows[i-1].x)<=3*(p.y-rows[i-1].y)).length;
+    const channel=mask.blobs.some(b=>b.cls===3&&b.h>=40&&b.count>=100&&b.count<b.h*w*.55);
+    if(channel&&rows.length>=6&&contiguous>=(rows.length-1)*.7&&mask.blobs.some(b=>b.cls===2&&b.count>75)){
+      const legacy=addImage(scene(seed),{...mask,water:rows},info);
+      if(legacy.sources[0].riverSamples.length){
+        const doc=migrate(legacy);
+        doc.sources[0].analyzer=alternate?'dark-channel/1':f.thin?'blue-core/1':'opponent-channel/2';
+        doc.measurements=[{space:'pixels',size:[w,h],regions:f.regions,contiguous,
+          projection:'bank design',flowDirection:null,metricScale:null}];
+        for(const n of doc.objects)if(n.kind==='grove'){
+          n.origin='procedural';n.unknown.push('extent','position');
+        }
+        return validateSemantic(doc);
+      }
+    }
+  }
   if(f.energy<2||f.regions.length<2)throw Error('Insufficient contours');
   const g=scene(seed);
   const urban=f.lines.length>=3&&f.vertical>f.horizontal*.55;
@@ -124,7 +177,6 @@ export function film(frames,info,seed){
   if(accepted.length<2||accepted.length>24)throw Error('Insufficient coherent shots or excessive cuts');
   const g=scene(seed);
   g.sources.push({...info,kind:'video',frames:frames.length,rejectedShots:shots.length-accepted.length});
-  let previous;
   const measurements=[];
   for(const [i,s] of accepted.entries()){
     const {best,flow,...times}=s;
@@ -136,18 +188,18 @@ export function film(frames,info,seed){
     const x=110+clamp((axis[0]/axis[1]-64)*.8+drift*.6,-22,22);
     const depth=clamp(1100/(accepted.length-1),46,135);
     const z=(i-(accepted.length-1)/2)*depth;
-    const bend=observation(g,'bend',x,z,Math.round(38+35*best.regions[0].area/(w*h)),1,20,
+    observation(g,'bend',x,z,Math.round(38+35*best.regions[0].area/(w*h)),1,20,
       'shot '+(i+1)+' · image centroid and dominant flow',matches>=8?.61:.38,
       ['scale','depth','camera pose','continuity across cut']);
-    if(previous)link(g,previous,bend,'flows',.52);
-    previous=bend;
+    // A cut gives no evidence of a downstream relation.
     measurements.push({shot:i,dominantFlowX:drift,inliers:matches,
       residuals:flow.reduce((n,p)=>n+(p.residuals??0),0),centroid:round(axis[0]/axis[1]),
-      regions:best.regions.slice(0,3),identityAcrossCut:null});
+      regions:best.regions.slice(0,3),identityAcrossCut:null,physicalMotion:null,ordering:'editorial'});
     g.shots.push(times);
   }
   const d=migrate(g);
   d.measurements=measurements;
+  for(const n of d.objects)n.origin='procedural';
   d.regions=[{id:'basin',kind:'watercourse',members:d.objects.map(n=>n.id),strength:'hard',
     min:[0,-100,-640],max:[220,180,640]}];
   return validateSemantic(d);

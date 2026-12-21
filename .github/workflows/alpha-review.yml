@@ -1,0 +1,70 @@
+name: Alpha review
+on:
+  push:
+    branches: [codex/toposemantics-alpha]
+  pull_request:
+    branches: [codex/toposemantics-alpha]
+permissions:
+  contents: read
+jobs:
+  codeql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, python, actions]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      # Default setup owns the repository alert database. Scan this
+      # non-default base independently and enforce results in this job.
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          output: sarif
+          upload: never
+          upload-database: false
+      - name: Validate the SARIF and report all findings
+        run: |
+          python - <<'PY'
+          import pathlib, json
+          runs = [run for p in pathlib.Path('sarif').rglob('*.sarif') for run in json.loads(p.read_bytes())['runs']]
+          if not runs:
+              raise SystemExit('Missing analysis')
+          for r in runs:
+              print(r['tool']['driver']['name'], r['tool']['driver'].get('version'), len(r['results']))
+          problems = [f for r in runs for f in r['results']]
+          for f in problems:
+              print(f['ruleId'], f['message']['text'])
+          if problems:
+              raise SystemExit('Review CodeQL findings')
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: alpha-sarif-${{ matrix.language }}
+          path: sarif
+          if-no-files-found: error
+  preview-bundle:
+    if: github.event_name == 'push'
+    needs: codeql
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: node tools/build.js && node tools/stamp-site.js
+      - run: python tools/offline.py dist bundle
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: preview-bundle
+          path: bundle/*.zip
+          if-no-files-found: error

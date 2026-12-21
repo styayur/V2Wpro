@@ -1,4 +1,13 @@
-# Toposemantics Alpha · Field manual
+# Semantic Fusion Alpha.2 · Field manual
+
+## From an aerial to a flight
+
+1. Open [the preview](https://styayur.github.io/V2Wpro/preview/toposemantics/) or extract the entire offline ZIP and open Open.html. Use **B → From references**. Select examples/meanders.jpg and examples/fusion/basin.txt together. Choose Spatial relationships · Alpha. A typed brief also counts toward the six inputs. Each file can occupy up to 64 MB, the whole batch up to 96 MB. Cancel during analysis if needed.
+2. Pick an anchor on the north-up plan. Review source names, observations and confidence. Positions use design metres. Flow direction and tree placement need review. Revise size, position or locks. Change the predicate, gap and strength on a relation. Expand JSON to inspect support or set maxGap. Check the implicated edges if constraints conflict. Hard constraints stay in force until you edit them.
+3. A first design can intersect a road. For the corrected versions, use **B → Import** with examples/fusion/basin/project.json or examples/fusion/citadel/project.json. Toggle semantic guides in **E → Inspector**. Select an anchor in the world. Return via **E → Genesis → Spatial relationships**.
+4. In Citadel set n7 height from 52 to 65 and choose Check and generate. Wait for terrain to settle. Compare, undo or redo. Check clearance before flying. Save and export through Exchange. Reopen through the library. Export before moving an offline folder. Inspect thumbnails and filenames before sharing. Keep a backup of imported Alpha.1 files.
+
+[Protocol, reproducible runs and limits](fusion.md)
 
 ## Spatial relationships · 0.10.0-alpha.1
 

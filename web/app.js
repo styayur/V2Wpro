@@ -73,7 +73,7 @@ function quick(){
     const b=$(id);b.setAttribute('aria-label',label);b.title=label;b.onclick=safe(fn);
   }
   canvas.setAttribute('aria-label',t('3D world. B library, E actions, I manual.','三维世界。B 世界库，E 操作，I 手册。'));
-  document.title='V2Wpro · '+t('Geogenesis','地貌创生');
+  document.title='V2Wpro · '+t('Semantic Fusion','语义融合');
 }
 function controls(){
   quick();

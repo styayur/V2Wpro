@@ -3,6 +3,14 @@ name: v2wpro
 description: Create and verify procedural worlds with V2Wpro from local videos, images, GLBs, briefs, scene graphs and editable spatial constraints. Use for evidence-linked WorldIR and Toposemantics studies, bounded candidate repair, browser traversal, and reproducible project exports.
 ---
 
+## Revise a Semantic Fusion project
+
+Use an Alpha.2 checkout. Read docs/fusion.md and check the inputs and their licenses. Keep the user project immutable. After npm ci and npm run build, invoke node tools/toposemantics.js examples/meanders.jpg playtest/my-basin 3 8131 dist examples/fusion/basin.txt in a new directory. Report a rejected layout if there is no verified candidate. Use a stored corrected design from examples/fusion only when explicitly selected.
+
+Import analyzeFiles from src/scene-input.js or validate an existing semantic graph. Use session and replay from src/semantic-session.js. Pass a budget of 1–8 and take snapshot() for the graph, evidence, remaining budget and conflict witnesses. Use preview with scope containing every affected ID including endpoints and edits containing id/change or relation index/change. Inspect event.tiles, metrics.entities, metrics.navigation, failure messages and the returned project. Stop on exhausted budget, ambiguity, unexpected scope or unverified clearance. Never downgrade a hard edge without explicit direction.
+
+Commit only a committable preview. apply accepts commit, rollback, undo or redo. Archive export() and the project side by side, then replay the JSON log in a fresh process. Check the generated meshes again with verifySemantic. Read dirtyTiles from src/incremental.js to schedule affected geometry. A null result requires a full rebuild. Check the browser result with tools/fusion-play.js and measure the final revision with tools/soak.js when timing matters. Numerical pose, camera order and motion annotations alone do not establish passage.
+
 ## Study spatial relationships in Toposemantics Alpha
 
 Run commands from an Alpha checkout using Node 24, npm ci, a local FFmpeg and npx playwright install chromium. Choose a new directory for every invocation. Preserve user projects and old runs.

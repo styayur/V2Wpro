@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
@@ -7,6 +8,7 @@ import {searchSemantic} from '../src/semantic-study.js';
 import {compileSemantic} from '../src/semantic.js';
 
 const [root,out]=process.argv.slice(2);
+const revision=execFileSync('git',['-C',path.resolve(root),'rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const baseline=await import(pathToFileURL(path.resolve(root,'src/scene-input.js')));
 const {iterate}=await import(pathToFileURL(path.resolve(root,'src/survey.js')));
 const samples=[
@@ -46,6 +48,6 @@ for(const [file,split] of samples){
   }
   rows.push(row);
   console.log(file,row.baseline.accepted,row.alpha.accepted,row.alpha.error??row.alpha.attempts);
-  fs.writeFileSync(out,JSON.stringify({baseline:'45e08d756edc273c5289031639a778d3224882a1',seed:8131,budget:3,
+  fs.writeFileSync(out,JSON.stringify({baseline:revision,seed:8131,budget:3,
     node:process.version,rows},null,2)+'\n');
 }

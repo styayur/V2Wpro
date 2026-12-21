@@ -19,13 +19,14 @@ export function geoRules(theme,rules={}){
   const plan=Object.hasOwn(rules,'plan')?rules.plan:[];
   if(!Array.isArray(plan)||plan.length>40)throw RangeError('plan');
   const ids=new Set();
-  out.plan=plan.map(({id,kind,x,z,w,d,h,yaw})=>{
+  out.plan=plan.map(({id,kind,x,z,w,d,h,yaw,lift})=>{
     if(typeof id!=='string'||!/^[a-z][a-z0-9_-]{0,36}$/i.test(id)||ids.has(id)||
        !['bend','hall','grove','beacon','waypoint','plaza','rock'].includes(kind)||
        ![x,z,w,d,h,yaw].every(Number.isFinite)||Math.abs(x)>720||Math.abs(z)>720||
        w<2||d<2||h<1||w>96||d>96||h>140||Math.abs(yaw)>Math.PI)throw RangeError('anchor');
     ids.add(id);
-    return {id,kind,x,z,w,d,h,yaw};
+    if(lift!==undefined&&(!['hall','plaza'].includes(kind)||!Number.isFinite(lift)||lift<=0||lift>180))throw RangeError('lift');
+    return {id,kind,x,z,w,d,h,yaw,...(lift?{lift}:{})};
   });
   const role=out.plan.some(p=>p.kind==='bend')?'bend':'waypoint';
   const bends=out.plan.filter(p=>p.kind===role).sort((a,b)=>a.z-b.z);

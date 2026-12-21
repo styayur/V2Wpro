@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.0-alpha.2 — Semantic Fusion / 语义融合
+
+Combine evidence across six inputs, restore channel observations, inspect conflicting hard edges, edit elevated decks, and replace affected render and collision tiles in one revision. Includes two editable worlds, a 34-case split, a scoped revision log and a navigation export. See [release notes](docs/release-0.10.0-alpha.2.md) and [measurements](docs/fusion.md).
+
 ## v0.10.0-alpha.1 — Toposemantics / 空间语义
 
 Introduce spatial plans, measured local observations, two-level galleries, physical connectors, a separate library and bounded candidate studies. See [Alpha boundaries](docs/toposemantics.md).
