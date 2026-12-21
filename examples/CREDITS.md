@@ -26,3 +26,5 @@ Natural-color aerials from the [USGS National Map NAIP service](https://imagery.
 
 - [Deschutes near Sunriver](https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-121.47400,43.87400,-121.45000,43.88600&bboxSR=4326&imageSR=3857&size=640,400&format=jpg&f=image), fusion/deschutes.jpg, SHA-256 c7e4fb675ad35241116ed057eae441428ccfda52566af4f7f253f2df536e153e.
 - [Bend, Oregon](https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-121.33900,44.02690,-121.32100,44.03510&bboxSR=4326&imageSR=3857&size=640,400&format=jpg&f=image), fusion/bend.jpg, SHA-256 d5dc593672fd05ea6d0bafa9d9c7789f2aaba67b4f2284ce4b23d97751b67a73.
+
+**Spatial Cognition.** [Yellowstone Lower Falls stereo card, 1871](https://commons.wikimedia.org/wiki/File:Yellowstone_National_Park,_Wyoming._Lower_Falls_of_the_Yellowstone_River,_397_feet._1871.jpg), US Geological Survey, Hayden Survey. CC0 1.0 on Commons. Unmodified 1280 px JPEG thumbnail in spatial/yellowstone.jpg, SHA-256 1e952c8bcb889d8dc362e1e10ae830d89a7147837b8fac136b57c10442bedee4. Only the experimental stereo study uses this card.

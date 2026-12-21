@@ -1,4 +1,5 @@
 import {geometryRules} from './project.js';
+import {basinWidth} from '../stream/basin.js';
 import {isGeo,size} from '../stream/index.js';
 
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -25,7 +26,20 @@ export function dirtyTiles(before,after){
     if(same(u,v))continue;
     changed=true;
     for(const n of [u,v])if(n){
-      if(['bend','waypoint'].includes(n.kind))return null;
+      if(n.kind==='waypoint')return null;
+      if(n.kind==='bend'){
+        // Only a bed-width edit. bank(), branch origins, stage and flow
+        // direction are invariant. Linear interpolation ends at neighbours,
+        // with a 150 m taper outside the first/last control. The primary
+        // station owns half a basin either side. Include edge samples,
+        // vegetation, parcels and projecting structures in the halo.
+        if(!u||!v||!same({...u,w:v.w},v))return null;
+        const bends=a.filter(p=>p.kind==='bend').sort((p,q)=>p.z-q.z);
+        const i=bends.indexOf(u);
+        rect({x:110-basinWidth/2,z:bends[i-1]?.z??u.z-150},
+          {x:110+basinWidth/2,z:bends[i+1]?.z??u.z+150},190);
+        break;
+      }
       rect(n,n,190);
     }
   }

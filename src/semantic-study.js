@@ -1,6 +1,6 @@
 import {geometryRules} from './project.js';
 import {assess,inspector,cavePath} from './survey.js';
-import {validateSemantic,compileSemantic} from './semantic.js';
+import {validateSemantic,compileSemantic,solve} from './semantic.js';
 import {stage,network} from '../stream/index.js';
 
 export function revise(doc,id,changes){
@@ -134,7 +134,7 @@ export function verifySemantic(project){
 
 // Repair only unlocked design coordinates after a failed candidate. Keep
 // all other rules fixed, including the seed and constraints.
-export function searchSemantic(input,budget=4){
+export function searchSemantic(input,budget=4,{joint=false}={}){
   if(!Number.isInteger(budget)||budget<1||budget>8)throw Error('Budget must be 1..8');
   const history=[];
   let best=null;
@@ -145,11 +145,21 @@ export function searchSemantic(input,budget=4){
       validateSemantic(doc);
       const dz=[0,-100,100,-52,52,-160,160,-220][i];
       for(const n of doc.objects)if(!n.locked&&n.kind==='hall')n.position[2]+=dz;
+      if(joint&&doc.relations.some(e=>e.strength==='soft')){
+        const proposal=solve(doc,{joint:true});
+        row.optimization=proposal.optimization;
+        if(proposal.optimization?.best.penalty<proposal.optimization?.initial.penalty){
+          const candidate=compileSemantic(proposal.doc);
+          const checked=verifySemantic(candidate.project);
+          row.rejectedGeometry=checked.failures;
+          if(!checked.failures.length)Object.assign(doc,proposal.doc);
+        }
+      }
       const {project,warnings}=compileSemantic(doc);
       Object.assign(row,{project,warnings});
       const metrics=verifySemantic(project);
       row.metrics=metrics;row.failures=metrics.failures;
-      row.score=metrics.score-2*warnings.length-Math.abs(dz)*.01;
+      row.score=metrics.score-2*warnings.length-Math.abs(dz)*.01-(joint?solve(doc).softPenalty:0);
       if(!row.failures.length&&(!best||row.score>best.score))best=row;
     }catch(e){row.failures.push(e.message)}
     history.push(row);
