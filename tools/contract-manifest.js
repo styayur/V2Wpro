@@ -17,6 +17,8 @@ const paths=["examples/spatial/holdout.json",...schemas.map(name=>"schema/"+name
   "examples/verdant-abyss/manifest.json"];
 const files=paths.map(name=>{
   const data=readFileSync(resolve(name));
+  if(/\.(json|txt)$/.test(name)&&data.includes(Buffer.from('\r\n')))
+    throw Error('Normalize the checkout to LF before stamping '+name);
   return {path:name,bytes:data.length,sha256:createHash("sha256").update(data).digest("hex")};
 });
 const version=JSON.parse(readFileSync(resolve("package.json"),"utf8")).version;

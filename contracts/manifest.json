@@ -10,13 +10,13 @@
     },
     {
       "path": "schema/agent-1.json",
-      "bytes": 7117,
-      "sha256": "1696a4c8c6dcc30f4f10c2ccc5be2791b7ced1c1c2261c5d953916b665d8392a"
+      "bytes": 7116,
+      "sha256": "5587ece7de514dda9dff4500109c827dd0720df53aaa714273cad6ae89716084"
     },
     {
       "path": "schema/agent-response-1.json",
-      "bytes": 1393,
-      "sha256": "a35d6e659ffe24914540f51f3f6e0641f6f19cbd718c010ad9a0328a66e51f67"
+      "bytes": 1392,
+      "sha256": "edf1d0c424aa86b6b4415a6353ecc6b9301264889046ed40801126c6383e3fd6"
     },
     {
       "path": "schema/flight-diagnostic-2.json",
