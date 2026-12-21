@@ -14,20 +14,23 @@ export function session(input,budget=6){
     return structuredClone({doc,remaining,budget,log,conflicts:solve(doc).conflicts});
   }
   function preview({scope,edits},signal){
-    pending=null;
+    // This transaction is synchronous. Check cancellation before changing the
+    // pending plan or history so replay never needs an external AbortSignal.
+    signal?.throwIfAborted();
     if(!remaining||log.length>=56)throw Error('Budget exhausted');
-    remaining--;
     boundDocument({scope,edits});
     if(!Array.isArray(scope)||!scope.length||scope.length>40||!Array.isArray(edits)||
       !edits.length||edits.length>32||JSON.stringify({scope,edits}).length>12000)throw Error('Edit budget');
-    if(!scope.every(id=>doc.objects.some(o=>o.id===id)))throw Error('Unknown scope');
     const event=structuredClone({action:'preview',scope,edits});
+    signal?.throwIfAborted();
+    pending=null;
+    remaining--;
     log.push(event);
     try{
+      if(!scope.every(id=>doc.objects.some(o=>o.id===id)))throw Error('Unknown scope');
       let d=structuredClone(doc);
       const check=id=>{if(!scope.includes(id))throw Error('Out of scope '+id)};
       for(const edit of edits){
-        signal?.throwIfAborted();
         if(Object.hasOwn(edit,'index')){
           if(!Number.isInteger(edit.index)||!d.relations[edit.index]||
             Object.keys(edit.change).some(k=>!['relation','strength','gap','maxGap','priority'].includes(k)))throw Error('Relation edit');

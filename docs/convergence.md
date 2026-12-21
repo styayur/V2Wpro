@@ -20,7 +20,7 @@
 
 读取 world.inspect、semantic.query、evidence.inspect。constraints.validate 校验语义和可编译网格。constraints.optimize 只建议平面位移，实际写入须经 world.preview，再 world.commit 或 world.rollback。可用 world.undo 与 world.redo。world.regenerate 返回重新编译的工程和几何绑定。spatial.query、navigation.inspect、motion.diagnose 只给静态诊断。project.export 得到工程与事务记录，revision.replay 重算。重放核对一致性，不证明日志由谁创建。
 
-INVALID 为请求错误，DENIED 为授权不足，STALE 为并发、修订或票据失效，LIMIT 为预算用尽，CANCELLED 和 TIMEOUT 表示任务未完成，CONFLICT 表示几何或事务不成立，INTERNAL 表示执行环境故障。失败后先复查 world.inspect。取消预览可消耗预算。只在 ok 为真且 committable 为真时使用返回的票据。
+INVALID 为请求错误，DENIED 为授权不足，STALE 为并发、修订或票据失效，LIMIT 为预算用尽，CANCELLED 和 TIMEOUT 表示任务未完成，CONFLICT 表示几何或事务不成立，INTERNAL 表示执行环境故障。失败后先复查 world.inspect。发给 Worker 后取消或超时仍会消耗预览预算。world.inspect 和 revision.replay 的 remaining 均为会话实际可用次数。revision.replay 的 historyRemaining 仅按已记录的预览重算，不代表授权。同步预览在执行前收到取消信号时不写日志，不扣次数。只在 ok 为真且 committable 为真时使用返回的票据。
 
 ## 实验室与复现
 
@@ -45,6 +45,8 @@ node tools/convergence-soak.js dist playtest/endurance 28800
 首轮长测在 900 秒后中止。第 61 段从 (2030, 780, −2675) 水平出发，复现实验在 (1546.50, 780, −3528.37) 附近记录到 18 帧碰撞拦截。新长测将定高航线设为 1250 米，保持原始地形、速度、碰撞检测和零碰撞断言，从零开始计时。它检验流式调度和资源寿命。贴面、地下与障碍复飞另测。samples.jsonl 的 wallSeconds 为累计时间，interval 为相邻采样间隔，elapsed 为单段运动实测时间。
 
 下载 Alpha.3 证据包并解压，可从 verification/frozen 读取原 28 条软约束的输入图与 replay.mjs。运行 Get-Content ./verification/frozen/replay.mjs -Raw | node --input-type=module - ./verification/frozen playtest/paired.json 复查同组改善。未经配准的 cross input 在当前产品入口拒绝。保留静态图用于对照，不能据此认定不同照片属于同一地点。
+
+语义核验逐项比对重新编译后的地形规则，包括起伏、侵蚀与河道参数。仅修改雾度、光照等外观参数不改变几何。工程在规则层改动地形后可以打开，但必须恢复匹配的地形或重新编译语义图，才能基于原证据进行空间查询。
 
 真实反馈只审查有触碰、直线、定高且能从三角面前向扫掠复核的短程记录。重放时要求旧图、参数、候选、排序和结果完全一致。建筑降高、河床拓宽、支洞延伸分别检验。优先完整硬约束和代价不增，比较局部重建范围及尺寸相对变化。尺寸变化只近似表达设计损失。没有自动美学评价。用户可拒绝提案，保留原图，或提交后撤销。
 

@@ -17,8 +17,11 @@ export function verifySemantic(project){
   // A project may have been imported or edited at the rule level.
   // Never certify a stale plan against newer evidence.
   const compiled=compileSemantic(doc).project;
-  if(project.seed!==doc.seed||project.theme!==doc.theme||['plan','paths','galleries'].some(
-    k=>JSON.stringify(compiled.rules[k])!==JSON.stringify(project.rules[k])))throw Error('Semantic geometry mismatch');
+  const expected=geometryRules(compiled.rules),actual=geometryRules(project.rules);
+  if(project.seed!==doc.seed||project.theme!==doc.theme||
+    Object.keys(actual).length!==Object.keys(expected).length||Object.keys(expected).some(
+      k=>!Object.hasOwn(actual,k)||JSON.stringify(expected[k])!==JSON.stringify(actual[k])))
+    throw Error('Semantic geometry mismatch');
   const {report:base,geometry}=inspectScene({...project,sources:[{kind:'scene',graph:{edges:doc.relations}}]});
   const {tile,model,path,distance}=geometry;
   const bindings=[],links=[],failures=[...base.failures],warnings=[];

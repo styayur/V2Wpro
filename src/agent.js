@@ -71,6 +71,8 @@ export function createAgent(input,{writeIds=[],budget=6,timeoutMs=5000,maxCalls=
         result=reply.result;next=reply.record;
       }
       if(!result)return error('INVALID');
+      // Cancelled and timed-out Workers can spend quota without producing a revision.
+      if(method==='revision.replay')result={...result,historyRemaining:result.remaining,remaining};
       if(next&&method==='world.preview'&&result.committable)result.ticket=revision+1;
       const answer={version,ok:true,revision:revision+Number(!!next),result};
       if(!validOutput(answer))return error('INTERNAL');
