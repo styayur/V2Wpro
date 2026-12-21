@@ -16,7 +16,7 @@ site = Path("dist")
 file, expected, source, *versions = sys.argv[1:]
 require(len(versions) <= 1)
 version = versions[0] if versions else "0.10.0-alpha.1"
-require(version in {"0.10.0-alpha.1", "0.10.0-alpha.2"})
+require(version in {"0.10.0-alpha.1", "0.10.0-alpha.2", "0.10.0-alpha.3"})
 require(re.fullmatch(r"[a-f0-9]{64}", expected) and re.fullmatch(r"[a-f0-9]{40}", source))
 require(sha256(Path(file).read_bytes()).hexdigest() == expected)
 stable = (site / "build-manifest.json").read_bytes()
@@ -41,7 +41,8 @@ if live != stable:
 for name, digest in json.loads(live)["files"].items():
     target = (site / name).resolve()
     require(target.is_relative_to(site.resolve()) and sha256(target.read_bytes()).hexdigest() == digest)
-out = site / "preview" / "toposemantics"
+slot = "spatial-cognition" if version == "0.10.0-alpha.3" else "toposemantics"
+out = site / "preview" / slot
 out.mkdir(parents=True, exist_ok=False)
 with ZipFile(file) as z:
     require(sum(i.file_size for i in z.infolist()) < 256 * 1024 * 1024)
