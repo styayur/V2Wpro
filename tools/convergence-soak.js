@@ -32,7 +32,7 @@ function record(type,data){
   summary.wallSeconds=(now-start)/1000;
   summary.maxInterval=Math.max(summary.maxInterval,dt);
   fs.appendFileSync(out+'/samples.jsonl',JSON.stringify({type,utc:new Date().toISOString(),
-    elapsed:summary.wallSeconds,interval:dt,...data})+'\n');
+    wallSeconds:summary.wallSeconds,interval:dt,...data})+'\n');
   save();
   console.log(type,summary.intervals,Math.floor(summary.wallSeconds),Math.floor(summary.verifiedMotionSeconds),Math.floor(summary.travelM));
   assert(dt<120,'Unobserved gap');
@@ -42,7 +42,7 @@ page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,140))})
 page.on('crash',()=>errors.push('browser crash'));
 browser.on('disconnected',()=>{if(!summary.finished){errors.push('browser disconnected');save()}});
 const click=id=>page.locator('#'+id).click();
-const ready=()=>page.waitForFunction(()=>window.v2w?.stats.tiles===81&&v2w.stats.near===9&&!v2w.stats.pending&&!v2w.stats.lastFailure);
+const ready=async()=> (await page.waitForFunction(()=>window.v2w?.stats.tiles===81&&v2w.stats.near===9&&!v2w.stats.pending&&!v2w.stats.lastFailure)).dispose();
 async function close(){
   for(let i=0;i<5&&await page.isVisible('#menu');i++)await page.keyboard.press('Escape');
   assert(!await page.isVisible('#menu'));
@@ -70,7 +70,7 @@ async function load(file){
   const name=JSON.parse(fs.readFileSync(file)).name;
   await page.setInputFiles('#menu input[type=file]',file);
   await page.locator('#menu').waitFor({state:'hidden'});
-  await page.waitForFunction(n=>v2w.project.name===n,name);
+  await (await page.waitForFunction(n=>v2w.project.name===n,name)).dispose();
   await ready();summary.switches++;
 }
 async function edit(){
@@ -113,8 +113,10 @@ try{
     if(i%(seconds<120?1:60)===0){
       await edit();
       await page.evaluate(i=>{
-        const x=110+i*32,z=145-i*47,a=i*2.399963;
-        v2w.pose('flight',{mode:'flight',position:[x,780,z],target:[x+60*Math.sin(a),780,z-60*Math.cos(a)],cut:140});
+        // The 780 m route hits a snowmelt ridge on leg 61. Keep the
+        // endurance workload above the peaks with collision still on.
+        const y=1250,x=110+i*32,z=145-i*47,a=i*2.399963;
+        v2w.pose('flight',{mode:'flight',position:[x,y,z],target:[x+60*Math.sin(a),y,z-60*Math.cos(a)],cut:140});
       },i);
     }
     const before=await snapshot(),keys=['w'];
@@ -127,6 +129,7 @@ try{
     for(const key of keys)await page.keyboard.up(key);
     const elapsed=(performance.now()-begin)/1000;
     const after=await snapshot(),distance=Math.hypot(...after.position.map((v,j)=>v-before.position[j]));
+    if(after.hits!==before.hits)record('impact',{keys,distance,elapsed,before,...after});
     assert(after.frames>before.frames&&distance>target*6&&elapsed<target+15);
     assert.equal(after.hits,before.hits);
     summary.intervals++;
