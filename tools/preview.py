@@ -6,6 +6,7 @@ import json
 import re
 import sys
 from urllib.request import urlopen
+from http.client import IncompleteRead
 
 def require(ok):
     if not ok:
@@ -23,7 +24,14 @@ url = "https://styayur.github.io/V2Wpro/build-manifest.json?v=" + json.loads(sta
 # A workflow-only maintenance commit changes the stamp. Require an exact
 # file map, verify the deployed Stable manifest pin and retain its original
 # bytes. Refuse any change, addition or omission in the root application.
-live = urlopen(url, timeout=45).read()
+for attempt in range(3):
+    try:
+        with urlopen(url, timeout=45) as response:
+            live = response.read()
+        break
+    except (OSError, IncompleteRead):
+        if attempt == 2:
+            raise
 if live != stable:
     require(sha256(live).hexdigest() == "b969022d3abcea39b1fc198189c4b6f991763f30ba3dc6b9af1c1c4ba55a19d3")
     rebuilt = json.loads(stable)
