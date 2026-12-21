@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.0-beta.1 — Convergence / 收敛 · candidate
+
+Review gallery contact in place, compare repairs and retest. Share geometry during verification and scope Agent transactions to the objects authorized by the host. [Review status](docs/release-0.10.0-beta.1.md)
+
 ## v0.10.0-alpha.3 — Spatial Cognition / 空间认知
 
 Preview weighted spatial layouts, correct negative briefs and edit river width locally. Adds two worlds, a 61-case study, experimental stereo and underground clearance probes. [Scope and migration](docs/release-0.10.0-alpha.3.md).

@@ -7,8 +7,15 @@ import {serve} from '../src/server.js';
 const [dir,theme,seed,out,meters='10300']=process.argv.slice(2);
 const host=await serve(dir);
 const build=JSON.parse(fs.readFileSync(path.join(dir,'build-info.json')));
-const engine=build.experimentalEngine??'jielliuq/0.6.0';
-if(process.env.FUSION_PROJECT){
+const engine=build.streamEngine??build.experimentalEngine??'jielliuq/0.6.0';
+if(process.env.REVIEW_HEAD){
+  assert(!process.env.FUSION_PROJECT&&!build.dirty);
+  assert.match(process.env.REVIEW_HEAD,/^[0-9a-f]{40}$/);
+  assert.equal(build.sourceCommit,process.env.REVIEW_HEAD);
+  assert.equal(build.experiment,'convergence');
+  assert.equal(build.provider,'v2w-stream/0.9.1');
+  assert.equal(build.streamEngine,'jielliuq/0.7.0');
+}else if(process.env.FUSION_PROJECT){
   const {createHash}=await import('node:crypto');
   const buf=fs.readFileSync(process.env.FUSION_PROJECT),p=JSON.parse(buf);
   assert.equal(build.experiment,'semantic-fusion');

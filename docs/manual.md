@@ -1,4 +1,8 @@
-# Spatial Cognition Alpha.3 · Field manual
+# Convergence · Beta.1 candidate · Field manual
+
+Review candidate. Beta publication is pending. [Contracts and limits](convergence.md)
+
+Import Confluence Basin. Press E, choose Genesis and check gallery clearance. Select the upper gallery and hold W until contact. Release W, reopen the check and compare the extensions. Export the review or apply the proposal. Fly west again for 50 m and release W. Reopen the check to see the result. Look back toward the entrance or undo the edit in Genesis.
 
 Import examples/spatial/quays/project.json in the library. Press E, open Genesis and choose Spatial relationships. Select a bend, edit its width and check the generated result. Undo and redo are in Genesis. For a layout comparison, import examples/district.glb as a reference and choose Preview optimization. The cost includes unresolved observations. Undo optimization restores the prior layout. Generate and save a copy to keep an edit. Stereo analysis requires a separate experimental installation.
 

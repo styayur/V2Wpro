@@ -6,7 +6,14 @@ import path from 'node:path';
 import {serve} from '../src/server.js';
 const [dir,world,seed,out,goal='1100']=process.argv.slice(2);
 const build=JSON.parse(fs.readFileSync(path.join(dir,'build-info.json')));
-if(process.env.FUSION_PROJECT){
+if(process.env.REVIEW_HEAD){
+  assert(!process.env.FUSION_PROJECT&&!build.dirty);
+  assert.match(process.env.REVIEW_HEAD,/^[0-9a-f]{40}$/);
+  assert.equal(build.sourceCommit,process.env.REVIEW_HEAD);
+  assert.equal(build.experiment,'convergence');
+  assert.equal(build.provider,'v2w-stream/0.9.1');
+  assert.equal(build.streamEngine,'jielliuq/0.7.0');
+}else if(process.env.FUSION_PROJECT){
   const {createHash}=await import('node:crypto');
   const bytes=fs.readFileSync(process.env.FUSION_PROJECT);
   assert.equal(build.experiment,'semantic-fusion');
@@ -37,7 +44,7 @@ try{
   await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().ready,null,{timeout:90000});
   const entry=result.entry=await sample();console.log(entry);
   if(build.experimentalEngine)assert.equal(build.experimentalEngine,'jielliuq/0.7.0');
-  assert.equal(entry.engine,build.experimentalEngine??'jielliuq/0.6.0');
+  assert.equal(entry.engine,build.streamEngine??build.experimentalEngine??'jielliuq/0.6.0');
   await page.click('#start-button');await page.evaluate(()=>document.activeElement.blur());
   await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__.snapshot().runTime>0);
   await key('Space');

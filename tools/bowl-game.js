@@ -8,15 +8,22 @@ import {chromium} from 'playwright';
 import {makeKineticWorld,compileKineticWorld} from '../src/kinetic-world.js';
 import {createKineticIndex,inspectKineticWorld,neutralProjection} from '../src/motion-analysis.js';
 import {exportExchange} from '../src/exchange.js';
+import {serve} from '../src/server.js';
 const feedback=process.env.BOWL_FEEDBACK;
+const paired=process.env.EXIT_PAIRS==='1';
+if(paired&&(!realtime||feedback))throw Error('Paired exits require REAL_BOWL without relief feedback');
 if(feedback&&!realtime)throw Error('Feedback requires real clock');
-const [out,site='https://styayur.github.io/Skimmer-Scraper/']=process.argv.slice(2);
+const [out,address='https://styayur.github.io/Skimmer-Scraper/']=process.argv.slice(2);
+const server=paired?await serve(address):null;
+const site=server?server.url+'/':address;
 fs.mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({channel:'chromium',args:['--use-angle=d3d11','--ignore-gpu-blocklist']});
 
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 try{
-for(const seed of [79757,140053,490033,490037,490043])for(const profile of realtime?['cruise']:['cruise','boost'])for(const relief of feedback?[.7,.55,.4]:[1,.4]){
+const original=[79757,140053,490033,490037,490043];
+const extra=[361501,738247,891071,112193,621413];
+for(const seed of paired?[...original,...extra]:original)for(const profile of realtime&&!paired?['cruise']:['cruise','boost'])for(const relief of paired?[1]:feedback?[.7,.55,.4]:[1,.4]){
   let correction;
   if(feedback){
     const prev=relief===.7?1:relief===.55?.7:.55;
@@ -33,10 +40,17 @@ for(const seed of [79757,140053,490033,490037,490043])for(const profile of realt
   const c=compileKineticWorld(w),index=createKineticIndex(c);
   const edge=inspectKineticWorld(c,index).edges.find(e=>e.id==='study');
   const bytes=Buffer.from(exportExchange(w));
-  for(const fraction of realtime?[.45]:[.45,.65,.85]){
-    const file=out+'/'+[seed,profile,relief,fraction].join('-')+'.json';
+  for(const fraction of paired?[.45,.65,.8]:realtime?[.45]:[.45,.65,.85])
+  for(const turn of paired?['straight','right']:['straight'])
+  for(const assisted of paired?[false,true]:[false]){
+    const file=out+'/'+[seed,profile,relief,fraction,...(paired?[turn,Number(assisted)]:[])].join('-')+'.json';
     if(fs.existsSync(file))continue;
+    const startPrediction=performance.now();
     const predicted=neutralProjection(edge.samples,fraction,index,c.profile);
+    const forecastMs=performance.now()-startPrediction;
+    // Feed-forward pilot only. Hold a climb through the predicted impact
+    // window if swept tangent clearance is below the radius plus 1 m.
+    const climb=assisted&&predicted.some(h=>h.margin<=1);
     const i=edge.samples.findIndex(s=>s.s>=edge.length*fraction);
     const a=edge.samples[i-1],b=edge.samples[i];
     const target=a.position[2]+(b.position[2]-a.position[2])*(edge.length*fraction-a.s)/(b.s-a.s);
@@ -85,6 +99,8 @@ for(const seed of [79757,140053,490033,490037,490043])for(const profile of realt
     if(profile==='boost')await page.keyboard.up('Shift');
     const active=before.phase==='GLIDING';
     if(active)await page.keyboard.press('Space');
+    if(active&&climb)await page.keyboard.down('s');
+    if(active&&turn==='right')await page.keyboard.down('e');
     const tail=[];
     for(let k=0;k<(realtime?180:65);k++){
       await advance(16);tail.push(await snap());
@@ -100,7 +116,7 @@ for(const seed of [79757,140053,490033,490037,490043])for(const profile of realt
     const offset=before.p.z-origin-82-target;
     const detach=tail.find(s=>s.phase==='DETACHING');
     const firstDetachedOffset=detach?detach.p.z-origin-82-target:null;
-    const record={correction,realtime,origin,firstDetachedOffset,seed,profile,relief,fraction,target,offset,id,build,site,predicted,active,release,measured,errors,rows,tail};
+    const record={...(paired?{assisted,turn,climb,forecastMs,held:extra.includes(seed)}:{}),correction,realtime,origin,firstDetachedOffset,seed,profile,relief,fraction,target,offset,id,build,site,predicted,active,release,measured,errors,rows,tail};
     fs.writeFileSync(file,JSON.stringify(record));
     if(feedback){
       assert(active&&release);
@@ -111,4 +127,4 @@ for(const seed of [79757,140053,490033,490037,490043])for(const profile of realt
     await page.close();
   }
 }
-}finally{await browser.close()}
+}finally{await browser.close();server?.close()}

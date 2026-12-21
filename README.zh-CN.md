@@ -1,10 +1,14 @@
-# V2Wpro · 空间认知 Alpha.3
+# V2Wpro · 收敛 · Beta.1 候选
 
-从世界库导入[视差峡谷](examples/spatial/falls/project.json)或[双桥台城](examples/spatial/quays/project.json)。按 **E → 创生 → 空间语义**，先预览优化，再决定是否生成。[研究与限制](docs/spatial.md)
+此分支供审查。Beta 尚未发行。[契约和已知限制](docs/convergence.md)
 
-[进入创作空间](https://styayur.github.io/V2Wpro/preview/spatial-cognition/) · [下载离线版](https://github.com/styayur/V2Wpro/releases) · [中文手册](docs/manual.zh-CN.md) · [发行说明](docs/release-0.10.0-alpha.3.md)
+导入汇流盆地工程，按 E 打开生成规则，选择检查洞廊净空。进入上层洞廊后按 W 向西直飞，触碰后松开，重新检查净空。比较延伸距离，导出复核记录或应用方案。沿同一方向复飞约 50 米后松开，复查触碰情况。可回望入口并撤销修改。
 
-按 **B → 从素材生成**，同时选择 [河曲航拍](examples/meanders.jpg) 与 [盆地描述](examples/fusion/basin.txt)，再点「空间语义 · Alpha」。检查联结后的来源和冲突。也可从世界库直接导入 [汇流盆地](examples/fusion/basin/project.json) 或 [层城](examples/fusion/citadel/project.json)。实验项目独立保存。请保留原工程。[协议与实测](docs/fusion.md) · [稳定站点](https://styayur.github.io/V2Wpro/)
+从世界库导入[视差峡谷](examples/spatial/falls/project.json)或[双桥台城](examples/spatial/quays/project.json)。按 **E → 生成规则 → 空间关系**，先预览优化，再决定是否生成。[研究与限制](docs/spatial.md)
+
+[进入 Alpha.3](https://styayur.github.io/V2Wpro/preview/spatial-cognition/) · [下载离线版](https://github.com/styayur/V2Wpro/releases) · [中文手册](docs/manual.zh-CN.md) · [发行说明](docs/release-0.10.0-alpha.3.md)
+
+按 **B → 从素材生成**，同时选择 [河曲航拍](examples/meanders.jpg) 与 [盆地描述](examples/fusion/basin.txt)，再点「空间关系」。检查联结后的来源和冲突。也可从世界库直接导入 [汇流盆地](examples/fusion/basin/project.json) 或 [层城](examples/fusion/citadel/project.json)。实验项目独立保存。请保留原工程。[协议与实测](docs/fusion.md) · [稳定站点](https://styayur.github.io/V2Wpro/)
 
 ![双桥台城](evidence/spatial/quays.jpg)
 

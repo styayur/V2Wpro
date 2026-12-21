@@ -1,0 +1,625 @@
+{
+  "format": "v2w-project/1",
+  "generator": "v2w-geography/1@0.10.0-beta.1",
+  "theme": "estuary",
+  "name": "Toposemantics · citadel.txt",
+  "seed": 8131,
+  "rules": {
+    "relief": 1,
+    "erosion": 0.62,
+    "discharge": 1,
+    "forest": 0.79,
+    "temperature": 0,
+    "settlement": 0.94,
+    "rain": 0.73,
+    "meander": 1,
+    "plan": [
+      {
+        "id": "n1",
+        "kind": "bend",
+        "x": 110,
+        "z": -260,
+        "w": 50,
+        "d": 22,
+        "h": 1,
+        "yaw": 0
+      },
+      {
+        "id": "n2",
+        "kind": "bend",
+        "x": 110,
+        "z": 0,
+        "w": 50,
+        "d": 22,
+        "h": 1,
+        "yaw": 0
+      },
+      {
+        "id": "n3",
+        "kind": "bend",
+        "x": 110,
+        "z": 260,
+        "w": 50,
+        "d": 22,
+        "h": 1,
+        "yaw": 0
+      },
+      {
+        "id": "n4",
+        "kind": "hall",
+        "x": 350,
+        "z": -205,
+        "w": 30,
+        "d": 26,
+        "h": 34,
+        "yaw": 0
+      },
+      {
+        "id": "n5",
+        "kind": "hall",
+        "x": 465,
+        "z": -122,
+        "w": 33,
+        "d": 26,
+        "h": 40,
+        "yaw": 0,
+        "lift": 52
+      },
+      {
+        "id": "n6",
+        "kind": "hall",
+        "x": 350,
+        "z": -39,
+        "w": 36,
+        "d": 26,
+        "h": 46,
+        "yaw": 0,
+        "lift": 108
+      },
+      {
+        "id": "n7",
+        "kind": "hall",
+        "x": 465,
+        "z": 44,
+        "w": 39,
+        "d": 26,
+        "h": 66,
+        "yaw": 0
+      }
+    ],
+    "paths": [
+      {
+        "from": "n4",
+        "to": "n5",
+        "width": 10
+      },
+      {
+        "from": "n5",
+        "to": "n6",
+        "width": 10
+      },
+      {
+        "from": "n6",
+        "to": "n7",
+        "width": 10
+      }
+    ],
+    "sunlight": 1,
+    "mist": 1,
+    "warmth": 0,
+    "speed": 66,
+    "radius": 3.2
+  },
+  "sources": [
+    {
+      "kind": "semantic",
+      "graph": {
+        "version": "v2w-semantic/1",
+        "seed": 8131,
+        "theme": "estuary",
+        "intent": {},
+        "sources": [
+          {
+            "file": "citadel.txt",
+            "kind": "text",
+            "text": "河流东岸四座塔，以道路连接。\r\n",
+            "sha256": "d18939d443524943ad4a0da4caa8f92dea7a4168389cfc68b3494ef6d21c0f67",
+            "bytes": 44,
+            "analyzer": "brief/1"
+          },
+          {
+            "file": "citadel layout",
+            "kind": "human",
+            "analyzer": "authored/1"
+          }
+        ],
+        "shots": [],
+        "objects": [
+          {
+            "id": "n1",
+            "kind": "bend",
+            "position": [
+              110,
+              0,
+              -260
+            ],
+            "scale": [
+              50,
+              1,
+              22
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "river",
+            "confidence": 0.9,
+            "unknown": [
+              "survey"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "specified",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "river",
+                "confidence": 0.9,
+                "origin": "specified"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "bend"
+            ]
+          },
+          {
+            "id": "n2",
+            "kind": "bend",
+            "position": [
+              110,
+              0,
+              0
+            ],
+            "scale": [
+              50,
+              1,
+              22
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "river",
+            "confidence": 0.9,
+            "unknown": [
+              "survey"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "specified",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "river",
+                "confidence": 0.9,
+                "origin": "specified"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "bend"
+            ]
+          },
+          {
+            "id": "n3",
+            "kind": "bend",
+            "position": [
+              110,
+              0,
+              260
+            ],
+            "scale": [
+              50,
+              1,
+              22
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "river",
+            "confidence": 0.9,
+            "unknown": [
+              "survey"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "specified",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "river",
+                "confidence": 0.9,
+                "origin": "specified"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "bend"
+            ]
+          },
+          {
+            "id": "n4",
+            "kind": "hall",
+            "position": [
+              350,
+              0,
+              -205
+            ],
+            "scale": [
+              30,
+              34,
+              26
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "count and bank",
+            "confidence": 0.92,
+            "unknown": [
+              "facade"
+            ],
+            "subtype": "hall",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "specified",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "count and bank",
+                "confidence": 0.92,
+                "origin": "specified"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "hall"
+            ]
+          },
+          {
+            "id": "n5",
+            "kind": "hall",
+            "position": [
+              465,
+              0,
+              -122
+            ],
+            "scale": [
+              33,
+              40,
+              26
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "count and bank",
+            "confidence": 0.92,
+            "unknown": [
+              "facade"
+            ],
+            "subtype": "hall",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "specified",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "count and bank",
+                "confidence": 0.92,
+                "origin": "specified"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "hall"
+            ],
+            "lift": 52
+          },
+          {
+            "id": "n6",
+            "kind": "hall",
+            "position": [
+              350,
+              0,
+              -39
+            ],
+            "scale": [
+              36,
+              46,
+              26
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "count and bank",
+            "confidence": 0.92,
+            "unknown": [
+              "facade"
+            ],
+            "subtype": "hall",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "specified",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "count and bank",
+                "confidence": 0.92,
+                "origin": "specified"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "hall"
+            ],
+            "lift": 108
+          },
+          {
+            "id": "n7",
+            "kind": "hall",
+            "position": [
+              465,
+              0,
+              44
+            ],
+            "scale": [
+              39,
+              66,
+              26
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "count and bank",
+            "confidence": 0.92,
+            "unknown": [
+              "facade"
+            ],
+            "subtype": "hall",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "specified",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "count and bank",
+                "confidence": 0.92,
+                "origin": "specified"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "hall"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "confidence": 0.8,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.8
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "confidence": 0.8,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.8
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "relation": "east",
+            "confidence": 0.96,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.9
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "north",
+            "confidence": 0.98,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.92
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "relation": "east",
+            "confidence": 0.96,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.9
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "north",
+            "confidence": 0.98,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.92
+          },
+          {
+            "from": "n6",
+            "to": "n1",
+            "relation": "east",
+            "confidence": 0.96,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.9
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "relation": "north",
+            "confidence": 0.98,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.92
+          },
+          {
+            "from": "n7",
+            "to": "n1",
+            "relation": "east",
+            "confidence": 0.96,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.9
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "connects",
+            "strength": "hard",
+            "source": 0,
+            "priority": 75,
+            "gap": 10,
+            "confidence": 0.86,
+            "supportConfidence": 0.86
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "connects",
+            "strength": "hard",
+            "source": 0,
+            "priority": 75,
+            "gap": 10,
+            "confidence": 0.86,
+            "supportConfidence": 0.86
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "relation": "connects",
+            "strength": "hard",
+            "source": 0,
+            "priority": 75,
+            "gap": 10,
+            "confidence": 0.86,
+            "supportConfidence": 0.86
+          },
+          {
+            "from": "n5",
+            "to": "n4",
+            "relation": "above",
+            "gap": 10,
+            "source": 1,
+            "strength": "hard",
+            "priority": 95,
+            "confidence": 1
+          },
+          {
+            "from": "n6",
+            "to": "n5",
+            "relation": "above",
+            "gap": 8,
+            "source": 1,
+            "strength": "hard",
+            "priority": 95,
+            "confidence": 1
+          }
+        ],
+        "regions": [
+          {
+            "id": "ward",
+            "kind": "terraces",
+            "members": [
+              "n4",
+              "n5",
+              "n6",
+              "n7"
+            ],
+            "strength": "hard",
+            "min": [
+              310,
+              0,
+              -260
+            ],
+            "max": [
+              540,
+              330,
+              260
+            ]
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "count",
+            "target": "hall",
+            "value": 4,
+            "strength": "hard"
+          }
+        ],
+        "measurements": []
+      }
+    }
+  ],
+  "view": null
+}

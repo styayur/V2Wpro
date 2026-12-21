@@ -1,0 +1,86 @@
+{
+  "summary": [
+    {
+      "name": "hall",
+      "id": "n7",
+      "first": 1,
+      "final": 0,
+      "reached": true,
+      "selected": 1,
+      "change": {
+        "delta": -39,
+        "after": {
+          "clear": true,
+          "margin": 5.308,
+          "tested": 129,
+          "metres": 129,
+          "tightest": [
+            465,
+            167.888,
+            44.5
+          ]
+        },
+        "softPenalty": 0,
+        "localTiles": 6,
+        "relativeChange": 0.37
+      },
+      "local": true,
+      "diagnosisMs": 611.7111999999997
+    },
+    {
+      "name": "bend",
+      "id": "n7",
+      "first": 2,
+      "final": 0,
+      "reached": true,
+      "selected": 2,
+      "change": {
+        "delta": 49,
+        "after": {
+          "clear": true,
+          "margin": 1.84,
+          "tested": 44,
+          "metres": 43,
+          "tightest": [
+            164.544,
+            81,
+            0
+          ]
+        },
+        "softPenalty": 62,
+        "localTiles": 60,
+        "relativeChange": 1.58
+      },
+      "local": true,
+      "diagnosisMs": 629.4470000000001
+    },
+    {
+      "name": "gallery",
+      "id": "s1_spur-0",
+      "first": 1,
+      "final": 0,
+      "reached": true,
+      "selected": 0,
+      "change": {
+        "delta": -41,
+        "after": {
+          "clear": true,
+          "margin": 4.082,
+          "tested": 54,
+          "metres": 54,
+          "tightest": [
+            -419.5,
+            31.204,
+            200
+          ]
+        },
+        "softPenalty": 62,
+        "localTiles": null,
+        "relativeChange": 0.13
+      },
+      "local": false,
+      "diagnosisMs": 549.1630000000005
+    }
+  ],
+  "errors": []
+}

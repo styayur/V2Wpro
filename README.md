@@ -1,10 +1,14 @@
-# V2Wpro · Spatial Cognition Alpha.3
+# V2Wpro · Convergence · Beta.1 candidate
+
+Review candidate. Beta publication is pending. [Contracts and limits](docs/convergence.md)
+
+Import Confluence Basin. Press E, choose Genesis and check gallery clearance. Select the upper gallery and hold W until contact. Release W, reopen the check and compare the extensions. Export the review or apply the proposal. Fly west again for 50 m and release W. Reopen the check to see the result. Look back toward the entrance or undo the edit in Genesis.
 
 Import [Parallax Gorge](examples/spatial/falls/project.json) or [Twin Crossings](examples/spatial/quays/project.json) from the library. Choose **E → Genesis → Spatial relationships** to preview a layout before generating it. [Research and limits](docs/spatial.md)
 
-[Open the workshop](https://styayur.github.io/V2Wpro/preview/spatial-cognition/) · [Offline downloads](https://github.com/styayur/V2Wpro/releases) · [Field manual](docs/manual.md) · [Release notes](docs/release-0.10.0-alpha.3.md)
+[Open Alpha.3](https://styayur.github.io/V2Wpro/preview/spatial-cognition/) · [Offline downloads](https://github.com/styayur/V2Wpro/releases) · [Field manual](docs/manual.md) · [Release notes](docs/release-0.10.0-alpha.3.md)
 
-Use **B → From references** to select [the aerial](examples/meanders.jpg) and [the basin brief](examples/fusion/basin.txt) together. Choose Spatial relationships · Alpha. Inspect the linked observations and any conflicts. Import [Confluence Basin](examples/fusion/basin/project.json) or [Stratified Citadel](examples/fusion/citadel/project.json) directly from the library. Keep your originals. Alpha has a separate library. [Protocol and measurements](docs/fusion.md) · [Stable site](https://styayur.github.io/V2Wpro/)
+Use **B → From references** to select [the aerial](examples/meanders.jpg) and [the basin brief](examples/fusion/basin.txt) together. Choose Spatial relationships. Inspect the linked observations and any conflicts. Import [Confluence Basin](examples/fusion/basin/project.json) or [Stratified Citadel](examples/fusion/citadel/project.json) directly from the library. Keep your originals. Alpha has a separate library. [Protocol and measurements](docs/fusion.md) · [Stable site](https://styayur.github.io/V2Wpro/)
 
 ![Twin Crossings](evidence/spatial/quays.jpg)
 

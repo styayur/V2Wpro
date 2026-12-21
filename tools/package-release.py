@@ -90,7 +90,7 @@ if action == "build":
         for name in sorted(files):
             if name.startswith(("schema/","contracts/","examples/")) or name in ("LICENSE","worlds.json"):
                 add(archive, site/name, name)
-        if version in ('0.10.0-alpha.2','0.10.0-alpha.3'):
+        if version in ('0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1'):
             add(archive, Path("evidence/geogenesis/art/estuary-market.jpg"))
             add(archive, Path("tools/fusion-benchmark.js"))
             add(archive, Path("docs/fusion.md"))
@@ -142,17 +142,17 @@ with ZipFile(worlds) as archive:
         if name in files:
             assert sha256(data).hexdigest() == files[name]
         else:
-            assert version in ('0.10.0-alpha.2','0.10.0-alpha.3')
+            assert version in ('0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1')
             assert name in ['evidence/geogenesis/art/estuary-market.jpg','tools/fusion-benchmark.js','docs/fusion.md']
             assert data == Path(name).read_bytes()
-    if version in ('0.10.0-alpha.2','0.10.0-alpha.3'):
+    if version in ('0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1'):
         suite = json.loads(archive.read("examples/fusion/benchmark.json"))
         assert len(suite) >= 30 and 5*sum(c['split']=='held' for c in suite) >= len(suite)
         for case in suite:
             if isinstance(case['input'], list):
                 for member in case['input']:
                     assert archive.read(member)
-    if version == '0.10.0-alpha.3':
+    if version in ('0.10.0-alpha.3','0.10.0-beta.1'):
         holdout = json.loads(archive.read("examples/spatial/holdout.json"))
         assert len(holdout) == 27 and len({c["sha256"] for c in holdout}) == len(holdout)
         for case in holdout:
@@ -169,17 +169,33 @@ with ZipFile(evidence) as archive:
         links = json.loads(archive.read("verification/all-online/report.json"))
         assert live["source"] == "https://styayur.github.io/V2Wpro/"
         assert len(live["cases"]) == 4 and not live["errors"]
-        if version in ('0.10.0-alpha.2','0.10.0-alpha.3'):
-            preview = live["source"]+("preview/spatial-cognition/" if version.endswith("alpha.3") else "preview/toposemantics/")
+        if version in ('0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1'):
+            preview = live["source"]+("preview/convergence/" if version.endswith("beta.1") else "preview/spatial-cognition/" if version.endswith("alpha.3") else "preview/toposemantics/")
             assert links["base"] == preview
             semantic = json.loads(archive.read("verification/semantic/browser.json"))
             editor = json.loads(archive.read("verification/fusion/ui.json"))
             assert semantic["pass"] and not semantic["errors"] and not semantic["offline"]
             assert editor["pass"] and editor["migration"]["unchangedRulesAndGraph"] and not editor["errors"]
             assert editor["fusion"]["kinds"] == ["image","text"] and editor["history"]
-            hour = json.loads(archive.read("verification/final-hour.json"))
-            assert hour["pass"] and not hour["errors"] and hour["verifiedSeconds"] >= 3600
-            assert hour["manifest"] == {n:files[n] for n in ["app.js","terrain-worker.js"]}
+            if version == "0.10.0-beta.1":
+                soak = json.loads(archive.read("verification/soak/report.json"))
+                assert soak["pass"] and not soak["errors"] and soak["manifest"]["files"] == files
+                assert soak["verifiedMotionSeconds"] >= 28800 and soak["wallSeconds"] >= 28800
+                assert soak["maxInterval"] < 120 and soak["edits"] >= 32
+                samples = [json.loads(line) for line in archive.read("verification/soak/samples.jsonl").splitlines()]
+                assert samples[0]["type"] == "start" and samples[-1]["type"] == "end"
+                assert all(s["origin"] == soak["origin"] for s in samples)
+                assert all(0 < s["interval"] < 120 for s in samples)
+                assert abs(sum(s["interval"] for s in samples) - soak["wallSeconds"]) < .01
+                assert all(a["utc"] < b["utc"] for a,b in zip(samples,samples[1:]))
+                legs = [s for s in samples if s["type"] == "flight"]
+                assert len(legs) == soak["intervals"] and all(0 < s["elapsed"] <= s["interval"] and s["distance"] > 0 for s in legs)
+                assert sum(min(s["elapsed"],15) for s in legs) >= 28800
+                assert info["integrationReview"]["status"] == "PASS"
+            else:
+                hour = json.loads(archive.read("verification/final-hour.json"))
+                assert hour["pass"] and not hour["errors"] and hour["verifiedSeconds"] >= 3600
+                assert hour["manifest"] == {n:files[n] for n in ["app.js","terrain-worker.js"]}
         required = set(json.loads((site/"worlds.json").read_bytes()))
         required.update(("celestial-archipelago", "silk-expanse", "luminous-subterra",
                          "snowmelt", "estuary"))
