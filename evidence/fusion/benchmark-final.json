@@ -73,8 +73,8 @@
       "softPenalty": 62,
       "softUnverified": 2,
       "softConflicts": 0,
-      "ms": 604,
-      "maxRSSKiB": 200732
+      "ms": 563,
+      "maxRSSKiB": 209452
     },
     {
       "id": "wetland",
@@ -106,8 +106,8 @@
       "softPenalty": 0,
       "softUnverified": 0,
       "softConflicts": 0,
-      "ms": 507,
-      "maxRSSKiB": 285144
+      "ms": 350,
+      "maxRSSKiB": 209452
     },
     {
       "id": "harbor",
@@ -159,8 +159,8 @@
       "softPenalty": 0,
       "softUnverified": 0,
       "softConflicts": 0,
-      "ms": 421,
-      "maxRSSKiB": 306460
+      "ms": 347,
+      "maxRSSKiB": 298400
     },
     {
       "id": "basin",
@@ -216,8 +216,8 @@
       "softPenalty": 62,
       "softUnverified": 2,
       "softConflicts": 0,
-      "ms": 614,
-      "maxRSSKiB": 319684
+      "ms": 622,
+      "maxRSSKiB": 313648
     },
     {
       "id": "glb",
@@ -257,8 +257,8 @@
       "softPenalty": 560,
       "softUnverified": 0,
       "softConflicts": 14,
-      "ms": 419,
-      "maxRSSKiB": 319684
+      "ms": 358,
+      "maxRSSKiB": 313648
     },
     {
       "id": "film",
@@ -290,8 +290,8 @@
       "softPenalty": 0,
       "softUnverified": 0,
       "softConflicts": 0,
-      "ms": 2745,
-      "maxRSSKiB": 319684
+      "ms": 1805,
+      "maxRSSKiB": 313648
     },
     {
       "id": "gates",
@@ -316,8 +316,8 @@
       "softPenalty": 0,
       "softUnverified": 0,
       "softConflicts": 0,
-      "ms": 1374,
-      "maxRSSKiB": 319684
+      "ms": 762,
+      "maxRSSKiB": 313648
     },
     {
       "id": "valley",
@@ -355,8 +355,8 @@
       "softPenalty": 0,
       "softUnverified": 0,
       "softConflicts": 0,
-      "ms": 1099,
-      "maxRSSKiB": 319684
+      "ms": 547,
+      "maxRSSKiB": 313648
     },
     {
       "id": "gallery",
@@ -394,8 +394,8 @@
       "softPenalty": 0,
       "softUnverified": 0,
       "softConflicts": 0,
-      "ms": 1062,
-      "maxRSSKiB": 319684
+      "ms": 704,
+      "maxRSSKiB": 313648
     },
     {
       "id": "veto",
@@ -417,8 +417,8 @@
         ]
       ],
       "labels": [],
-      "ms": 4,
-      "maxRSSKiB": 319684
+      "ms": 5,
+      "maxRSSKiB": 313648
     },
     {
       "id": "unknown",
@@ -429,8 +429,8 @@
         "5d2ad6867153616ede24eac0fec165774461f5bc3a30407199a39086e4468675"
       ],
       "error": "Unknown brief",
-      "ms": 4,
-      "maxRSSKiB": 319684
+      "ms": 3,
+      "maxRSSKiB": 313648
     },
     {
       "id": "height",
@@ -452,8 +452,8 @@
         ]
       ],
       "labels": [],
-      "ms": 4,
-      "maxRSSKiB": 319684
+      "ms": 6,
+      "maxRSSKiB": 313648
     },
     {
       "id": "render",
@@ -481,8 +481,8 @@
       "softPenalty": 72,
       "softUnverified": 0,
       "softConflicts": 2,
-      "ms": 610,
-      "maxRSSKiB": 319684
+      "ms": 571,
+      "maxRSSKiB": 313648
     },
     {
       "id": "brief",
@@ -528,8 +528,8 @@
       "softPenalty": 0,
       "softUnverified": 0,
       "softConflicts": 0,
-      "ms": 694,
-      "maxRSSKiB": 319684
+      "ms": 576,
+      "maxRSSKiB": 313648
     },
     {
       "id": "room",
@@ -540,8 +540,8 @@
         "5ed2430d8c757b3ed9b70f41b66766799c4ffa18a74eccf37d2d47c652e87a08"
       ],
       "error": "No sustained perspective cue for gates · 缺少航门所需的透视证据",
-      "ms": 728,
-      "maxRSSKiB": 319684
+      "ms": 585,
+      "maxRSSKiB": 313648
     },
     {
       "id": "repeat",
@@ -583,8 +583,8 @@
       "softPenalty": 62,
       "softUnverified": 2,
       "softConflicts": 0,
-      "ms": 1597,
-      "maxRSSKiB": 319780
+      "ms": 829,
+      "maxRSSKiB": 319792
     },
     {
       "id": "composite veto",
@@ -607,8 +607,8 @@
         ]
       ],
       "labels": [],
-      "ms": 153,
-      "maxRSSKiB": 319780
+      "ms": 67,
+      "maxRSSKiB": 319792
     },
     {
       "id": "composite height",
@@ -631,8 +631,8 @@
         ]
       ],
       "labels": [],
-      "ms": 35,
-      "maxRSSKiB": 319780
+      "ms": 26,
+      "maxRSSKiB": 319792
     },
     {
       "id": "levels",
@@ -672,8 +672,8 @@
       "softPenalty": 0,
       "softUnverified": 0,
       "softConflicts": 0,
-      "ms": 757,
-      "maxRSSKiB": 319780
+      "ms": 648,
+      "maxRSSKiB": 319792
     },
     {
       "id": "bridge",
@@ -716,8 +716,8 @@
       "softPenalty": 62,
       "softUnverified": 2,
       "softConflicts": 0,
-      "ms": 896,
-      "maxRSSKiB": 319968
+      "ms": 808,
+      "maxRSSKiB": 319792
     },
     {
       "id": "slope",
@@ -755,8 +755,8 @@
       "softPenalty": 0,
       "softUnverified": 0,
       "softConflicts": 0,
-      "ms": 708,
-      "maxRSSKiB": 319968
+      "ms": 510,
+      "maxRSSKiB": 319792
     },
     {
       "id": "cycle",
@@ -779,7 +779,7 @@
       ],
       "labels": [],
       "ms": 2,
-      "maxRSSKiB": 319968
+      "maxRSSKiB": 319792
     },
     {
       "id": "empty",
@@ -791,7 +791,7 @@
       ],
       "error": "Unknown brief",
       "ms": 0,
-      "maxRSSKiB": 319968
+      "maxRSSKiB": 319792
     },
     {
       "id": "village",
@@ -829,8 +829,8 @@
       "softPenalty": 0,
       "softUnverified": 0,
       "softConflicts": 0,
-      "ms": 484,
-      "maxRSSKiB": 319968
+      "ms": 447,
+      "maxRSSKiB": 319792
     },
     {
       "id": "mirror",
@@ -876,8 +876,8 @@
       "softPenalty": 0,
       "softUnverified": 0,
       "softConflicts": 0,
-      "ms": 582,
-      "maxRSSKiB": 319968
+      "ms": 494,
+      "maxRSSKiB": 319792
     },
     {
       "id": "cross input",
@@ -908,8 +908,8 @@
       "softPenalty": 134,
       "softUnverified": 2,
       "softConflicts": 2,
-      "ms": 2104,
-      "maxRSSKiB": 321740
+      "ms": 927,
+      "maxRSSKiB": 319888
     },
     {
       "id": "blind A",
@@ -959,8 +959,8 @@
       "softPenalty": 0,
       "softUnverified": 0,
       "softConflicts": 0,
-      "ms": 1029,
-      "maxRSSKiB": 321740
+      "ms": 510,
+      "maxRSSKiB": 319888
     },
     {
       "id": "blind B",
@@ -1001,8 +1001,8 @@
           "match": true
         }
       ],
-      "ms": 3,
-      "maxRSSKiB": 321740
+      "ms": 1,
+      "maxRSSKiB": 319888
     },
     {
       "id": "blind C",
@@ -1024,8 +1024,8 @@
         ]
       ],
       "labels": [],
-      "ms": 3,
-      "maxRSSKiB": 321740
+      "ms": 1,
+      "maxRSSKiB": 319888
     },
     {
       "id": "blind D",
@@ -1066,8 +1066,8 @@
           "match": true
         }
       ],
-      "ms": 3,
-      "maxRSSKiB": 321740
+      "ms": 4,
+      "maxRSSKiB": 319888
     },
     {
       "id": "blind E",
@@ -1079,7 +1079,7 @@
       ],
       "error": "Unknown brief",
       "ms": 0,
-      "maxRSSKiB": 321740
+      "maxRSSKiB": 319888
     },
     {
       "id": "blind F",
@@ -1123,8 +1123,8 @@
       "softPenalty": 0,
       "softUnverified": 0,
       "softConflicts": 0,
-      "ms": 1237,
-      "maxRSSKiB": 321740
+      "ms": 505,
+      "maxRSSKiB": 319888
     },
     {
       "id": "blind G",
@@ -1146,8 +1146,8 @@
         ]
       ],
       "labels": [],
-      "ms": 2,
-      "maxRSSKiB": 321740
+      "ms": 3,
+      "maxRSSKiB": 319888
     },
     {
       "id": "blind H",
@@ -1191,8 +1191,8 @@
       "softPenalty": 0,
       "softUnverified": 0,
       "softConflicts": 0,
-      "ms": 1017,
-      "maxRSSKiB": 321740
+      "ms": 733,
+      "maxRSSKiB": 319888
     }
   ]
 }

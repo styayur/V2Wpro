@@ -19,18 +19,18 @@
   {
     "name": "final-profile",
     "frames": [
-      8.30000000000291,
+      8.349999999998545,
       8.5,
-      8.5
+      8.600000000001273
     ],
-    "maxP95": 8.69999999999709,
-    "maxP99": 16.60000000000582,
-    "peakHeap": 43383407,
+    "maxP95": 8.5,
+    "maxP99": 8.69999999999709,
+    "peakHeap": 43370997,
     "geometry": 15303456,
     "hits": 0,
     "stalls": 0,
     "seconds": 120,
-    "travel": 16382.800112030342,
+    "travel": 16354.163354437025,
     "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)"
   },
   {
@@ -59,12 +59,12 @@
     ],
     "maxP95": 33.5,
     "maxP99": 33.5,
-    "peakHeap": 33390868,
+    "peakHeap": 32035948,
     "geometry": 14243508,
     "hits": 0,
     "stalls": 0,
-    "seconds": 35.022491200000005,
-    "travel": 7274.904599999961,
+    "seconds": 35.013653399999995,
+    "travel": 7272.169266605177,
     "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   }
 ]

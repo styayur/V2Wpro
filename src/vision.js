@@ -32,9 +32,50 @@ function components(mask){
   }
   return blobs.sort((a,b)=>b.count-a.count).slice(0,32);
 }
+// A narrow dark-green stream can have less blue than its banks. Measure
+// darkness relative to the frame and trace one connected component only.
+// Uniform shadows, broad lakes and many short runs do not support this route.
+export function darkChannel(rgb,seconds=0){
+  const mask=new Uint8Array(W*H),light=new Uint8Array(mask.length);
+  for(let i=0;i<mask.length;i++)light[i]=(rgb[i*3]+2*rgb[i*3+1]+rgb[i*3+2])>>2;
+  const threshold=light.slice().sort()[mask.length/2]*.78;
+  const todo=[];
+  let plants=0;
+  for(let i=0;i<mask.length;i++){
+    const r=rgb[3*i],g=rgb[3*i+1],b=rgb[3*i+2];
+    if(light[i]<threshold&&g>r+6&&b>r+2&&g-b<15)mask[i]=3;
+    else if(g-r>6&&g-b>8){mask[i]=2;plants++}
+  }
+  if(plants<mask.length*.08)return;
+  const seen=new Uint8Array(mask.length);
+  for(let i=0;i<mask.length;i++){
+    if(mask[i]!==3||seen[i])continue;
+    const q=[i];seen[i]=1;
+    for(const k of q){
+      // Allow one missing boundary pixel after RGB downsampling. Do not
+      // synthesize water or bridge a gap when recording observed row runs.
+      for(const n of [k-W,k+W,k-1,k+1,k-W+1,k+W+1,k-W-1,k+W-1,k-2*W,k+2*W,k-2,k+2]){
+        if(mask[n]!==3||seen[n]||Math.abs(k%W-n%W)>2)continue;
+        seen[n]=1;q.push(n);
+      }
+    }
+    const height=Math.floor(q.reduce((a,n)=>Math.max(a,n),0)/W)-Math.floor(i/W)+1;
+    if(height>=H/2&&q.length>=height*2&&q.length<height*W*.35)todo.push(q);
+  }
+  if(todo.length!==1)return;
+  for(let i=0;i<mask.length;i++)if(mask[i]===3)mask[i]=0;
+  for(const i of todo[0])mask[i]=3;
+  const result=scan(mask,seconds,undefined,2);
+  const xs=todo[0].map(i=>i%W),ys=todo[0].map(i=>Math.floor(i/W));
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  result.blobs=result.blobs.filter(b=>b.cls!==3);
+  result.blobs.unshift({cls:3,x:(x0+x1)/2,y:(y0+y1)/2,w:x1-x0+1,h:y1-y0+1,count:xs.length});
+  return result;
+}
+
 export function observe(rgb,seconds=0){
   if(!ArrayBuffer.isView(rgb)||rgb.length!==W*H*3||!Number.isFinite(seconds))throw RangeError('RGB frame');
-  const mask=new Uint8Array(W*H),hist=Array(24).fill(0),water=[];
+  const mask=new Uint8Array(W*H),hist=Array(24).fill(0);
   for(let i=0;i<mask.length;i++){
     const r=rgb[i*3],g=rgb[i*3+1],b=rgb[i*3+2];
     const lum=(r+2*g+b)/4;
@@ -43,12 +84,16 @@ export function observe(rgb,seconds=0){
     mask[i]=cls;
     hist[cls*4+Math.floor(lum/64)]++;
   }
+  return scan(mask,seconds,hist,3);
+}
+function scan(mask,seconds,hist,minWidth){
+  const water=[];
   for(let y=4;y<76;y+=6){
     const runs=[];
     for(let x=0;x<W;){
       if(mask[y*W+x]!==3){x++;continue}
       const a=x;while(x<W&&mask[y*W+x]===3)x++;
-      if(x-a>=3&&x-a<.62*W)runs.push({x:(x+a)/2,y,w:x-a});
+      if(x-a>=minWidth&&x-a<.62*W)runs.push({x:(x+a)/2,y,w:x-a});
     }
     const last=water.at(-1);
     const cost=a=>Math.abs(a.x-(last?.x??64))-.72*a.w;

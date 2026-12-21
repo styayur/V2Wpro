@@ -48,6 +48,21 @@ test('narrow creek follows visible water instead of adjacent tree shadows',{skip
   assert(result.navigation.mainCave.points.length>4);
   assert(result.navigation.hydrology.edges.length>0);
 });
+test('development and independent USGS reaches track visible water across the sampling grid',{skip:!ffmpeg},()=>{
+  const refs={
+    deschutes:[[307],[292],[275],[269],[273,351,407],[447],[293,325,446],[283,396],[306],[350],[326],[285]],
+    bend:[[347],[344],[309],[272],[244],[208],[160],[132],[106],[83],[68],[59]]
+  };
+  for(const [name,rows] of Object.entries(refs)){
+    const d=analyzeFiles(['examples/fusion/'+name+'.jpg']);
+    const samples=d.sources[0].riverSamples;
+    // Hand readings at y=20,50,...350 of each 640 by 400 source.
+    // A looping river can cross one scan line several times.
+    assert(samples.length>=9);
+    assert(samples.every(r=>rows[(r.y-4)/6].some(x=>Math.abs(r.x*5-x)<=40)));
+    assert.deepEqual(verifySemantic(compileSemantic(d).project).failures,[]);
+  }
+});
 test('unseen curved channels follow the measured sign and reverse with the image',()=>{
   for(const sign of [1,-1]){
     const rgb=new Uint8Array(128*80*3);

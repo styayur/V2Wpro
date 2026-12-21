@@ -1,5 +1,5 @@
 import {scene,glbSolids,addBuilding} from './scene.js';
-import {frameSize,observe,addImage} from './vision.js';
+import {frameSize,observe,addImage,darkChannel} from './vision.js';
 import {migrate,validateSemantic} from './semantic.js';
 const [w,h]=frameSize;
 const round=n=>Math.round(n*1000)/1000;
@@ -85,27 +85,31 @@ export function inspectFrame(rgb,time=0){
   }
   regions.sort((a,b)=>b.area-a.area);
   features.sort((a,b)=>b.strength-a.strength);
-  return {time,l,mask:observe(rgb,time),thin:thinChannel(rgb),features:features.slice(0,72),regions:regions.slice(0,12),energy:round(energy/l.length),
+  return {time,l,mask:observe(rgb,time),thin:thinChannel(rgb),dark:()=>darkChannel(rgb,time),features:features.slice(0,72),regions:regions.slice(0,12),energy:round(energy/l.length),
     lines:lines.slice(0,20),vertical,horizontal};
 }
 
 export function photograph(f,info,seed){
   // A sky strip and isolated lakes can supply many blue runs without a
   // channel. Require longitudinal component support AND row continuity.
-  const rows=f.thin??f.mask?.water??[];
-  const contiguous=rows.filter((p,i)=>i&&Math.abs(p.x-rows[i-1].x)<=3*(p.y-rows[i-1].y)).length;
-  const channel=f.mask?.blobs.some(b=>b.cls===3&&b.h>=40&&b.count>=100&&b.count<b.h*w*.55);
-  if(channel&&rows.length>=6&&contiguous>=(rows.length-1)*.7&&f.mask.blobs.some(b=>b.cls===2&&b.count>75)){
-    const legacy=addImage(scene(seed),{...f.mask,water:rows},info);
-    if(legacy.sources[0].riverSamples.length){
-      const doc=migrate(legacy);
-      doc.sources[0].analyzer=f.thin?'blue-core/1':'opponent-channel/2';
-      doc.measurements=[{space:'pixels',size:[w,h],regions:f.regions,contiguous,
-        projection:'bank design',flowDirection:null,metricScale:null}];
-      for(const n of doc.objects)if(n.kind==='grove'){
-        n.origin='procedural';n.unknown.push('extent','position');
+  for(const alternate of [false,true]){
+    const mask=alternate?f.dark?.():f.mask;
+    if(!mask)continue;
+    const rows=(!alternate&&f.thin)||mask.water;
+    const contiguous=rows.filter((p,i)=>i&&Math.abs(p.x-rows[i-1].x)<=3*(p.y-rows[i-1].y)).length;
+    const channel=mask.blobs.some(b=>b.cls===3&&b.h>=40&&b.count>=100&&b.count<b.h*w*.55);
+    if(channel&&rows.length>=6&&contiguous>=(rows.length-1)*.7&&mask.blobs.some(b=>b.cls===2&&b.count>75)){
+      const legacy=addImage(scene(seed),{...mask,water:rows},info);
+      if(legacy.sources[0].riverSamples.length){
+        const doc=migrate(legacy);
+        doc.sources[0].analyzer=alternate?'dark-channel/1':f.thin?'blue-core/1':'opponent-channel/2';
+        doc.measurements=[{space:'pixels',size:[w,h],regions:f.regions,contiguous,
+          projection:'bank design',flowDirection:null,metricScale:null}];
+        for(const n of doc.objects)if(n.kind==='grove'){
+          n.origin='procedural';n.unknown.push('extent','position');
+        }
+        return validateSemantic(doc);
       }
-      return validateSemantic(doc);
     }
   }
   if(f.energy<2||f.regions.length<2)throw Error('Insufficient contours');
