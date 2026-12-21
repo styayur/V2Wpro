@@ -1,0 +1,388 @@
+[
+  {
+    "id": "river",
+    "split": "dev",
+    "input": [
+      "examples/meanders.jpg"
+    ],
+    "accept": true,
+    "expect": {
+      "channel": true,
+      "grove": true
+    },
+    "basis": "USFWS aerial, one meandering reach between wooded banks. Direction unknown."
+  },
+  {
+    "id": "wetland",
+    "split": "dev",
+    "input": [
+      "examples/fusion/koyukuk.jpg"
+    ],
+    "accept": true,
+    "expect": {
+      "channel": false
+    },
+    "basis": "Oblique sky, distant river and disconnected foreground lakes. No full-height channel."
+  },
+  {
+    "id": "harbor",
+    "split": "dev",
+    "input": [
+      "examples/toposemantics/harbor.txt"
+    ],
+    "accept": true,
+    "expect": {
+      "hall": 3,
+      "channel": true,
+      "east": 3,
+      "connects": 2
+    },
+    "basis": "Requested three east towers connected inside a district."
+  },
+  {
+    "id": "basin",
+    "split": "dev",
+    "input": [
+      "examples/meanders.jpg",
+      "examples/fusion/basin.txt"
+    ],
+    "accept": true,
+    "expect": {
+      "hall": 2,
+      "channel": true,
+      "west": 2,
+      "galleries": 2
+    },
+    "basis": "One observed channel, two requested west towers and stacked caves."
+  },
+  {
+    "id": "glb",
+    "split": "dev",
+    "input": [
+      "examples/district.glb"
+    ],
+    "accept": true,
+    "expect": {},
+    "basis": "Volumetric district scene. Component count does not define building count."
+  },
+  {
+    "id": "film",
+    "split": "dev",
+    "input": [
+      "examples/toposemantics/acadia.mp4"
+    ],
+    "accept": true,
+    "expect": {
+      "cuts": true
+    },
+    "basis": "NPS edited landscape reel with multiple shot boundaries. No evidence for shared camera space."
+  },
+  {
+    "id": "gates",
+    "split": "dev",
+    "input": [
+      "examples/reference.mp4"
+    ],
+    "accept": true,
+    "expect": {},
+    "basis": "MIT rendered gate approach. No geographic reference."
+  },
+  {
+    "id": "valley",
+    "split": "dev",
+    "input": [
+      "examples/toposemantics/valley.txt"
+    ],
+    "accept": true,
+    "expect": {
+      "channel": true,
+      "grove": true
+    },
+    "basis": "Gorge and wooded riverbank."
+  },
+  {
+    "id": "gallery",
+    "split": "dev",
+    "input": [
+      "examples/toposemantics/gallery.txt"
+    ],
+    "accept": true,
+    "expect": {
+      "galleries": 2,
+      "grove": true
+    },
+    "basis": "Two specified branch galleries."
+  },
+  {
+    "id": "veto",
+    "split": "dev",
+    "input": [
+      "examples/toposemantics/conflict.txt"
+    ],
+    "accept": false,
+    "expect": {},
+    "basis": "Positive and forbidden towers."
+  },
+  {
+    "id": "unknown",
+    "split": "dev",
+    "input": [
+      "examples/toposemantics/unknown.txt"
+    ],
+    "accept": false,
+    "expect": {},
+    "basis": "No object class."
+  },
+  {
+    "id": "height",
+    "split": "dev",
+    "input": [
+      "examples/toposemantics/impossible.txt"
+    ],
+    "accept": false,
+    "expect": {},
+    "basis": "Authored 52 m archetype incompatible with 20 m limit."
+  },
+  {
+    "id": "render",
+    "split": "dev",
+    "input": [
+      "evidence/geogenesis/art/estuary-market.jpg"
+    ],
+    "accept": true,
+    "expect": {},
+    "basis": "Original street image, uncalibrated."
+  },
+  {
+    "id": "brief",
+    "split": "dev",
+    "input": [
+      "examples/toposemantics/unseen.txt"
+    ],
+    "accept": true,
+    "expect": {
+      "hall": 4,
+      "west": 4,
+      "connects": 3
+    },
+    "basis": "Four west towers with a path."
+  },
+  {
+    "id": "room",
+    "split": "dev",
+    "input": [
+      "examples/canopy-source.mp4"
+    ],
+    "accept": false,
+    "expect": {},
+    "basis": "Single synthetic room with no sustained gate approach or cut sequence."
+  },
+  {
+    "id": "repeat",
+    "split": "dev",
+    "input": [
+      "examples/meanders.jpg",
+      "examples/meanders.jpg"
+    ],
+    "accept": true,
+    "expect": {
+      "channel": true,
+      "grove": true
+    },
+    "basis": "Repeated observation should not duplicate the same channel."
+  },
+  {
+    "id": "composite veto",
+    "split": "dev",
+    "input": [
+      "examples/meanders.jpg",
+      "examples/toposemantics/conflict.txt"
+    ],
+    "accept": false,
+    "expect": {},
+    "basis": "Image cannot waive exclusion."
+  },
+  {
+    "id": "composite height",
+    "split": "dev",
+    "input": [
+      "examples/district.glb",
+      "examples/toposemantics/impossible.txt"
+    ],
+    "accept": false,
+    "expect": {},
+    "basis": "Height restriction still applies to the requested towers."
+  },
+  {
+    "id": "levels",
+    "split": "dev",
+    "input": [
+      "examples/fusion/citadel/semantic.json"
+    ],
+    "accept": true,
+    "expect": {
+      "above": 2,
+      "connects": 3
+    },
+    "basis": "Authored four-tower plan, two raised floors and three decks."
+  },
+  {
+    "id": "bridge",
+    "split": "dev",
+    "input": [
+      "examples/fusion/basin/semantic.json"
+    ],
+    "accept": true,
+    "expect": {
+      "crosses": 1,
+      "galleries": 2
+    },
+    "basis": "Authored dry bank bridge over a river with two gallery probes."
+  },
+  {
+    "id": "slope",
+    "split": "dev",
+    "input": "Steep cliffs, dense forest and cold river",
+    "accept": true,
+    "expect": {
+      "grove": true,
+      "channel": true
+    },
+    "basis": "Explicit landscape features."
+  },
+  {
+    "id": "cycle",
+    "split": "dev",
+    "input": "河流两座塔，既在西岸又在东岸",
+    "accept": false,
+    "expect": {},
+    "basis": "Contradictory east/west requirement."
+  },
+  {
+    "id": "empty",
+    "split": "dev",
+    "input": "just a feeling of quiet light",
+    "accept": false,
+    "expect": {},
+    "basis": "Style without objects."
+  },
+  {
+    "id": "village",
+    "split": "dev",
+    "input": "a northern village with 2 houses and a grove",
+    "accept": true,
+    "expect": {
+      "hall": 2,
+      "grove": true
+    },
+    "basis": "Two buildings and vegetation."
+  },
+  {
+    "id": "mirror",
+    "split": "dev",
+    "input": "A river with 2 towers on the west bank, connect by a footpath",
+    "accept": true,
+    "expect": {
+      "hall": 2,
+      "west": 2,
+      "connects": 1
+    },
+    "basis": "Two west towers joined by one edge."
+  },
+  {
+    "id": "cross input",
+    "split": "dev",
+    "input": [
+      "examples/meanders.jpg",
+      "evidence/geogenesis/art/estuary-market.jpg"
+    ],
+    "accept": null,
+    "expect": {},
+    "basis": "Two unregistered aerial and perspective images. No metric identity labels."
+  },
+  {
+    "id": "blind A",
+    "split": "held",
+    "input": "寒冷峡谷里的河流，东岸北方一座塔与树林。",
+    "accept": true,
+    "expect": {
+      "channel": true,
+      "hall": 1,
+      "grove": true,
+      "east": 1
+    },
+    "basis": "North-east tower and trees."
+  },
+  {
+    "id": "blind B",
+    "split": "held",
+    "input": "No towers. A riverside grove.",
+    "accept": true,
+    "expect": {
+      "hall": 0,
+      "channel": true,
+      "grove": true
+    },
+    "basis": "Negative-only noun must not cause creation."
+  },
+  {
+    "id": "blind C",
+    "split": "held",
+    "input": "3 towers within a district on the west of a river, height limit 18",
+    "accept": false,
+    "expect": {},
+    "basis": "52 m archetype violates specified limit."
+  },
+  {
+    "id": "blind D",
+    "split": "held",
+    "input": "雪融河谷，双层支洞，西岸北方三座塔，以道路连接。",
+    "accept": true,
+    "expect": {
+      "galleries": 2,
+      "west": 3,
+      "connects": 2
+    },
+    "basis": "Caves combined with a west settlement."
+  },
+  {
+    "id": "blind E",
+    "split": "held",
+    "input": "Two indistinct shapes; perhaps 50 metres apart.",
+    "accept": false,
+    "expect": {},
+    "basis": "No identifiable subjects or supported shape."
+  },
+  {
+    "id": "blind F",
+    "split": "held",
+    "input": "A northeast harbor with a river and 4 towers, connected, within the district",
+    "accept": true,
+    "expect": {
+      "east": 4,
+      "connects": 3,
+      "hall": 4
+    },
+    "basis": "NE district implies east of river."
+  },
+  {
+    "id": "blind G",
+    "split": "held",
+    "input": "河流西岸两座塔，禁止塔，另有密林。",
+    "accept": false,
+    "expect": {},
+    "basis": "Forest cannot resolve the tower veto."
+  },
+  {
+    "id": "blind H",
+    "split": "held",
+    "input": "A cold forest in a canyon beside a river, two-level branch caves",
+    "accept": true,
+    "expect": {
+      "galleries": 2,
+      "grove": true,
+      "channel": true
+    },
+    "basis": "Forest and caves share the valley."
+  }
+]

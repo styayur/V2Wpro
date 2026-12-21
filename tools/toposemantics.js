@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {analyzeFile} from '../src/scene-input.js';
+import {analyzeFiles} from '../src/scene-input.js';
 import {searchSemantic} from '../src/semantic-study.js';
 import {compileSemantic} from '../src/semantic.js';
 import {geometryRules} from '../src/project.js';
@@ -84,7 +84,7 @@ async function play(best){
   }finally{await browser?.close();server.close()}
 }
 try{
-  const start=performance.now(),d=analyzeFile(input,Number(seed),true);
+  const start=performance.now(),d=analyzeFiles([input,...process.argv.slice(7)],Number(seed));
   save('semantic',d);
   const r=searchSemantic(d,Number(budget));
   save('candidates',r.history);

@@ -1,0 +1,396 @@
+{
+  "score": 87.724,
+  "failures": [],
+  "anchors": [
+    {
+      "id": "n1",
+      "kind": "bend",
+      "x": 110,
+      "z": -260,
+      "vertices": 0,
+      "shore": -27.5,
+      "actual": true
+    },
+    {
+      "id": "n2",
+      "kind": "bend",
+      "x": 110,
+      "z": 0,
+      "vertices": 0,
+      "shore": -27.5,
+      "actual": true
+    },
+    {
+      "id": "n3",
+      "kind": "bend",
+      "x": 110,
+      "z": 260,
+      "vertices": 0,
+      "shore": -27.5,
+      "actual": true
+    },
+    {
+      "id": "n4",
+      "kind": "hall",
+      "x": 350,
+      "z": -205,
+      "vertices": 474,
+      "shore": 212.5,
+      "actual": true
+    },
+    {
+      "id": "n5",
+      "kind": "hall",
+      "x": 465,
+      "z": -122,
+      "vertices": 570,
+      "shore": 327.5,
+      "actual": true
+    },
+    {
+      "id": "n6",
+      "kind": "hall",
+      "x": 350,
+      "z": -39,
+      "vertices": 816,
+      "shore": 212.5,
+      "actual": true
+    },
+    {
+      "id": "n7",
+      "kind": "hall",
+      "x": 465,
+      "z": 44,
+      "vertices": 816,
+      "shore": 299.798,
+      "actual": true
+    }
+  ],
+  "confirmedDirectionalEdges": 9,
+  "edges": 14,
+  "triangles": 94412,
+  "trees": 403,
+  "wet": 790,
+  "biomes": [
+    "sand",
+    "larch",
+    "bed",
+    "scree",
+    "woodland",
+    "steppe",
+    "snow",
+    "fir"
+  ],
+  "downhill": 21,
+  "areas": {
+    "channel": 102800,
+    "lake": 0,
+    "tributary": 170000,
+    "boundary": 217200
+  },
+  "filled": 0,
+  "cave": {
+    "clear": true,
+    "margin": 7.3,
+    "tested": 560,
+    "metres": 1513.055,
+    "tightest": [
+      -855.517,
+      25.284,
+      330
+    ]
+  },
+  "transit": null,
+  "overview": {
+    "position": [
+      117,
+      865,
+      286
+    ],
+    "target": [
+      110,
+      80,
+      70
+    ],
+    "cut": 32.19738154710815
+  },
+  "bindings": [
+    {
+      "id": "n1",
+      "surface": "n1",
+      "vertices": 0,
+      "minX": 110,
+      "maxX": 110,
+      "minZ": -260,
+      "maxZ": -260,
+      "top": 77.2705478417727,
+      "bottom": 77.2705478417727
+    },
+    {
+      "id": "n2",
+      "surface": "n2",
+      "vertices": 0,
+      "minX": 110,
+      "maxX": 110,
+      "minZ": 0,
+      "maxZ": 0,
+      "top": 74.41528247256235,
+      "bottom": 74.41528247256235
+    },
+    {
+      "id": "n3",
+      "surface": "n3",
+      "vertices": 0,
+      "minX": 110,
+      "maxX": 110,
+      "minZ": 260,
+      "maxZ": 260,
+      "top": 71.5459530696563,
+      "bottom": 71.5459530696563
+    },
+    {
+      "id": "n4",
+      "surface": "estuary.8131.anchor.n4",
+      "vertices": 474,
+      "minX": 333.0500030517578,
+      "maxX": 366.9499969482422,
+      "minZ": -220.07999999821186,
+      "maxZ": -189.92000007629395,
+      "bottom": 87.79254913330078,
+      "top": 126.59254455566406
+    },
+    {
+      "id": "n5",
+      "surface": "estuary.8131.anchor.n5",
+      "vertices": 570,
+      "minX": 446.3550000190735,
+      "maxX": 483.6450004577637,
+      "minZ": -137.0800018310547,
+      "maxZ": -106.91999816894531,
+      "bottom": 140.72276306152344,
+      "top": 183.72276306152344
+    },
+    {
+      "id": "n6",
+      "surface": "estuary.8131.anchor.n6",
+      "vertices": 816,
+      "minX": 328.5800018310547,
+      "maxX": 371.4199981689453,
+      "minZ": -54.470001220703125,
+      "maxZ": -23.529998779296875,
+      "bottom": 193.96685791015625,
+      "top": 245.96685791015625
+    },
+    {
+      "id": "n7",
+      "surface": "estuary.8131.anchor.n7",
+      "vertices": 816,
+      "minX": 441.79499995708466,
+      "maxX": 488.2050018310547,
+      "minZ": 28.530000686645508,
+      "maxZ": 59.470001220703125,
+      "bottom": 86.88800811767578,
+      "top": 144.8880157470703
+    }
+  ],
+  "links": [
+    {
+      "from": "n4",
+      "to": "n5",
+      "width": 10,
+      "pieces": 18,
+      "count": 18,
+      "joints": 17,
+      "overWater": false,
+      "flight": {
+        "clear": true,
+        "margin": 7.323,
+        "tested": 48,
+        "metres": 141.824,
+        "tightest": [
+          351.198,
+          208.723,
+          -204.135
+        ]
+      },
+      "y": 208.72275768073354
+    },
+    {
+      "from": "n5",
+      "to": "n6",
+      "width": 10,
+      "pieces": 18,
+      "count": 18,
+      "joints": 17,
+      "overWater": false,
+      "flight": {
+        "clear": true,
+        "margin": 7.323,
+        "tested": 48,
+        "metres": 141.824,
+        "tightest": [
+          463.802,
+          267.967,
+          -121.135
+        ]
+      },
+      "y": 267.9668582371159
+    },
+    {
+      "from": "n6",
+      "to": "n7",
+      "width": 10,
+      "pieces": 18,
+      "count": 18,
+      "joints": 17,
+      "overWater": false,
+      "flight": {
+        "clear": true,
+        "margin": 7.323,
+        "tested": 48,
+        "metres": 141.824,
+        "tightest": [
+          351.198,
+          267.967,
+          -38.135
+        ]
+      },
+      "y": 267.9668582371159
+    }
+  ],
+  "galleries": [],
+  "navigation": {
+    "version": "v2w-navigation/1",
+    "units": "m",
+    "radius": 3.2,
+    "nodes": [
+      {
+        "id": "n1",
+        "type": "bend",
+        "position": [
+          110,
+          77.2705478417727,
+          -260
+        ]
+      },
+      {
+        "id": "n2",
+        "type": "bend",
+        "position": [
+          110,
+          74.41528247256235,
+          0
+        ]
+      },
+      {
+        "id": "n3",
+        "type": "bend",
+        "position": [
+          110,
+          71.5459530696563,
+          260
+        ]
+      },
+      {
+        "id": "n4",
+        "type": "hall",
+        "position": [
+          350,
+          126.59254455566406,
+          -205.0000000372529
+        ]
+      },
+      {
+        "id": "n5",
+        "type": "hall",
+        "position": [
+          465.0000002384186,
+          183.72276306152344,
+          -122
+        ]
+      },
+      {
+        "id": "n6",
+        "type": "hall",
+        "position": [
+          350,
+          245.96685791015625,
+          -39
+        ]
+      },
+      {
+        "id": "n7",
+        "type": "hall",
+        "position": [
+          465.0000008940697,
+          144.8880157470703,
+          44.000000953674316
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "n4",
+        "to": "n5",
+        "mode": "flyover",
+        "y": 208.72275768073354,
+        "overWater": false,
+        "clear": true,
+        "margin": 7.323,
+        "tested": 48,
+        "metres": 141.824,
+        "tightest": [
+          351.198,
+          208.723,
+          -204.135
+        ]
+      },
+      {
+        "from": "n5",
+        "to": "n6",
+        "mode": "flyover",
+        "y": 267.9668582371159,
+        "overWater": false,
+        "clear": true,
+        "margin": 7.323,
+        "tested": 48,
+        "metres": 141.824,
+        "tightest": [
+          463.802,
+          267.967,
+          -121.135
+        ]
+      },
+      {
+        "from": "n6",
+        "to": "n7",
+        "mode": "flyover",
+        "y": 267.9668582371159,
+        "overWater": false,
+        "clear": true,
+        "margin": 7.323,
+        "tested": 48,
+        "metres": 141.824,
+        "tightest": [
+          351.198,
+          267.967,
+          -38.135
+        ]
+      }
+    ],
+    "underground": [],
+    "mainCave": {
+      "clear": true,
+      "margin": 7.3,
+      "tested": 560,
+      "metres": 1513.055,
+      "tightest": [
+        -855.517,
+        25.284,
+        330
+      ]
+    },
+    "walkability": "NOT_VERIFIED"
+  },
+  "warnings": []
+}

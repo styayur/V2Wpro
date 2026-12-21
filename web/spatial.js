@@ -22,7 +22,7 @@ function ready(el,what){
     el.addEventListener(what,success);el.addEventListener('error',fail);
   });
 }
-export async function input(file,info,bytes,analyzer){
+export async function input(file,info,bytes,analyzer,signal){
   let bestEnergy=-1;
   function reference(image,time){
     const measurement=frame(image,time,analyzer);
@@ -58,6 +58,7 @@ export async function input(file,info,bytes,analyzer){
     const samples=[];
     const duration=video.duration;
     for(let i=0;i<Math.min(analyzer?144:36,duration*4);i++){
+      signal?.throwIfAborted();
       const time=Math.min(duration-.001,(i+.5)/4);
       if(analyzer&&samples.length&&time<=samples.at(-1).time)break;
       const seek=ready(video,'seeked');video.currentTime=Math.max(0,time);await seek;

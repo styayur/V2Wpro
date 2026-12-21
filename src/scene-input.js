@@ -1,3 +1,10 @@
+import {fuse} from './fusion.js';
+import {statSync} from 'node:fs';
+export function analyzeFiles(files,seed=8131,{signal}={}){
+  if(!Array.isArray(files)||!files.length||files.length>6||
+    files.reduce((s,f)=>s+statSync(f).size,0)>96000000)throw Error('Input budget');
+  return fuse(files.map(file=>{signal?.throwIfAborted();return analyzeFile(file,seed,true)}));
+}
 import {migrate,brief} from './semantic.js';
 import {inspectFrame,structure,photograph,film} from './observations.js';
 import {spawnSync} from 'node:child_process';

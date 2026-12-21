@@ -6,7 +6,14 @@ import path from 'node:path';
 import {serve} from '../src/server.js';
 const [dir,world,seed,out,goal='1100']=process.argv.slice(2);
 const build=JSON.parse(fs.readFileSync(path.join(dir,'build-info.json')));
-assert(!build.experiment);
+if(process.env.FUSION_PROJECT){
+  const {createHash}=await import('node:crypto');
+  const bytes=fs.readFileSync(process.env.FUSION_PROJECT);
+  assert.equal(build.experiment,'semantic-fusion');
+  assert.equal(build.project,createHash('sha256').update(bytes).digest('hex'));
+  assert.equal(JSON.parse(bytes).theme,world);
+  assert.equal(JSON.parse(bytes).seed,Number(seed));
+}else assert(!build.experiment);
 const host=await serve(dir);
 const browser=await chromium.launch({channel:'chromium',args:['--use-angle=d3d11','--ignore-gpu-blocklist']});
 fs.mkdirSync(out,{recursive:true});

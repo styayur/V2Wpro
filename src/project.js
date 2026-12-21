@@ -53,8 +53,11 @@ export function readProject(data) {
   // Preserve historical producing identities for GLB-bound diagnostics.
   if(!ir&&isStreamTheme(theme)&&[recipe+'@0.8.0',recipe+'@0.8.1'].includes(data.generator))p.generator=data.generator;
   if(!ir&&['0.9.0','0.9.1'].some(v=>data.generator===(isGeo(theme)?geoVersion:recipe)+'@'+v))p.generator=data.generator;
-  if(!ir&&p.generator!==(isGeo(theme)?geoVersion:recipe)+'@'+pkg.version)
+  if(!ir&&data.generator===(isGeo(theme)?geoVersion:recipe)+'@0.10.0-alpha.1')p.generator=data.generator;
+  if(!ir&&!p.generator.endsWith('@0.10.0-alpha.1')&&p.generator!==(isGeo(theme)?geoVersion:recipe)+'@'+pkg.version)
     check(!Object.hasOwn(rules,'galleries')&&!Object.hasOwn(rules,'paths')&&!sources.some(s=>s?.kind==='semantic'),'historical capabilities');
+  if(!ir&&p.generator.endsWith('@0.10.0-alpha.1')||!ir&&p.generator!==generator&&p.generator!==geoVersion+'@'+pkg.version)
+    check(!rules.plan?.some(n=>n.lift!==undefined),'historical lift');
   check(data.generator===p.generator&&theme===p.theme&&seed===p.seed,'generator / seed');
   if(!ir)check(rules&&Object.keys(rules).length===Object.keys(p.rules).length,'rule set');
   if(view!==null){

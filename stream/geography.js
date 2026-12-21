@@ -175,7 +175,7 @@ export function geography(theme,seed,x,z,rules,far=false){
     const point=i=>[a.x+dx*i/count,a.z+dz*i/count];
     for(let i=0;i<=count;i++){
       const [x,z]=point(i),p=b.sample(x,z);
-      const y=max(p.h,p.flow.level)+3;
+      const y=max(p.h,p.flow.level)+3+((a.lift??0)*(count-i)+(d.lift??0)*i)/count;
       route.push({p:[x-X,y,z-Z],w:width/2,dx:dz/len,dz:-dx/len});
     }
     for(let i=1;i<=count;i++){
@@ -187,7 +187,13 @@ export function geography(theme,seed,x,z,rules,far=false){
   }
   for(const a of r.plan){
     if(a.x<X||a.x>=X+size||a.z<Z||a.z>=Z+size)continue;
-    const p=b.sample(a.x,a.z),y=max(p.h,p.flow.level);
+    const p=b.sample(a.x,a.z),ground=max(p.h,p.flow.level),y=ground+(a.lift??0);
+    if(a.lift)m.patch('pier.'+a.id,()=>{
+      for(const side of [-1,1]){
+        const u=side*a.w*.34;
+        s.block(a.x+u*cos(a.yaw),ground-3,a.z+u*sin(a.yaw),3,a.lift+2,3,0x987456,a.yaw);
+      }
+    });
     const {id,w,d,h,yaw}=a;
     if(a.kind==='hall')s.house(a.x,y,a.z,w,d,h,yaw,'civic',id);
     else if(a.kind==='bend')trace.push({id,x:a.x,y:p.flow.level,z:a.z});

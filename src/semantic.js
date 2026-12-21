@@ -9,8 +9,8 @@ const id=/^[a-z][a-z0-9_-]{0,36}$/i;
 const confidence=x=>Number.isFinite(x)&&x>=0&&x<=1;
 const bounded=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
 const vec=a=>Array.isArray(a)&&a.length===3&&a.every(x=>bounded(x,-1e6,1e6));
-const hardKinds=['west','east','north','south','adjacent','overlaps','contains','flows','route','connects','separate'];
-const observed=['occludes','faces','bank','supports','passable','above','moves-relative'];
+const hardKinds=['west','east','north','south','adjacent','overlaps','contains','flows','route','connects','separate','distance','disconnected','crosses','above','below'];
+const observed=['occludes','faces','bank','supports','passable','moves-relative'];
 const check=(test,msg)=>{if(!test)throw Error('Semantic · '+msg)};
 export function migrate(input){
   if(input?.version===semanticVersion)return structuredClone(validateSemantic(input));
@@ -28,7 +28,7 @@ function graph(doc){
   const {seed,theme,intent,sources,shots}=doc;
   const nodes=doc.objects.map(({id,kind,position,scale,yaw,source,evidence,confidence,unknown})=>
     ({id,kind,position,scale,yaw,source,evidence,confidence,unknown}));
-  const edges=doc.relations.filter(e=>!['connects','separate','supports','passable','above','moves-relative'].includes(e.relation))
+  const edges=doc.relations.filter(e=>!['connects','separate','distance','disconnected','crosses','above','below','supports','passable','moves-relative'].includes(e.relation))
     .map(({from,to,relation,confidence})=>({from,to,relation,confidence}));
   return {version:'v2w-scene/1',seed,theme,intent,sources,shots,nodes,edges};
 }
@@ -41,15 +41,20 @@ export function validateSemantic(d){
   check(!Object.hasOwn(d.intent,'galleries')&&!Object.hasOwn(d.intent,'paths'),'paths require relations');
   const objectIds=new Set(d.objects.map(o=>o.id)),ids=new Set(objectIds);
   for(const o of d.objects){
+    if(o.lift!==undefined)check(['hall','plaza'].includes(o.kind)&&bounded(o.lift,0,180),'raised floor');
     check(typeof o.subtype==='string'&&o.subtype.length<=80&&typeof o.locked==='boolean'&&
       ['box','plane','hull','unknown'].includes(o.shape),'object type');
     check(o.material===null||typeof o.material==='string'&&o.material.length<=80,'material');
+    if(o.support!==undefined)check(Array.isArray(o.support)&&o.support.length>0&&o.support.length<=8&&o.support.every(r=>
+      Number.isInteger(r.source)&&d.sources[r.source]&&confidence(r.confidence)&&typeof r.evidence==='string'&&r.evidence.length<=380&&
+      ['specified','inferred','procedural','observed','unknown'].includes(r.origin)),'support');
     check(o.motion===null||vec(o.motion.linear)&&vec(o.motion.angular),'motion');
   }
   for(const e of d.relations){
     check(e.from!==e.to&&ids.has(e.from)&&ids.has(e.to)&&[...hardKinds,...observed].includes(e.relation),'relation');
     check(['hard','soft'].includes(e.strength)&&confidence(e.confidence)&&Number.isInteger(e.source)&&d.sources[e.source]&&
       bounded(e.priority,0,100)&&bounded(e.gap,0,600),'priority / evidence');
+    if(e.relation==='distance')check(bounded(e.maxGap??e.gap,e.gap,2000),'distance range');
     check(e.strength==='soft'||hardKinds.includes(e.relation),'unimplemented hard relation '+e.relation);
   }
   for(const r of d.regions){
@@ -84,7 +89,24 @@ function relation(e,a,b,move){
     return false;
   };
   const {relation:r,gap}=e;
-  if(r==='connects')return Math.hypot(...[0,2].map(k=>a.position[k]-b.position[k]))>=1;
+  if(r==='disconnected')return true; // Transitive check in solve().
+  if(r==='above'||r==='below'){
+    if(r==='below')[a,b]=[b,a];
+    if(!['hall','plaza'].includes(a.kind)||!['hall','plaza'].includes(b.kind))return null;
+    const required=(b.lift??0)+(b.kind==='hall'?b.scale[1]+3:1)+gap+5;
+    if((a.lift??0)>=required)return true;
+    if(move&&!a.locked&&required<=180)a.lift=required;
+    return false;
+  }
+  if(r==='distance'){
+    const dx=a.position[0]-b.position[0],dz=a.position[2]-b.position[2],len=Math.hypot(dx,dz);
+    const target=Math.max(gap,Math.min(e.maxGap??gap,len));
+    if(Math.abs(target-len)<1e-5)return true;
+    apply(0,b.position[0]+target*(len?dx/len:1));
+    apply(2,b.position[2]+target*(len?dz/len:0));
+    return false;
+  }
+  if(r==='connects'||r==='crosses')return Math.hypot(...[0,2].map(k=>a.position[k]-b.position[k]))>=1;
   if(r==='flows'||r==='route')return r==='flows'?a.position[2]<b.position[2]:a.position[2]>b.position[2];
   if(Object.hasOwn(axis,r)){
     const k=axis[r],sign=r==='west'||r==='north'?-1:1;
@@ -106,10 +128,46 @@ function relation(e,a,b,move){
   }
   return ok;
 }
-export function solve(input){
+// A breadth-first witness contains just the implicated path plus the
+// contradictory edge. Disconnection is scoped to explicit deck topology.
+function witnesses(edges){
+  const results=[];
+  for(const names of [['west','east'],['north','south','flows','route'],['above','below'],['connects','crosses','disconnected']]){
+    const deck=names[0]==='connects',adj=new Map();
+    function link(a,b,i){
+      if(!adj.has(a))adj.set(a,[]);
+      adj.get(a).push([b,i]);
+    }
+    for(const [i,e] of edges.entries()){
+      if(e.strength!=='hard'||!names.includes(e.relation)||e.relation==='disconnected')continue;
+      const reverse=!deck&&names.indexOf(e.relation)%2;
+      link(reverse?e.to:e.from,reverse?e.from:e.to,i);
+      if(deck)link(e.to,e.from,i);
+    }
+    for(const [i,e] of edges.entries()){
+      if(e.strength!=='hard'||!names.includes(e.relation)||deck&&e.relation!=='disconnected')continue;
+      const reverse=!deck&&names.indexOf(e.relation)%2;
+      const target=reverse?e.to:e.from,start=reverse?e.from:e.to;
+      const queue=[[start,[]]],seen=new Set([start]);
+      for(const [id,route] of queue){
+        if(id===target){
+          results.push({reason:deck?'connected deck path':'direction cycle',edges:[i,...route],
+            suggestion:{index:i,change:{strength:'soft'}}});
+          break;
+        }
+        for(const [next,k] of adj.get(id)??[])if(!seen.has(next)){seen.add(next);queue.push([next,[...route,k]])}
+      }
+      if(results.length)break;
+    }
+  }
+  return results;
+}
+export function solve(input,{signal}={}){
   const d=structuredClone(validateSemantic(input)),lookup=new Map(d.objects.map(o=>[o.id,o]));
   const order=d.relations.slice().sort((a,b)=>b.priority-a.priority);
   const warnings=[],failures=[],record=(c,why)=>(c.strength==='hard'?failures:warnings).push(why);
+  const conflicts=witnesses(d.relations);
+  for(const c of conflicts)failures.push(c.reason+' #'+c.edges.join(','));
   const fit=(region,move)=>{
     let ok=true;
     for(const key of region.members){
@@ -124,10 +182,22 @@ export function solve(input){
     return ok;
   };
   for(let i=0;i<=d.objects.length;i++){
+    signal?.throwIfAborted();
     let done=true;
     for(const e of order)if(e.strength==='hard'&&!relation(e,lookup.get(e.from),lookup.get(e.to),true))done=false;
     for(const r of d.regions)if(r.strength==='hard'&&!fit(r,true))done=false;
     if(done)break;
+  }
+  const holds=e=>relation(e,lookup.get(e.from),lookup.get(e.to),false)===true;
+  const cost=()=>order.reduce((v,e)=>v+(e.strength==='soft'&&!holds(e)?e.priority*e.confidence:0),0);
+  // Old observational guesses remain advisory. Optimization is opt-in.
+  for(const e of order)if(!failures.length&&e.strength==='soft'&&e.optimize===true&&!holds(e)){
+    signal?.throwIfAborted();
+    const pair=[lookup.get(e.from),lookup.get(e.to)],before=structuredClone(pair),old=cost();
+    relation(e,...pair,true);
+    if(cost()>=old||order.some(r=>r.strength==='hard'&&!holds(r))||d.regions.some(r=>r.strength==='hard'&&!fit(r,false))){
+      for(const [i,o] of pair.entries()){delete o.lift;Object.assign(o,before[i])}
+    }
   }
   for(const e of order){
     const value=relation(e,lookup.get(e.from),lookup.get(e.to),false);
@@ -141,24 +211,29 @@ export function solve(input){
        c.kind==='static'&&o.motion!==null)record(c,c.kind+' '+c.target);
   }
   for(const o of d.objects)if(o.motion)warnings.push(o.id+' static preview only');
-  return {doc:d,failures,warnings};
+  if(failures.length&&!conflicts.length)for(const reason of failures){
+    const index=d.relations.findIndex(e=>reason.startsWith([e.from,e.relation,e.to].join(' ')));
+    conflicts.push({reason,edges:index<0?[]:[index],suggestion:index<0?{review:reason}:{index,change:{strength:'soft'}}});
+  }
+  return {doc:d,failures,warnings,conflicts,softPenalty:cost()};
 }
 export function compileSemantic(input){
   const {doc,failures,warnings}=solve(input);
   check(!failures.length,failures.join(' / '));
   const g=graph(doc);
   g.edges=g.edges.filter(e=>doc.relations.some(r=>r.strength==='hard'&&r.from===e.from&&r.to===e.to&&r.relation===e.relation));
-  const paths=doc.relations.filter(e=>e.relation==='connects'&&e.strength==='hard')
+  const paths=doc.relations.filter(e=>['connects','crosses'].includes(e.relation)&&e.strength==='hard')
     .map(({from,to,gap})=>({from,to,width:gap||10}));
   const galleries=doc.regions.filter(r=>r.strength==='hard'&&['upper-gallery','lower-gallery'].includes(r.kind))
     .map(r=>({id:r.id,x0:r.min[0],x1:r.max[0],z0:r.min[2],z1:r.max[2],layer:r.kind==='upper-gallery'?0:1}));
   const project=compileScene(g,{rules:{...(paths.length?{paths}:{}),...(galleries.length?{galleries}:{})}});
+  for(const [i,o] of doc.objects.entries())if(o.lift)project.rules.plan[i].lift=o.lift;
   project.name='Toposemantics · '+doc.sources[0].file.slice(0,64);
   project.sources=[{kind:'semantic',graph:doc}];
   return {project:readProject(project),warnings};
 }
 export function brief(text,seed=8131){
-  const norm=text.replace(/([一二三四五六])座/g,(_,n)=>('一二三四五六'.indexOf(n)+1)+'座');
+  const norm=text.replace(/两座/g,'二座').replace(/([一二三四五六])座/g,(_,n)=>('一二三四五六'.indexOf(n)+1)+'座');
   const g=addBrief(scene(seed),norm);
   if(g.nodes[0].evidence==='fallback marker')throw Error('Unknown brief');
   const d=migrate(g),houses=d.objects.filter(n=>n.kind==='hall');

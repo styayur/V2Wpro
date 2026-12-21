@@ -22,13 +22,16 @@ export function verifySemantic(project){
     const trace=packet.trace.find(s=>s.id===n.id);
     const record={id:n.id,surface:span?.id??trace?.id??null,vertices:span?span.end-span.first:0};
     if(span&&record.vertices){
-      let minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity,top=-Infinity;
+      let bottom=Infinity,minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity,top=-Infinity;
       for(let k=3*span.first;k<3*span.end;k+=3){
         const x=packet.positions[k]+packet.x*220,z=packet.positions[k+2]+packet.z*220;
         minX=Math.min(minX,x);maxX=Math.max(maxX,x);minZ=Math.min(minZ,z);maxZ=Math.max(maxZ,z);
-        top=Math.max(top,packet.positions[k+1]);
+        bottom=Math.min(bottom,packet.positions[k+1]);top=Math.max(top,packet.positions[k+1]);
       }
-      Object.assign(record,{minX,maxX,minZ,maxZ,top});
+      Object.assign(record,{minX,maxX,minZ,maxZ,bottom,top});
+    }
+    if(trace&&n.kind==='bend'){
+      Object.assign(record,{minX:trace.x,maxX:trace.x,minZ:trace.z,maxZ:trace.z,top:trace.y,bottom:trace.y});
     }
     bindings.push(record);
     for(const c of doc.constraints.filter(c=>c.kind==='clearance'&&c.target===n.id)){
@@ -39,27 +42,51 @@ export function verifySemantic(project){
   }
   for(const e of doc.relations){
     const a=bindings.find(o=>o.id===e.from),b=bindings.find(o=>o.id===e.to);
-    if(e.strength!=='hard'||a.minX===undefined||b.minX===undefined)continue;
+    if(e.strength!=='hard')continue;
+    if(a.minX===undefined||b.minX===undefined){failures.push('missing mesh '+e.from+' '+e.to);continue}
     const x=(a.minX+a.maxX-b.minX-b.maxX)/2,z=(a.minZ+a.maxZ-b.minZ-b.maxZ)/2;
-    const pass={west:x<0,east:x>0,north:z<0,south:z>0}[e.relation];
-    if(pass===false)failures.push('mesh direction '+e.from+' '+e.relation+' '+e.to);
+    const w=(a.maxX-a.minX+b.maxX-b.minX)/2,h=(a.maxZ-a.minZ+b.maxZ-b.minZ)/2;
+    const dx=Math.abs(x)-w,dz=Math.abs(z)-h,dist=Math.hypot(x,z);
+    const eps=.002;
+    const pass={west:x<0,east:x>0,north:z<0,south:z>0,
+      distance:dist>=e.gap-eps&&dist<=(e.maxGap??e.gap)+eps,
+      above:a.bottom>=b.top+e.gap-eps,below:b.bottom>=a.top+e.gap-eps,
+      separate:Math.max(dx,dz)>=e.gap-eps,overlaps:Math.max(dx,dz)<0,
+      contains:a.minX+e.gap<=b.minX+eps&&a.maxX-e.gap>=b.maxX-eps&&a.minZ+e.gap<=b.minZ+eps&&a.maxZ-e.gap>=b.maxZ-eps,
+      adjacent:Math.min(dx,dz)<=0&&Math.max(dx,dz)<=e.gap+eps,
+      flows:z<0&&a.top>=b.top-eps,route:z>0}[e.relation];
+    if(pass===false)failures.push('mesh relation '+e.from+' '+e.relation+' '+e.to);
   }
   for(const edge of project.rules.paths??[]){
     const [a,b]=[edge.from,edge.to].map(k=>project.rules.plan.find(o=>o.id===k));
     const length=Math.hypot(a.x-b.x,a.z-b.z),count=Math.ceil(length/8);
     const point=t=>[a.x+(b.x-a.x)*t,a.z+(b.z-a.z)*t];
-    let pieces=0;
+    let pieces=0,joints=0,last,overWater=false;
+    const crossing=doc.relations.some(r=>r.from===a.id&&r.to===b.id&&r.relation==='crosses'&&r.strength==='hard');
     for(let i=1;i<=count;i++){
       const [x,z]=point((i-.5)/count);
       const p=tile(Math.floor(x/220),Math.floor(z/220));
-      if(p.spans.some(s=>s.id.endsWith('.link.'+a.id+'.'+b.id+'.'+i)&&s.end>s.first))pieces++;
+      const part=p.spans.find(s=>s.id.endsWith('.link.'+a.id+'.'+b.id+'.'+i)&&s.end>s.first);
+      if(!part)continue;
+      const points=[];
+      for(let k=part.first*3;k<part.end*3;k+=3){
+        const q=[p.positions[k]+p.x*220,p.positions[k+1],p.positions[k+2]+p.z*220];
+        if(!points.some(r=>Math.hypot(...r.map((v,j)=>v-q[j]))<.001))points.push(q);
+      }
+      if(points.length!==8)continue;
+      if(last&&points.filter(q=>last.some(r=>Math.hypot(...r.map((v,j)=>v-q[j]))<.001)).length===4)joints++;
+      const water=model.sample(x,z).flow;
+      if(water.main<0&&Math.min(...points.map(q=>q[1]))>water.level)overWater=true;
+      last=points;pieces++;
     }
-    if(pieces!==count)failures.push('missing connector '+a.id);
+    if(crossing&&(!overWater||model.sample(a.x,a.z).flow.shore<=0||model.sample(b.x,b.z).flow.shore<=0||
+      (a.x-model.sample(a.x,a.z).flow.axis)*(b.x-model.sample(b.x,b.z).flow.axis)>=0))failures.push('bridge must span dry banks '+a.id);
+    if(pieces!==count||joints!==count-1)failures.push('missing connector '+a.id);
     // A separate flyover of the deck, above the two endpoint roofs.
-    const y=Math.max(...[a,b].map(n=>Math.max(model.sample(n.x,n.z).h,stage(n.z))+n.h))+25;
+    const y=Math.max(...[a,b].map(n=>Math.max(model.sample(n.x,n.z).h,stage(n.z))+n.h+(n.lift??0)))+25;
     const flight=path([[a.x,y,a.z],[b.x,y,b.z]]);
     if(!flight.clear)failures.push('blocked flyover '+a.id);
-    links.push({...edge,pieces,count,flight});
+    links.push({...edge,pieces,count,joints,overWater,flight,y});
   }
   const galleries=[];
   for(const {id,layer,x0,z0,z1} of project.rules.galleries??[]){
@@ -72,7 +99,12 @@ export function verifySemantic(project){
     galleries.push({id,corridor,wall});
   }
   const score=Math.round((base.score-20*warnings.length-100*(failures.length-base.failures.length))*1000)/1000;
-  return {...base,score,bindings,links,galleries,failures,warnings};
+  const navigation={version:'v2w-navigation/1',units:'m',radius:3.2,
+    nodes:bindings.map(b=>({id:b.id,type:doc.objects.find(o=>o.id===b.id).kind,
+      position:[(b.minX+b.maxX)/2,b.top,(b.minZ+b.maxZ)/2]})),
+    edges:links.map(({from,to,y,flight,overWater})=>({from,to,mode:'flyover',y,overWater,...flight})),
+    underground:galleries,mainCave:base.cave,walkability:'NOT_VERIFIED'};
+  return {...base,score,bindings,links,galleries,navigation,failures,warnings};
 }
 
 // Repair only unlocked design coordinates after a failed candidate. Keep

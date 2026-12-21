@@ -3,9 +3,10 @@ import {el,box,button,field,save} from './popover.js';
 import {brief,migrate,validateSemantic,solve,compileSemantic} from '../src/semantic.js';
 import {verifySemantic} from '../src/semantic-study.js';
 import {inspectFrame,structure,photograph,film} from '../src/observations.js';
+import {fuse} from '../src/fusion.js';
 import {input} from './spatial.js';
 
-export function semanticEditor(source,start){
+export function semanticEditor(source,start,selected){
   let d=structuredClone(validateSemantic(source));
   const panel=box(),map=el('canvas','',{width:620,height:300,className:'graph-map',id:'semantic-plan'});
   const ctx=map.getContext('2d');
@@ -44,7 +45,7 @@ export function semanticEditor(source,start){
       ctx.fillRect(X(o)-w/2,Z(o)-h/2,w,h);ctx.fillStyle='#233e3b';ctx.fillText(o.id,X(o)+w/2+4,Z(o));
     }
     facts.textContent=[d.sources[node.source].file,node.evidence,t('Confidence ','置信度 ')+Math.round(100*node.confidence)+'%',
-      t('Unknown ','未知 ')+node.unknown.join(' / ')].join(' · ');
+      t('Unknown ','未知 ')+node.unknown.join(' / '),...(node.support??[]).map(s=>d.sources[s.source].file+' · '+s.origin+' · '+s.evidence)].join(' · ');
     form.replaceChildren();
     for(const [label,arr,i,key] of [[t('East · m','东 · 米'),node.position,0,'x'],[t('South · m','南 · 米'),node.position,2,'z'],
       [t('Width · m','宽 · 米'),node.scale,0,'w'],[t('Height · m','高 · 米'),node.scale,1,'h']]){
@@ -57,9 +58,12 @@ export function semanticEditor(source,start){
     form.append(field(t('Lock position','锁定位置'),fixed));
     if(edge){
       const rel=el('select','',{id:'semantic-relation'});
-      for(const op of new Set([edge.relation,'west','east','north','south','adjacent','contains','separate','connects']))
+      for(const op of new Set([edge.relation,'west','east','north','south','adjacent','contains','separate','connects','distance','above','below','crosses','disconnected']))
         rel.add(new Option(op,op,false,op===edge.relation));
       rel.onchange=()=>{edge.relation=rel.value;edge.strength='hard';mark();refresh()};
+      const gap=el('input','',{type:'number',min:0,max:600,step:.1,value:edge.gap,id:'semantic-gap'});
+      gap.onchange=()=>{if(Number.isFinite(gap.valueAsNumber)){edge.gap=gap.valueAsNumber;mark();draw()}};
+      form.append(field(t('Gap or deck width · m','间距或桥宽 · 米'),gap));
       form.append(field(edge.from+' → '+edge.to,rel));
     }
     try{
@@ -69,7 +73,7 @@ export function semanticEditor(source,start){
     }catch(e){status.textContent=e.message}
   };
   function refresh(){
-    const key=objects.value,i=edges.selectedIndex;
+    const key=objects.value||selected,i=edges.selectedIndex;
     objects.replaceChildren();edges.replaceChildren();
     for(const n of d.objects)objects.add(new Option(n.id+' · '+n.subtype,n.id,false,key===n.id));
     for(const [j,e] of d.relations.entries())edges.add(new Option([e.from,e.relation,e.to].join(' '),String(j),false,i===j));
@@ -96,13 +100,21 @@ export function semanticEditor(source,start){
 }
 
 export function semanticAction(files,text,result,status,start){
+  let controller;
   const run=button(t('Spatial relationships · Alpha','空间语义 · Alpha'),async()=>{
-    run.disabled=true;result.replaceChildren();status.textContent=t('Reading local evidence…','正在读取本机素材…');
+    if(controller){controller.abort();return}
+    controller=new AbortController();
+    const {signal}=controller;
+    run.disabled=true;
+    const cancel=button(t('Cancel','取消'),()=>controller?.abort(),'semantic-cancel');
+    run.after(cancel);
+    result.replaceChildren();status.textContent=t('Reading local evidence…','正在读取本机素材…');
     try{
-      if(files.files.length>1)throw Error(t('Choose one file','请选择一份素材'));
-      const f=files.files[0];let doc;
-      if(!f)doc=brief(text.value);
-      else{
+      const batch=Array.from(files.files),notes=text.value.trim(),parts=[];
+      if(batch.length+Number(!!notes)>6||batch.reduce((n,f)=>n+f.size,0)>96000000)throw Error('6 · 96 MB');
+      for(const f of batch){
+        signal.throwIfAborted();
+        let doc;
         if(f.size>64000000)throw Error('64 MB');
         const bytes=await f.arrayBuffer();
         const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -113,14 +125,18 @@ export function semanticAction(files,text,result,status,start){
         }else if(/\.glb$/i.test(f.name))doc=structure(new Uint8Array(bytes),info,8131);
         else if(/\.txt$/i.test(f.name)){doc=brief(await f.text());Object.assign(doc.sources[0],info)}
         else{
-          const observations=await input(f,info,bytes,inspectFrame);
+          const observations=await input(f,info,bytes,inspectFrame,signal);
           doc=Array.isArray(observations)?film(observations,info,8131):photograph(observations,info,8131);
         }
+        parts.push(doc);
       }
+      signal.throwIfAborted();
+      if(notes)parts.push(brief(notes,parts[0]?.seed));
+      const doc=fuse(parts);
       status.textContent='';
       result.append(semanticEditor(doc,start));result.scrollIntoView({block:'nearest'});
     }catch(e){status.textContent=e.message}
-    finally{run.disabled=false}
+    finally{controller=null;run.disabled=false;cancel.remove()}
   },'semantic-analyze');
   return run;
 }

@@ -1,0 +1,133 @@
+{
+  "version": "v2w-navigation/1",
+  "units": "m",
+  "radius": 3.2,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "bend",
+      "position": [
+        110,
+        77.2705478417727,
+        -260
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "bend",
+      "position": [
+        110,
+        74.41528247256235,
+        0
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "bend",
+      "position": [
+        110,
+        71.5459530696563,
+        260
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "hall",
+      "position": [
+        350,
+        126.59254455566406,
+        -205.0000000372529
+      ]
+    },
+    {
+      "id": "n5",
+      "type": "hall",
+      "position": [
+        465.0000002384186,
+        183.72276306152344,
+        -122
+      ]
+    },
+    {
+      "id": "n6",
+      "type": "hall",
+      "position": [
+        350,
+        245.96685791015625,
+        -39
+      ]
+    },
+    {
+      "id": "n7",
+      "type": "hall",
+      "position": [
+        465.0000008940697,
+        144.8880157470703,
+        44.000000953674316
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n4",
+      "to": "n5",
+      "mode": "flyover",
+      "y": 208.72275768073354,
+      "overWater": false,
+      "clear": true,
+      "margin": 7.323,
+      "tested": 48,
+      "metres": 141.824,
+      "tightest": [
+        351.198,
+        208.723,
+        -204.135
+      ]
+    },
+    {
+      "from": "n5",
+      "to": "n6",
+      "mode": "flyover",
+      "y": 267.9668582371159,
+      "overWater": false,
+      "clear": true,
+      "margin": 7.323,
+      "tested": 48,
+      "metres": 141.824,
+      "tightest": [
+        463.802,
+        267.967,
+        -121.135
+      ]
+    },
+    {
+      "from": "n6",
+      "to": "n7",
+      "mode": "flyover",
+      "y": 267.9668582371159,
+      "overWater": false,
+      "clear": true,
+      "margin": 7.323,
+      "tested": 48,
+      "metres": 141.824,
+      "tightest": [
+        351.198,
+        267.967,
+        -38.135
+      ]
+    }
+  ],
+  "underground": [],
+  "mainCave": {
+    "clear": true,
+    "margin": 7.3,
+    "tested": 560,
+    "metres": 1513.055,
+    "tightest": [
+      -855.517,
+      25.284,
+      330
+    ]
+  },
+  "walkability": "NOT_VERIFIED"
+}

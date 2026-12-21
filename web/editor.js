@@ -30,6 +30,13 @@ export function description({runtime,p}){
   item(t('World','世界'),selected?.id??p.name);item(t('Seed','种子'),p.seed);item(t('Generator','生成器'),p.generator);
   if(selected){
     item(t('Tile / triangle','区块 / 三角面'),selected.key+' / '+selected.face);
+    const doc=p.sources.find(s=>s.kind==='semantic')?.graph;
+    const object=doc?.objects?.find(n=>selected.id.endsWith('.anchor.'+n.id));
+    if(object){
+      item(t('Evidence','证据'),object.evidence);
+      for(const s of object.support??[object])item(doc.sources[s.source].file,s.evidence);
+      item(t('Unknown','未知'),object.unknown.join(' · '));
+    }
     item(t('Rule','规则'),selected.rule+' · '+selected.layout);
     item(t('Local mesh fingerprint','局部网格指纹'),selected.fingerprint.toString(16));
     item(t('Point · m','坐标 · 米'),selected.point.toArray().map(n=>n.toFixed(1)).join(', '));
@@ -68,7 +75,7 @@ export function editing(state,menu,saveCurrent){
         edit({...p,sources:q.sources,rules:settings(p.theme,{...rest,...q.sources[0].graph.intent,
           plan:q.rules.plan,...(q.rules.galleries?{galleries:q.rules.galleries}:{}),...(q.rules.paths?{paths:q.rules.paths}:{})})});
         editor(true);
-      }));
+      },runtime.selected?.id.split('.anchor.')[1]));
     },'edit-semantic'));
     const scene=p.sources.find(s=>s.kind==='scene'&&s.graph);
     if(scene&&isGeo(p.theme))body.append(button(t('Scene graph','场景图'),()=>{
@@ -155,7 +162,7 @@ export function editing(state,menu,saveCurrent){
     content.append(choices,stops,field(t('Resolution','分辨率'),quality));menu.show(t('View','观察方式'),content);
   }
   function inspect(){
-    const body=box(),labels=[['Render','渲染几何'],['Collision mesh','碰撞网格'],['Main routes','主航路'],['Tile bounds','区块边界'],['Underground hints','地下通道提示'],['Body radius','机体半径']];
+    const body=box(),labels=[['Relations','关系'],['Render','渲染几何'],['Collision mesh','碰撞网格'],['Main routes','主航路'],['Tile bounds','区块边界'],['Underground hints','地下通道提示'],['Body radius','机体半径']];
     Object.keys(runtime.layers).forEach((key,i)=>{
       const input=el('input','',{type:'checkbox',checked:runtime.layers[key],id:'layer-'+key});
       input.onchange=()=>{runtime.layers[key]=input.checked;runtime.refresh()};
