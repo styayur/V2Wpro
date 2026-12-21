@@ -17,6 +17,37 @@ function link(g,a,b,relation,confidence){
 
 // Segment by local luminance and chroma. Connected pixels must also stay
 // near the seed colour to avoid walking all the way across a gradient.
+// In cool tree shadows the wide cyan runs can be wider than the stream.
+// Search for a thin blue core separately. Accept only a long, smooth trace
+// through consecutive rows, with a substantial span in the image.
+function thinChannel(rgb){
+  let prev=[],best=[];
+  for(let y=4;y<h-4;y+=6){
+    const blue=x=>{
+      const i=3*at(x,y),b=rgb[i+2];
+      return b-rgb[i]>6&&b-rgb[i+1]>3;
+    };
+    const next=[];
+    for(let x=0;x<w;){
+      if(!blue(x)){x++;continue}
+      const start=x;
+      while(x<w&&blue(x))x++;
+      if(x-start<2||x-start>8)continue;
+      const p={x:(x+start)/2,y,w:x-start};
+      let path=[p];
+      for(const a of prev){
+        const delta=p.x-a.at(-1).x;
+        if(Math.abs(delta)>18||a.length>1&&Math.abs(delta-a.at(-1).x+a.at(-2).x)>10)continue;
+        if(a.length>=path.length)path=[...a,p];
+      }
+      if(path.length>best.length)best=path;
+      next.push(path);
+    }
+    prev=next;
+  }
+  return best.length>=7&&Math.abs(best.at(-1).x-best[0].x)>=w/4?best:null;
+}
+
 export function inspectFrame(rgb,time=0){
   if(rgb.length!==w*h*3||!Number.isFinite(time))throw Error('Invalid RGB sample');
   const l=new Uint8Array(w*h),seen=new Uint8Array(w*h);
@@ -54,21 +85,21 @@ export function inspectFrame(rgb,time=0){
   }
   regions.sort((a,b)=>b.area-a.area);
   features.sort((a,b)=>b.strength-a.strength);
-  return {time,l,mask:observe(rgb,time),features:features.slice(0,72),regions:regions.slice(0,12),energy:round(energy/l.length),
+  return {time,l,mask:observe(rgb,time),thin:thinChannel(rgb),features:features.slice(0,72),regions:regions.slice(0,12),energy:round(energy/l.length),
     lines:lines.slice(0,20),vertical,horizontal};
 }
 
 export function photograph(f,info,seed){
   // A sky strip and isolated lakes can supply many blue runs without a
   // channel. Require longitudinal component support AND row continuity.
-  const rows=f.mask?.water??[];
+  const rows=f.thin??f.mask?.water??[];
   const contiguous=rows.filter((p,i)=>i&&Math.abs(p.x-rows[i-1].x)<=3*(p.y-rows[i-1].y)).length;
   const channel=f.mask?.blobs.some(b=>b.cls===3&&b.h>=40&&b.count>=100&&b.count<b.h*w*.55);
   if(channel&&rows.length>=6&&contiguous>=(rows.length-1)*.7&&f.mask.blobs.some(b=>b.cls===2&&b.count>75)){
-    const legacy=addImage(scene(seed),f.mask,info);
+    const legacy=addImage(scene(seed),{...f.mask,water:rows},info);
     if(legacy.sources[0].riverSamples.length){
       const doc=migrate(legacy);
-      doc.sources[0].analyzer='opponent-channel/2';
+      doc.sources[0].analyzer=f.thin?'blue-core/1':'opponent-channel/2';
       doc.measurements=[{space:'pixels',size:[w,h],regions:f.regions,contiguous,
         projection:'bank design',flowDirection:null,metricScale:null}];
       for(const n of doc.objects)if(n.kind==='grove'){

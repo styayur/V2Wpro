@@ -8,8 +8,9 @@ import {pathToFileURL} from 'node:url';
 const [root='dist',out='playtest/fusion']=process.argv.slice(2);
 fs.mkdirSync(out,{recursive:true});
 const offline=fs.existsSync(path.join(root,'Open.html'));
-const site=offline?null:await serve(root);
-const url=offline?pathToFileURL(path.resolve(root,'Open.html')).href:site.url;
+const remote=root.startsWith('https://');
+const site=offline||remote?null:await serve(root);
+const url=offline?pathToFileURL(path.resolve(root,'Open.html')).href:remote?root:site.url;
 const errors=[],report={offline,errors};
 const browser=await chromium.launch({channel:'chromium',args:['--use-angle=d3d11','--enable-precise-memory-info','--ignore-gpu-blocklist']});
 let page;
@@ -31,6 +32,17 @@ async function load(name){
 const save=()=>fs.writeFileSync(path.join(out,'ui.json'),JSON.stringify(report,null,2)+'\n');
 try{
   await open(1366,818);
+  const old='evidence/fusion/import-alpha1.json',original=JSON.parse(fs.readFileSync(old));
+  await click('browse');await click('import');
+  await page.setInputFiles('#menu input[type=file]',old);
+  await page.waitForFunction(name=>v2w.project.name===name,original.name);await ready();
+  await click('actions');await click('exchange');
+  const [download]=await Promise.all([page.waitForEvent('download'),click('export')]);
+  const exported=JSON.parse(fs.readFileSync(await download.path()));
+  assert.deepEqual(exported.rules,original.rules);
+  assert.deepEqual(exported.sources[0].graph,original.sources[0].graph);
+  report.migration={producer:original.generator,exported:exported.generator,unchangedRulesAndGraph:true};
+  await page.keyboard.press('Escape');await page.keyboard.press('Escape');save();
   await load('citadel');await shot('citadel');
   const digest=()=>page.evaluate(()=>v2w.fingerprints());
   const start=await digest();
@@ -87,8 +99,17 @@ try{
   });
   assert.equal(report.performance.resident,81);save();
   await click('browse');await click('references');
+  await page.evaluate(()=>{
+    window.importStart={t:performance.now(),heap:performance.memory.usedJSHeapSize,peak:performance.memory.usedJSHeapSize};
+    window.sampleImport=setInterval(()=>{importStart.peak=Math.max(importStart.peak,performance.memory.usedJSHeapSize)},10);
+  });
   await page.setInputFiles('#menu input[type=file]',['examples/meanders.jpg','examples/fusion/basin.txt']);
   await click('semantic-analyze');await page.waitForSelector('#semantic-plan');
+  report.import=await page.evaluate(()=>{
+    clearInterval(sampleImport);
+    const end=performance.memory.usedJSHeapSize;
+    return {ms:performance.now()-importStart.t,before:importStart.heap,peak:Math.max(importStart.peak,end),end};
+  });
   const d=JSON.parse(await page.inputValue('#semantic-json'));
   report.fusion={kinds:d.sources.map(s=>s.kind),objects:d.objects.length,rows:d.sources[0].riverSamples?.length};
   assert.deepEqual(report.fusion.kinds,['image','text']);assert(report.fusion.rows>5);

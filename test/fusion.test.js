@@ -37,6 +37,17 @@ test('public-domain channel, floodplain negative and multimodal conflicts',{skip
   assert(!analyzeFiles(['examples/fusion/koyukuk.jpg']).objects.some(o=>o.kind==='bend'));
   assert.throws(()=>compileSemantic(analyzeFiles(['examples/meanders.jpg','examples/toposemantics/conflict.txt'])),/exclude/);
 });
+test('narrow creek follows visible water instead of adjacent tree shadows',{skip:!ffmpeg},()=>{
+  const d=analyzeFiles(['examples/fusion/guntersville.jpg']);
+  // Approximate hand readings from the CC0 image, in 960 x 624 pixels.
+  const center=[[80,78],[178,125],[255,172],[313,218],[392,265],[470,312],[518,359],[546,406]];
+  const rows=d.sources[0].riverSamples;
+  assert(center.every(([x,y])=>rows.some(p=>Math.abs(p.y*624/80-y)<3&&Math.abs(p.x*960/128-x)<20)));
+  const result=verifySemantic(compileSemantic(d).project);
+  assert.deepEqual(result.failures,[]);
+  assert(result.navigation.mainCave.points.length>4);
+  assert(result.navigation.hydrology.edges.length>0);
+});
 test('unseen curved channels follow the measured sign and reverse with the image',()=>{
   for(const sign of [1,-1]){
     const rgb=new Uint8Array(128*80*3);

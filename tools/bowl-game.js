@@ -8,13 +8,26 @@ import {chromium} from 'playwright';
 import {makeKineticWorld,compileKineticWorld} from '../src/kinetic-world.js';
 import {createKineticIndex,inspectKineticWorld,neutralProjection} from '../src/motion-analysis.js';
 import {exportExchange} from '../src/exchange.js';
+const feedback=process.env.BOWL_FEEDBACK;
+if(feedback&&!realtime)throw Error('Feedback requires real clock');
 const [out,site='https://styayur.github.io/Skimmer-Scraper/']=process.argv.slice(2);
 fs.mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({channel:'chromium',args:['--use-angle=d3d11','--ignore-gpu-blocklist']});
 
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 try{
-for(const seed of [79757,140053,490033,490037,490043])for(const profile of realtime?['cruise']:['cruise','boost'])for(const relief of [1,.4]){
+for(const seed of [79757,140053,490033,490037,490043])for(const profile of realtime?['cruise']:['cruise','boost'])for(const relief of feedback?[.7,.55,.4]:[1,.4]){
+  let correction;
+  if(feedback){
+    const prev=relief===.7?1:relief===.55?.7:.55;
+    const file=(prev===1?feedback:out)+'/'+[seed,profile,prev,.45].join('-')+'.json';
+    if(!fs.existsSync(file))continue;
+    const observed=JSON.parse(fs.readFileSync(file));
+    assert(observed.seed===seed&&observed.profile===profile&&observed.relief===prev&&observed.fraction===.45&&
+      observed.active&&observed.release&&observed.realtime&&observed.origin!==undefined&&observed.measured[1].seconds===1);
+    if(!observed.measured[1].impacts)continue;
+    correction={from:observed.id,reason:'observed 1 s impact',property:'kineticRecipe.relief',before:prev,after:relief};
+  }
   const w=makeKineticWorld('bowl',seed,profile,2);
   w.extensions.kineticRecipe.relief=relief;
   const c=compileKineticWorld(w),index=createKineticIndex(c);
@@ -87,8 +100,12 @@ for(const seed of [79757,140053,490033,490037,490043])for(const profile of realt
     const offset=before.p.z-origin-82-target;
     const detach=tail.find(s=>s.phase==='DETACHING');
     const firstDetachedOffset=detach?detach.p.z-origin-82-target:null;
-    const record={realtime,origin,firstDetachedOffset,seed,profile,relief,fraction,target,offset,id,build,site,predicted,active,release,measured,errors,rows,tail};
+    const record={correction,realtime,origin,firstDetachedOffset,seed,profile,relief,fraction,target,offset,id,build,site,predicted,active,release,measured,errors,rows,tail};
     fs.writeFileSync(file,JSON.stringify(record));
+    if(feedback){
+      assert(active&&release);
+      fs.writeFileSync(file+'.world',JSON.stringify(w,null,2));
+    }
     console.log(seed,profile,relief,fraction,offset,before.phase,release,measured[1].impacts,before.engine);
     assert.deepEqual(errors,[]);
     await page.close();

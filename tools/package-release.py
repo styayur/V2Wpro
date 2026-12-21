@@ -70,17 +70,30 @@ with ZipFile(BytesIO(snapshot)) as src, tarfile.open(stream) as archive:
     assert json.loads(src.read("stream/package.json"))["version"] == version
 
 if action == "build":
-    series, pr, run, proof, expected_stream = options
+    series, pr, run, proof, expected_stream, *bundles = options
+    assert len(bundles) <= 1
     assert digest(stream) == expected_stream
     proof = Path(proof)
     assert not subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"])
     subprocess.run([sys.executable, "tools/offline.py", site, out], check=True)
+    if bundles:
+        # Host zlib versions can differ. Adopt the exact preview bytes only
+        # after independently recreating and matching every unpacked member.
+        with ZipFile(offline) as generated, ZipFile(bundles[0]) as staged:
+            assert generated.namelist() == staged.namelist()
+            for name in generated.namelist():
+                assert generated.read(name) == staged.read(name), name
+        offline.write_bytes(Path(bundles[0]).read_bytes())
     subprocess.run(["git","-c","core.autocrlf=false","archive","--format=zip",
                     "--prefix="+base+"/","-o",source,revision], check=True)
     with ZipFile(worlds, "w") as archive:
         for name in sorted(files):
             if name.startswith(("schema/","contracts/","examples/")) or name in ("LICENSE","worlds.json"):
                 add(archive, site/name, name)
+        if version == '0.10.0-alpha.2':
+            add(archive, Path("evidence/geogenesis/art/estuary-market.jpg"))
+            add(archive, Path("tools/fusion-benchmark.js"))
+            add(archive, Path("docs/fusion.md"))
     with ZipFile(evidence, "w") as archive:
         tree(archive, Path("evidence")/series, "evidence/"+series)
         for name in ("manual.md", "manual.zh-CN.md", "release-"+version+".md", series+".md"):
@@ -125,7 +138,20 @@ with ZipFile(source) as archive:
     assert json.loads(archive.read(base+"/package.json"))["version"] == version
 with ZipFile(worlds) as archive:
     for name in archive.namelist():
-        assert sha256(archive.read(name)).hexdigest() == files[name]
+        data = archive.read(name)
+        if name in files:
+            assert sha256(data).hexdigest() == files[name]
+        else:
+            assert version == '0.10.0-alpha.2'
+            assert name in ['evidence/geogenesis/art/estuary-market.jpg','tools/fusion-benchmark.js','docs/fusion.md']
+            assert data == Path(name).read_bytes()
+    if version == '0.10.0-alpha.2':
+        suite = json.loads(archive.read("examples/fusion/benchmark.json"))
+        assert len(suite) >= 30 and 5*sum(c['split']=='held' for c in suite) >= len(suite)
+        for case in suite:
+            if isinstance(case['input'], list):
+                for member in case['input']:
+                    assert archive.read(member)
 with ZipFile(offline) as archive:
     assert revision in archive.read("README.txt").decode()
     for name, expected in files.items():
@@ -137,6 +163,17 @@ with ZipFile(evidence) as archive:
         links = json.loads(archive.read("verification/all-online/report.json"))
         assert live["source"] == "https://styayur.github.io/V2Wpro/"
         assert len(live["cases"]) == 4 and not live["errors"]
+        if version == '0.10.0-alpha.2':
+            preview = live["source"]+"preview/toposemantics/"
+            assert links["base"] == preview
+            semantic = json.loads(archive.read("verification/semantic/browser.json"))
+            editor = json.loads(archive.read("verification/fusion/ui.json"))
+            assert semantic["pass"] and not semantic["errors"] and not semantic["offline"]
+            assert editor["pass"] and editor["migration"]["unchangedRulesAndGraph"] and not editor["errors"]
+            assert editor["fusion"]["kinds"] == ["image","text"] and editor["history"]
+            hour = json.loads(archive.read("verification/final-hour.json"))
+            assert hour["pass"] and not hour["errors"] and hour["verifiedSeconds"] >= 3600
+            assert hour["manifest"] == {n:files[n] for n in ["app.js","terrain-worker.js"]}
         required = set(json.loads((site/"worlds.json").read_bytes()))
         required.update(("celestial-archipelago", "silk-expanse", "luminous-subterra",
                          "snowmelt", "estuary"))

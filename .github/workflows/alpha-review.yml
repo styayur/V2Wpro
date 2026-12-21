@@ -1,5 +1,7 @@
 name: Alpha review
 on:
+  push:
+    branches: [codex/toposemantics-alpha]
   pull_request:
     branches: [codex/toposemantics-alpha]
 permissions:
@@ -45,4 +47,24 @@ jobs:
         with:
           name: alpha-sarif-${{ matrix.language }}
           path: sarif
+          if-no-files-found: error
+  preview-bundle:
+    if: github.event_name == 'push'
+    needs: codeql
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: node tools/build.js && node tools/stamp-site.js
+      - run: python tools/offline.py dist bundle
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: preview-bundle
+          path: bundle/*.zip
           if-no-files-found: error

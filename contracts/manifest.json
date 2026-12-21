@@ -50,8 +50,8 @@
     },
     {
       "path": "schema/semantic-1.json",
-      "bytes": 9792,
-      "sha256": "e0e866e722beb990a800512b4f61999eb28b4fab20360d301acbbf0cc08db05e"
+      "bytes": 12524,
+      "sha256": "c10d90897b463921427090d34b3fef5493f0d933a0555ea0ccf8de74718b4a22"
     },
     {
       "path": "schema/worldir-1.0.json",

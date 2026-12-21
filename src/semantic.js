@@ -41,6 +41,11 @@ export function validateSemantic(d){
   check(!Object.hasOwn(d.intent,'galleries')&&!Object.hasOwn(d.intent,'paths'),'paths require relations');
   const objectIds=new Set(d.objects.map(o=>o.id)),ids=new Set(objectIds);
   for(const o of d.objects){
+    if(o.origin!==undefined)check(['specified','inferred','procedural','observed','unknown'].includes(o.origin),'origin');
+    if(o.candidates!==undefined)check(Array.isArray(o.candidates)&&o.candidates.length>0&&o.candidates.length<=8&&
+      o.candidates.every(k=>typeof k==='string'&&k.length<=80),'candidate types');
+    if(o.uncertainty!==undefined)check(o.uncertainty&&['scale','yaw'].every(k=>
+      o.uncertainty[k]===null||bounded(o.uncertainty[k],0,1e6)),'uncertainty');
     if(o.lift!==undefined)check(['hall','plaza'].includes(o.kind)&&bounded(o.lift,0,180),'raised floor');
     check(typeof o.subtype==='string'&&o.subtype.length<=80&&typeof o.locked==='boolean'&&
       ['box','plane','hull','unknown'].includes(o.shape),'object type');
@@ -51,6 +56,7 @@ export function validateSemantic(d){
     check(o.motion===null||vec(o.motion.linear)&&vec(o.motion.angular),'motion');
   }
   for(const e of d.relations){
+    if(e.supportConfidence!==undefined)check(confidence(e.supportConfidence),'edge support');
     if(e.optimize!==undefined)check(typeof e.optimize==='boolean','optimization');
     if(e.sources!==undefined)check(Array.isArray(e.sources)&&e.sources.length<=8&&e.sources.every(k=>Number.isInteger(k)&&d.sources[k]),'edge sources');
     check(e.from!==e.to&&ids.has(e.from)&&ids.has(e.to)&&[...hardKinds,...observed].includes(e.relation),'relation');

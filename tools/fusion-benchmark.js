@@ -3,7 +3,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {analyzeFiles} from '../src/scene-input.js';
 import {searchSemantic} from '../src/semantic-study.js';
-import {compileSemantic} from '../src/semantic.js';
+import {compileSemantic,solve} from '../src/semantic.js';
 import {brief} from '../src/semantic.js';
 
 
@@ -41,6 +41,10 @@ for(const {id,input,accept,expect,split:group} of specs){
         galleries.every(g=>g.corridor.clear&&!g.wall.clear)&&cave.clear;
       row.hard=best.doc.relations.filter(e=>e.strength==='hard').length;
       row.warnings=best.warnings;
+      row.soft=best.doc.relations.filter(e=>e.strength==='soft').length;
+      row.softPenalty=solve(best.doc).softPenalty;
+      row.softUnverified=best.warnings.filter(w=>w.endsWith(' unverified')).length;
+      row.softConflicts=best.warnings.filter(w=>w.endsWith(' conflict')).length;
     }
   }catch(e){row.error=e.message}
   row.ms=Math.round(performance.now()-start);row.maxRSSKiB=process.resourceUsage().maxRSS;

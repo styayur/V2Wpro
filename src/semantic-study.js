@@ -1,6 +1,7 @@
-import {assess,inspector} from './survey.js';
+import {geometryRules} from './project.js';
+import {assess,inspector,cavePath} from './survey.js';
 import {validateSemantic,compileSemantic} from './semantic.js';
-import {stage} from '../stream/index.js';
+import {stage,network} from '../stream/index.js';
 
 export function revise(doc,id,changes){
   const next=structuredClone(validateSemantic(doc));
@@ -53,7 +54,8 @@ export function verifySemantic(project){
     const w=(a.maxX-a.minX+b.maxX-b.minX)/2,h=(a.maxZ-a.minZ+b.maxZ-b.minZ)/2;
     const dx=Math.abs(x)-w,dz=Math.abs(z)-h,dist=Math.hypot(x,z);
     const eps=.002;
-    const pass={west:x<0,east:x>0,north:z<0,south:z>0,
+    const pass={west:x<0&&(!e.gap||dx>=e.gap-eps),east:x>0&&(!e.gap||dx>=e.gap-eps),
+      north:z<0&&(!e.gap||dz>=e.gap-eps),south:z>0&&(!e.gap||dz>=e.gap-eps),
       distance:dist>=e.gap-eps&&dist<=(e.maxGap??e.gap)+eps,
       above:a.bottom>=b.top+e.gap-eps,below:b.bottom>=a.top+e.gap-eps,
       separate:Math.max(dx,dz)>=e.gap-eps,overlaps:Math.max(dx,dz)<0,
@@ -107,14 +109,20 @@ export function verifySemantic(project){
     // Intersecting the end wall is an independent positive control.
     const wall=path([[x0+25,y,z],[x0-25,y,z]]);
     if(!corridor.clear||wall.clear)failures.push('gallery '+id);
-    galleries.push({id,corridor,wall});
+    galleries.push({id,layer,corridor,wall,entrance:[x,y,z],end:[x0+25,y,z],blockedToward:[x0-25,y,z]});
   }
   const score=Math.round((base.score-20*warnings.length-100*(failures.length-base.failures.length))*1000)/1000;
+  const passage=cavePath(model);
   const navigation={version:'v2w-navigation/1',units:'m',radius:3.2,
     nodes:bindings.map(b=>({id:b.id,type:doc.objects.find(o=>o.id===b.id).kind,
       position:[(b.minX+b.maxX)/2,b.top,(b.minZ+b.maxZ)/2]})),
     edges:links.map(({from,to,y,flight,overWater})=>({from,to,mode:'flyover',y,overWater,...flight})),
-    underground:galleries,mainCave:base.cave,walkability:'NOT_VERIFIED'};
+    hydrology:network(project.theme,project.seed,geometryRules(project.rules)),
+    underground:galleries,mainCave:{...base.cave,entrance:passage[0],exit:passage.at(-1),points:passage},
+    barriers:doc.relations.filter(e=>e.strength==='hard'&&e.relation==='disconnected')
+      .map(e=>({from:e.from,to:e.to,scope:'deck'})),
+    moving:doc.objects.filter(o=>o.motion).map(o=>({id:o.id,motion:o.motion,collision:'NOT_VERIFIED'})),
+    adhesion:'NOT_VERIFIED',walkability:'NOT_VERIFIED'};
   const entities=doc.objects.map(o=>({
     id:o.id,origin:o.origin??'unknown',regions:doc.regions.filter(r=>r.members.includes(o.id)).map(r=>r.id),
     relations:doc.relations.flatMap((e,i)=>e.from===o.id||e.to===o.id?[i]:[]),

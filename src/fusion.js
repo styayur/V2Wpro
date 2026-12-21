@@ -67,11 +67,12 @@ export function fuse(inputs){
       const from=ids.get(e.from),to=ids.get(e.to),source=e.source+offset;
       const prior=d.relations.find(r=>r.from===from&&r.to===to&&r.relation===e.relation&&
         r.gap===e.gap&&r.maxGap===e.maxGap&&r.strength===e.strength);
+      const evidence=(e.sources??[e.source]).map(k=>k+offset);
       if(prior){
-        prior.sources=[...new Set([...(prior.sources??[prior.source]),source])];
+        prior.sources=[...new Set([...(prior.sources??[prior.source]),...evidence])];
         prior.priority=Math.max(prior.priority,e.priority);
         prior.confidence=Math.max(prior.confidence,e.confidence);
-      }else d.relations.push({...e,from,to,source});
+      }else d.relations.push({...e,from,to,source,...(e.sources?{sources:evidence}:{})});
     }
     for(const c of p.constraints)d.constraints.push({...c,target:['count','exclude'].includes(c.kind)?c.target:ids.get(c.target)});
     for(const r of p.regions)d.regions.push({...r,id:'s'+offset+'_'+r.id,members:r.members.map(id=>ids.get(id))});

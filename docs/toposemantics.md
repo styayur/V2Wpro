@@ -1,3 +1,5 @@
+> Alpha.2 adds [Semantic Fusion](fusion.md). 以下为 Alpha.1 的协议和实验基线。
+
 # Toposemantics · 空间语义 Alpha
 
 [中文操作](manual.zh-CN.md) · [English field manual](manual.md) · [结构契约](../schema/semantic-1.json) · [研究数据](../evidence/toposemantics/benchmark.json) · [对照实验](../evidence/toposemantics/comparison.json)

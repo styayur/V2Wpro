@@ -11,7 +11,7 @@
       "baseline": {
         "accepted": false,
         "error": "No sustained perspective cue for gates · 缺少航门所需的透视证据",
-        "ms": 168
+        "ms": 146
       },
       "alpha": {
         "nodes": 13,
@@ -30,7 +30,7 @@
         "connectors": 0,
         "caveMargin": 7.3,
         "replay": true,
-        "ms": 1551
+        "ms": 1387
       }
     },
     {
@@ -51,7 +51,7 @@
         "anchors": 14,
         "realized": 14,
         "caveMargin": 7.3,
-        "ms": 469
+        "ms": 401
       },
       "alpha": {
         "nodes": 14,
@@ -70,7 +70,7 @@
         "connectors": 0,
         "caveMargin": 7.3,
         "replay": true,
-        "ms": 691
+        "ms": 448
       }
     },
     {
@@ -91,7 +91,7 @@
         "anchors": 15,
         "realized": 15,
         "caveMargin": 7.3,
-        "ms": 595
+        "ms": 550
       },
       "alpha": {
         "nodes": 15,
@@ -110,7 +110,7 @@
         "connectors": 0,
         "caveMargin": 7.3,
         "replay": true,
-        "ms": 683
+        "ms": 741
       }
     },
     {
@@ -132,7 +132,7 @@
         "realized": 8,
         "caveMargin": 7.3,
         "routeMargin": 7.322,
-        "ms": 599
+        "ms": 665
       },
       "alpha": {
         "nodes": 8,
@@ -152,7 +152,7 @@
         "caveMargin": 7.3,
         "routeMargin": 7.322,
         "replay": true,
-        "ms": 1333
+        "ms": 809
       }
     },
     {
@@ -173,7 +173,7 @@
         "anchors": 4,
         "realized": 4,
         "caveMargin": 7.3,
-        "ms": 512
+        "ms": 467
       },
       "alpha": {
         "nodes": 6,
@@ -194,7 +194,7 @@
         "connectors": 2,
         "caveMargin": 7.3,
         "replay": true,
-        "ms": 812
+        "ms": 585
       }
     },
     {
@@ -215,7 +215,7 @@
         "anchors": 4,
         "realized": 4,
         "caveMargin": 7.3,
-        "ms": 677
+        "ms": 463
       },
       "alpha": {
         "nodes": 4,
@@ -234,7 +234,7 @@
         "connectors": 0,
         "caveMargin": 7.3,
         "replay": true,
-        "ms": 570
+        "ms": 474
       }
     },
     {
@@ -255,7 +255,7 @@
         "anchors": 4,
         "realized": 4,
         "caveMargin": 7.3,
-        "ms": 525
+        "ms": 530
       },
       "alpha": {
         "nodes": 6,
@@ -274,7 +274,7 @@
           ]
         ],
         "accepted": false,
-        "ms": 2
+        "ms": 4
       }
     },
     {
@@ -295,12 +295,12 @@
         "anchors": 1,
         "realized": 1,
         "caveMargin": 7.3,
-        "ms": 437
+        "ms": 463
       },
       "alpha": {
         "accepted": false,
         "error": "Unknown brief",
-        "ms": 0
+        "ms": 2
       }
     },
     {
@@ -321,7 +321,7 @@
         "anchors": 7,
         "realized": 7,
         "caveMargin": 7.3,
-        "ms": 580
+        "ms": 481
       },
       "alpha": {
         "nodes": 5,
@@ -340,7 +340,7 @@
         "connectors": 0,
         "caveMargin": 7.3,
         "replay": true,
-        "ms": 906
+        "ms": 647
       }
     },
     {
@@ -361,7 +361,7 @@
         "anchors": 4,
         "realized": 4,
         "caveMargin": 7.3,
-        "ms": 617
+        "ms": 405
       },
       "alpha": {
         "nodes": 7,
@@ -382,7 +382,7 @@
         "connectors": 3,
         "caveMargin": 7.3,
         "replay": true,
-        "ms": 618
+        "ms": 633
       }
     },
     {
@@ -403,7 +403,7 @@
         "anchors": 4,
         "realized": 4,
         "caveMargin": 7.3,
-        "ms": 492
+        "ms": 430
       },
       "alpha": {
         "nodes": 5,
@@ -422,7 +422,7 @@
           ]
         ],
         "accepted": false,
-        "ms": 2
+        "ms": 3
       }
     },
     {
@@ -432,12 +432,12 @@
       "baseline": {
         "accepted": false,
         "error": "No sustained perspective cue for gates · 缺少航门所需的透视证据",
-        "ms": 233
+        "ms": 196
       },
       "alpha": {
         "accepted": false,
         "error": "No sustained perspective cue for gates · 缺少航门所需的透视证据",
-        "ms": 692
+        "ms": 651
       }
     }
   ]

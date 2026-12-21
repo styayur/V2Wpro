@@ -235,6 +235,93 @@
           },
           "locked": {
             "type": "boolean"
+          },
+          "origin": {
+            "enum": [
+              "specified",
+              "inferred",
+              "observed",
+              "procedural",
+              "unknown"
+            ]
+          },
+          "lift": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 180
+          },
+          "candidates": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "uncertainty": {
+            "type": "object",
+            "required": [
+              "scale",
+              "yaw"
+            ],
+            "properties": {
+              "scale": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "yaw": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1000000
+              }
+            }
+          },
+          "support": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "required": [
+                "source",
+                "origin",
+                "confidence",
+                "evidence"
+              ],
+              "properties": {
+                "source": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 7
+                },
+                "origin": {
+                  "enum": [
+                    "specified",
+                    "inferred",
+                    "observed",
+                    "procedural",
+                    "unknown"
+                  ]
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "evidence": {
+                  "type": "string",
+                  "maxLength": 380
+                }
+              }
+            }
           }
         }
       },
@@ -317,6 +404,28 @@
             "type": "number",
             "minimum": 0,
             "maximum": 1
+          },
+          "supportConfidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "sources": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 7
+            }
+          },
+          "maxGap": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "optimize": {
+            "type": "boolean"
           }
         }
       },
