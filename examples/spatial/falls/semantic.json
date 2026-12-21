@@ -1,0 +1,518 @@
+{
+  "version": "v2w-semantic/1",
+  "seed": 8131,
+  "theme": "snowmelt",
+  "intent": {
+    "forest": 0.96,
+    "relief": 1.38,
+    "discharge": 1.24
+  },
+  "sources": [
+    {
+      "file": "brief",
+      "kind": "text",
+      "text": "Steep cliffs, dense forest, river and two-level branch caves. Two towers on the east bank."
+    },
+    {
+      "kind": "image",
+      "file": "yellowstone.jpg",
+      "sha256": "1e952c8bcb889d8dc362e1e10ae830d89a7147837b8fac136b57c10442bedee4",
+      "analyzer": "stereo/experimental"
+    }
+  ],
+  "shots": [],
+  "objects": [
+    {
+      "id": "n1",
+      "kind": "bend",
+      "position": [
+        110,
+        0,
+        -260
+      ],
+      "scale": [
+        50,
+        1,
+        22
+      ],
+      "yaw": 0,
+      "source": 0,
+      "evidence": "river",
+      "confidence": 0.9,
+      "unknown": [
+        "survey"
+      ],
+      "subtype": "bend",
+      "shape": "box",
+      "material": null,
+      "motion": null,
+      "locked": false
+    },
+    {
+      "id": "n2",
+      "kind": "bend",
+      "position": [
+        110,
+        0,
+        0
+      ],
+      "scale": [
+        50,
+        1,
+        22
+      ],
+      "yaw": 0,
+      "source": 0,
+      "evidence": "river",
+      "confidence": 0.9,
+      "unknown": [
+        "survey"
+      ],
+      "subtype": "bend",
+      "shape": "box",
+      "material": null,
+      "motion": null,
+      "locked": false
+    },
+    {
+      "id": "n3",
+      "kind": "bend",
+      "position": [
+        110,
+        0,
+        260
+      ],
+      "scale": [
+        50,
+        1,
+        22
+      ],
+      "yaw": 0,
+      "source": 0,
+      "evidence": "river",
+      "confidence": 0.9,
+      "unknown": [
+        "survey"
+      ],
+      "subtype": "bend",
+      "shape": "box",
+      "material": null,
+      "motion": null,
+      "locked": false
+    },
+    {
+      "id": "n4",
+      "kind": "hall",
+      "position": [
+        345,
+        0,
+        -42.001
+      ],
+      "scale": [
+        22,
+        52,
+        19
+      ],
+      "yaw": 0,
+      "source": 0,
+      "evidence": "count and bank",
+      "confidence": 0.92,
+      "unknown": [
+        "facade"
+      ],
+      "subtype": "hall",
+      "shape": "box",
+      "material": null,
+      "motion": null,
+      "locked": false
+    },
+    {
+      "id": "n5",
+      "kind": "hall",
+      "position": [
+        345,
+        0,
+        -42
+      ],
+      "scale": [
+        22,
+        52,
+        19
+      ],
+      "yaw": 0,
+      "source": 0,
+      "evidence": "count and bank",
+      "confidence": 0.92,
+      "unknown": [
+        "facade"
+      ],
+      "subtype": "hall",
+      "shape": "box",
+      "material": null,
+      "motion": null,
+      "locked": false
+    },
+    {
+      "id": "n6",
+      "kind": "grove",
+      "position": [
+        284,
+        0,
+        180
+      ],
+      "scale": [
+        77,
+        20,
+        80
+      ],
+      "yaw": 0,
+      "source": 0,
+      "evidence": "vegetation",
+      "confidence": 0.79,
+      "unknown": [
+        "species"
+      ],
+      "subtype": "grove",
+      "shape": "box",
+      "material": null,
+      "motion": null,
+      "locked": false
+    },
+    {
+      "id": "shelf6",
+      "kind": "rock",
+      "subtype": "outcrop",
+      "position": [
+        -34.45182399999999,
+        0,
+        -122.48438500000003
+      ],
+      "scale": [
+        71.395952,
+        73.485764,
+        82
+      ],
+      "yaw": -0.17962524000000057,
+      "shape": "hull",
+      "material": null,
+      "locked": false,
+      "motion": null,
+      "source": 1,
+      "evidence": "stereo flank median",
+      "confidence": 0.45,
+      "origin": "inferred",
+      "unknown": [
+        "scale",
+        "classification"
+      ]
+    },
+    {
+      "id": "shelf7",
+      "kind": "rock",
+      "subtype": "outcrop",
+      "position": [
+        -15.929440999999997,
+        0,
+        -16.958990000000007
+      ],
+      "scale": [
+        66.344393,
+        56.376068000000004,
+        56
+      ],
+      "yaw": -0.40701576000000017,
+      "shape": "hull",
+      "material": null,
+      "locked": false,
+      "motion": null,
+      "source": 1,
+      "evidence": "stereo flank median",
+      "confidence": 0.45,
+      "origin": "inferred",
+      "unknown": [
+        "scale",
+        "classification"
+      ]
+    },
+    {
+      "id": "shelf8",
+      "kind": "rock",
+      "subtype": "outcrop",
+      "position": [
+        26.37141100000001,
+        0,
+        111.64609999999999
+      ],
+      "scale": [
+        54.807797,
+        24.459319999999998,
+        71
+      ],
+      "yaw": -0.08049360000000007,
+      "shape": "hull",
+      "material": null,
+      "locked": false,
+      "motion": null,
+      "source": 1,
+      "evidence": "stereo flank median",
+      "confidence": 0.45,
+      "origin": "inferred",
+      "unknown": [
+        "scale",
+        "classification"
+      ]
+    },
+    {
+      "id": "shelf9",
+      "kind": "rock",
+      "subtype": "outcrop",
+      "position": [
+        202.215288,
+        0,
+        -104.75088500000001
+      ],
+      "scale": [
+        57.149624,
+        73.07219,
+        64
+      ],
+      "yaw": 0.24597875999999955,
+      "shape": "hull",
+      "material": null,
+      "locked": false,
+      "motion": null,
+      "source": 1,
+      "evidence": "stereo flank median",
+      "confidence": 0.45,
+      "origin": "inferred",
+      "unknown": [
+        "scale",
+        "classification"
+      ]
+    },
+    {
+      "id": "shelf10",
+      "kind": "rock",
+      "subtype": "outcrop",
+      "position": [
+        203.761569,
+        0,
+        -3.1078450000000046
+      ],
+      "scale": [
+        57.571337,
+        51.344668,
+        56
+      ],
+      "yaw": -0.0745882800000001,
+      "shape": "hull",
+      "material": null,
+      "locked": false,
+      "motion": null,
+      "source": 1,
+      "evidence": "stereo flank median",
+      "confidence": 0.45,
+      "origin": "inferred",
+      "unknown": [
+        "scale",
+        "classification"
+      ]
+    },
+    {
+      "id": "shelf11",
+      "kind": "rock",
+      "subtype": "outcrop",
+      "position": [
+        222.354759,
+        0,
+        120.09834999999998
+      ],
+      "scale": [
+        62.642207,
+        31.500318,
+        81
+      ],
+      "yaw": 0.12236039999999974,
+      "shape": "hull",
+      "material": null,
+      "locked": false,
+      "motion": null,
+      "source": 1,
+      "evidence": "stereo flank median",
+      "confidence": 0.45,
+      "origin": "inferred",
+      "unknown": [
+        "scale",
+        "classification"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "relation": "flows",
+      "confidence": 0.8,
+      "strength": "hard",
+      "priority": 50,
+      "source": 0,
+      "gap": 0
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "relation": "flows",
+      "confidence": 0.8,
+      "strength": "hard",
+      "priority": 50,
+      "source": 0,
+      "gap": 0
+    },
+    {
+      "from": "n4",
+      "to": "n1",
+      "relation": "east",
+      "confidence": 0.96,
+      "strength": "hard",
+      "priority": 50,
+      "source": 0,
+      "gap": 0
+    },
+    {
+      "from": "n4",
+      "to": "n5",
+      "relation": "north",
+      "confidence": 0.98,
+      "strength": "hard",
+      "priority": 50,
+      "source": 0,
+      "gap": 0
+    },
+    {
+      "from": "n5",
+      "to": "n1",
+      "relation": "east",
+      "confidence": 0.96,
+      "strength": "hard",
+      "priority": 50,
+      "source": 0,
+      "gap": 0
+    }
+  ],
+  "regions": [
+    {
+      "id": "spur-0",
+      "kind": "upper-gallery",
+      "strength": "hard",
+      "members": [],
+      "min": [
+        -440,
+        -140,
+        164
+      ],
+      "max": [
+        -120,
+        70,
+        236
+      ]
+    },
+    {
+      "id": "spur-1",
+      "kind": "lower-gallery",
+      "strength": "hard",
+      "members": [],
+      "min": [
+        -510,
+        -140,
+        -96
+      ],
+      "max": [
+        -120,
+        70,
+        -24
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "count",
+      "target": "hall",
+      "value": 2,
+      "strength": "hard"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "shelf6",
+      "source": 1,
+      "median": [
+        -13.131984,
+        -6.742882,
+        37.277086
+      ],
+      "support": 74,
+      "units": "baseline",
+      "metricScale": null
+    },
+    {
+      "id": "shelf7",
+      "source": 1,
+      "median": [
+        -11.448131,
+        1.811966,
+        35.382165
+      ],
+      "support": 48,
+      "units": "baseline",
+      "metricScale": null
+    },
+    {
+      "id": "shelf8",
+      "source": 1,
+      "median": [
+        -7.602599,
+        17.77034,
+        38.103183
+      ],
+      "support": 103,
+      "units": "baseline",
+      "metricScale": null
+    },
+    {
+      "id": "shelf9",
+      "source": 1,
+      "median": [
+        8.383208,
+        -6.536095,
+        40.823786
+      ],
+      "support": 136,
+      "units": "baseline",
+      "metricScale": null
+    },
+    {
+      "id": "shelf10",
+      "source": 1,
+      "median": [
+        8.523779,
+        4.327666,
+        38.152394
+      ],
+      "support": 208,
+      "units": "baseline",
+      "metricScale": null
+    },
+    {
+      "id": "shelf11",
+      "source": 1,
+      "median": [
+        10.214069,
+        14.249841,
+        39.793633
+      ],
+      "support": 153,
+      "units": "baseline",
+      "metricScale": null
+    }
+  ]
+}

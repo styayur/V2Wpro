@@ -199,6 +199,12 @@ export function solve(input,{signal,joint=false,...options}={}){
     for(const r of d.regions)if(r.strength==='hard'&&!fit(r,true))done=false;
     if(done)break;
   }
+  if(joint&&options.scope){
+    check(Array.isArray(options.scope),'optimization scope');
+    for(const [i,o] of d.objects.entries())if(!options.scope.includes(o.id)&&
+      (JSON.stringify(o.position)!==JSON.stringify(input.objects[i].position)||o.lift!==input.objects[i].lift))
+      throw Error('Hard projection outside optimization scope '+o.id);
+  }
   const holds=e=>relation(e,lookup.get(e.from),lookup.get(e.to),false)===true;
   const cost=()=>order.reduce((v,e)=>v+(e.strength==='soft'&&!holds(e)?e.priority*e.confidence:0),0);
   const optimization=joint&&!failures.length&&order.every(e=>e.strength!=='hard'||holds(e))&&
@@ -259,8 +265,7 @@ export function brief(text,seed=8131){
   const d=migrate(g),houses=d.objects.filter(n=>n.kind==='hall');
   d.sources[0].text=text;
   if(/双层支洞|two.level branch caves/i.test(text)){
-    // Gallery geometry is available on the snowmelt substrate. The city substrate shifts the cave entrance by 651 m.
-
+    // Urban terrain shifts the cave entrance 651 m outside gallery reach.
     d.theme='snowmelt';
     for(const [i,level] of ['upper','lower'].entries())
     d.regions.push({id:'spur-'+i,kind:level+'-gallery',strength:'hard',members:[],

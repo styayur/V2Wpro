@@ -90,7 +90,7 @@ if action == "build":
         for name in sorted(files):
             if name.startswith(("schema/","contracts/","examples/")) or name in ("LICENSE","worlds.json"):
                 add(archive, site/name, name)
-        if version == '0.10.0-alpha.2':
+        if version in ('0.10.0-alpha.2','0.10.0-alpha.3'):
             add(archive, Path("evidence/geogenesis/art/estuary-market.jpg"))
             add(archive, Path("tools/fusion-benchmark.js"))
             add(archive, Path("docs/fusion.md"))
@@ -142,16 +142,22 @@ with ZipFile(worlds) as archive:
         if name in files:
             assert sha256(data).hexdigest() == files[name]
         else:
-            assert version == '0.10.0-alpha.2'
+            assert version in ('0.10.0-alpha.2','0.10.0-alpha.3')
             assert name in ['evidence/geogenesis/art/estuary-market.jpg','tools/fusion-benchmark.js','docs/fusion.md']
             assert data == Path(name).read_bytes()
-    if version == '0.10.0-alpha.2':
+    if version in ('0.10.0-alpha.2','0.10.0-alpha.3'):
         suite = json.loads(archive.read("examples/fusion/benchmark.json"))
         assert len(suite) >= 30 and 5*sum(c['split']=='held' for c in suite) >= len(suite)
         for case in suite:
             if isinstance(case['input'], list):
                 for member in case['input']:
                     assert archive.read(member)
+    if version == '0.10.0-alpha.3':
+        holdout = json.loads(archive.read("examples/spatial/holdout.json"))
+        assert len(holdout) == 27 and len({c["sha256"] for c in holdout}) == len(holdout)
+        for case in holdout:
+            raw = archive.read(case["input"]) if "input" in case else case["text"].encode()
+            assert sha256(raw).hexdigest() == case["sha256"]
 with ZipFile(offline) as archive:
     assert revision in archive.read("README.txt").decode()
     for name, expected in files.items():
@@ -163,8 +169,8 @@ with ZipFile(evidence) as archive:
         links = json.loads(archive.read("verification/all-online/report.json"))
         assert live["source"] == "https://styayur.github.io/V2Wpro/"
         assert len(live["cases"]) == 4 and not live["errors"]
-        if version == '0.10.0-alpha.2':
-            preview = live["source"]+"preview/toposemantics/"
+        if version in ('0.10.0-alpha.2','0.10.0-alpha.3'):
+            preview = live["source"]+("preview/spatial-cognition/" if version.endswith("alpha.3") else "preview/toposemantics/")
             assert links["base"] == preview
             semantic = json.loads(archive.read("verification/semantic/browser.json"))
             editor = json.loads(archive.read("verification/fusion/ui.json"))

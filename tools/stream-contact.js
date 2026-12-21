@@ -36,7 +36,8 @@ try{
   await page.goto(host.url+'/?theme=v2w091-'+world+'&seed='+seed);
   await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().ready,null,{timeout:90000});
   const entry=result.entry=await sample();console.log(entry);
-  assert.equal(entry.engine,'jielliuq/0.6.0');
+  if(build.experimentalEngine)assert.equal(build.experimentalEngine,'jielliuq/0.7.0');
+  assert.equal(entry.engine,build.experimentalEngine??'jielliuq/0.6.0');
   await page.click('#start-button');await page.evaluate(()=>document.activeElement.blur());
   await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__.snapshot().runTime>0);
   await key('Space');

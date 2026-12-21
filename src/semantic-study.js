@@ -149,10 +149,12 @@ export function searchSemantic(input,budget=4,{joint=false}={}){
         const proposal=solve(doc,{joint:true});
         row.optimization=proposal.optimization;
         if(proposal.optimization?.best.penalty<proposal.optimization?.initial.penalty){
-          const candidate=compileSemantic(proposal.doc);
-          const checked=verifySemantic(candidate.project);
-          row.rejectedGeometry=checked.failures;
-          if(!checked.failures.length)Object.assign(doc,proposal.doc);
+          try{
+            const candidate=compileSemantic(proposal.doc);
+            const checked=verifySemantic(candidate.project);
+            row.rejectedGeometry=checked.failures;
+            if(!checked.failures.length)Object.assign(doc,proposal.doc);
+          }catch(error){row.rejectedGeometry=[error.message]}
         }
       }
       const {project,warnings}=compileSemantic(doc);

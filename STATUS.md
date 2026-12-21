@@ -1,3 +1,7 @@
+# Spatial Cognition Alpha.3
+
+See [the study](docs/spatial.md) and [release scope](docs/release-0.10.0-alpha.3.md). Production flight admission and Beta qualification remain separate.
+
 # Toposemantics Alpha
 
 The workshop, CLI and stream package target 0.10.0-alpha.1. See the [acceptance record](docs/toposemantics.md), [user manual](docs/manual.md) and [published versions](https://github.com/styayur/V2Wpro/releases). The downstream host remains responsible for motion validation. A generator version, seed, rules and camera region identify the static export.

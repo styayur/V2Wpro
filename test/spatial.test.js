@@ -70,3 +70,43 @@ test('bed width invalidation covers both LODs, wet triangles and collision buffe
   bend.x+=1;
   assert.equal(dirtyTiles(a,b),null);
 });
+
+test('separate image frames require registration even when inferred masks coincide',async()=>{
+  const {fuse}=await import('../src/fusion.js');
+  const a=brief('river');
+  a.sources[0]={file:'a.jpg',kind:'image',sha256:'a'.repeat(64)};
+  const b=structuredClone(a);
+  b.sources[0].sha256='b'.repeat(64);
+  assert.throws(()=>fuse([a,b]),/unregistered/);
+  assert.equal(fuse([a,a]).objects.length,3);
+});
+
+test('query revisions expire across gate and geometry changes',async()=>{
+  const {spatialQuery}=await import('../src/spatial-query.js');
+  const p=JSON.parse(fs.readFileSync('examples/fusion/basin/project.json'));
+  const q=spatialQuery(p),old=q.epoch;
+  const [g,h]=verifySemantic(p).galleries;
+  const now=q.occupy([{id:'lift',center:g.end,radius:3,start:1,end:2}]);
+  assert.throws(()=>q.gallery(g.id,1,old),/Stale/);
+  assert.equal(q.gallery(g.id,1,now).clear,false);
+  assert.equal(q.gallery(h.id,1,now).clear,true);
+  assert.equal(q.gallery(g.id,2,now).clear,true);
+  assert.equal(q.probe(g.end,1,now).sign,'inside-sphere');
+  assert.throws(()=>q.probe([NaN,2,3],1,now),/Position/);
+  assert.throws(()=>q.occupy(new Array(33)),/budget/);
+  const next=structuredClone(p.sources[0].graph);
+  next.objects.find(o=>o.id==='n7').scale[0]=52;
+  q.replace(compileSemantic(next).project);
+  assert.throws(()=>q.gallery(g.id,1,now),/Stale/);
+  assert.equal(q.gallery(g.id,1,q.epoch).clear,true);
+});
+
+test('independent evaluation detects displaced plan even with unchanged source claims',async()=>{
+  const {quality}=await import('../src/quality.js');
+  const d=brief('Two houses on the east bank of the river');
+  const p=compileSemantic(d).project;
+  const a=quality({expect:{east:2}},d,p);
+  assert(a.labels.every(l=>l.match)&&a.anchors.every(o=>o.bound));
+  p.rules.plan.at(-1).x+=10;
+  assert.equal(quality({},d,p).anchors.at(-1).bound,false);
+});

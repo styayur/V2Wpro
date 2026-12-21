@@ -7,7 +7,15 @@ import {serve} from '../src/server.js';
 const [dir,theme,seed,out,meters='10300']=process.argv.slice(2);
 const host=await serve(dir);
 const build=JSON.parse(fs.readFileSync(path.join(dir,'build-info.json')));
-if(theme.startsWith('v2w091-'))assert(!build.experiment);
+const engine=build.experimentalEngine??'jielliuq/0.6.0';
+if(process.env.FUSION_PROJECT){
+  const {createHash}=await import('node:crypto');
+  const buf=fs.readFileSync(process.env.FUSION_PROJECT),p=JSON.parse(buf);
+  assert.equal(build.experiment,'semantic-fusion');
+  assert.equal(engine,'jielliuq/0.7.0');
+  assert.equal(build.project,createHash('sha256').update(buf).digest('hex'));
+  assert.equal(theme,'v2w091-'+p.theme);assert.equal(Number(seed),p.seed);
+}else if(theme.startsWith('v2w091-'))assert(!build.experiment);
 else assert.equal(build.experiment,'morphogenesis');
 const browser=await chromium.launch({channel:'chromium',args:['--use-angle=d3d11','--enable-webgl','--ignore-gpu-blocklist']});
 fs.mkdirSync(out,{recursive:true});
@@ -38,7 +46,7 @@ try{
   await page.goto(host.url+'/?theme='+theme+'&seed='+seed+'&gen=3');
   await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().ready);
   const entry=obs.entry=await sample();
-  console.log(entry);assert.equal(entry.engine,'jielliuq/0.6.0');
+  console.log(entry);assert.equal(entry.engine,engine);
   await page.click('#start-button');await page.evaluate(()=>document.activeElement.blur());
   await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__.snapshot().runTime>0);
   await input('s','down');
@@ -108,7 +116,7 @@ try{
     if(lateral)assert.ok(Math.abs(end.x-entry.x)>900);
   }
   assert.ok(obs.rows.every(s=>s.coverageComplete&&!s.buffering&&s.activeChunks<=41));
-  assert.ok(obs.rows.every(r=>r.engine==='jielliuq/0.6.0'));
+  assert.ok(obs.rows.every(r=>r.engine===engine));
   assert.deepEqual(obs.errors,[]);
   obs.pass=true;
 }catch(e){obs.pass=false;obs.errors.push(e.message);throw e}
