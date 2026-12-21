@@ -1,0 +1,444 @@
+{
+  "baseline": "45e08d756edc273c5289031639a778d3224882a1",
+  "seed": 8131,
+  "budget": 3,
+  "node": "v24.24.0",
+  "rows": [
+    {
+      "file": "examples/toposemantics/acadia.mp4",
+      "split": "development",
+      "sha256": "cd97b81f2d81b89c97c62a3745a912743c7621629c66f975b21e75f702f67e98",
+      "baseline": {
+        "accepted": false,
+        "error": "No sustained perspective cue for gates · 缺少航门所需的透视证据",
+        "ms": 168
+      },
+      "alpha": {
+        "nodes": 13,
+        "shots": 13,
+        "edges": 0,
+        "inliers": 3862,
+        "attempts": [
+          [],
+          [],
+          []
+        ],
+        "accepted": true,
+        "triangles": 116732,
+        "anchors": 13,
+        "realized": 13,
+        "connectors": 0,
+        "caveMargin": 7.3,
+        "replay": true,
+        "ms": 1551
+      }
+    },
+    {
+      "file": "examples/meanders.jpg",
+      "split": "development",
+      "sha256": "6d766c8358ab074035ea0a0b1e48abb26f523bf7ab01e04bd6874a6393b4c762",
+      "baseline": {
+        "nodes": 14,
+        "shots": 0,
+        "edges": 13,
+        "attempts": [
+          [],
+          [],
+          []
+        ],
+        "accepted": true,
+        "triangles": 134748,
+        "anchors": 14,
+        "realized": 14,
+        "caveMargin": 7.3,
+        "ms": 469
+      },
+      "alpha": {
+        "nodes": 14,
+        "shots": 0,
+        "edges": 13,
+        "inliers": 0,
+        "attempts": [
+          [],
+          [],
+          []
+        ],
+        "accepted": true,
+        "triangles": 134748,
+        "anchors": 14,
+        "realized": 14,
+        "connectors": 0,
+        "caveMargin": 7.3,
+        "replay": true,
+        "ms": 691
+      }
+    },
+    {
+      "file": "examples/district.glb",
+      "split": "development",
+      "sha256": "a707d463ce3279c9517d51b3dccde296c461eea2131b214315923b58b4f383d0",
+      "baseline": {
+        "nodes": 15,
+        "shots": 0,
+        "edges": 28,
+        "attempts": [
+          [],
+          [],
+          []
+        ],
+        "accepted": true,
+        "triangles": 91404,
+        "anchors": 15,
+        "realized": 15,
+        "caveMargin": 7.3,
+        "ms": 595
+      },
+      "alpha": {
+        "nodes": 15,
+        "shots": 0,
+        "edges": 28,
+        "inliers": 0,
+        "attempts": [
+          [],
+          [],
+          []
+        ],
+        "accepted": true,
+        "triangles": 88946,
+        "anchors": 15,
+        "realized": 15,
+        "connectors": 0,
+        "caveMargin": 7.3,
+        "replay": true,
+        "ms": 683
+      }
+    },
+    {
+      "file": "examples/reference.mp4",
+      "split": "development",
+      "sha256": "91d375a5fdec44d0689158bb6acef486f2bb522c6301acc82a3a48ad39fc328f",
+      "baseline": {
+        "nodes": 8,
+        "shots": 1,
+        "edges": 7,
+        "attempts": [
+          [],
+          [],
+          []
+        ],
+        "accepted": true,
+        "triangles": 111004,
+        "anchors": 8,
+        "realized": 8,
+        "caveMargin": 7.3,
+        "routeMargin": 7.322,
+        "ms": 599
+      },
+      "alpha": {
+        "nodes": 8,
+        "shots": 1,
+        "edges": 7,
+        "inliers": 0,
+        "attempts": [
+          [],
+          [],
+          []
+        ],
+        "accepted": true,
+        "triangles": 111004,
+        "anchors": 8,
+        "realized": 8,
+        "connectors": 0,
+        "caveMargin": 7.3,
+        "routeMargin": 7.322,
+        "replay": true,
+        "ms": 1333
+      }
+    },
+    {
+      "file": "examples/toposemantics/harbor.txt",
+      "split": "development",
+      "sha256": "76c37b2ffc4967019e310bdfa454ca75809277e1336e0bf10006eee260536460",
+      "baseline": {
+        "nodes": 4,
+        "shots": 0,
+        "edges": 3,
+        "attempts": [
+          [],
+          [],
+          []
+        ],
+        "accepted": true,
+        "triangles": 91418,
+        "anchors": 4,
+        "realized": 4,
+        "caveMargin": 7.3,
+        "ms": 512
+      },
+      "alpha": {
+        "nodes": 6,
+        "shots": 0,
+        "edges": 9,
+        "inliers": 0,
+        "attempts": [
+          [
+            "n5 arterial"
+          ],
+          [],
+          []
+        ],
+        "accepted": true,
+        "triangles": 85596,
+        "anchors": 6,
+        "realized": 6,
+        "connectors": 2,
+        "caveMargin": 7.3,
+        "replay": true,
+        "ms": 812
+      }
+    },
+    {
+      "file": "examples/toposemantics/valley.txt",
+      "split": "development",
+      "sha256": "c32744df4ad08aefbed2f8414174e38c48cb7734235750702c0ed6f6d3d5f34c",
+      "baseline": {
+        "nodes": 4,
+        "shots": 0,
+        "edges": 2,
+        "attempts": [
+          [],
+          [],
+          []
+        ],
+        "accepted": true,
+        "triangles": 102748,
+        "anchors": 4,
+        "realized": 4,
+        "caveMargin": 7.3,
+        "ms": 677
+      },
+      "alpha": {
+        "nodes": 4,
+        "shots": 0,
+        "edges": 2,
+        "inliers": 0,
+        "attempts": [
+          [],
+          [],
+          []
+        ],
+        "accepted": true,
+        "triangles": 102748,
+        "anchors": 4,
+        "realized": 4,
+        "connectors": 0,
+        "caveMargin": 7.3,
+        "replay": true,
+        "ms": 570
+      }
+    },
+    {
+      "file": "examples/toposemantics/conflict.txt",
+      "split": "development",
+      "sha256": "c8172fa50d172fefcfe08085c1712f6e2ac4fc03ea1926d6736dd56d28061697",
+      "baseline": {
+        "nodes": 4,
+        "shots": 0,
+        "edges": 3,
+        "attempts": [
+          [],
+          [],
+          []
+        ],
+        "accepted": true,
+        "triangles": 91426,
+        "anchors": 4,
+        "realized": 4,
+        "caveMargin": 7.3,
+        "ms": 525
+      },
+      "alpha": {
+        "nodes": 6,
+        "shots": 0,
+        "edges": 7,
+        "inliers": 0,
+        "attempts": [
+          [
+            "Semantic · exclude hall"
+          ],
+          [
+            "Semantic · exclude hall"
+          ],
+          [
+            "Semantic · exclude hall"
+          ]
+        ],
+        "accepted": false,
+        "ms": 2
+      }
+    },
+    {
+      "file": "examples/toposemantics/unknown.txt",
+      "split": "development",
+      "sha256": "5d2ad6867153616ede24eac0fec165774461f5bc3a30407199a39086e4468675",
+      "baseline": {
+        "nodes": 1,
+        "shots": 0,
+        "edges": 0,
+        "attempts": [
+          [],
+          [],
+          []
+        ],
+        "accepted": true,
+        "triangles": 102620,
+        "anchors": 1,
+        "realized": 1,
+        "caveMargin": 7.3,
+        "ms": 437
+      },
+      "alpha": {
+        "accepted": false,
+        "error": "Unknown brief",
+        "ms": 0
+      }
+    },
+    {
+      "file": "evidence/geogenesis/art/estuary-market.jpg",
+      "split": "held out",
+      "sha256": "b2d918a7342bd97cd6098ce62ed549856d882f4205ae3c660778400a39ae3f71",
+      "baseline": {
+        "nodes": 7,
+        "shots": 0,
+        "edges": 6,
+        "attempts": [
+          [],
+          [],
+          []
+        ],
+        "accepted": true,
+        "triangles": 106908,
+        "anchors": 7,
+        "realized": 7,
+        "caveMargin": 7.3,
+        "ms": 580
+      },
+      "alpha": {
+        "nodes": 5,
+        "shots": 0,
+        "edges": 4,
+        "inliers": 0,
+        "attempts": [
+          [],
+          [],
+          []
+        ],
+        "accepted": true,
+        "triangles": 86348,
+        "anchors": 5,
+        "realized": 5,
+        "connectors": 0,
+        "caveMargin": 7.3,
+        "replay": true,
+        "ms": 906
+      }
+    },
+    {
+      "file": "examples/toposemantics/unseen.txt",
+      "split": "held out",
+      "sha256": "9292206a188850da9634bb203aded05991a3f0ba8e93ab0fa2e52d5f19186a07",
+      "baseline": {
+        "nodes": 4,
+        "shots": 0,
+        "edges": 3,
+        "attempts": [
+          [],
+          [],
+          []
+        ],
+        "accepted": true,
+        "triangles": 91634,
+        "anchors": 4,
+        "realized": 4,
+        "caveMargin": 7.3,
+        "ms": 617
+      },
+      "alpha": {
+        "nodes": 7,
+        "shots": 0,
+        "edges": 12,
+        "inliers": 0,
+        "attempts": [
+          [],
+          [
+            "n5 floodplain"
+          ],
+          []
+        ],
+        "accepted": true,
+        "triangles": 85754,
+        "anchors": 7,
+        "realized": 7,
+        "connectors": 3,
+        "caveMargin": 7.3,
+        "replay": true,
+        "ms": 618
+      }
+    },
+    {
+      "file": "examples/toposemantics/impossible.txt",
+      "split": "held out",
+      "sha256": "ed53a9a24a94ba8f6bd83929bf12776cc70ed52b17db920fb0ca6b3252166c79",
+      "baseline": {
+        "nodes": 4,
+        "shots": 0,
+        "edges": 3,
+        "attempts": [
+          [],
+          [],
+          []
+        ],
+        "accepted": true,
+        "triangles": 91418,
+        "anchors": 4,
+        "realized": 4,
+        "caveMargin": 7.3,
+        "ms": 492
+      },
+      "alpha": {
+        "nodes": 5,
+        "shots": 0,
+        "edges": 5,
+        "inliers": 0,
+        "attempts": [
+          [
+            "Semantic · height n4 / height n5"
+          ],
+          [
+            "Semantic · height n4 / height n5"
+          ],
+          [
+            "Semantic · height n4 / height n5"
+          ]
+        ],
+        "accepted": false,
+        "ms": 2
+      }
+    },
+    {
+      "file": "examples/canopy-source.mp4",
+      "split": "held out",
+      "sha256": "5ed2430d8c757b3ed9b70f41b66766799c4ffa18a74eccf37d2d47c652e87a08",
+      "baseline": {
+        "accepted": false,
+        "error": "No sustained perspective cue for gates · 缺少航门所需的透视证据",
+        "ms": 233
+      },
+      "alpha": {
+        "accepted": false,
+        "error": "No sustained perspective cue for gates · 缺少航门所需的透视证据",
+        "ms": 692
+      }
+    }
+  ]
+}

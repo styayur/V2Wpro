@@ -1,5 +1,6 @@
 // Run from the repository. Use the stock Pages client or a locally served stock build.
-// The Playwright clock fixes input timing. This is not a real-time flight.
+// Default timing uses Playwright clock. REAL_BOWL runs with actual browser timing.
+const realtime=process.env.REAL_BOWL==='1';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -13,13 +14,13 @@ const browser=await chromium.launch({channel:'chromium',args:['--use-angle=d3d11
 
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 try{
-for(const seed of [79757,140053,490033,490037,490043])for(const profile of ['cruise','boost'])for(const relief of [1,.4]){
+for(const seed of [79757,140053,490033,490037,490043])for(const profile of realtime?['cruise']:['cruise','boost'])for(const relief of [1,.4]){
   const w=makeKineticWorld('bowl',seed,profile,2);
   w.extensions.kineticRecipe.relief=relief;
   const c=compileKineticWorld(w),index=createKineticIndex(c);
   const edge=inspectKineticWorld(c,index).edges.find(e=>e.id==='study');
   const bytes=Buffer.from(exportExchange(w));
-  for(const fraction of [.45,.65,.85]){
+  for(const fraction of realtime?[.45]:[.45,.65,.85]){
     const file=out+'/'+[seed,profile,relief,fraction].join('-')+'.json';
     if(fs.existsSync(file))continue;
     const predicted=neutralProjection(edge.samples,fraction,index,c.profile);
@@ -30,7 +31,8 @@ for(const seed of [79757,140053,490033,490037,490043])for(const profile of ['cru
     page.setDefaultTimeout(45000);
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    await page.clock.install();
+    if(!realtime)await page.clock.install();
+    const advance=ms=>realtime?page.waitForTimeout(ms):page.clock.runFor(ms);
     await page.goto(site+'?seed=334458&gen=2');
     await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().ready);
     const build=await page.evaluate(async()=>await (await fetch('build-info.json')).json());
@@ -48,25 +50,29 @@ for(const seed of [79757,140053,490033,490037,490043])for(const profile of ['cru
       return {t:s.runTime,p:s.position,v:s.velocity,speed:s.speed,att:s.attitude,phase:s.glide.phase,
         n:s.glide.normal,clearance:hit?.distance??null,impacts:s.shieldImpacts,engine:s.motion.engine};
     });
-    await page.clock.pauseAt(await page.evaluate(()=>Date.now()+750));
+    if(!realtime)await page.clock.pauseAt(await page.evaluate(()=>Date.now()+750));
     await page.locator('#start-button').focus();await page.keyboard.press('Enter');
     await page.evaluate(()=>document.activeElement.blur());
     const entry=await snap(),rows=[entry];
     if(profile==='boost')await page.keyboard.down('Shift');
-    await page.clock.runFor(256);await page.keyboard.press('Space');
+    await advance(256);await page.keyboard.press('Space');
     let before;
     for(let k=0;k<160;k++){
       const s=await snap();rows.push(s);
       const remaining=target+82-(s.p.z-entry.p.z);
       if(remaining<=s.speed*.008){before=s;break}
-      await page.clock.runFor(remaining>15?96:16);
+      await advance(remaining>15?96:16);
     }
     assert(before,JSON.stringify([entry,rows.at(-1)]));
     if(profile==='boost')await page.keyboard.up('Shift');
     const active=before.phase==='GLIDING';
     if(active)await page.keyboard.press('Space');
     const tail=[];
-    for(let k=0;k<65;k++){await page.clock.runFor(16);tail.push(await snap())}
+    for(let k=0;k<(realtime?180:65);k++){
+      await advance(16);tail.push(await snap());
+      if(realtime&&tail.at(-1).t-before.t>=1.08)break;
+    }
+    if(realtime)assert(tail.at(-1).t-before.t>=1);
     const measured=predicted.map(({seconds})=>{
       const window=[before,...tail.filter(r=>r.t-before.t<=seconds+1e-6)];
       const margin=Math.min(...window.map(r=>r.clearance??90))-c.profile.hullRadius;
@@ -74,7 +80,7 @@ for(const seed of [79757,140053,490033,490037,490043])for(const profile of ['cru
     });
     const release=tail.some(r=>r.phase==='DETACHING');
     const offset=before.p.z-entry.p.z-82-target;
-    const record={seed,profile,relief,fraction,target,offset,id,build,site,predicted,active,release,measured,errors,rows,tail};
+    const record={realtime,seed,profile,relief,fraction,target,offset,id,build,site,predicted,active,release,measured,errors,rows,tail};
     fs.writeFileSync(file,JSON.stringify(record));
     console.log(seed,profile,relief,fraction,offset,before.phase,release,measured[1].impacts,before.engine);
     assert.deepEqual(errors,[]);
