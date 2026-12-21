@@ -16,6 +16,7 @@ on:
         options:
           - 0.10.0-alpha.1
           - 0.10.0-alpha.2
+          - 0.10.0-alpha.3
       preview_run:
         description: Optional Alpha review push run ID for a prepublication bundle
         type: string
@@ -106,6 +107,11 @@ jobs:
         run: |
           case "$PREVIEW_VERSION" in
             0.10.0-alpha.1|0.10.0-alpha.2) ;;
+            0.10.0-alpha.3)
+              # Keep the established Alpha.2 URL and byte-for-byte Stable site.
+              gh release download v0.10.0-alpha.2 -p V2Wpro-v0.10.0-alpha.2-offline.zip
+              python tools/preview.py V2Wpro-v0.10.0-alpha.2-offline.zip 1b8b17eb7f4d8e37aee2cfdc03f99801851b2493a6f8f19df35826f7b75906c3 675247ae861ab7319582db4929cadd015a6b6ef1 0.10.0-alpha.2
+              ;;
             *) exit 1 ;;
           esac
           archive="V2Wpro-v${PREVIEW_VERSION}-offline.zip"
