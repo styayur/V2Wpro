@@ -115,8 +115,31 @@ export function semanticEditor(source,start,selected){
   const preview=d.sources[0].preview;
   if(typeof preview==='string'&&/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]{1,14000}$/.test(preview))
     panel.append(el('img','',{src:preview,alt:t('Source sample','素材采样'),className:'graph-map'}));
-  panel.append(map,field(t('Object','对象'),objects),facts,field(t('Relations','空间关系'),edges),form,status,details,
+  let restore;
+  const undo=button(t('Undo optimization','撤销优化'),()=>{
+    if(!restore)return;
+    d=restore;restore=null;undo.disabled=true;refresh();
+  },'semantic-revert');
+  undo.disabled=true;
+  const optimize=button(t('Preview optimization','预览优化'),()=>{
+    try{
+      const {doc,optimization,failures}=solve(d,{joint:true});
+      if(failures.length)throw Error(failures.join(' · '));
+      const {initial,best}=optimization;
+      if(best.penalty>=initial.penalty){
+        status.textContent=t('No lower-cost layout within budget','预算内未找到代价更低的布局');
+        return;
+      }
+      const checked=verifySemantic(compileSemantic(doc).project);
+      if(checked.failures.length)throw Error(checked.failures.join(' · '));
+      restore=d;undo.disabled=false;d=doc;refresh();
+      status.textContent=t('Preview · cost ','预览 · 代价 ')+initial.penalty+' → '+best.penalty+
+        t(' · Generate to apply',' · 验证并生成后应用');
+    }catch(error){status.textContent=error.message}
+  },'semantic-optimize');
+  panel.append(map,field(t('Object','对象'),objects),facts,field(t('Relations','空间关系'),edges),form,status,optimize,undo,details,
     button(t('Check and generate','验证并生成'),async()=>{
+      const confirmed=performance.now();
       status.textContent=t('Checking triangles…','正在检查三角网格…');
       await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
       try{
@@ -124,9 +147,16 @@ export function semanticEditor(source,start,selected){
         const changed=revision.objects.filter((n,i)=>JSON.stringify(n)!==JSON.stringify(source.objects[i])).map(n=>n.id);
         const edges=revision.relations.flatMap((e,i)=>JSON.stringify(e)===JSON.stringify(source.relations[i])?[]:[i]);
         if(changed.length||edges.length)revision.measurements.push({kind:'manual-edit',changed,edges});
-        const {project}=compileSemantic(revision),metrics=verifySemantic(project);
+        const begin=performance.now(),{project}=compileSemantic(revision),solved=performance.now();
+        const metrics=verifySemantic(project),verified=performance.now();
         if(metrics.failures.length)throw Error(metrics.failures.join(' · '));
         await start(project);
+        performance.measure('v2w.solve-and-compile',{start:begin,end:solved});
+        performance.measure('v2w.mesh-verification',{start:solved,end:verified});
+        performance.measure('v2w.edit-dispatched',{start:confirmed,end:performance.now()});
+        for(const key of ['v2w.solve-and-compile','v2w.mesh-verification','v2w.edit-dispatched']){
+          if(performance.getEntriesByName(key).length>64)performance.clearMeasures(key);
+        }
       }catch(e){status.textContent=e.message}
     },'semantic-compile','primary'),
     button(t('Export plan','导出语义图'),()=>save('semantic.json',JSON.stringify(validateSemantic(d),null,2)),'semantic-export'));

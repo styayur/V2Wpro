@@ -1,10 +1,12 @@
-# V2Wpro · 语义融合 Alpha.2
+# V2Wpro · 空间认知 Alpha.3
 
-[进入创作空间](https://styayur.github.io/V2Wpro/preview/toposemantics/) · [下载离线版](https://github.com/styayur/V2Wpro/releases) · [中文手册](docs/manual.zh-CN.md) · [发行说明](docs/release-0.10.0-alpha.2.md)
+从世界库导入[视差峡谷](examples/spatial/falls/project.json)或[双桥台城](examples/spatial/quays/project.json)。按 **E → 创生 → 空间语义**，先预览优化，再决定是否生成。[研究与限制](docs/spatial.md)
+
+[进入创作空间](https://styayur.github.io/V2Wpro/preview/spatial-cognition/) · [下载离线版](https://github.com/styayur/V2Wpro/releases) · [中文手册](docs/manual.zh-CN.md) · [发行说明](docs/release-0.10.0-alpha.3.md)
 
 按 **B → 从素材生成**，同时选择 [河曲航拍](examples/meanders.jpg) 与 [盆地描述](examples/fusion/basin.txt)，再点「空间语义 · Alpha」。检查联结后的来源和冲突。也可从世界库直接导入 [汇流盆地](examples/fusion/basin/project.json) 或 [层城](examples/fusion/citadel/project.json)。实验项目独立保存。请保留原工程。[协议与实测](docs/fusion.md) · [稳定站点](https://styayur.github.io/V2Wpro/)
 
-![层城实景](evidence/fusion/citadel.jpg)
+![双桥台城](evidence/spatial/quays.jpg)
 
 从天穹群岛出发，选中台地，沿曲面漫游，或切开地形查看洞厅。按 **B** 打开世界库，**E** 操作当前世界，**i** 查看手册。在 Genesis 里修改规则、对比结果，保存工程或把九块近景导出为静态 GLB。可用本地视频抽帧、图片、文字和 GLB 统计生成规则建议，逐项复核后再用于创作。
 

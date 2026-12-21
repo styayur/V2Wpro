@@ -1,10 +1,12 @@
-# V2Wpro · Semantic Fusion Alpha.2
+# V2Wpro · Spatial Cognition Alpha.3
 
-[Open the workshop](https://styayur.github.io/V2Wpro/preview/toposemantics/) · [Offline downloads](https://github.com/styayur/V2Wpro/releases) · [Field manual](docs/manual.md) · [Release notes](docs/release-0.10.0-alpha.2.md)
+Import [Parallax Gorge](examples/spatial/falls/project.json) or [Twin Crossings](examples/spatial/quays/project.json) from the library. Choose **E → Genesis → Spatial relationships** to preview a layout before generating it. [Research and limits](docs/spatial.md)
+
+[Open the workshop](https://styayur.github.io/V2Wpro/preview/spatial-cognition/) · [Offline downloads](https://github.com/styayur/V2Wpro/releases) · [Field manual](docs/manual.md) · [Release notes](docs/release-0.10.0-alpha.3.md)
 
 Use **B → From references** to select [the aerial](examples/meanders.jpg) and [the basin brief](examples/fusion/basin.txt) together. Choose Spatial relationships · Alpha. Inspect the linked observations and any conflicts. Import [Confluence Basin](examples/fusion/basin/project.json) or [Stratified Citadel](examples/fusion/citadel/project.json) directly from the library. Keep your originals. Alpha has a separate library. [Protocol and measurements](docs/fusion.md) · [Stable site](https://styayur.github.io/V2Wpro/)
 
-![Stratified Citadel in the editor](evidence/fusion/citadel.jpg)
+![Twin Crossings](evidence/spatial/quays.jpg)
 
 Start above a floating archipelago. Select a terrace, follow a winding route or cut through a cavern. Use **B** for the library, **E** for actions and **i** for the field manual. Change a rule in Genesis, compare the result and export a project or a static GLB of the nine physical tiles. The local reference tool suggests rules from sampled video, images, GLB metadata and a brief. Review every suggestion before treating it as a design decision.
 

@@ -10,6 +10,11 @@ const requireFit=(ok,why)=>{if(!ok)throw Error('Fusion · '+why)};
 export function fuse(inputs){
   requireFit(Array.isArray(inputs)&&inputs.length&&inputs.length<=6,'1–6 inputs');
   const parts=inputs.map(migrate).sort((a,b)=>Number(a.sources[0].kind==='text')-Number(b.sources[0].kind==='text'));
+  const images=parts.flatMap(p=>p.sources.filter(s=>s.kind==='image'));
+  // An image fingerprint can establish repeated evidence. Similar masks,
+  // file names and capture order cannot establish a common camera frame.
+  if(images.length>1&&parts.length>1)
+    requireFit(images[0].sha256&&images.every(s=>s.sha256===images[0].sha256),'unregistered images');
   const d=parts[0];
   for(const [i,p] of parts.entries()){
     requireFit(d.seed===p.seed,'different seeds');
@@ -40,9 +45,7 @@ export function fuse(inputs){
         // Exact repeated evidence or an authored position, never proximity
         // between independent uncalibrated images.
         const candidates=nearby.filter(o=>o.evidence===n.evidence&&
-          (s.sha256&&d.sources[o.source].sha256===s.sha256||s.kind==='text'&&d.sources[o.source].kind==='text'||
-            s.kind==='image'&&d.sources[o.source].kind==='image'&&same(s.riverSamples,d.sources[o.source].riverSamples)&&
-            s.riverSamples?.length&&same(s.regions,d.sources[o.source].regions)));
+          (s.sha256&&d.sources[o.source].sha256===s.sha256||s.kind==='text'&&d.sources[o.source].kind==='text'));
         requireFit(candidates.length<=1,'ambiguous identity '+n.id);
         match=candidates[0];
         if(n.kind==='bend'&&rivers.length&&!match)throw Error('Fusion · unregistered channels');

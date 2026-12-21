@@ -1,3 +1,4 @@
+import {optimizeLayout} from './joint.js';
 // Semantic coordinates use metres, +X east, +Z south, +Y up.
 // Migration retains the original source records, intent, shots and IDs.
 import {readScene,compileScene,scene,addBrief} from './scene.js';
@@ -172,7 +173,7 @@ function witnesses(edges){
   }
   return results;
 }
-export function solve(input,{signal}={}){
+export function solve(input,{signal,joint=false,...options}={}){
   const d=structuredClone(validateSemantic(input)),lookup=new Map(d.objects.map(o=>[o.id,o]));
   const order=d.relations.slice().sort((a,b)=>b.priority-a.priority);
   const warnings=[],failures=[],record=(c,why)=>(c.strength==='hard'?failures:warnings).push(why);
@@ -198,10 +199,19 @@ export function solve(input,{signal}={}){
     for(const r of d.regions)if(r.strength==='hard'&&!fit(r,true))done=false;
     if(done)break;
   }
+  if(joint&&options.scope){
+    check(Array.isArray(options.scope),'optimization scope');
+    for(const [i,o] of d.objects.entries())if(!options.scope.includes(o.id)&&
+      (JSON.stringify(o.position)!==JSON.stringify(input.objects[i].position)||o.lift!==input.objects[i].lift))
+      throw Error('Hard projection outside optimization scope '+o.id);
+  }
   const holds=e=>relation(e,lookup.get(e.from),lookup.get(e.to),false)===true;
   const cost=()=>order.reduce((v,e)=>v+(e.strength==='soft'&&!holds(e)?e.priority*e.confidence:0),0);
+  const optimization=joint&&!failures.length&&order.every(e=>e.strength!=='hard'||holds(e))&&
+    d.regions.every(r=>r.strength!=='hard'||fit(r,false))?
+    optimizeLayout(d,{...options,signal,relation,span,fit}):null;
   // Old observational guesses remain advisory. Optimization is opt-in.
-  for(const e of order)if(!failures.length&&e.strength==='soft'&&e.optimize===true&&!holds(e)){
+  for(const e of order)if(!joint&&!failures.length&&e.strength==='soft'&&e.optimize===true&&!holds(e)){
     signal?.throwIfAborted();
     const pair=[lookup.get(e.from),lookup.get(e.to)],before=structuredClone(pair),old=cost();
     relation(e,...pair,true);
@@ -225,7 +235,7 @@ export function solve(input,{signal}={}){
     const index=d.relations.findIndex(e=>reason.startsWith([e.from,e.relation,e.to].join(' ')));
     conflicts.push({reason,edges:index<0?[]:[index],suggestion:index<0?{review:reason}:{index,change:{strength:'soft'}}});
   }
-  return {doc:d,failures,warnings,conflicts,softPenalty:cost()};
+  return {doc:d,failures,warnings,conflicts,softPenalty:cost(),...(optimization?{optimization}:{})};
 }
 export function compileSemantic(input){
   const {doc,failures,warnings}=solve(input);
@@ -243,19 +253,29 @@ export function compileSemantic(input){
   return {project:readProject(project),warnings};
 }
 export function brief(text,seed=8131){
-  const norm=text.replace(/两座/g,'二座').replace(/([一二三四五六])座/g,(_,n)=>('一二三四五六'.indexOf(n)+1)+'座');
+  check(typeof text==='string'&&text.length<=6000,'brief');
+  const numbers=['one','two','three','four','five','six'];
+  const noHall=/(?:禁止|不要|不建|没有|不允许)\s*(?:建造|建)?(?:高塔|塔楼|塔|楼房|房屋|大厅)|\b(?:no|without|do not build)\s+(?:any\s+)?(?:towers?|houses?|halls?)\b/gi;
+  const exclude=noHall.test(text);
+  // Mask the negative phrase only. An independent positive demand remains a conflict.
+  const norm=text.replace(noHall,' ').replace(/\b(one|two|three|four|five|six)\s+(?=towers?|houses?|halls?)/gi,
+    (_,n)=>(numbers.indexOf(n.toLowerCase())+1)+' ').replace(/两座/g,'二座').replace(/([一二三四五六])座/g,(_,n)=>('一二三四五六'.indexOf(n)+1)+'座');
   const g=addBrief(scene(seed),norm);
   if(g.nodes[0].evidence==='fallback marker')throw Error('Unknown brief');
   const d=migrate(g),houses=d.objects.filter(n=>n.kind==='hall');
   d.sources[0].text=text;
-  if(/双层支洞|two.level branch caves/i.test(text))for(const [i,level] of ['upper','lower'].entries())
+  if(/双层支洞|two.level branch caves/i.test(text)){
+    // Urban terrain shifts the cave entrance 651 m outside gallery reach.
+    d.theme='snowmelt';
+    for(const [i,level] of ['upper','lower'].entries())
     d.regions.push({id:'spur-'+i,kind:level+'-gallery',strength:'hard',members:[],
       min:[-440-i*70,-140,164-i*260],max:[-120,70,236-i*260]});
+  }
   if(/冷杉林|dense forest|密林/i.test(text))d.intent.forest=.96;
   if(/峭壁|steep cliffs/i.test(text))d.intent.relief=1.38;
-  const count=/(\d+)\s*(?:座|栋|towers|houses)/i.exec(norm);
+  const count=/(\d+)\s*(?:座|栋|towers?|houses?|halls?)/i.exec(norm);
   if(count)d.constraints.push({kind:'count',target:'hall',value:+count[1],strength:'hard'});
-  if(/禁止.*塔|不要.*塔|no towers/i.test(text))d.constraints.push({kind:'exclude',target:'hall',value:0,strength:'hard'});
+  if(exclude)d.constraints.push({kind:'exclude',target:'hall',value:0,strength:'hard'});
   const h=/(?:限高|height limit)\s*(\d+)/i.exec(text);
   if(h)for(const house of houses)d.constraints.push({kind:'height',target:house.id,value:+h[1],strength:'hard'});
   if(/连接|道路|connect|footpath/i.test(text))for(let i=1;i<houses.length;i++)

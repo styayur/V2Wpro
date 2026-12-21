@@ -1,8 +1,13 @@
 {
   "format": "v2w-contract-manifest-1",
-  "version": "0.10.0-alpha.2",
+  "version": "0.10.0-alpha.3",
   "base": "../",
   "files": [
+    {
+      "path": "examples/spatial/holdout.json",
+      "bytes": 12405,
+      "sha256": "b0fcdb8846382096b86deec46778a0f2690f67237da86affda712a2aa4887f8e"
+    },
     {
       "path": "schema/flight-diagnostic-2.json",
       "bytes": 218,
@@ -126,7 +131,7 @@
     {
       "path": "contracts/rigid-region-experimental.json",
       "bytes": 1331,
-      "sha256": "461ee2af913bb20f4a2a1869ebdbe82da6eefc3f84709d6dd60670ecbdf0a38f"
+      "sha256": "abdc4a50684bc5704374a415f7f83fc3c336bdc41706900880e3258e8ebf5886"
     },
     {
       "path": "examples/meanders.jpg",

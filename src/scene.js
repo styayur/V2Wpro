@@ -149,7 +149,7 @@ export function addBrief(g,text,source={file:'brief'}){
   if(/forest|grove|树|林/i.test(text))g.intent.forest=.96;
   if(/gorge|canyon|峡谷/i.test(text))Object.assign(g.intent,{relief:1.37,erosion:.29});
   if(/snow|cold|雪|寒/i.test(text))g.intent.temperature=-.17;
-  const count=clamp(Number(/(\d{1,2})\s*(?:座|栋|个|towers|houses)/i.exec(text)?.[1]??1),1,6);
+  const count=clamp(Number(/(\d{1,2})\s*(?:座|栋|个|towers?|houses?|halls?)/i.exec(text)?.[1]??1),1,6);
   const west=/west|left|西|左/i.test(text),north=/north|北/i.test(text);
   const bank=west?-1:1;
   const river=/river|河|江/i.test(text);

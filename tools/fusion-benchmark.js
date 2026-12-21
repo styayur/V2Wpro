@@ -19,7 +19,8 @@ for(const {id,input,accept,expect,split:group} of specs){
   const row={id,group,expected:accept,accepted:false,hashes:typeof input==='string'?[hash(input)]:input.map(f=>hash(fs.readFileSync(f)))};
   try{
     const d=typeof input==='string'?brief(input):analyzeFiles(input);
-    const {best,history}=searchSemantic(d,3);
+    const {best,history}=searchSemantic(d,3,{joint:process.argv.includes("--joint")});
+    if(process.argv.includes('--joint'))row.optimization=history.map(h=>({best:h.optimization?.best,rejected:h.rejectedGeometry}));
     row.attempts=history.map(h=>h.failures);
     const count=k=>d.objects.filter(o=>o.kind===k).length;
     row.labels=Object.entries(expect).map(([key,target])=>{

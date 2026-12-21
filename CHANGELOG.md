@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.0-alpha.3 — Spatial Cognition / 空间认知
+
+Preview weighted spatial layouts, correct negative briefs and edit river width locally. Adds two worlds, a 61-case study, experimental stereo and underground clearance probes. [Scope and migration](docs/release-0.10.0-alpha.3.md).
+
 ## v0.10.0-alpha.2 — Semantic Fusion / 语义融合
 
 Combine evidence across six inputs, restore channel observations, inspect conflicting hard edges, edit elevated decks, and replace affected render and collision tiles in one revision. Includes two editable worlds, a 34-case split, a scoped revision log and a navigation export. See [release notes](docs/release-0.10.0-alpha.2.md) and [measurements](docs/fusion.md).
