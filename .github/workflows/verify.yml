@@ -16,11 +16,14 @@ on:
         options:
           - 0.10.0-alpha.1
           - 0.10.0-alpha.2
+      preview_run:
+        description: Optional Alpha review push run ID for a prepublication bundle
+        type: string
       preview_sha:
-        description: Optional published Alpha source SHA for the isolated preview
+        description: Optional Alpha source SHA for the isolated preview
         type: string
       preview_digest:
-        description: Expected SHA-256 of the published Alpha offline ZIP
+        description: Expected SHA-256 of the Alpha offline ZIP
         type: string
 permissions:
   contents: read
@@ -61,6 +64,9 @@ jobs:
       - run: npm ci
       - run: npm test
   verify:
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # originally v7, v7.0.1
@@ -92,6 +98,7 @@ jobs:
       - name: Stage isolated Toposemantics preview
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.expected_sha == github.sha && inputs.preview_sha != ''
         env:
+          PREVIEW_RUN: ${{ inputs.preview_run }}
           PREVIEW_VERSION: ${{ inputs.preview_version }}
           PREVIEW_SHA: ${{ inputs.preview_sha }}
           PREVIEW_DIGEST: ${{ inputs.preview_digest }}
@@ -102,7 +109,16 @@ jobs:
             *) exit 1 ;;
           esac
           archive="V2Wpro-v${PREVIEW_VERSION}-offline.zip"
-          gh release download "v$PREVIEW_VERSION" -p "$archive"
+          if [[ -n "$PREVIEW_RUN" ]]; then
+            [[ "$PREVIEW_RUN" =~ ^[0-9]+$ && "$PREVIEW_SHA" =~ ^[a-f0-9]{40}$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREVIEW_RUN" | jq -e --arg sha "$PREVIEW_SHA" '
+              .head_sha == $sha and .event == "push" and .head_branch == "codex/toposemantics-alpha" and
+              .path == ".github/workflows/alpha-review.yml" and .conclusion == "success"'
+            gh run download "$PREVIEW_RUN" -n preview-bundle -D "$RUNNER_TEMP/preview"
+            archive="$RUNNER_TEMP/preview/$archive"
+          else
+            gh release download "v$PREVIEW_VERSION" -p "$archive"
+          fi
           python tools/preview.py "$archive" "$PREVIEW_DIGEST" "$PREVIEW_SHA" "$PREVIEW_VERSION"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # originally v5, v5.0.0
         with:
