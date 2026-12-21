@@ -88,6 +88,15 @@ video,#speed-plot{display:block;width:100%}
  label:has(input[type=checkbox]){min-height:36px}
 }
 @media(prefers-reduced-motion:reduce){#hint{animation-duration:.01s;animation-delay:6s}}
+.proposals{padding:0;list-style:none;font-variant-numeric:tabular-nums}
+.proposals li{padding:8px;border-bottom:1px solid var(--line)}
+.proposals .suggested{color:#145742;background:#e6f2ed}
+#menu label:has(#semantic-lines){display:flex;align-items:center;gap:8px;justify-content:flex-end}
+#menu :focus-visible{outline:2px solid #22725d;outline-offset:1px}
+@media(max-width:620px),(max-height:520px){
+ #menu.panel:has(#semantic-plan,#gallery-review,#gallery-apply){max-height:56dvh}
+ #menu.panel .heading{position:sticky;top:-7px;background:var(--paper);z-index:1}
+}
 .graph-map{width:100%;height:auto;display:block;border-radius:8px;cursor:crosshair;margin-block:10px}
 
 .semantic-fields{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:4px 10px}
@@ -98,3 +107,5 @@ video,#speed-plot{display:block;width:100%}
 #semantic-plan{touch-action:manipulation}
 #semantic-status{font-size:13px;overflow-wrap:anywhere}
 @media(pointer:coarse){.semantic-fields input,.semantic-fields select{min-height:40px}}
+
+.corridor-profile{display:block;width:100%;height:auto;margin:10px 0;border-radius:7px}

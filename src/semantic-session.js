@@ -58,7 +58,7 @@ export function session(input,budget=6){
     else if(action!=='rollback')throw Error('No such transaction');
     pending=null;log.push({action});return snapshot();
   }
-  return {snapshot,preview,apply,export(){return structuredClone({version:'v2w-revision/1',initial,budget,log,doc})}};
+  return {snapshot,preview,apply,export(){return structuredClone({version:'v2w-revision/1',initial,budget,log,doc:structuredClone(doc)})}};
 }
 export function replay(record){
   boundDocument(record);

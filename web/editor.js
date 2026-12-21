@@ -2,6 +2,7 @@ import {local as t} from './locale.js';
 import {el,box,safe,button,field} from './popover.js';
 import {geometryRules,settings,looks,modes} from '../src/project.js';
 import {limits,limitsGeo,isGeo,basin,watershed,generateTile} from '../stream/index.js';
+import {galleryStudy} from './gallery.js';
 import {semanticEditor} from './semantics.js';
 import {graphEditor} from './spatial.js';
 import {compileScene} from '../src/scene.js';
@@ -33,7 +34,7 @@ export function description({runtime,p}){
     const doc=p.sources.find(s=>s.kind==='semantic')?.graph;
     const object=doc?.objects?.find(n=>selected.id.endsWith('.anchor.'+n.id));
     if(object){
-      item(t('Evidence','证据'),object.id+' · '+Math.round(object.confidence*100)+'%');
+      item(t('Evidence','证据'),object.id+' · '+t('Heuristic ','启发式评分 ')+object.confidence.toFixed(2));
       for(const s of object.support??[object])item(doc.sources[s.source].file,s.evidence);
       item(t('Unknown','未知'),object.unknown.join(' · '));
     }
@@ -46,6 +47,7 @@ export function description({runtime,p}){
 }
 export function editing(state,menu,saveCurrent){
   const {runtime}=state;
+  const gallery=galleryStudy(runtime,menu,edit);
   function edit(p){
     if(state.compare){state.compare=false;runtime.change(state.p)}
     if(JSON.stringify(p.rules)===JSON.stringify(state.p.rules)&&p.seed===state.p.seed&&p.sources===state.p.sources)return;
@@ -66,10 +68,11 @@ export function editing(state,menu,saveCurrent){
       },'defaults'));
     body.append(tools);
     const semantic=p.sources.find(s=>s?.kind==='semantic');
-    if(semantic&&isGeo(p.theme))body.append(button(t('Spatial relationships · Alpha','空间语义 · Alpha'),()=>{
+    if(!state.compare&&semantic&&p.rules.galleries?.length)body.append(gallery(p,semantic.graph));
+    if(semantic&&isGeo(p.theme))body.append(button(t('Spatial relationships','空间关系'),()=>{
       const doc=structuredClone(semantic.graph);
       doc.seed=p.seed;
-      menu.show('Toposemantics α',semanticEditor(doc,q=>{
+      menu.show(t('Spatial relationships','空间关系'),semanticEditor(doc,q=>{
         if(q.theme!==p.theme)throw Error('Theme mismatch');
         const {galleries,paths,plan,...rest}=p.rules;
         edit({...p,sources:q.sources,rules:settings(p.theme,{...rest,...q.sources[0].graph.intent,

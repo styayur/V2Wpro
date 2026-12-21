@@ -19,6 +19,9 @@ export function semanticEditor(source,start,selected){
   let d=structuredClone(validateSemantic(source));
   const panel=box(),map=el('canvas','',{width:620,height:300,className:'graph-map',id:'semantic-plan'});
   const ctx=map.getContext('2d');
+  map.setAttribute('aria-label',t('Site plan. Use the object selector below to edit.','平面图，可用下方对象列表进行编辑。'));
+  const overlay=el('input','',{type:'checkbox',id:'semantic-lines',checked:true});
+  overlay.onchange=()=>draw();
   const objects=el('select','',{id:'semantic-object'}),edges=el('select','',{id:'semantic-edge'});
   const form=box('semantic-fields'),facts=el('div','',{className:'source-facts'}),status=el('p','',{role:'status',id:'semantic-status'});
   const raw=el('textarea','',{rows:10,spellcheck:false,id:'semantic-json'});
@@ -42,7 +45,7 @@ export function semanticEditor(source,start,selected){
       ctx.fillRect(x,z,(r.max[0]-r.min[0])*k,(r.max[2]-r.min[2])*k);
       ctx.fillStyle='#344c56';ctx.fillText(r.id,x,z-4);
     }
-    for(const e of d.relations){
+    if(overlay.checked)for(const e of d.relations){
       const a=index.get(e.from),b=index.get(e.to);
       ctx.strokeStyle=e===edge?'#b55132':'#74a6a1';ctx.lineWidth=e===edge?3:1;
       ctx.setLineDash(e.strength==='soft'?[4,5]:[]);
@@ -55,7 +58,7 @@ export function semanticEditor(source,start,selected){
     }
     facts.replaceChildren();
     for(const s of node.support??[node]){
-      const line=el('small',[d.sources[s.source].file,term(s.origin??'unknown'),Math.round(100*s.confidence)+'%'].join(' · '));
+      const line=el('small',[d.sources[s.source].file,term(s.origin??'unknown'),t('Heuristic ','启发式评分 ')+s.confidence.toFixed(2)].join(' · '));
       const row=/^row (\d+) · x ([\d.]+) · width (\d+)$/.exec(s.evidence);
       const value=row?t(s.evidence,'第 '+row[1]+' 行 · X '+row[2]+' · 宽 '+row[3]+' px'):term(s.evidence);
       facts.append(line,el('div',value));
@@ -137,7 +140,7 @@ export function semanticEditor(source,start,selected){
         t(' · Generate to apply',' · 验证并生成后应用');
     }catch(error){status.textContent=error.message}
   },'semantic-optimize');
-  panel.append(map,field(t('Object','对象'),objects),facts,field(t('Relations','空间关系'),edges),form,status,optimize,undo,details,
+  panel.append(map,field(t('Relation lines','显示关系线'),overlay),field(t('Object','对象'),objects),facts,field(t('Relations','空间关系'),edges),form,status,optimize,undo,details,
     button(t('Check and generate','验证并生成'),async()=>{
       const confirmed=performance.now();
       status.textContent=t('Checking triangles…','正在检查三角网格…');
@@ -165,7 +168,7 @@ export function semanticEditor(source,start,selected){
 
 export function semanticAction(files,text,result,status,start){
   let controller;
-  const run=button(t('Spatial relationships · Alpha','空间语义 · Alpha'),async()=>{
+  const run=button(t('Spatial relationships','空间关系'),async()=>{
     if(controller){controller.abort();return}
     controller=new AbortController();
     const {signal}=controller;
@@ -196,6 +199,7 @@ export function semanticAction(files,text,result,status,start){
       }
       signal.throwIfAborted();
       if(notes)parts.push(brief(notes,parts[0]?.seed));
+      if(!parts.length)throw Error(t('Choose a file or describe the place first.','请先选择素材或描述想要的空间。'));
       const doc=fuse(parts);
       status.textContent='';
       result.append(semanticEditor(doc,start));result.scrollIntoView({block:'nearest'});
