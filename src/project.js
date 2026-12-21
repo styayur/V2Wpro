@@ -56,7 +56,7 @@ export function readProject(data) {
   if(!ir&&data.generator===(isGeo(theme)?geoVersion:recipe)+'@0.10.0-alpha.1')p.generator=data.generator;
   if(!ir&&!p.generator.endsWith('@0.10.0-alpha.1')&&p.generator!==(isGeo(theme)?geoVersion:recipe)+'@'+pkg.version)
     check(!Object.hasOwn(rules,'galleries')&&!Object.hasOwn(rules,'paths')&&!sources.some(s=>s?.kind==='semantic'),'historical capabilities');
-  if(!ir&&p.generator.endsWith('@0.10.0-alpha.1')||!ir&&p.generator!==generator&&p.generator!==geoVersion+'@'+pkg.version)
+  if(!ir&&p.generator!==generator&&p.generator!==geoVersion+'@'+pkg.version)
     check(!rules.plan?.some(n=>n.lift!==undefined),'historical lift');
   check(data.generator===p.generator&&theme===p.theme&&seed===p.seed,'generator / seed');
   if(!ir)check(rules&&Object.keys(rules).length===Object.keys(p.rules).length,'rule set');

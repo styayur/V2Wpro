@@ -392,5 +392,135 @@
     },
     "walkability": "NOT_VERIFIED"
   },
+  "entities": [
+    {
+      "id": "n1",
+      "origin": "specified",
+      "regions": [],
+      "relations": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "constraints": [],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n2",
+      "origin": "specified",
+      "regions": [],
+      "relations": [
+        0,
+        1
+      ],
+      "constraints": [],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n3",
+      "origin": "specified",
+      "regions": [],
+      "relations": [
+        1
+      ],
+      "constraints": [],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n4",
+      "origin": "specified",
+      "regions": [
+        "ward"
+      ],
+      "relations": [
+        2,
+        3,
+        9,
+        12
+      ],
+      "constraints": [
+        0
+      ],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n5",
+      "origin": "specified",
+      "regions": [
+        "ward"
+      ],
+      "relations": [
+        3,
+        4,
+        5,
+        9,
+        10,
+        12,
+        13
+      ],
+      "constraints": [
+        0
+      ],
+      "floorOffset": 52,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n6",
+      "origin": "specified",
+      "regions": [
+        "ward"
+      ],
+      "relations": [
+        5,
+        6,
+        7,
+        10,
+        11,
+        13
+      ],
+      "constraints": [
+        0
+      ],
+      "floorOffset": 108,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n7",
+      "origin": "specified",
+      "regions": [
+        "ward"
+      ],
+      "relations": [
+        7,
+        8,
+        11
+      ],
+      "constraints": [
+        0
+      ],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    }
+  ],
   "warnings": []
 }

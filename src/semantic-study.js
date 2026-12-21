@@ -13,6 +13,11 @@ export function revise(doc,id,changes){
 
 export function verifySemantic(project){
   const doc=validateSemantic(project.sources.find(s=>s.kind==='semantic').graph);
+  // A project may have been imported or edited at the rule level.
+  // Never certify a stale plan against newer evidence.
+  const compiled=compileSemantic(doc).project;
+  if(project.seed!==doc.seed||project.theme!==doc.theme||['plan','paths','galleries'].some(
+    k=>JSON.stringify(compiled.rules[k])!==JSON.stringify(project.rules[k])))throw Error('Semantic geometry mismatch');
   const base=assess({...project,sources:[{kind:'scene',graph:{edges:doc.relations}}]});
   const {tile,model,path,distance}=inspector(project);
   const bindings=[],links=[],failures=[...base.failures],warnings=[];
@@ -56,6 +61,12 @@ export function verifySemantic(project){
       adjacent:Math.min(dx,dz)<=0&&Math.max(dx,dz)<=e.gap+eps,
       flows:z<0&&a.top>=b.top-eps,route:z>0}[e.relation];
     if(pass===false)failures.push('mesh relation '+e.from+' '+e.relation+' '+e.to);
+  }
+  for(const region of doc.regions)for(const id of region.members){
+    const b=bindings.find(o=>o.id===id);
+    if(b.minX===undefined||b.minX<region.min[0]-.002||b.maxX>region.max[0]+.002||
+      b.minZ<region.min[2]-.002||b.maxZ>region.max[2]+.002)
+      (region.strength==='hard'?failures:warnings).push('mesh outside '+region.id+' '+id);
   }
   for(const edge of project.rules.paths??[]){
     const [a,b]=[edge.from,edge.to].map(k=>project.rules.plan.find(o=>o.id===k));
@@ -104,7 +115,13 @@ export function verifySemantic(project){
       position:[(b.minX+b.maxX)/2,b.top,(b.minZ+b.maxZ)/2]})),
     edges:links.map(({from,to,y,flight,overWater})=>({from,to,mode:'flyover',y,overWater,...flight})),
     underground:galleries,mainCave:base.cave,walkability:'NOT_VERIFIED'};
-  return {...base,score,bindings,links,galleries,navigation,failures,warnings};
+  const entities=doc.objects.map(o=>({
+    id:o.id,origin:o.origin??'unknown',regions:doc.regions.filter(r=>r.members.includes(o.id)).map(r=>r.id),
+    relations:doc.relations.flatMap((e,i)=>e.from===o.id||e.to===o.id?[i]:[]),
+    constraints:doc.constraints.flatMap((c,i)=>[o.id,o.kind,o.subtype].includes(c.target)?[i]:[]),
+    floorOffset:o.lift??0,solved:true,bound:base.anchors.some(a=>a.id===o.id&&a.actual),
+    worldAccepted:failures.length===0}));
+  return {...base,score,bindings,links,galleries,navigation,entities,failures,warnings};
 }
 
 // Repair only unlocked design coordinates after a failed candidate. Keep

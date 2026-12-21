@@ -116,8 +116,8 @@ export function referencePanel(menu,start){
     }finally{run.disabled=false}
   },'analyze-source','primary');
   menu.show(t('References','从素材生成'),box('content',
-    el('p',t('A spatial plan uses one aerial photo, perspective-gate clip, static GLB, graph or brief. Edit measured relations before generation. The colour study below accepts up to six inputs.',
-      '空间布局适合一张航拍图、一段透视航门短片、一个静态 GLB、场景图或文字。生成前可修订空间关系。下方配色研究支持最多六份输入。')),
+    el('p',t('Spatial relationships combines up to six references, including a brief. Select an anchor to inspect its evidence before building.',
+      '空间语义可合并最多六份输入，设计说明计一份。点选图上的锚点，检查证据后再生成。')),
     el('p',t('Local measurements guide colour and relief. Keywords include cave, silk, forest and valley. GLB mesh counts influence settlement. This is an approximation.',
     '本地测量影响颜色与起伏。关键词包括洞、丝、林、谷。GLB 网格数影响聚落。生成结果是近似表达。')),
     field(t('Images, video, text or GLB · up to 6','图像、视频、文本或 GLB · 最多 6 个'),input),field(t('Design brief','设计说明'),text),semanticAction(input,text,result,report,start),spatialAction(input,text,result,report,start),result,report,run));

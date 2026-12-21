@@ -50,18 +50,23 @@ for(const seed of [79757,140053,490033,490037,490043])for(const profile of realt
       return {t:s.runTime,p:s.position,v:s.velocity,speed:s.speed,att:s.attitude,phase:s.glide.phase,
         n:s.glide.normal,clearance:hit?.distance??null,impacts:s.shieldImpacts,engine:s.motion.engine};
     });
+    const title=await snap();
     if(!realtime)await page.clock.pauseAt(await page.evaluate(()=>Date.now()+750));
     await page.locator('#start-button').focus();await page.keyboard.press('Enter');
     await page.evaluate(()=>document.activeElement.blur());
     const entry=await snap(),rows=[entry];
+    // In real time focus/Enter/blur can already consume several frames.
+    // Use the title spawn as the origin and record the first detach sample.
+    const origin=realtime?title.p.z:entry.p.z;
+    if(realtime)assert(title.t===0&&Math.abs(entry.p.z-origin)<25);
     if(profile==='boost')await page.keyboard.down('Shift');
     await advance(256);await page.keyboard.press('Space');
     let before;
     for(let k=0;k<160;k++){
       const s=await snap();rows.push(s);
-      const remaining=target+82-(s.p.z-entry.p.z);
+      const remaining=target+82-(s.p.z-origin);
       if(remaining<=s.speed*.008){before=s;break}
-      await advance(remaining>15?96:16);
+      await advance(remaining>15?96:realtime?3:16);
     }
     assert(before,JSON.stringify([entry,rows.at(-1)]));
     if(profile==='boost')await page.keyboard.up('Shift');
@@ -79,8 +84,10 @@ for(const seed of [79757,140053,490033,490037,490043])for(const profile of realt
       return {seconds,margin,impacts:window.at(-1).impacts-before.impacts,lastTime:window.at(-1).t-before.t};
     });
     const release=tail.some(r=>r.phase==='DETACHING');
-    const offset=before.p.z-entry.p.z-82-target;
-    const record={realtime,seed,profile,relief,fraction,target,offset,id,build,site,predicted,active,release,measured,errors,rows,tail};
+    const offset=before.p.z-origin-82-target;
+    const detach=tail.find(s=>s.phase==='DETACHING');
+    const firstDetachedOffset=detach?detach.p.z-origin-82-target:null;
+    const record={realtime,origin,firstDetachedOffset,seed,profile,relief,fraction,target,offset,id,build,site,predicted,active,release,measured,errors,rows,tail};
     fs.writeFileSync(file,JSON.stringify(record));
     console.log(seed,profile,relief,fraction,offset,before.phase,release,measured[1].impacts,before.engine);
     assert.deepEqual(errors,[]);

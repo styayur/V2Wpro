@@ -153,11 +153,10 @@ export function film(frames,info,seed){
     const x=110+clamp((axis[0]/axis[1]-64)*.8+drift*.6,-22,22);
     const depth=clamp(1100/(accepted.length-1),46,135);
     const z=(i-(accepted.length-1)/2)*depth;
-    const bend=observation(g,'bend',x,z,Math.round(38+35*best.regions[0].area/(w*h)),1,20,
+    observation(g,'bend',x,z,Math.round(38+35*best.regions[0].area/(w*h)),1,20,
       'shot '+(i+1)+' · image centroid and dominant flow',matches>=8?.61:.38,
       ['scale','depth','camera pose','continuity across cut']);
     // A cut gives no evidence of a downstream relation.
-    bend.origin='procedural';
     measurements.push({shot:i,dominantFlowX:drift,inliers:matches,
       residuals:flow.reduce((n,p)=>n+(p.residuals??0),0),centroid:round(axis[0]/axis[1]),
       regions:best.regions.slice(0,3),identityAcrossCut:null,physicalMotion:null,ordering:'editorial'});

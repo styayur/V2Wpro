@@ -51,6 +51,8 @@ export function validateSemantic(d){
     check(o.motion===null||vec(o.motion.linear)&&vec(o.motion.angular),'motion');
   }
   for(const e of d.relations){
+    if(e.optimize!==undefined)check(typeof e.optimize==='boolean','optimization');
+    if(e.sources!==undefined)check(Array.isArray(e.sources)&&e.sources.length<=8&&e.sources.every(k=>Number.isInteger(k)&&d.sources[k]),'edge sources');
     check(e.from!==e.to&&ids.has(e.from)&&ids.has(e.to)&&[...hardKinds,...observed].includes(e.relation),'relation');
     check(['hard','soft'].includes(e.strength)&&confidence(e.confidence)&&Number.isInteger(e.source)&&d.sources[e.source]&&
       bounded(e.priority,0,100)&&bounded(e.gap,0,600),'priority / evidence');
@@ -67,6 +69,8 @@ export function validateSemantic(d){
     check(['count','clearance','height','static','exclude'].includes(c.kind)&&
       ['hard','soft'].includes(c.strength)&&typeof c.target==='string'&&bounded(c.value,0,1000),'constraint');
     if(c.kind==='count')check(Number.isInteger(c.value),'count');
+    if(c.kind==='count'||c.kind==='exclude')check(['bend','hall','plaza','grove','rock','beacon','waypoint'].includes(c.target)||
+      d.objects.some(n=>n.subtype===c.target),'unknown category '+c.target);
     if(!['count','exclude'].includes(c.kind))check(d.objects.some(o=>o.id===c.target),'constraint target');
   }
   return d;
@@ -89,7 +93,7 @@ function relation(e,a,b,move){
     return false;
   };
   const {relation:r,gap}=e;
-  if(r==='disconnected')return true; // Transitive check in solve().
+  if(r==='disconnected')return e.strength==='hard'?true:null; // Transitive check in solve().
   if(r==='above'||r==='below'){
     if(r==='below')[a,b]=[b,a];
     if(!['hall','plaza'].includes(a.kind)||!['hall','plaza'].includes(b.kind))return null;

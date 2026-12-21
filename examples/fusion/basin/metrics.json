@@ -816,5 +816,241 @@
       "origin": "procedural"
     }
   },
+  "entities": [
+    {
+      "id": "n1",
+      "origin": "inferred",
+      "regions": [],
+      "relations": [
+        0
+      ],
+      "constraints": [],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n2",
+      "origin": "inferred",
+      "regions": [],
+      "relations": [
+        0,
+        1,
+        13,
+        15,
+        17
+      ],
+      "constraints": [],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n3",
+      "origin": "inferred",
+      "regions": [],
+      "relations": [
+        1,
+        2
+      ],
+      "constraints": [],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n4",
+      "origin": "inferred",
+      "regions": [],
+      "relations": [
+        2,
+        3
+      ],
+      "constraints": [],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n5",
+      "origin": "inferred",
+      "regions": [],
+      "relations": [
+        3,
+        4
+      ],
+      "constraints": [],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n6",
+      "origin": "inferred",
+      "regions": [],
+      "relations": [
+        4,
+        5
+      ],
+      "constraints": [],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n7",
+      "origin": "inferred",
+      "regions": [],
+      "relations": [
+        5,
+        6,
+        13,
+        14
+      ],
+      "constraints": [],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n8",
+      "origin": "inferred",
+      "regions": [],
+      "relations": [
+        6,
+        7
+      ],
+      "constraints": [],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n9",
+      "origin": "inferred",
+      "regions": [],
+      "relations": [
+        7,
+        8
+      ],
+      "constraints": [],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n10",
+      "origin": "inferred",
+      "regions": [],
+      "relations": [
+        8,
+        9
+      ],
+      "constraints": [],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n11",
+      "origin": "inferred",
+      "regions": [],
+      "relations": [
+        9,
+        10
+      ],
+      "constraints": [],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n12",
+      "origin": "inferred",
+      "regions": [],
+      "relations": [
+        10,
+        11,
+        12,
+        14
+      ],
+      "constraints": [],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n13",
+      "origin": "procedural",
+      "regions": [],
+      "relations": [
+        11
+      ],
+      "constraints": [],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n14",
+      "origin": "procedural",
+      "regions": [],
+      "relations": [
+        12
+      ],
+      "constraints": [],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n15",
+      "origin": "specified",
+      "regions": [],
+      "relations": [
+        15,
+        16,
+        18
+      ],
+      "constraints": [
+        0
+      ],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    },
+    {
+      "id": "n16",
+      "origin": "specified",
+      "regions": [],
+      "relations": [
+        16,
+        17,
+        18
+      ],
+      "constraints": [
+        0
+      ],
+      "floorOffset": 0,
+      "solved": true,
+      "bound": true,
+      "worldAccepted": true
+    }
+  ],
   "warnings": []
 }

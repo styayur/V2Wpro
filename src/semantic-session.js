@@ -15,11 +15,12 @@ export function session(input,budget=6){
   }
   function preview({scope,edits},signal){
     pending=null;
-    if(!remaining)throw Error('Budget exhausted');
+    if(!remaining||log.length>=56)throw Error('Budget exhausted');
     remaining--;
     boundDocument({scope,edits});
     if(!Array.isArray(scope)||!scope.length||scope.length>40||!Array.isArray(edits)||
       !edits.length||edits.length>32||JSON.stringify({scope,edits}).length>12000)throw Error('Edit budget');
+    if(!scope.every(id=>doc.objects.some(o=>o.id===id)))throw Error('Unknown scope');
     const event=structuredClone({action:'preview',scope,edits});
     log.push(event);
     try{
@@ -31,7 +32,7 @@ export function session(input,budget=6){
           if(!Number.isInteger(edit.index)||!d.relations[edit.index]||
             Object.keys(edit.change).some(k=>!['relation','strength','gap','maxGap','priority'].includes(k)))throw Error('Relation edit');
           const e=d.relations[edit.index];check(e.from);check(e.to);
-          Object.assign(e,edit.change);
+          Object.assign(e,structuredClone(edit.change));
         }else{check(edit.id);d=revise(d,edit.id,edit.change)}
       }
       const {project}=compileSemantic(d);
@@ -50,6 +51,7 @@ export function session(input,budget=6){
     }catch(error){event.error=error.message;throw error}
   }
   function apply(action){
+    if(log.length>=56)throw Error('Transaction limit');
     if(action==='commit'&&pending){past.push(doc);doc=pending;future.length=0}
     else if(action==='undo'&&past.length){future.push(doc);doc=past.pop()}
     else if(action==='redo'&&future.length){past.push(doc);doc=future.pop()}

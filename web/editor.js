@@ -33,7 +33,7 @@ export function description({runtime,p}){
     const doc=p.sources.find(s=>s.kind==='semantic')?.graph;
     const object=doc?.objects?.find(n=>selected.id.endsWith('.anchor.'+n.id));
     if(object){
-      item(t('Evidence','证据'),object.evidence);
+      item(t('Evidence','证据'),object.id+' · '+Math.round(object.confidence*100)+'%');
       for(const s of object.support??[object])item(doc.sources[s.source].file,s.evidence);
       item(t('Unknown','未知'),object.unknown.join(' · '));
     }
