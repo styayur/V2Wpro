@@ -1,4 +1,34 @@
-# Integration · Field manual
+# Convergence · Beta.1 · Field manual
+
+## Convergence controls
+
+Layers opens the library, sliders opens tools and i opens language and help. The viewport follows browser resizing. Request native fullscreen explicitly in tools and exit there or using browser controls. Use the [SDK and migration guide](sdk.md) for storage recovery and the edit, export, fly and revise workflow.
+
+[Try Convergence](https://styayur.github.io/V2Wpro/preview/convergence/) · [Offline build](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0-beta.1) · [Release notes](release-0.10.0-beta.1.md) · [Contracts and limits](convergence.md)
+
+This prerelease uses a separate preview. [Stable](https://styayur.github.io/V2Wpro/) remains on 0.9.1. Export your original project before editing.
+
+Import Confluence Basin. Press E, choose Genesis and check gallery clearance. Select the upper gallery and hold W until contact. Release W, reopen the check and compare the extensions. Export the review or apply the proposal. Fly west again for 50 m and release W. Reopen the check to see the result. Look back toward the entrance or undo the edit in Genesis.
+
+Import examples/spatial/quays/project.json in the library. Press E, open Genesis and choose Spatial relationships. Select a bend, edit its width and check the generated result. Undo and redo are in Genesis. For a layout comparison, import examples/district.glb as a reference and choose Preview optimization. The cost includes unresolved observations. Undo optimization restores the prior layout. Generate and save a copy to keep an edit. Stereo analysis requires a separate experimental installation.
+
+## From an aerial to a flight
+
+1. Open [the preview](https://styayur.github.io/V2Wpro/preview/spatial-cognition/) or extract the entire offline ZIP and open Open.html. Use **B → From references**. Select examples/meanders.jpg and examples/fusion/basin.txt together. Choose Spatial relationships · Alpha. A typed brief also counts toward the six inputs. Each file can occupy up to 64 MB, the whole batch up to 96 MB. Cancel during analysis if needed.
+2. Pick an anchor on the north-up plan. Review source names, observations and confidence. Positions use design metres. Flow direction and tree placement need review. Revise size, position or locks. Change the predicate, gap and strength on a relation. Expand JSON to inspect support or set maxGap. Check the implicated edges if constraints conflict. Hard constraints stay in force until you edit them.
+3. A first design can intersect a road. For the corrected versions, use **B → Import** with examples/fusion/basin/project.json or examples/fusion/citadel/project.json. Toggle semantic guides in **E → Inspector**. Select an anchor in the world. Return via **E → Genesis → Spatial relationships**.
+4. In Citadel set n7 height from 52 to 65 and choose Check and generate. Wait for terrain to settle. Compare, undo or redo. Check clearance before flying. Save and export through Exchange. Reopen through the library. Export before moving an offline folder. Inspect thumbnails and filenames before sharing. Keep a backup of imported Alpha.1 files.
+
+[Protocol, reproducible runs and limits](fusion.md)
+
+## Spatial relationships · 0.10.0-alpha.1
+
+Extract the entire offline ZIP and open Open.html, or use the separate preview. Press B and choose From references. Pick one local file or enter a brief. Choose Spatial relationships · Alpha. Inspect the source, preview, unknowns and confidence. North is up. Orange marks selection and dashed lines mark soft relations. Edit positions, width, height and locks. Select an edge to edit its predicate or expand the JSON editor and read back a validated revision.
+
+Try “river, dense forest on the west bank, steep cliffs, two-level branch caves”. Look below the surface or use a section. For an artificial layout try “river, 3 towers on the east bank within a district, connect by footpath”. The middle tower starts on an arterial. Change the south coordinate of n5 to 82 m before generation. Reopen with E and Genesis. Wait for terrain to finish before saving. Export through Exchange and import via B. Esc returns and i opens help. Check media rights before sharing a project containing a thumbnail.
+
+On this site, Beta shares the project library with the Alpha.2 and Alpha.3 previews. Stable uses a separate library. Export a backup before switching versions. Old projects and scene graphs are readable. Single views lack reliable scale and depth. Cuts may cross unrelated spaces. Only specified meshes and probes are tested. Motion attributes are descriptive. Video support depends on local codecs. See [protocol and limits](toposemantics.md).
+
 
 ## Follow a watershed
 

@@ -35,16 +35,16 @@ function alignment(b){
     return [110+.12*(b.bank(110,z)-110),y+4*Math.sin(z/270),z];
   };
 }
-export function crossingSpawn(theme,seed){
-  const b=basin(theme,seed),[x,y,z]=alignment(b)(180);
+export function crossingSpawn(theme,seed,rules={}){
+  const b=basin(theme,seed,rules),[x,y,z]=alignment(b)(180);
   return {position:{x,y:y+8,z},yaw:0,pitch:-.008,speed:66};
 }
-export function crossingTile(theme,seed,x,z,far=false){
+export function crossingTile(theme,seed,x,z,far=false,rules={}){
   if(!isGeo(theme)||typeof far!=='boolean')throw RangeError('Invalid crossing');
-  const t=geography(theme,seed,x,z,{},far);
+  const t=geography(theme,seed,x,z,rules,far);
   t.spans=t.spans.filter(s=>s.end>s.first).map(s=>({...s,id:s.id+'.cell.'+x+'.'+z}));
   if(x!==0)return t;
-  const b=basin(theme,seed),m=mesh(theme,seed,x,z,far);
+  const b=basin(theme,seed,rules),m=mesh(theme,seed,x,z,far);
   const viaduct=alignment(b);
   const stations=Array.from({length:23},(_,i)=>{
     const p=viaduct(z*size+i*10);

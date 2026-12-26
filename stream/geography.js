@@ -137,7 +137,7 @@ export function geography(theme,seed,x,z,rules,far=false){
         }
         const a=corners[0],u=i*10+5,v=j*10+5;
         const edge=abs(a.x-(layer?cave.b:cave.a));
-        if(edge>37&&unit(a.x,a.z,layer,91)>.68&&!cave.skylight&&!cave.drop){
+        if(!cave.branch?.some(g=>g.layer===layer&&abs(Z+v-(g.z0+g.z1)*.5)<16)&&edge>37&&unit(a.x,a.z,layer,91)>.68&&!cave.skylight&&!cave.drop){
           const H=3+unit(a.x,a.z,layer,55)**2*19;
           const radius=2+unit(a.x,a.z,1)*4;
           const glowing=unit(a.x,a.z,443)>.72;
@@ -164,9 +164,36 @@ export function geography(theme,seed,x,z,rules,far=false){
     }
   });
   s.settlement();
+  // Compile explicit graph edges into decks. Stations in absolute space
+  // give a single owner per segment even across signed tile boundaries.
+  for(const {from,to,width} of r.paths??[]){
+    const a=r.plan.find(o=>o.id===from),d=r.plan.find(o=>o.id===to);
+    if(max(a.x,d.x)<X||min(a.x,d.x)>=X+size||max(a.z,d.z)<Z||min(a.z,d.z)>=Z+size)continue;
+    const dx=d.x-a.x,dz=d.z-a.z,len=Math.hypot(dx,dz);
+    if(len<1)throw RangeError('coincident endpoints');
+    const count=Math.ceil(len/8),route=[];
+    const point=i=>[a.x+dx*i/count,a.z+dz*i/count];
+    for(let i=0;i<=count;i++){
+      const [x,z]=point(i),p=b.sample(x,z);
+      const y=max(p.h,p.flow.level)+3+((a.lift??0)*(count-i)+(d.lift??0)*i)/count;
+      route.push({p:[x-X,y,z-Z],w:width/2,dx:dz/len,dz:-dx/len});
+    }
+    for(let i=1;i<=count;i++){
+      const [x,z]=point(i-.5);
+      if(x<X||x>=X+size||z<Z||z>=Z+size)continue;
+      m.patch('link.'+from+'.'+to+'.'+i,()=>m.ribbon([route[i-1],route[i]],
+        [[-1,0,0xe9c684],[1,0,0x855f4f],[1,-2,0x513947],[-1,-2,0x855f4f]]));
+    }
+  }
   for(const a of r.plan){
     if(a.x<X||a.x>=X+size||a.z<Z||a.z>=Z+size)continue;
-    const p=b.sample(a.x,a.z),y=max(p.h,p.flow.level);
+    const p=b.sample(a.x,a.z),ground=max(p.h,p.flow.level),y=ground+(a.lift??0);
+    if(a.lift)m.patch('pier.'+a.id,()=>{
+      for(const side of [-1,1]){
+        const u=side*a.w*.34;
+        s.block(a.x+u*cos(a.yaw),ground-3,a.z+u*sin(a.yaw),3,a.lift+2,3,0x987456,a.yaw);
+      }
+    });
     const {id,w,d,h,yaw}=a;
     if(a.kind==='hall')s.house(a.x,y,a.z,w,d,h,yaw,'civic',id);
     else if(a.kind==='bend')trace.push({id,x:a.x,y:p.flow.level,z:a.z});

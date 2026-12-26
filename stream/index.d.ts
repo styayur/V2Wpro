@@ -6,8 +6,8 @@ export const geoThemes:readonly ['snowmelt','estuary'];
 export const geoVersion:'v2w-geography/1';
 export type GeoTheme=typeof geoThemes[number];
 export type GeoKey='relief'|'erosion'|'discharge'|'forest'|'temperature'|'settlement'|'rain'|'meander';
-export interface Anchor {id:string;kind:'hall'|'grove'|'bend'|'plaza'|'beacon'|'rock'|'waypoint';x:number;z:number;w:number;d:number;h:number;yaw:number}
-export type GeoRules=Partial<Record<GeoKey,number>>&{plan?:Anchor[]};
+export interface Anchor {id:string;lift?:number;kind:'hall'|'grove'|'bend'|'plaza'|'beacon'|'rock'|'waypoint';x:number;z:number;w:number;d:number;h:number;yaw:number}
+export type GeoRules=Partial<Record<GeoKey,number>>&{galleries?:{id:string;x0:number;x1:number;z0:number;z1:number;layer:0|1}[];paths?:{from:string;to:string;width:number}[];plan?:Anchor[]};
 export const limitsGeo:Record<GeoKey,[number,number,number]>;
 export function isGeo(value:unknown):value is GeoTheme;
 export function geoRules(theme:GeoTheme,input?:GeoRules):Required<GeoRules>;

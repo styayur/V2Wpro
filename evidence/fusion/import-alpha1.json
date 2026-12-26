@@ -1,0 +1,410 @@
+{
+  "format": "v2w-project/1",
+  "generator": "v2w-geography/1@0.10.0-alpha.1",
+  "theme": "estuary",
+  "name": "Toposemantics · brief",
+  "seed": 8131,
+  "rules": {
+    "relief": 1,
+    "erosion": 0.62,
+    "discharge": 1,
+    "forest": 0.79,
+    "temperature": 0,
+    "settlement": 0.94,
+    "rain": 0.73,
+    "meander": 1,
+    "plan": [
+      {
+        "id": "n1",
+        "kind": "bend",
+        "x": 110,
+        "z": -260,
+        "w": 50,
+        "d": 22,
+        "h": 1,
+        "yaw": 0
+      },
+      {
+        "id": "n2",
+        "kind": "bend",
+        "x": 110,
+        "z": 0,
+        "w": 50,
+        "d": 22,
+        "h": 1,
+        "yaw": 0
+      },
+      {
+        "id": "n3",
+        "kind": "bend",
+        "x": 110,
+        "z": 260,
+        "w": 50,
+        "d": 22,
+        "h": 1,
+        "yaw": 0
+      },
+      {
+        "id": "n4",
+        "kind": "hall",
+        "x": 345,
+        "z": 55,
+        "w": 22,
+        "d": 19,
+        "h": 68,
+        "yaw": 0
+      },
+      {
+        "id": "n5",
+        "kind": "hall",
+        "x": 345,
+        "z": 82,
+        "w": 22,
+        "d": 19,
+        "h": 52,
+        "yaw": 0
+      },
+      {
+        "id": "n6",
+        "kind": "hall",
+        "x": 345,
+        "z": 159,
+        "w": 22,
+        "d": 19,
+        "h": 52,
+        "yaw": 0
+      }
+    ],
+    "paths": [
+      {
+        "from": "n4",
+        "to": "n5",
+        "width": 10
+      },
+      {
+        "from": "n5",
+        "to": "n6",
+        "width": 10
+      }
+    ],
+    "sunlight": 1,
+    "mist": 1,
+    "warmth": 0,
+    "speed": 66,
+    "radius": 3.2
+  },
+  "sources": [
+    {
+      "kind": "semantic",
+      "graph": {
+        "version": "v2w-semantic/1",
+        "seed": 8131,
+        "theme": "estuary",
+        "intent": {},
+        "sources": [
+          {
+            "file": "brief",
+            "kind": "text",
+            "text": "河流东岸园区内三座塔，连接道路"
+          }
+        ],
+        "shots": [],
+        "objects": [
+          {
+            "id": "n1",
+            "kind": "bend",
+            "position": [
+              110,
+              0,
+              -260
+            ],
+            "scale": [
+              50,
+              1,
+              22
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "river",
+            "confidence": 0.9,
+            "unknown": [
+              "survey"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false
+          },
+          {
+            "id": "n2",
+            "kind": "bend",
+            "position": [
+              110,
+              0,
+              0
+            ],
+            "scale": [
+              50,
+              1,
+              22
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "river",
+            "confidence": 0.9,
+            "unknown": [
+              "survey"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false
+          },
+          {
+            "id": "n3",
+            "kind": "bend",
+            "position": [
+              110,
+              0,
+              260
+            ],
+            "scale": [
+              50,
+              1,
+              22
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "river",
+            "confidence": 0.9,
+            "unknown": [
+              "survey"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false
+          },
+          {
+            "id": "n4",
+            "kind": "hall",
+            "position": [
+              345,
+              0,
+              55
+            ],
+            "scale": [
+              22,
+              68,
+              19
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "count and bank",
+            "confidence": 0.92,
+            "unknown": [
+              "facade"
+            ],
+            "subtype": "hall",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false
+          },
+          {
+            "id": "n5",
+            "kind": "hall",
+            "position": [
+              345,
+              0,
+              82
+            ],
+            "scale": [
+              22,
+              52,
+              19
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "count and bank",
+            "confidence": 0.92,
+            "unknown": [
+              "facade"
+            ],
+            "subtype": "hall",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false
+          },
+          {
+            "id": "n6",
+            "kind": "hall",
+            "position": [
+              345,
+              0,
+              159
+            ],
+            "scale": [
+              22,
+              52,
+              19
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "count and bank",
+            "confidence": 0.92,
+            "unknown": [
+              "facade"
+            ],
+            "subtype": "hall",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false
+          }
+        ],
+        "relations": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "confidence": 0.8,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "confidence": 0.8,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "relation": "east",
+            "confidence": 0.96,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "north",
+            "confidence": 0.98,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "relation": "east",
+            "confidence": 0.96,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "north",
+            "confidence": 0.98,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0
+          },
+          {
+            "from": "n6",
+            "to": "n1",
+            "relation": "east",
+            "confidence": 0.96,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "connects",
+            "strength": "hard",
+            "source": 0,
+            "priority": 75,
+            "gap": 10,
+            "confidence": 0.86
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "connects",
+            "strength": "hard",
+            "source": 0,
+            "priority": 75,
+            "gap": 10,
+            "confidence": 0.86
+          }
+        ],
+        "regions": [
+          {
+            "id": "district",
+            "kind": "outdoor-settlement",
+            "min": [
+              320,
+              -50,
+              -380
+            ],
+            "max": [
+              600,
+              180,
+              330
+            ],
+            "members": [
+              "n4",
+              "n5",
+              "n6"
+            ],
+            "strength": "hard"
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "count",
+            "target": "hall",
+            "value": 3,
+            "strength": "hard"
+          }
+        ],
+        "measurements": []
+      }
+    }
+  ],
+  "view": {
+    "mode": "orbit",
+    "position": [
+      -71,
+      274,
+      397
+    ],
+    "cut": 32.19738154710815,
+    "target": [
+      209,
+      82.99999999999999,
+      46.99999999999999
+    ]
+  }
+}

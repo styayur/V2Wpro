@@ -15,6 +15,9 @@ if not __debug__:
 action, site_name, out_name, *options = sys.argv[1:]
 site, out = Path(site_name), Path(out_name)
 version = json.loads(Path("package.json").read_bytes())["version"]
+candidate = version == "0.10.0-rc.1"
+stable = version == "0.10.0"
+convergence = candidate or stable
 tag = "v" + version
 base = "V2Wpro-" + tag
 revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
@@ -70,23 +73,38 @@ with ZipFile(BytesIO(snapshot)) as src, tarfile.open(stream) as archive:
     assert json.loads(src.read("stream/package.json"))["version"] == version
 
 if action == "build":
-    series, pr, run, proof, expected_stream = options
+    series, pr, run, proof, expected_stream, *bundles = options
+    assert len(bundles) <= 1
     assert digest(stream) == expected_stream
     proof = Path(proof)
     assert not subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"])
     subprocess.run([sys.executable, "tools/offline.py", site, out], check=True)
+    if bundles:
+        # Host zlib versions can differ. Adopt the exact preview bytes only
+        # after independently recreating and matching every unpacked member.
+        with ZipFile(offline) as generated, ZipFile(bundles[0]) as staged:
+            assert generated.namelist() == staged.namelist()
+            for name in generated.namelist():
+                assert generated.read(name) == staged.read(name), name
+        offline.write_bytes(Path(bundles[0]).read_bytes())
     subprocess.run(["git","-c","core.autocrlf=false","archive","--format=zip",
                     "--prefix="+base+"/","-o",source,revision], check=True)
     with ZipFile(worlds, "w") as archive:
         for name in sorted(files):
             if name.startswith(("schema/","contracts/","examples/")) or name in ("LICENSE","worlds.json"):
                 add(archive, site/name, name)
+        if convergence or version in ('0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1'):
+            add(archive, Path("evidence/geogenesis/art/estuary-market.jpg"))
+            add(archive, Path("tools/fusion-benchmark.js"))
+            add(archive, Path("docs/fusion.md"))
     with ZipFile(evidence, "w") as archive:
         tree(archive, Path("evidence")/series, "evidence/"+series)
         for name in ("manual.md", "manual.zh-CN.md", "release-"+version+".md", series+".md"):
             add(archive, Path("docs")/name)
         add(archive, Path("LICENSE"))
         add(archive, site/"build-manifest.json", "build-manifest.json")
+        if convergence:
+            add(archive, Path('docs/sdk.md'))
         tree(archive, proof, "verification")
     header = json.loads((proof/"combination.json").read_bytes())
     header.update(project="styayur/V2Wpro", tag=tag, commit=revision, pullRequest=int(pr), pagesRun=run,
@@ -125,7 +143,26 @@ with ZipFile(source) as archive:
     assert json.loads(archive.read(base+"/package.json"))["version"] == version
 with ZipFile(worlds) as archive:
     for name in archive.namelist():
-        assert sha256(archive.read(name)).hexdigest() == files[name]
+        data = archive.read(name)
+        if name in files:
+            assert sha256(data).hexdigest() == files[name]
+        else:
+            assert convergence or version in ('0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1')
+            assert name in ['evidence/geogenesis/art/estuary-market.jpg','tools/fusion-benchmark.js','docs/fusion.md']
+            assert data == Path(name).read_bytes()
+    if convergence or version in ('0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1'):
+        suite = json.loads(archive.read("examples/fusion/benchmark.json"))
+        assert len(suite) >= 30 and 5*sum(c['split']=='held' for c in suite) >= len(suite)
+        for case in suite:
+            if isinstance(case['input'], list):
+                for member in case['input']:
+                    assert archive.read(member)
+    if convergence or version in ('0.10.0-alpha.3','0.10.0-beta.1'):
+        holdout = json.loads(archive.read("examples/spatial/holdout.json"))
+        assert len(holdout) == 27 and len({c["sha256"] for c in holdout}) == len(holdout)
+        for case in holdout:
+            raw = archive.read(case["input"]) if "input" in case else case["text"].encode()
+            assert sha256(raw).hexdigest() == case["sha256"]
 with ZipFile(offline) as archive:
     assert revision in archive.read("README.txt").decode()
     for name, expected in files.items():
@@ -137,6 +174,54 @@ with ZipFile(evidence) as archive:
         links = json.loads(archive.read("verification/all-online/report.json"))
         assert live["source"] == "https://styayur.github.io/V2Wpro/"
         assert len(live["cases"]) == 4 and not live["errors"]
+        if convergence or version in ('0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1'):
+            preview = live["source"]+("preview/convergence/" if version.endswith("beta.1") else "preview/spatial-cognition/" if version.endswith("alpha.3") else "preview/toposemantics/")
+            if convergence:
+                preview = live["source"] + ("preview/convergence-rc/" if candidate else "")
+            assert links["base"] == preview
+            semantic = json.loads(archive.read("verification/semantic/browser.json"))
+            editor = json.loads(archive.read("verification/fusion/ui.json"))
+            assert semantic["pass"] and not semantic["errors"] and not semantic["offline"]
+            assert editor["pass"] and editor["migration"]["unchangedRulesAndGraph"] and not editor["errors"]
+            assert editor["fusion"]["kinds"] == ["image","text"] and editor["history"]
+            if convergence:
+                def proof(name):
+                    return json.loads(archive.read("verification/"+name))
+                assert info["physicalMobile"] == "NOT_VERIFIED"
+                assert info["endurance"]["inheritedFrom"] == "v0.10.0-beta.1"
+                assert info["integrationReview"]["status"] == "PASS"
+                assert info["track"] == ("prerelease" if candidate else "stable")
+                assert proof("viewport/viewport.json")["pass"]
+                route = proof("region/report.json")
+                assert route["pass"] and not route["errors"] and route["source"] == preview
+                before, after = route["runs"]
+                assert before["feedback"]["impacts"] > 0 and after["feedback"]["impacts"] == 0
+                assert before["sha"] != after["sha"]
+                for row in route["runs"]:
+                    motion = proof("region/"+row["label"]+"-motion.json")
+                    assert motion["VERSION"] == "0.7.0" and motion["sha256"] == row["sha"]
+                assert len(proof("cognition.json")["rows"]) == 61
+                assert len(proof("legacy.json")["rows"]) == 34
+                assert proof("verification.json")["manifestSha256"] == info["siteManifestSha256"]
+            elif version == "0.10.0-beta.1":
+                soak = json.loads(archive.read("verification/soak/report.json"))
+                assert soak["pass"] and not soak["errors"] and soak["manifest"]["files"] == files
+                assert soak["verifiedMotionSeconds"] >= 28800 and soak["wallSeconds"] >= 28800
+                assert soak["maxInterval"] < 120 and soak["edits"] >= 32
+                samples = [json.loads(line) for line in archive.read("verification/soak/samples.jsonl").splitlines()]
+                assert samples[0]["type"] == "start" and samples[-1]["type"] == "end"
+                assert all(s["origin"] == soak["origin"] for s in samples)
+                assert all(0 < s["interval"] < 120 for s in samples)
+                assert abs(sum(s["interval"] for s in samples) - soak["wallSeconds"]) < .01
+                assert all(a["utc"] < b["utc"] for a,b in zip(samples,samples[1:]))
+                legs = [s for s in samples if s["type"] == "flight"]
+                assert len(legs) == soak["intervals"] and all(0 < s["elapsed"] <= s["interval"] and s["distance"] > 0 for s in legs)
+                assert sum(min(s["elapsed"],15) for s in legs) >= 28800
+                assert info["integrationReview"]["status"] == "PASS"
+            else:
+                hour = json.loads(archive.read("verification/final-hour.json"))
+                assert hour["pass"] and not hour["errors"] and hour["verifiedSeconds"] >= 3600
+                assert hour["manifest"] == {n:files[n] for n in ["app.js","terrain-worker.js"]}
         required = set(json.loads((site/"worlds.json").read_bytes()))
         required.update(("celestial-archipelago", "silk-expanse", "luminous-subterra",
                          "snowmelt", "estuary"))

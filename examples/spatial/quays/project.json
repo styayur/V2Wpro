@@ -1,0 +1,1422 @@
+{
+  "format": "v2w-project/1",
+  "generator": "v2w-geography/1@0.10.0-alpha.2",
+  "theme": "estuary",
+  "name": "Twin Crossings · 双桥台城",
+  "seed": 8131,
+  "rules": {
+    "relief": 0.63,
+    "erosion": 0.92,
+    "discharge": 1,
+    "forest": 0.93,
+    "temperature": 0.13,
+    "settlement": 0.8,
+    "rain": 0.95,
+    "meander": 1,
+    "plan": [
+      {
+        "id": "n1",
+        "kind": "bend",
+        "x": 217.091,
+        "z": -288,
+        "w": 20,
+        "d": 32,
+        "h": 1,
+        "yaw": 0
+      },
+      {
+        "id": "n2",
+        "kind": "bend",
+        "x": 209.491,
+        "z": -240,
+        "w": 20,
+        "d": 32,
+        "h": 1,
+        "yaw": 0
+      },
+      {
+        "id": "n3",
+        "kind": "bend",
+        "x": 190.491,
+        "z": -192,
+        "w": 20,
+        "d": 32,
+        "h": 1,
+        "yaw": 0
+      },
+      {
+        "id": "n4",
+        "kind": "bend",
+        "x": 163.891,
+        "z": -144,
+        "w": 24.8,
+        "d": 32,
+        "h": 1,
+        "yaw": 0
+      },
+      {
+        "id": "n5",
+        "kind": "bend",
+        "x": 141.091,
+        "z": -96,
+        "w": 20,
+        "d": 32,
+        "h": 1,
+        "yaw": 0
+      },
+      {
+        "id": "n6",
+        "kind": "bend",
+        "x": 110.691,
+        "z": -48,
+        "w": 20,
+        "d": 32,
+        "h": 1,
+        "yaw": 0
+      },
+      {
+        "id": "n7",
+        "kind": "bend",
+        "x": 76.491,
+        "z": 0,
+        "w": 20,
+        "d": 32,
+        "h": 1,
+        "yaw": 0
+      },
+      {
+        "id": "n8",
+        "kind": "bend",
+        "x": 49.891,
+        "z": 48,
+        "w": 20,
+        "d": 32,
+        "h": 1,
+        "yaw": 0
+      },
+      {
+        "id": "n9",
+        "kind": "bend",
+        "x": 34.691,
+        "z": 96,
+        "w": 20,
+        "d": 32,
+        "h": 1,
+        "yaw": 0
+      },
+      {
+        "id": "n10",
+        "kind": "bend",
+        "x": 11.891,
+        "z": 144,
+        "w": 20,
+        "d": 32,
+        "h": 1,
+        "yaw": 0
+      },
+      {
+        "id": "n11",
+        "kind": "bend",
+        "x": 4.291,
+        "z": 192,
+        "w": 20,
+        "d": 32,
+        "h": 1,
+        "yaw": 0
+      },
+      {
+        "id": "n12",
+        "kind": "grove",
+        "x": -68,
+        "z": -68,
+        "w": 93,
+        "d": 86,
+        "h": 18,
+        "yaw": 0
+      },
+      {
+        "id": "n13",
+        "kind": "grove",
+        "x": 282,
+        "z": 82,
+        "w": 82,
+        "d": 84,
+        "h": 16,
+        "yaw": 0
+      },
+      {
+        "id": "quay0",
+        "kind": "hall",
+        "x": -245,
+        "z": -180,
+        "w": 42,
+        "d": 32,
+        "h": 25,
+        "yaw": 0
+      },
+      {
+        "id": "quay1",
+        "kind": "hall",
+        "x": 460,
+        "z": -190,
+        "w": 42,
+        "d": 32,
+        "h": 31,
+        "yaw": 0
+      },
+      {
+        "id": "quay2",
+        "kind": "hall",
+        "x": -190,
+        "z": 50,
+        "w": 42,
+        "d": 32,
+        "h": 37,
+        "yaw": 0,
+        "lift": 41
+      },
+      {
+        "id": "quay3",
+        "kind": "hall",
+        "x": 410,
+        "z": -42,
+        "w": 42,
+        "d": 32,
+        "h": 43,
+        "yaw": 0,
+        "lift": 45
+      }
+    ],
+    "paths": [
+      {
+        "from": "quay0",
+        "to": "quay1",
+        "width": 14
+      },
+      {
+        "from": "quay2",
+        "to": "quay3",
+        "width": 12
+      },
+      {
+        "from": "quay0",
+        "to": "quay2",
+        "width": 8
+      },
+      {
+        "from": "quay1",
+        "to": "quay3",
+        "width": 8
+      }
+    ],
+    "sunlight": 1,
+    "mist": 1,
+    "warmth": 0,
+    "speed": 66,
+    "radius": 3.2
+  },
+  "sources": [
+    {
+      "kind": "semantic",
+      "graph": {
+        "version": "v2w-semantic/1",
+        "seed": 8131,
+        "theme": "estuary",
+        "intent": {
+          "forest": 0.93,
+          "relief": 0.63,
+          "erosion": 0.92,
+          "temperature": 0.13,
+          "rain": 0.95,
+          "settlement": 0.8
+        },
+        "sources": [
+          {
+            "file": "bend.jpg",
+            "sha256": "d5dc593672fd05ea6d0bafa9d9c7789f2aaba67b4f2284ce4b23d97751b67a73",
+            "bytes": 77874,
+            "kind": "image",
+            "grid": [
+              128,
+              80
+            ],
+            "regions": [
+              {
+                "cls": 2,
+                "x": 34.5,
+                "y": 8,
+                "w": 46,
+                "h": 17,
+                "count": 322
+              },
+              {
+                "cls": 2,
+                "x": 37.5,
+                "y": 67,
+                "w": 36,
+                "h": 25,
+                "count": 280
+              },
+              {
+                "cls": 2,
+                "x": 91.5,
+                "y": 73.5,
+                "w": 44,
+                "h": 12,
+                "count": 260
+              },
+              {
+                "cls": 2,
+                "x": 13.5,
+                "y": 26.5,
+                "w": 20,
+                "h": 26,
+                "count": 192
+              },
+              {
+                "cls": 3,
+                "x": 23.5,
+                "y": 57.5,
+                "w": 32,
+                "h": 44,
+                "count": 170
+              },
+              {
+                "cls": 2,
+                "x": 20.5,
+                "y": 65,
+                "w": 22,
+                "h": 29,
+                "count": 158
+              }
+            ],
+            "riverSamples": [
+              {
+                "x": 70,
+                "y": 4,
+                "w": 4
+              },
+              {
+                "x": 68,
+                "y": 10,
+                "w": 4
+              },
+              {
+                "x": 63,
+                "y": 16,
+                "w": 6
+              },
+              {
+                "x": 56,
+                "y": 22,
+                "w": 8
+              },
+              {
+                "x": 50,
+                "y": 28,
+                "w": 4
+              },
+              {
+                "x": 42,
+                "y": 34,
+                "w": 4
+              },
+              {
+                "x": 33,
+                "y": 40,
+                "w": 6
+              },
+              {
+                "x": 26,
+                "y": 46,
+                "w": 4
+              },
+              {
+                "x": 22,
+                "y": 52,
+                "w": 4
+              },
+              {
+                "x": 16,
+                "y": 58,
+                "w": 4
+              },
+              {
+                "x": 14,
+                "y": 64,
+                "w": 4
+              }
+            ],
+            "analyzer": "opponent-channel/2"
+          },
+          {
+            "kind": "human",
+            "file": "Double viaduct and terraced quays"
+          }
+        ],
+        "shots": [],
+        "objects": [
+          {
+            "id": "n1",
+            "kind": "bend",
+            "position": [
+              217.091,
+              0,
+              -288
+            ],
+            "scale": [
+              20,
+              1,
+              32
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "row 4 · x 70 · width 4",
+            "confidence": 0.74,
+            "unknown": [
+              "depth",
+              "flow direction",
+              "distance"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "inferred",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "row 4 · x 70 · width 4",
+                "confidence": 0.74,
+                "origin": "inferred"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "bend"
+            ]
+          },
+          {
+            "id": "n2",
+            "kind": "bend",
+            "position": [
+              209.491,
+              0,
+              -240
+            ],
+            "scale": [
+              20,
+              1,
+              32
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "row 10 · x 68 · width 4",
+            "confidence": 0.74,
+            "unknown": [
+              "depth",
+              "flow direction",
+              "distance"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "inferred",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "row 10 · x 68 · width 4",
+                "confidence": 0.74,
+                "origin": "inferred"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "bend"
+            ]
+          },
+          {
+            "id": "n3",
+            "kind": "bend",
+            "position": [
+              190.491,
+              0,
+              -192
+            ],
+            "scale": [
+              20,
+              1,
+              32
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "row 16 · x 63 · width 6",
+            "confidence": 0.74,
+            "unknown": [
+              "depth",
+              "flow direction",
+              "distance"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "inferred",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "row 16 · x 63 · width 6",
+                "confidence": 0.74,
+                "origin": "inferred"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "bend"
+            ]
+          },
+          {
+            "id": "n4",
+            "kind": "bend",
+            "position": [
+              163.891,
+              0,
+              -144
+            ],
+            "scale": [
+              24.8,
+              1,
+              32
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "row 22 · x 56 · width 8",
+            "confidence": 0.74,
+            "unknown": [
+              "depth",
+              "flow direction",
+              "distance"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "inferred",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "row 22 · x 56 · width 8",
+                "confidence": 0.74,
+                "origin": "inferred"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "bend"
+            ]
+          },
+          {
+            "id": "n5",
+            "kind": "bend",
+            "position": [
+              141.091,
+              0,
+              -96
+            ],
+            "scale": [
+              20,
+              1,
+              32
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "row 28 · x 50 · width 4",
+            "confidence": 0.74,
+            "unknown": [
+              "depth",
+              "flow direction",
+              "distance"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "inferred",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "row 28 · x 50 · width 4",
+                "confidence": 0.74,
+                "origin": "inferred"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "bend"
+            ]
+          },
+          {
+            "id": "n6",
+            "kind": "bend",
+            "position": [
+              110.691,
+              0,
+              -48
+            ],
+            "scale": [
+              20,
+              1,
+              32
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "row 34 · x 42 · width 4",
+            "confidence": 0.74,
+            "unknown": [
+              "depth",
+              "flow direction",
+              "distance"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "inferred",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "row 34 · x 42 · width 4",
+                "confidence": 0.74,
+                "origin": "inferred"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "bend"
+            ]
+          },
+          {
+            "id": "n7",
+            "kind": "bend",
+            "position": [
+              76.491,
+              0,
+              0
+            ],
+            "scale": [
+              20,
+              1,
+              32
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "row 40 · x 33 · width 6",
+            "confidence": 0.74,
+            "unknown": [
+              "depth",
+              "flow direction",
+              "distance"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "inferred",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "row 40 · x 33 · width 6",
+                "confidence": 0.74,
+                "origin": "inferred"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "bend"
+            ]
+          },
+          {
+            "id": "n8",
+            "kind": "bend",
+            "position": [
+              49.891,
+              0,
+              48
+            ],
+            "scale": [
+              20,
+              1,
+              32
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "row 46 · x 26 · width 4",
+            "confidence": 0.74,
+            "unknown": [
+              "depth",
+              "flow direction",
+              "distance"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "inferred",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "row 46 · x 26 · width 4",
+                "confidence": 0.74,
+                "origin": "inferred"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "bend"
+            ]
+          },
+          {
+            "id": "n9",
+            "kind": "bend",
+            "position": [
+              34.691,
+              0,
+              96
+            ],
+            "scale": [
+              20,
+              1,
+              32
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "row 52 · x 22 · width 4",
+            "confidence": 0.74,
+            "unknown": [
+              "depth",
+              "flow direction",
+              "distance"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "inferred",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "row 52 · x 22 · width 4",
+                "confidence": 0.74,
+                "origin": "inferred"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "bend"
+            ]
+          },
+          {
+            "id": "n10",
+            "kind": "bend",
+            "position": [
+              11.891,
+              0,
+              144
+            ],
+            "scale": [
+              20,
+              1,
+              32
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "row 58 · x 16 · width 4",
+            "confidence": 0.74,
+            "unknown": [
+              "depth",
+              "flow direction",
+              "distance"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "inferred",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "row 58 · x 16 · width 4",
+                "confidence": 0.74,
+                "origin": "inferred"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "bend"
+            ]
+          },
+          {
+            "id": "n11",
+            "kind": "bend",
+            "position": [
+              4.291,
+              0,
+              192
+            ],
+            "scale": [
+              20,
+              1,
+              32
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "row 64 · x 14 · width 4",
+            "confidence": 0.74,
+            "unknown": [
+              "depth",
+              "flow direction",
+              "distance"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "inferred",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "row 64 · x 14 · width 4",
+                "confidence": 0.74,
+                "origin": "inferred"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "bend"
+            ]
+          },
+          {
+            "id": "n12",
+            "kind": "grove",
+            "position": [
+              -68,
+              0,
+              -68
+            ],
+            "scale": [
+              93,
+              18,
+              86
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "green bank regions",
+            "confidence": 0.61,
+            "unknown": [
+              "species",
+              "extent",
+              "position"
+            ],
+            "subtype": "grove",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "procedural",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "green bank regions",
+                "confidence": 0.61,
+                "origin": "procedural"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "grove"
+            ]
+          },
+          {
+            "id": "n13",
+            "kind": "grove",
+            "position": [
+              282,
+              0,
+              82
+            ],
+            "scale": [
+              82,
+              16,
+              84
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "green bank regions",
+            "confidence": 0.61,
+            "unknown": [
+              "species",
+              "extent",
+              "position"
+            ],
+            "subtype": "grove",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false,
+            "origin": "procedural",
+            "support": [
+              {
+                "source": 0,
+                "evidence": "green bank regions",
+                "confidence": 0.61,
+                "origin": "procedural"
+              }
+            ],
+            "uncertainty": {
+              "scale": null,
+              "yaw": null
+            },
+            "candidates": [
+              "grove"
+            ]
+          },
+          {
+            "id": "quay0",
+            "kind": "hall",
+            "subtype": "quay",
+            "position": [
+              -245,
+              0,
+              -180
+            ],
+            "scale": [
+              42,
+              25,
+              32
+            ],
+            "yaw": 0,
+            "source": 1,
+            "evidence": "authored landing",
+            "confidence": 1,
+            "origin": "specified",
+            "unknown": [],
+            "shape": "box",
+            "locked": false,
+            "material": null,
+            "motion": null
+          },
+          {
+            "id": "quay1",
+            "kind": "hall",
+            "subtype": "quay",
+            "position": [
+              460,
+              0,
+              -190
+            ],
+            "scale": [
+              42,
+              31,
+              32
+            ],
+            "yaw": 0,
+            "source": 1,
+            "evidence": "authored landing",
+            "confidence": 1,
+            "origin": "specified",
+            "unknown": [],
+            "shape": "box",
+            "locked": false,
+            "material": null,
+            "motion": null
+          },
+          {
+            "id": "quay2",
+            "kind": "hall",
+            "subtype": "quay",
+            "position": [
+              -190,
+              0,
+              50
+            ],
+            "scale": [
+              42,
+              37,
+              32
+            ],
+            "yaw": 0,
+            "source": 1,
+            "evidence": "authored landing",
+            "confidence": 1,
+            "origin": "specified",
+            "unknown": [],
+            "shape": "box",
+            "locked": false,
+            "material": null,
+            "motion": null,
+            "lift": 41
+          },
+          {
+            "id": "quay3",
+            "kind": "hall",
+            "subtype": "quay",
+            "position": [
+              410,
+              0,
+              -42
+            ],
+            "scale": [
+              42,
+              43,
+              32
+            ],
+            "yaw": 0,
+            "source": 1,
+            "evidence": "authored landing",
+            "confidence": 1,
+            "origin": "specified",
+            "unknown": [],
+            "shape": "box",
+            "locked": false,
+            "material": null,
+            "motion": null,
+            "lift": 45
+          }
+        ],
+        "relations": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "confidence": 0.5,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.5
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "confidence": 0.5,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.5
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "relation": "flows",
+            "confidence": 0.5,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.5
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "flows",
+            "confidence": 0.5,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.5
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "flows",
+            "confidence": 0.5,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.5
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "relation": "flows",
+            "confidence": 0.5,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.5
+          },
+          {
+            "from": "n7",
+            "to": "n8",
+            "relation": "flows",
+            "confidence": 0.5,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.5
+          },
+          {
+            "from": "n8",
+            "to": "n9",
+            "relation": "flows",
+            "confidence": 0.5,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.5
+          },
+          {
+            "from": "n9",
+            "to": "n10",
+            "relation": "flows",
+            "confidence": 0.5,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.5
+          },
+          {
+            "from": "n10",
+            "to": "n11",
+            "relation": "flows",
+            "confidence": 0.5,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.5
+          },
+          {
+            "from": "n12",
+            "to": "n11",
+            "relation": "bank",
+            "confidence": 0.62,
+            "strength": "soft",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.61
+          },
+          {
+            "from": "n13",
+            "to": "n11",
+            "relation": "bank",
+            "confidence": 0.62,
+            "strength": "soft",
+            "priority": 50,
+            "source": 0,
+            "gap": 0,
+            "supportConfidence": 0.61
+          },
+          {
+            "from": "quay0",
+            "to": "quay1",
+            "relation": "crosses",
+            "gap": 14,
+            "source": 1,
+            "strength": "hard",
+            "priority": 90,
+            "confidence": 1
+          },
+          {
+            "from": "quay2",
+            "to": "quay3",
+            "relation": "crosses",
+            "gap": 12,
+            "source": 1,
+            "strength": "hard",
+            "priority": 90,
+            "confidence": 1
+          },
+          {
+            "from": "quay0",
+            "to": "quay2",
+            "relation": "connects",
+            "gap": 8,
+            "source": 1,
+            "strength": "hard",
+            "priority": 90,
+            "confidence": 1
+          },
+          {
+            "from": "quay1",
+            "to": "quay3",
+            "relation": "connects",
+            "gap": 8,
+            "source": 1,
+            "strength": "hard",
+            "priority": 90,
+            "confidence": 1
+          },
+          {
+            "from": "quay2",
+            "to": "quay0",
+            "relation": "above",
+            "gap": 8,
+            "source": 1,
+            "strength": "hard",
+            "priority": 90,
+            "confidence": 1
+          },
+          {
+            "from": "quay3",
+            "to": "quay1",
+            "relation": "above",
+            "gap": 6,
+            "source": 1,
+            "strength": "hard",
+            "priority": 90,
+            "confidence": 1
+          }
+        ],
+        "regions": [],
+        "constraints": [],
+        "measurements": [
+          {
+            "space": "pixels",
+            "size": [
+              128,
+              80
+            ],
+            "regions": [
+              {
+                "bounds": [
+                  0,
+                  0,
+                  126,
+                  79
+                ],
+                "area": 5415,
+                "perimeter": 5604,
+                "rgb": [
+                  85,
+                  94,
+                  83
+                ],
+                "fill": 0.533
+              },
+              {
+                "bounds": [
+                  49,
+                  17,
+                  112,
+                  59
+                ],
+                "area": 1162,
+                "perimeter": 1170,
+                "rgb": [
+                  133,
+                  130,
+                  112
+                ],
+                "fill": 0.422
+              },
+              {
+                "bounds": [
+                  9,
+                  10,
+                  59,
+                  50
+                ],
+                "area": 496,
+                "perimeter": 362,
+                "rgb": [
+                  130,
+                  128,
+                  112
+                ],
+                "fill": 0.237
+              },
+              {
+                "bounds": [
+                  96,
+                  51,
+                  127,
+                  79
+                ],
+                "area": 476,
+                "perimeter": 683,
+                "rgb": [
+                  110,
+                  120,
+                  111
+                ],
+                "fill": 0.513
+              },
+              {
+                "bounds": [
+                  0,
+                  0,
+                  13,
+                  45
+                ],
+                "area": 236,
+                "perimeter": 306,
+                "rgb": [
+                  129,
+                  130,
+                  115
+                ],
+                "fill": 0.366
+              },
+              {
+                "bounds": [
+                  62,
+                  67,
+                  84,
+                  79
+                ],
+                "area": 170,
+                "perimeter": 206,
+                "rgb": [
+                  103,
+                  112,
+                  102
+                ],
+                "fill": 0.569
+              },
+              {
+                "bounds": [
+                  105,
+                  14,
+                  127,
+                  33
+                ],
+                "area": 167,
+                "perimeter": 212,
+                "rgb": [
+                  125,
+                  124,
+                  107
+                ],
+                "fill": 0.363
+              },
+              {
+                "bounds": [
+                  120,
+                  29,
+                  127,
+                  58
+                ],
+                "area": 88,
+                "perimeter": 124,
+                "rgb": [
+                  124,
+                  132,
+                  123
+                ],
+                "fill": 0.367
+              },
+              {
+                "bounds": [
+                  117,
+                  0,
+                  127,
+                  11
+                ],
+                "area": 69,
+                "perimeter": 88,
+                "rgb": [
+                  116,
+                  125,
+                  113
+                ],
+                "fill": 0.523
+              },
+              {
+                "bounds": [
+                  71,
+                  18,
+                  83,
+                  26
+                ],
+                "area": 69,
+                "perimeter": 95,
+                "rgb": [
+                  125,
+                  125,
+                  109
+                ],
+                "fill": 0.59
+              }
+            ],
+            "contiguous": 10,
+            "projection": "bank design",
+            "flowDirection": null,
+            "metricScale": null
+          }
+        ]
+      }
+    }
+  ],
+  "view": {
+    "mode": "orbit",
+    "position": [
+      525,
+      425,
+      480
+    ],
+    "target": [
+      108,
+      115,
+      -73
+    ],
+    "cut": 260
+  }
+}
