@@ -1,6 +1,8 @@
-# Convergence · Beta.1 candidate · Field manual
+# Convergence · Beta.1 · Field manual
 
-Review candidate. Beta publication is pending. [Contracts and limits](convergence.md)
+[Try Convergence](https://styayur.github.io/V2Wpro/preview/convergence/) · [Offline build](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0-beta.1) · [Release notes](release-0.10.0-beta.1.md) · [Contracts and limits](convergence.md)
+
+This prerelease uses a separate preview. [Stable](https://styayur.github.io/V2Wpro/) remains on 0.9.1. Export your original project before editing.
 
 Import Confluence Basin. Press E, choose Genesis and check gallery clearance. Select the upper gallery and hold W until contact. Release W, reopen the check and compare the extensions. Export the review or apply the proposal. Fly west again for 50 m and release W. Reopen the check to see the result. Look back toward the entrance or undo the edit in Genesis.
 
@@ -21,7 +23,7 @@ Extract the entire offline ZIP and open Open.html, or use the separate preview. 
 
 Try “river, dense forest on the west bank, steep cliffs, two-level branch caves”. Look below the surface or use a section. For an artificial layout try “river, 3 towers on the east bank within a district, connect by footpath”. The middle tower starts on an arterial. Change the south coordinate of n5 to 82 m before generation. Reopen with E and Genesis. Wait for terrain to finish before saving. Export through Exchange and import via B. Esc returns and i opens help. Check media rights before sharing a project containing a thumbnail.
 
-The Alpha library is separate. Old projects and scene graphs are readable. Keep Alpha exports separate from Stable saves. Single views lack reliable scale and depth. Cuts may cross unrelated spaces. Only specified meshes and probes are tested. Motion attributes are descriptive. Video support depends on local codecs. See [protocol and limits](toposemantics.md).
+On this site, Beta shares the project library with the Alpha.2 and Alpha.3 previews. Stable uses a separate library. Export a backup before switching versions. Old projects and scene graphs are readable. Single views lack reliable scale and depth. Cuts may cross unrelated spaces. Only specified meshes and probes are tested. Motion attributes are descriptive. Video support depends on local codecs. See [protocol and limits](toposemantics.md).
 
 
 ## Follow a watershed

@@ -50,7 +50,13 @@ node tools/convergence-soak.js dist playtest/endurance 28800
 
 真实反馈只审查有触碰、直线、定高且能从三角面前向扫掠复核的短程记录。重放时要求旧图、参数、候选、排序和结果完全一致。建筑降高、河床拓宽、支洞延伸分别检验。优先完整硬约束和代价不增，比较局部重建范围及尺寸相对变化。尺寸变化只近似表达设计损失。没有自动美学评价。用户可拒绝提案，保留原图，或提交后撤销。
 
-Skimmer-Scraper 的消费端审查见 [#143](https://github.com/styayur/Skimmer-Scraper/pull/143)，基于 [#142](https://github.com/styayur/Skimmer-Scraper/pull/142)。以 8a4c36f 单独编译的 convergence 模式验证 0.9.1 提供器和 0.7.0 运动内核。原生产配置保持不变。真实离场配对使用另一个 4eb9822 游戏构建的 legacy 模式。执行以下命令时 dist 必须分别来自对应的干净构建。
+## 已部署的飞行宿主
+
+[Skimmer-Scraper 0.18.0](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.18.0) 的 Web 和 Windows 客户端来自[同一提交](https://github.com/styayur/Skimmer-Scraper/commit/2de63391af87535e1068ff553feb0f05a7b8a67e)。[河口航道](https://styayur.github.io/Skimmer-Scraper/?theme=v2w091-estuary&seed=8131&gen=4) 等显式 v2w091- 链接采用 v2w-stream 0.9.1 和 Jielliuq 0.7.0。原九世界沿用已有身份。新链接添加 &motion=legacy 可在同一地形上切换旧运动模型。正式端没有直接载入 Beta 编辑工程。查看飞行宿主发行包中的 v0.18.0.json、原始轨迹和安装回执，可核对两个包的来源与实际运行内核。
+
+## 早期实验与反例
+
+Skimmer-Scraper 的消费端审查见 [#143](https://github.com/styayur/Skimmer-Scraper/pull/143)，基于 [#142](https://github.com/styayur/Skimmer-Scraper/pull/142)。以 8a4c36f 单独编译的 convergence 模式验证 0.9.1 提供器和 0.7.0 运动内核。当时的生产配置保持不变。真实离场配对使用另一个 4eb9822 游戏构建的 legacy 模式。执行以下命令时 dist 必须分别来自对应的干净构建。
 
 ~~~powershell
 $env:REAL_BOWL=1
@@ -67,3 +73,9 @@ node tools/stream-pilot.js ../review-build v2w091-luminous-subterra 8131 playtes
 原始 5 个巡航失败全复现。新增 5 种子，2 种速度，3 个位置，2 个操纵方向，120 对共 240 次，起伏系数均为 1。0.55 秒两组均无触盾。1 秒触盾 9 次降到 0 次，旧组 5 次，新组 4 次。切线预测小于等于 1 米余量触发抬头，40 次干预，31 次误报，0 次漏报。预测耗时中位 0.605 毫秒，P95 为 1.806 毫秒。首次离场点的配对差中位 0.565 米，P95 为 11.26 米，最大 27.80 米。差不超过 3 米的 104 对中，触盾为 8 与 0。观察到的改善限于上述辅助输入，无内核改进或通用曲面安全结论。
 
 视觉仍采用启发式。双视图实验、动态距离与自动反馈脚本需显式调用，关闭时无需 Python、模型或远程服务。失败时保留原工程并在独立副本重试。见 [空间认知研究](spatial.md)。
+
+另有两个修改中的地形实验未通过。一次贴面飞行累计约 806.37 米时重新捕获表面，最后总距离超过 10 千米也未通过连续性检查。另一次在 33.66 秒触盾。后续修改坡面最高抬升约 44.06 米，另有主动爬升试飞。两者都改变了条件，原失败保留在证据包 verification/historical 下。
+
+2026-12-26 04:07:25 至 12:09:21 UTC，以 [5a49b6a](https://github.com/styayur/V2Wpro/commit/5a49b6ae672bf5c99593f9b9e1ff0c6429c3ba19) 的 Chromium 构建在 1,250 米高度验证持续运行。墙钟历时 28,916.204 秒，1,920 段有效运动各计 15 秒，32 轮编辑、96 次切换。最长采样间隔 15.369 秒。首次在 780 米高度的试验于第 61 段出现 18 帧阻挡。调整高度改变了测试条件，未证明任意地形都能安全通过。
+
+证据包 verification/soak 内的采样和报告对应完整八小时试验。核对 build-manifest.json 中 167 个站点内容摘要，同时核对仓库提交与独立版本清单。早期两次未完成记录均另存，不拼接时长。300 秒检查只供 CI 冒烟验证。
