@@ -9,11 +9,24 @@ on:
         description: Full accepted main SHA to deploy
         required: true
         type: string
+      preview_version:
+        description: Audited preview to stage when both pins are supplied
+        type: choice
+        default: 0.10.0-alpha.1
+        options:
+          - 0.10.0-alpha.1
+          - 0.10.0-alpha.2
+          - 0.10.0-alpha.3
+          - 0.10.0-beta.1
+          - 0.10.0-rc.1
+      preview_run:
+        description: Optional preview review push run ID for a prepublication bundle
+        type: string
       preview_sha:
-        description: Optional published Alpha source SHA for the isolated preview
+        description: Optional source SHA for the isolated preview
         type: string
       preview_digest:
-        description: Expected SHA-256 of the published Alpha offline ZIP
+        description: Expected SHA-256 of the preview offline ZIP
         type: string
 permissions:
   contents: read
@@ -54,6 +67,9 @@ jobs:
       - run: npm ci
       - run: npm test
   verify:
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # originally v7, v7.0.1
@@ -84,15 +100,46 @@ jobs:
       - run: node tools/semantic-compare.js playtest/cuts.json
       - run: node tools/toposemantics.js examples/toposemantics/harbor.txt playtest/harbor 3 8131 dist
       - run: node tools/stamp-site.js
-      - name: Stage isolated Toposemantics preview
+      - name: Stage isolated preview with pinned historical sites
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.expected_sha == github.sha && inputs.preview_sha != ''
         env:
+          PREVIEW_RUN: ${{ inputs.preview_run }}
+          PREVIEW_VERSION: ${{ inputs.preview_version }}
           PREVIEW_SHA: ${{ inputs.preview_sha }}
           PREVIEW_DIGEST: ${{ inputs.preview_digest }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v0.10.0-alpha.1 -p V2Wpro-v0.10.0-alpha.1-offline.zip
-          python tools/preview.py V2Wpro-v0.10.0-alpha.1-offline.zip "$PREVIEW_DIGEST" "$PREVIEW_SHA"
+          branch=codex/toposemantics-alpha
+          case "$PREVIEW_VERSION" in
+            0.10.0-alpha.1|0.10.0-alpha.2) ;;
+            0.10.0-alpha.3|0.10.0-beta.1|0.10.0-rc.1)
+              # Keep the established Alpha.2 URL and byte-for-byte Stable site.
+              gh release download v0.10.0-alpha.2 -p V2Wpro-v0.10.0-alpha.2-offline.zip
+              python tools/preview.py V2Wpro-v0.10.0-alpha.2-offline.zip 1b8b17eb7f4d8e37aee2cfdc03f99801851b2493a6f8f19df35826f7b75906c3 675247ae861ab7319582db4929cadd015a6b6ef1 0.10.0-alpha.2
+              if [[ "$PREVIEW_VERSION" != "0.10.0-alpha.3" ]]; then
+                if [[ "$PREVIEW_VERSION" == "0.10.0-beta.1" ]]; then branch=codex/convergence; fi
+                gh release download v0.10.0-alpha.3 -p V2Wpro-v0.10.0-alpha.3-offline.zip
+                python tools/preview.py V2Wpro-v0.10.0-alpha.3-offline.zip c79046a56d59068564929b2279f1dad0e51a30ef4e32a0fcf5deeab7e49f1df2 c88a77a6ba26aec514ef5a8681cc3dd87b96747a 0.10.0-alpha.3
+              fi
+              if [[ "$PREVIEW_VERSION" == "0.10.0-rc.1" ]]; then
+                gh release download v0.10.0-beta.1 -p V2Wpro-v0.10.0-beta.1-offline.zip
+                python tools/preview.py V2Wpro-v0.10.0-beta.1-offline.zip 291003fb05d765c336ff887ff2a14c28f292ca48be04af3aab97aa7a0dd59c1d 30860ce0ca5cc7bf66341297130a50ea1e13a57f 0.10.0-beta.1
+              fi
+              ;;
+            *) exit 1 ;;
+          esac
+          archive="V2Wpro-v${PREVIEW_VERSION}-offline.zip"
+          if [[ -n "$PREVIEW_RUN" ]]; then
+            [[ "$PREVIEW_RUN" =~ ^[0-9]+$ && "$PREVIEW_SHA" =~ ^[a-f0-9]{40}$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREVIEW_RUN" | jq -e --arg branch "$branch" --arg sha "$PREVIEW_SHA" '
+              .head_sha == $sha and .event == "push" and .head_branch == $branch and .head_repository.full_name == "styayur/V2Wpro" and
+              .path == ".github/workflows/alpha-review.yml" and .conclusion == "success"'
+            gh run download "$PREVIEW_RUN" -n preview-bundle -D "$RUNNER_TEMP/preview"
+            archive="$RUNNER_TEMP/preview/$archive"
+          else
+            gh release download "v$PREVIEW_VERSION" -p "$archive"
+          fi
+          python tools/preview.py "$archive" "$PREVIEW_DIGEST" "$PREVIEW_SHA" "$PREVIEW_VERSION"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # originally v5, v5.0.0
         with:
           path: dist
