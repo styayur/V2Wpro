@@ -87,8 +87,32 @@ function pilotLabels(){
   return [['KeyW','↑',t('Forward','前进')],['KeyS','↓',t('Back','后退')],['KeyA','←',t('Left','左移')],
     ['KeyD','→',t('Right','右移')],['ArrowUp','＋',t('Rise','上升')],['ArrowDown','−',t('Lower','下降')]];
 }
+// Chromium can suppress the compatibility click immediately after a pinch
+// and viewport resize. Complete a single, stationary touch on its own button.
+// Native click remains responsible for keyboard, mouse and assistive input.
+function quickTouch(button){
+  let start;
+  button.addEventListener('touchstart',e=>{
+    start=e.touches.length===1?e.touches[0]:null;
+  },{passive:true});
+  button.addEventListener('touchmove',e=>{
+    const p=e.touches[0];
+    if(e.touches.length!==1||!start||Math.hypot(p.clientX-start.clientX,p.clientY-start.clientY)>8)start=null;
+  },{passive:true});
+  button.addEventListener('touchcancel',()=>{start=null});
+  button.addEventListener('touchend',e=>{
+    if(!e.cancelable)return;
+    e.preventDefault();
+    const p=e.changedTouches[0],initial=start;
+    start=null;
+    if(initial&&p.identifier===initial.identifier&&!e.touches.length&&
+      Math.hypot(p.clientX-initial.clientX,p.clientY-initial.clientY)<=8&&
+      button.contains(document.elementFromPoint(p.clientX,p.clientY)))button.click();
+  },{passive:false});
+}
 function controls(){
   quick();
+  for(const b of document.querySelectorAll('#quick button'))quickTouch(b);
   const {runtime}=state,coarse=matchMedia('(pointer:coarse)').matches;
   const pilot=$('pilot');
   for(const [code,label,description] of pilotLabels()){
