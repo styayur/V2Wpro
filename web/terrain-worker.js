@@ -8,8 +8,8 @@ self.onmessage=({data})=>{
       self.postMessage({bytes},[bytes.buffer]);
       return;
     }
-    const tile=packet(data);
+    const start=performance.now(),tile=packet(data);
     Object.assign(tile,tileBounds(tile.positions,tile.far));
-    self.postMessage({tile},[tile.positions.buffer,tile.colors.buffer,tile.groups.buffer,...(tile.liquid?[tile.liquid.buffer]:[])]);
-  }catch(err){self.postMessage({error:err.message})}
+    self.postMessage({id:data.id,epoch:data.epoch,tile,ms:performance.now()-start},[tile.positions.buffer,tile.colors.buffer,tile.groups.buffer,...(tile.liquid?[tile.liquid.buffer]:[])]);
+  }catch(err){self.postMessage({id:data.id,epoch:data.epoch,error:err.message})}
 };

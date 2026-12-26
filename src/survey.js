@@ -76,6 +76,12 @@ export function cavePath(b){
 }
 
 export function assess(project){
+  return inspectScene(project).report;
+}
+
+// Share triangle packets only inside one synchronous verification. Reusing
+// this snapshot across revisions would mix two different sets of geometry.
+export function inspectScene(project){
   const inspector0=inspector(project);
   const {model:b,tile,tiles,path}=inspector0;
   const {theme,seed}=project,rules=b.r;
@@ -120,8 +126,8 @@ export function assess(project){
   const score=round(40*(seen.size/Math.max(rules.plan.length,1))+
     20*(edges.length?fulfilled/edges.length:1)+10*dry+Math.min(biomes.size,7)*2+
     Math.min(8,cave.margin)+(transit?Math.min(8,transit.margin):8)-100*failures.length);
-  return {score,failures,anchors,confirmedDirectionalEdges:fulfilled,edges:edges.length,
-    triangles,trees,wet,biomes:[...biomes],downhill:net.edges.length,areas:cells.areas,filled:cells.fill,cave,transit,overview};
+  return {geometry:inspector0,report:{score,failures,anchors,confirmedDirectionalEdges:fulfilled,edges:edges.length,
+    triangles,trees,wet,biomes:[...biomes],downhill:net.edges.length,areas:cells.areas,filled:cells.fill,cave,transit,overview}};
 }
 
 export function iterate(g,budget=4){

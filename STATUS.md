@@ -1,6 +1,20 @@
-# Integration
+# Convergence 0.10.0-rc.1
 
-The workshop, CLI and stream package target 0.9.1. See the [acceptance record](docs/integration.md), [user manual](docs/manual.md) and [published versions](https://github.com/styayur/V2Wpro/releases). The downstream host remains responsible for motion validation. A generator version, seed, rules and camera region identify the static export.
+[Release scope](docs/release-0.10.0-rc.1.md) · [SDK and migration](docs/sdk.md) · [Preview](https://styayur.github.io/V2Wpro/preview/convergence-rc/)
+
+# Convergence 0.10.0-beta.1
+
+[Convergence](https://styayur.github.io/V2Wpro/preview/convergence/) is the prerelease track. [Stable 0.9.1](https://styayur.github.io/V2Wpro/) and both historical Alpha previews stay available. See the [field manual](docs/manual.md), [release notes](docs/release-0.10.0-beta.1.md) and [integration limits](docs/convergence.md).
+
+[Skimmer-Scraper 0.18.0](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.18.0) uses the 0.9.1 terrain provider and Jielliuq 0.7.0 on designated links. The 0.10.0-beta.1 stream package remains a separate research and authoring release.
+
+# Spatial Cognition Alpha.3 history
+
+See [the study](docs/spatial.md) and [release scope](docs/release-0.10.0-alpha.3.md). Production flight admission and Beta qualification remain separate.
+
+# Toposemantics Alpha history
+
+The original workshop, CLI and stream package targeted 0.10.0-alpha.1. See the [acceptance record](docs/toposemantics.md), [user manual](docs/manual.md) and [published versions](https://github.com/styayur/V2Wpro/releases). The downstream host remains responsible for motion validation. A generator version, seed, rules and camera region identify the static export.
 
 ## Colorful Worlds Alpha history
 

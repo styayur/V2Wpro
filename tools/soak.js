@@ -16,7 +16,7 @@ assert.ok(Number.isFinite(seconds)&&seconds>0&&seconds<=86400);
 fs.mkdirSync(path.dirname(out),{recursive:true});
 const site=await serve(dir);
 const browser=await chromium.launch({channel:'chromium',args:['--enable-precise-memory-info',
-  ...(process.env.D3D?['--use-angle=d3d11','--enable-webgl','--ignore-gpu-blocklist']:['--enable-unsafe-swiftshader'])]});
+  ...(process.env.D3D?['--use-angle=d3d11','--enable-webgl','--ignore-gpu-blocklist']:['--use-angle=swiftshader','--enable-unsafe-swiftshader'])]});
 const page=await browser.newPage({viewport:{width:960,height:600}});
 const errors=[],samples=[];
 const report={profile,seconds,themes,started:new Date().toISOString(),browser:browser.version(),
@@ -36,6 +36,8 @@ const snap=async()=>{
   const ms=dt.slice(1).sort((a,b)=>a-b);
   return {pending:v2w.stats.pending,theme:v2w.project.theme,seed:v2w.project.seed,frames,loaded,unloaded,bytes,peakBytes,
     reused,pooledBytes,groupBytes,tiles,near,hits,stalls,geometries,position,scale,contextRestores,workerRestarts,
+    p50:ms[Math.floor(ms.length*.50)],p99:ms[Math.floor(ms.length*.99)],
+    worker:v2w.stats.worker,blocked:window.blocked,software:v2w.stats.software,
     p95:ms[Math.floor(ms.length*.95)],heap:performance.memory.usedJSHeapSize};
   },null,{timeout:60000});
   try{return await handle.jsonValue()}finally{await handle.dispose()}
@@ -43,6 +45,10 @@ const snap=async()=>{
 try{
   await page.goto(site.url);await ready();
   report.gpu=await page.evaluate(()=>{
+    window.blocked={count:0,ms:0,max:0};
+    new PerformanceObserver(list=>{for(const e of list.getEntries()){
+      blocked.count++;blocked.ms+=e.duration;blocked.max=Math.max(blocked.max,e.duration)
+    }}).observe({type:'longtask'});
     const gl=document.querySelector('canvas').getContext('webgl2');
     return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL);
   });

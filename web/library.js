@@ -1,7 +1,8 @@
 import {local as t,chinese} from './locale.js';
 import {el,box,alertUser,safe,button,field,save} from './popover.js';
-import {makeProject,readProject,loadLibrary,writeLibrary} from '../src/project.js';
+import {makeProject,readProject,libraryKey,loadLibrary,writeLibrary} from '../src/project.js';
 import {themes as original,geoThemes} from '../stream/index.js';
+import {flightRegion} from '../src/flight-region.js';
 import {readDiagnostic} from '../src/flight-diagnostic.js';
 
 const themes=[...original,...geoThemes];
@@ -29,19 +30,30 @@ export function seedOf(value){
 }
 function exportProject(p){save('v2w-'+p.seed+'.json',JSON.stringify(p,null,2))}
 export function setupLibrary(state,menu,openWorld){
-  let entries=[],recovered=false;
+  let entries=[],recovered=false,baseline;
   try{
+    baseline=localStorage.getItem(libraryKey);
     const result=loadLibrary(localStorage);entries=result.entries;recovered=result.recovered;
     if(recovered)alertUser(t('Damaged library. Using the last readable snapshot.','世界库已损坏，已读取上次可用的快照。'));
   }catch{alertUser(t('Local storage unavailable. Export to a file.','无法使用本地存储，请导出文件。'))}
-  function store(next){entries=writeLibrary(localStorage,next);recovered=false}
+  function store(next){
+    try{
+      entries=writeLibrary(localStorage,next,baseline);
+      baseline=localStorage.getItem(libraryKey);recovered=false;
+    }catch(e){
+      if(e.message==='LIBRARY_CONFLICT')throw Error(t('Another tab changed this library. Export your edits and reload.','其他页面已改动世界库。请导出修改，再刷新页面。'));
+      if(e.message==='LIBRARY_DAMAGED')throw Error(t('Library unreadable. Export this project to a file.','世界库无法读取。请将工程导出到文件。'));
+      throw e;
+    }
+  }
   function remember(project,thumbnail,star=false,id=crypto.randomUUID()){
     store([{project,thumbnail,id,star},...entries.filter(row=>row.id!==id)]);
     return id;
   }
   function active(){
+    if(state.compare)throw Error(t('Return to the edited version first','请先返回编辑版本'));
     if(!state.runtime)return {...readProject(window.v2w.world),name:state.p.name};
-    return {...state.runtime.project,view:state.runtime.view()};
+    return readProject({...state.runtime.project,view:state.runtime.view()});
   }
   function saveCurrent(star=false,copy=false){
     if(state.runtime&&(state.runtime.stats.pending||state.runtime.stats.lastFailure))throw Error(t('Wait for the terrain to finish loading','请等待地形加载完成'));
@@ -78,7 +90,9 @@ export function setupLibrary(state,menu,openWorld){
     input.onchange=safe(async()=>{
       const file=input.files[0];if(!file)return;
       if(file.size>3000000)throw Error(t('Project exceeds 3 MB','工程超过 3 MB'));
-      start(readProject(JSON.parse(await file.text())));
+      const text=await file.text();
+      if(!input.isConnected||input.files[0]!==file)return;
+      start(readProject(JSON.parse(text)));
     });
     menu.show(t('Import','导入'),box('content',field(t('V2W project or WorldIR 1.0 / 2.0','V2W 工程或 WorldIR 1.0 / 2.0'),input),
       el('p',t('For a WorldIR with custom GLB files use the CLI preview.','含自定义 GLB 的 WorldIR 请用 CLI 预览。'))));
@@ -157,21 +171,41 @@ export function setupLibrary(state,menu,openWorld){
       },'capture'));
     if(state.runtime)body.append(button(t('Near GLB','近景 GLB'),()=>{
       if(state.runtime.stats.pending)throw Error(t('Wait for terrain','请等待地形加载'));
+      for(const id of ['use-region','use-transect']){
+        const field=document.getElementById(id);
+        if(field){field.checked=false;field.dispatchEvent(new Event('change'))}
+      }
       save(state.p.theme+'-'+state.p.seed+'.glb',state.runtime.glb(),'model/gltf-binary');
     },'export-glb'));
     const content=box('content',body);
     if(state.runtime){
       const longRoute=el('input','',{type:'checkbox',id:'use-transect'});
       const feedback=el('p','',{role:'status'});
+      const region=el('input','',{type:'checkbox',id:'use-region'});
+      const supported=['estuary','snowmelt'].includes(state.p.theme);
+      if(supported){
+        body.append(button(t('Skimmer GLB','Skimmer 飞行区'),()=>{
+          if(state.runtime.stats.pending||state.runtime.stats.lastFailure)throw Error(t('Check terrain coverage','请检查地形覆盖'));
+          const p=active();
+          save(p.theme+'-'+p.seed+'-flight.glb',flightRegion(p).bytes,'model/gltf-binary');
+          region.checked=true;region.dispatchEvent(new Event('change'));
+        },'export-region','primary'));
+        content.append(el('p',t('Import the static 660 m square in Skimmer’s local library with its original entry. Return the flight report here.','在 Skimmer 本地世界库载入 660 米见方的静态飞行区，保留原入口。将飞行报告带回此处。')),
+          field(t('Match report to Skimmer GLB','按 Skimmer 飞行区核对报告'),region));
+      }else content.append(el('small',t('Skimmer flight regions require Estuary or Snowmelt.','Skimmer 飞行区仅支持河口或融雪地貌。')));
       let exporting=false;
       async function flightFile(){
+        if(region.checked)return flightRegion(active()).bytes;
         if(!longRoute.checked)return state.runtime.glb();
         if(exporting)throw Error(t('Export already running','已在导出'));
         const p=active();
         const worker=new Worker(window.v2wFiles?.worker??new URL('./terrain-worker.js',document.baseURI));
         exporting=true;
         try{
-          return await new Promise((resolve,reject)=>{
+          let timer;
+          try{return await new Promise((resolve,reject)=>{
+            timer=setTimeout(()=>reject(Error(t('Export timed out','导出超时'))),30000);
+            worker.onmessageerror=()=>reject(Error(t('Invalid worker reply','导出线程响应无效')));
             worker.onerror=()=>reject(Error(t('Export worker failed','导出线程异常')));
             worker.onmessage=({data})=>{
               if(data.error)reject(Error(data.error));
@@ -179,14 +213,15 @@ export function setupLibrary(state,menu,openWorld){
               else feedback.textContent=data.done+' / '+data.total;
             };
             worker.postMessage({transect:p});
-          });
+          })}finally{clearTimeout(timer)}
         }finally{worker.terminate();feedback.textContent='';exporting=false}
       }
       if(themes.slice(0,2).includes(state.p.theme)){
         const line=button(t('Valley GLB · 10.8 km','河谷 GLB · 10.8 公里'),async()=>{
-          longRoute.checked=true;
+          longRoute.checked=true;longRoute.dispatchEvent(new Event('change'));
           const name=state.p.theme+'-'+state.p.seed+'-valley.glb';
-          save(name,await flightFile(),'model/gltf-binary');
+          const bytes=await flightFile();
+          if(line.isConnected)save(name,bytes,'model/gltf-binary');
         },'export-transect');
         body.append(line);
         content.append(feedback,field(t('Read a valley flight report','按长河谷区域核对报告'),longRoute));
@@ -197,12 +232,16 @@ export function setupLibrary(state,menu,openWorld){
         const file=report.files[0];if(!file)return;
         result.textContent='';
         if(file.size>8*1024*1024||state.runtime.stats.pending)throw Error(t('Check file size and terrain coverage','请检查文件大小和区块加载进度'));
+        const project=state.runtime.project,kind=[region.checked,longRoute.checked].join();
         const bytes=await flightFile();
         const hash=await crypto.subtle.digest('SHA-256',bytes);
         const digest=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
         const r=readDiagnostic(JSON.parse(await file.text()),digest,bytes.length);
+        if(!report.isConnected||file!==report.files[0]||project!==state.runtime.project||
+          kind!==[region.checked,longRoute.checked].join())return;
         result.textContent=r.outcome+' · '+r.impacts+t(' impacts · ',' 次撞击 · ')+r.longestContinuousMeters.toFixed(1)+t(' m glide',' 米连续滑行')+(r.truncated?t(' · first two minutes',' · 仅前两分钟'):'');
       });
+      region.onchange=longRoute.onchange=()=>{result.textContent='';report.value=''};
       content.append(field(t('Skimmer report for the selected GLB','所选 GLB 的 Skimmer 报告'),report),result);
     }
     menu.show(t('Save & export','保存与导出'),content);

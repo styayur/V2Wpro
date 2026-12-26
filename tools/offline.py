@@ -42,9 +42,16 @@ files['README.txt'] = ('Extract the entire ZIP and open Open.html in a WebGL2 br
                        'Export projects to files before moving the folder.\n'
                        '完整解压后，用支持 WebGL2 的浏览器打开 Open.html。移动目录前请先导出工程。\n'
                        +manifest['version']+' '+manifest['commit']+'\n').encode()
-for file in ['docs/integration.md','docs/manual.md','docs/manual.zh-CN.md','docs/release-'+manifest['version']+'.md','docs/geogenesis.md','docs/consolidation.md']:
+for file in ['docs/sdk.md','docs/convergence.md','docs/spatial.md','docs/fusion.md','docs/toposemantics.md','docs/integration.md','docs/manual.md','docs/manual.zh-CN.md','docs/release-'+manifest['version']+'.md','docs/geogenesis.md','docs/consolidation.md']:
     files[file]=(root/file).read_bytes().replace(b'../web/guide.html',b'../guide.html')
+for file in ['sdk.d.ts','src/agent.d.ts','stream/index.d.ts','tools/agent-example.js','tools/region-play.js','tools/static-motion.js']:
+    files[file]=(root/file).read_bytes()
 files['docs/compiler.md']=(root/'docs/compiler.md').read_bytes()
+for folder in ['evidence/convergence/gallery','evidence/convergence/gallery-en','evidence/convergence/legs','evidence/convergence','evidence/spatial','evidence/fusion', 'evidence/toposemantics', 'evidence/integration']:
+    for file in sorted((root/folder).iterdir()):
+        if file.is_file() and file.suffix in ['.jpg','.png','.json','.webm']:
+            files[file.relative_to(root).as_posix()] = file.read_bytes()
+files['skills/v2wpro/SKILL.md'] = (root/'skills/v2wpro/SKILL.md').read_bytes()
 archive = out/('V2Wpro-v'+manifest['version']+'-offline.zip')
 with ZipFile(archive,'w') as z:
     for name, content in sorted(files.items()):

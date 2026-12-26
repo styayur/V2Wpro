@@ -1,3 +1,4 @@
+import {dirtyTiles,tileDigest} from '../src/incremental.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {size,streamSpawn,themes,tideway,isGeo,geoThemes,geoPose,stage} from '../stream/index.js';
@@ -111,9 +112,12 @@ export function streamView(canvas,events) {
       '#include <normal_fragment_maps>\nnormal=normalize(normal+.046*vec3(sin(worldV.z*.89+worldV.x*.29+sin(worldV.x*.21)*4.),0.,sin(worldV.x*.37+worldV.z*.75+cos(worldV.z*.45))));');
   };
   const wire=new T.MeshBasicMaterial({wireframe:true,color:0x3ee2da,transparent:true,opacity:.55});
-  const layers={render:true,collision:false,routes:false,bounds:false,tunnels:false,clearance:false};
+  const layers={semantic:false,render:true,collision:false,routes:false,bounds:false,tunnels:false,clearance:false};
 
   const keys=new Set(),tiles=new Map(),wanted=new Map(),workers=[];
+  let refreshIds=new Set();
+  const staged=new Map();
+  stats.worker={count:0,totalMs:0,maxMs:0,stale:0};
   const overlay=new T.Group();scene.add(overlay);
   const marker=new T.Mesh(new T.SphereGeometry(1.2,12,8),new T.MeshBasicMaterial({color:0xffda5a,depthTest:false}));
   marker.visible=false;marker.renderOrder=5;scene.add(marker);
@@ -189,6 +193,11 @@ export function streamView(canvas,events) {
       slot.deadline=setTimeout(()=>slot.fail('Terrain timeout'),15000);
       slot.worker.postMessage({...job,generator:project.generator,seed:project.seed,theme:project.theme,rules:geometryRules(project.rules)});
     }
+    if(!queue.length&&!workers.some(w=>w.job)&&refreshIds.size&&!stats.lastFailure){
+      // Swap edited display and collider buffers in the same browser task.
+      for(const [id,t] of staged)if(wanted.get(id)===t.far)insert(t);
+      staged.clear();refreshIds.clear();
+    }
     stats.pending=queue.length+workers.filter(w=>w.job).length;
     stats.tiles=tiles.size;
     stats.near=[...tiles.values()].filter(t=>!t.tile.far).length;
@@ -214,14 +223,27 @@ export function streamView(canvas,events) {
     };
     worker.onmessage=({data})=>{
       if(disposed||!workers.includes(slot)||!slot.job)return;
-      clearTimeout(slot.deadline);
-      const {id,far,epoch}=slot.job;slot.job=null;
+      const {id,far,epoch,x,z}=slot.job;
+      if(data?.id!==id||data?.epoch!==epoch||(!data.error&&
+          (data.tile?.x!==x||data.tile.z!==z||data.tile.far!==far||
+           !(data.tile.positions instanceof Float32Array)||!data.tile.positions.length||
+           data.tile.positions.length%9||data.tile.colors?.length!==data.tile.positions.length||
+           !(data.tile.colors instanceof Float32Array)||!(data.tile.groups instanceof Float32Array)||
+           data.tile.groups.length!==6*(far?1:Math.ceil(data.tile.positions.length/coordinatesPerGroup))||
+           !Array.isArray(data.tile.box)||data.tile.box.length!==6||!data.tile.box.every(Number.isFinite)||
+           !Number.isFinite(data.ms)||data.ms<0))){
+        slot.fail('Invalid terrain reply');return;
+      }
+      clearTimeout(slot.deadline);slot.job=null;
       if(epoch===generation&&wanted.get(id)===far){
         if(data.error){
           events.error(data.error);
           stats.lastFailure=id;
-        }else insert(data.tile);
-      }
+        }else{
+          const w=stats.worker;w.count++;w.totalMs+=data.ms;w.maxMs=Math.max(w.maxMs,data.ms);
+          if(refreshIds.has(id))staged.set(id,data.tile);else insert(data.tile);
+        }
+      }else stats.worker.stale++;
       dispatch();
     };
   }
@@ -234,7 +256,7 @@ export function streamView(canvas,events) {
     for(let dx=-farRadius;dx<=farRadius;dx++)for(let dz=-farRadius;dz<=farRadius;dz++){
       const x=cx+dx,z=cz+dz,id=key(x,z),far=Math.max(Math.abs(dx),Math.abs(dz))>nearRadius;
       wanted.set(id,far);
-      if(tiles.get(id)?.tile.far===far||workers.some(s=>s.job?.id===id&&s.job.epoch===generation&&s.job.far===far))continue;
+      if((!refreshIds.has(id)&&tiles.get(id)?.tile.far===far)||staged.get(id)?.far===far||workers.some(s=>s.job?.id===id&&s.job.epoch===generation&&s.job.far===far))continue;
       queue.push({x,z,id,far,epoch:generation,priority:(far?100:0)+dx*dx+dz*dz});
     }
     queue.sort((a,b)=>a.priority-b.priority);
@@ -246,12 +268,16 @@ export function streamView(canvas,events) {
   function change(next,reset=false){
     const rebuild=!project||project.generator!==next.generator||project.theme!==next.theme||project.seed!==next.seed||
       JSON.stringify(geometryRules(project.rules))!==JSON.stringify(geometryRules(next.rules));
+    const changed=rebuild?dirtyTiles(project,next):undefined;
     project=next;
     const tint=project.rules.warmth;
     material.color.setRGB(1+tint*.52,1,1-tint*.62);
     if(rebuild){
       generation++;center='';pendingHome=true;stats.lastFailure=null;select(null);
-      for(const id of tiles.keys())clearTile(id);
+      staged.clear();
+      refreshIds=changed?new Set([...refreshIds,...changed].filter(id=>tiles.has(id))):new Set();
+      stats.rebuild={epoch:generation,local:!!changed,tiles:changed?[...refreshIds]:[...tiles.keys()]};
+      if(!changed)for(const id of tiles.keys())clearTile(id);
     }
     if(reset)pose(project.view?.mode??'orbit',project.view);
     else {stream();redraw();lastOverlay=true}
@@ -325,6 +351,7 @@ export function streamView(canvas,events) {
     return Math.sqrt(min);
   }
   function travel(offset){
+    if(refreshIds.size||stats.lastFailure)return;
     const length=offset.length(),p=camera.position,r=project.rules.radius;
     const n=Math.max(1,Math.ceil(length/r)),step=offset.divideScalar(n),bound=r+length/(2*n);
     for(let i=0;i<n;i++){
@@ -387,8 +414,27 @@ export function streamView(canvas,events) {
   }
   function overlayLines(){
     batchWater();
-    for(const item of [...overlay.children]){overlay.remove(item);item.geometry.dispose();item.material.dispose();if(item.isInstancedMesh)item.dispose()}
+    for(const item of [...overlay.children]){overlay.remove(item);item.traverse(n=>{n.geometry?.dispose();n.material?.dispose()});if(item.isInstancedMesh)item.dispose()}
     const paths=[],tunnels=[],spheres=[];
+    if(layers.semantic){
+      const doc=project.sources.find(s=>s.kind==='semantic')?.graph;
+      const centers=new Map();
+      for(const n of doc?.objects??[]){
+        const [x,,z]=n.position,tile=tiles.get(key(coord(x),coord(z)))?.tile;
+        if(!tile)continue;
+        const span=tile.spans.find(s=>s.id.endsWith('.anchor.'+n.id));
+        let y=stage(z);
+        if(span)for(let i=span.first;i<span.end;i++)y=Math.max(y,tile.positions[3*i+1]);
+        const pos=v(x,y+6,z);centers.set(n.id,pos);spheres.push(pos);
+      }
+      for(const e of doc?.relations??[])if(centers.has(e.from)&&centers.has(e.to)){
+        const a=centers.get(e.from),b=centers.get(e.to),dir=b.clone().sub(a);
+        if(dir.length()<1)continue;
+        const len=dir.length(),arrow=new T.ArrowHelper(dir.normalize(),a,len,0xfceaa1,Math.min(8,len*.25),4);
+        arrow.traverse(n=>{if(n.material){n.material.depthTest=false;n.renderOrder=6}});
+        overlay.add(arrow);
+      }
+    }
     for(const {tile,mesh,proxy} of tiles.values()){
       mesh.visible=layers.render;proxy.visible=!tile.far&&layers.collision;
       if(tile.far||!(layers.bounds||layers.routes||layers.clearance||layers.tunnels))continue;
@@ -476,22 +522,24 @@ export function streamView(canvas,events) {
   }
   function resize(){
     resolution();
-    renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();redraw();
+    const width=Math.max(1,canvas.clientWidth),height=Math.max(1,canvas.clientHeight);
+    renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();redraw();
   }
-  window.addEventListener('resize',resize);resize();
+  const observer=new ResizeObserver(resize),input=new AbortController();
+  observer.observe(canvas);resize();
   canvas.addEventListener('pointerdown',e=>{
-    if(flight()){drag={x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture(e.pointerId)}
-  });
+    if(flight()&&!drag&&e.button===0){drag={x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture(e.pointerId)}
+  },{signal:input.signal});
   canvas.addEventListener('pointermove',e=>{
     if(drag?.id===e.pointerId){
       steer(camera,(drag.x-e.clientX)*.004,(drag.y-e.clientY)*.004);
       drag.x=e.clientX;drag.y=e.clientY;redraw();
     }
-  });
-  canvas.addEventListener('lostpointercapture',()=>{drag=null});
+  },{signal:input.signal});
+  canvas.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)drag=null},{signal:input.signal});
   canvas.addEventListener('wheel',e=>{
     if(flight()){e.preventDefault();travel(camera.getWorldDirection(v()).multiplyScalar(Math.sign(-e.deltaY)*6));stream();redraw()}
-  },{passive:false});
+  },{passive:false,signal:input.signal});
   function snapshot(width=0){
     if(lost)throw Error('WebGL context lost');
     renderer.render(scene,camera);
@@ -502,6 +550,7 @@ export function streamView(canvas,events) {
     return image.toDataURL('image/jpeg',.85);
   }
   return {
+    fingerprints(){return Object.fromEntries([...tiles].map(([k,t])=>[k,tileDigest(t.tile)]))},
     start(p){change(p,true);redraw()},
     changeQuality,
     change,pose,view,pick,stats,layers,keys,clearKeys,snapshot,redraw,
@@ -534,14 +583,17 @@ export function streamView(canvas,events) {
       return exportTiles(ready.map(t=>t.tile),project);
     },
     dispose(){
+      if(disposed)return;
       disposed=true;cancelAnimationFrame(frame);orbit.dispose();
       for(const g of pool)g.dispose();pool.length=0;
       canvas.removeEventListener('webglcontextlost',contextLost);
-      canvas.removeEventListener('webglcontextrestored',restored);window.removeEventListener('resize',resize);
+      canvas.removeEventListener('webglcontextrestored',restored);observer.disconnect();input.abort();
       for(const s of workers){clearTimeout(s.deadline);s.worker.terminate()}
       workers.length=queue.length=0;
       scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose()});
       scene.traverse(o=>o.shadow?.dispose());
+      tiles.clear();wanted.clear();refreshIds.clear();staged.clear();keys.clear();scene.clear();
+      stats.bytes=stats.groupBytes=stats.pooledBytes=stats.pending=stats.tiles=stats.near=0;
       river.dispose();material.dispose();wire.dispose();renderer.dispose();
     }
   };

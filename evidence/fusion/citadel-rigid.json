@@ -1,0 +1,117 @@
+{
+  "scope": "stationary mid-edge probe, separate moving obstacle only",
+  "VERSION": "0.7.0",
+  "archive": "3a2c73156c78f20c372795fde536d48f267b0d2240b56b9d50b4dc5c72e2303d",
+  "identity": {
+    "worldId": "citadel-crossing",
+    "worldVersion": "1.0.1",
+    "seed": 8131,
+    "validUntil": 7200,
+    "digest": "ced50a829a28b9aaec526683b13e760ed872eeacd6180189214b0cb086ebfb31",
+    "fingerprint": "51d3f8afc213fdff8f5a9297ba6b8f80c4c135662174ece5ee03245e2badae75",
+    "source": "b115482756a571bd9aba412c862fcc5686e96726690babcaec1f1cd702f1f715",
+    "version": "0.7.0"
+  },
+  "project": "3361152b67df8d87d0b51c715a2c84133a578a0151a28c5295305fd153cb3e60",
+  "edge": {
+    "from": "n4",
+    "to": "n5",
+    "mode": "flyover",
+    "y": 208.72275768073354,
+    "overWater": false,
+    "clear": true,
+    "margin": 7.323,
+    "tested": 48,
+    "metres": 141.824,
+    "tightest": [
+      351.198,
+      208.723,
+      -204.135
+    ]
+  },
+  "probe": {
+    "x": 407.5000001192093,
+    "y": 208.72275768073354,
+    "z": -163.50000001862645
+  },
+  "radius": 3.2,
+  "obstacle": {
+    "id": "ferry",
+    "revision": 2,
+    "render": "ferry/display",
+    "collision": "ferry/hull",
+    "obstacle": true,
+    "firstTick": 0,
+    "endTick": 7200,
+    "origin": [
+      375.5000001192093,
+      208.72275768073354,
+      -163.50000001862645
+    ],
+    "orientation": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "linear": [
+      16,
+      0,
+      0
+    ],
+    "angular": [
+      0,
+      0,
+      0
+    ],
+    "acceleration": [
+      0,
+      0,
+      0
+    ],
+    "model": "fixed-axis",
+    "maxSpeed": 16.001,
+    "maxAcceleration": 0.001,
+    "bounds": [
+      [
+        364.13117311830723,
+        197.35393067983148,
+        -174.8688270195285
+      ],
+      [
+        1346.8688271201113,
+        220.0915846816356,
+        -152.1311730177244
+      ]
+    ]
+  },
+  "trials": [
+    {
+      "t": 0.5,
+      "position": {
+        "x": 383.5000001192093,
+        "y": 208.72275768073354,
+        "z": -163.50000001862645
+      },
+      "hit": null
+    },
+    {
+      "t": 2,
+      "position": {
+        "x": 407.5000001192093,
+        "y": 208.72275768073354,
+        "z": -163.50000001862645
+      },
+      "hit": "ferry"
+    },
+    {
+      "t": 3.5,
+      "position": {
+        "x": 431.5000001192093,
+        "y": 208.72275768073354,
+        "z": -163.50000001862645
+      },
+      "hit": null
+    }
+  ]
+}

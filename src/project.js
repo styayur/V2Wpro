@@ -1,3 +1,5 @@
+import {readScene} from './scene.js';
+import {validateSemantic} from './semantic.js';
 import {boundDocument} from './morph.js';
 import {validate} from './validate.js';
 import {recipe,parameters,isStreamTheme,isGeo,geoRules,geoVersion} from '../stream/index.js';
@@ -48,11 +50,27 @@ export function readProject(data) {
   boundDocument(envelope);
   check(typeof name==='string'&&name.trim().length>0&&name.length<=120,'name');
   check(Array.isArray(sources)&&sources.length<=32&&JSON.stringify(sources).length<=65536,'sources');
+  check(sources.every(s=>s&&typeof s==='object'&&!Array.isArray(s)),'source record');
+  for(const s of sources){
+    if(s.kind==='scene'||s.kind==='semantic'){
+      const g=s.graph;
+      check(g?.theme===theme,'source graph');
+      if(s.kind==='scene')readScene(g);
+      else validateSemantic(g);
+    }
+  }
   const p=ir?irProject(ir):makeProject(theme,seed,name,rules,sources);
   check(ir?!rules:!Object.hasOwn(data,'ir'),'interpreter');
   // Preserve historical producing identities for GLB-bound diagnostics.
   if(!ir&&isStreamTheme(theme)&&[recipe+'@0.8.0',recipe+'@0.8.1'].includes(data.generator))p.generator=data.generator;
-  if(!ir&&data.generator===(isGeo(theme)?geoVersion:recipe)+'@0.9.0')p.generator=data.generator;
+  if(!ir&&['0.9.0','0.9.1'].some(v=>data.generator===(isGeo(theme)?geoVersion:recipe)+'@'+v))p.generator=data.generator;
+  const prefix=(isGeo(theme)?geoVersion:recipe)+'@';
+  const priorFusion=['0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1'].some(v=>data.generator===prefix+v);
+  if(!ir&&(priorFusion||data.generator===prefix+'0.10.0-alpha.1'))p.generator=data.generator;
+  if(!ir&&!priorFusion&&!p.generator.endsWith('@0.10.0-alpha.1')&&p.generator!==(isGeo(theme)?geoVersion:recipe)+'@'+pkg.version)
+    check(!Object.hasOwn(rules,'galleries')&&!Object.hasOwn(rules,'paths')&&!sources.some(s=>s?.kind==='semantic'),'historical capabilities');
+  if(!ir&&!priorFusion&&p.generator!==generator&&p.generator!==geoVersion+'@'+pkg.version)
+    check(!rules.plan?.some(n=>n.lift!==undefined),'historical lift');
   check(data.generator===p.generator&&theme===p.theme&&seed===p.seed,'generator / seed');
   if(!ir)check(rules&&Object.keys(rules).length===Object.keys(p.rules).length,'rule set');
   if(view!==null){
@@ -63,7 +81,10 @@ export function readProject(data) {
   return {...p,name,view};
 }
 
-export const libraryKey='v2w.library.1';
+// Never write into a library still used by an older live site.
+const preview=pkg.version.includes('-');
+export const libraryKey='v2w.library.toposemantics.'+(preview?'rc.1':'stable.1');
+export const previousLibraryKey=preview?'v2w.library.toposemantics.1':'v2w.library.1';
 function decode(text) {
   const entries=JSON.parse(text);
   check(Array.isArray(entries)&&entries.length<=100,'library');
@@ -76,20 +97,29 @@ function decode(text) {
   });
 }
 export function loadLibrary(store) {
-  for(const key of [libraryKey,libraryKey+'.previous']) {
+  const primary=store.getItem(libraryKey)===null&&store.getItem(libraryKey+'.previous')===null
+    ?previousLibraryKey:libraryKey;
+  for(const key of [primary,primary+'.previous']) {
     try {
       const raw=store.getItem(key);
-      if(raw!==null)return {entries:decode(raw),recovered:key!==libraryKey};
+      if(raw!==null)return {entries:decode(raw),recovered:key!==primary};
     } catch { /* try the last validated snapshot */ }
   }
-  return {entries:[],recovered:!!(store.getItem(libraryKey)||store.getItem(libraryKey+'.previous'))};
+  return {entries:[],recovered:store.getItem(primary)!==null||store.getItem(primary+'.previous')!==null};
 }
-export function writeLibrary(store,entries) {
+export function writeLibrary(store,entries,expected) {
   const raw=JSON.stringify(entries);
   const checked=decode(raw);
   const last=store.getItem(libraryKey);
+  if(expected!==undefined&&last!==expected)throw Error('LIBRARY_CONFLICT');
   let valid=false;
   if(last)try{decode(last);valid=true}catch{}
+  // Never replace the only copy of an unreadable or newer library.
+  if(last!==null&&!valid){
+    const previous=store.getItem(libraryKey+'.previous');
+    if(previous===null)throw Error('LIBRARY_DAMAGED');
+    decode(previous);
+  }
   // Recovery copies only need project data. Regenerate previews on save.
   const compact=rows=>JSON.stringify(rows.map(({thumbnail,...row})=>row));
   if(valid)store.setItem(libraryKey+'.previous',compact(decode(last)));

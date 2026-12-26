@@ -1,0 +1,1112 @@
+{
+  "suite": "eb59c4bc31f6f3fdaa767d6b9d854222d1500b73724675126fb7fc59b92ab54d",
+  "seed": 8131,
+  "budget": 3,
+  "node": "v24.24.0",
+  "summary": {
+    "falseAccept": [
+      0,
+      11
+    ],
+    "falseReject": [
+      2,
+      22
+    ],
+    "attributeAgreement": [
+      47,
+      48
+    ],
+    "replay": [
+      21,
+      21
+    ],
+    "meshChecks": [
+      21,
+      21
+    ],
+    "routeChecks": [
+      21,
+      21
+    ],
+    "entityPrecision": "NOT_VERIFIED",
+    "entityRecall": "NOT_VERIFIED",
+    "physicalRelations": "NOT_VERIFIED",
+    "crossShotIdentity": "NOT_VERIFIED"
+  },
+  "rows": [
+    {
+      "id": "river",
+      "group": "dev",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "6d766c8358ab074035ea0a0b1e48abb26f523bf7ab01e04bd6874a6393b4c762"
+      ],
+      "attempts": [
+        [],
+        [],
+        []
+      ],
+      "labels": [
+        {
+          "key": "channel",
+          "target": true,
+          "value": true,
+          "match": true
+        },
+        {
+          "key": "grove",
+          "target": true,
+          "value": true,
+          "match": true
+        }
+      ],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 11,
+      "warnings": [
+        "n13 bank n12 unverified",
+        "n14 bank n12 unverified"
+      ],
+      "ms": 559,
+      "maxRSSKiB": 198732
+    },
+    {
+      "id": "wetland",
+      "group": "dev",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "8e270ee43530d846f5475117f7836253eaaa7331f174a3c69b899a833294b889"
+      ],
+      "attempts": [
+        [],
+        [],
+        []
+      ],
+      "labels": [
+        {
+          "key": "channel",
+          "target": false,
+          "value": false,
+          "match": true
+        }
+      ],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 6,
+      "warnings": [],
+      "ms": 348,
+      "maxRSSKiB": 198732
+    },
+    {
+      "id": "harbor",
+      "group": "dev",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "76c37b2ffc4967019e310bdfa454ca75809277e1336e0bf10006eee260536460"
+      ],
+      "attempts": [
+        [
+          "n5 arterial"
+        ],
+        [],
+        []
+      ],
+      "labels": [
+        {
+          "key": "hall",
+          "target": 3,
+          "value": 3,
+          "match": true
+        },
+        {
+          "key": "channel",
+          "target": true,
+          "value": true,
+          "match": true
+        },
+        {
+          "key": "east",
+          "target": 3,
+          "value": 3,
+          "match": true
+        },
+        {
+          "key": "connects",
+          "target": 2,
+          "value": 2,
+          "match": true
+        }
+      ],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 9,
+      "warnings": [],
+      "ms": 312,
+      "maxRSSKiB": 287604
+    },
+    {
+      "id": "basin",
+      "group": "dev",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "6d766c8358ab074035ea0a0b1e48abb26f523bf7ab01e04bd6874a6393b4c762",
+        "1f7641956d1776b41a48ba6b3b686ecd6627654e62946c886b252e349bc70dc0"
+      ],
+      "attempts": [
+        [
+          "n16 arterial"
+        ],
+        [],
+        []
+      ],
+      "labels": [
+        {
+          "key": "hall",
+          "target": 2,
+          "value": 2,
+          "match": true
+        },
+        {
+          "key": "channel",
+          "target": true,
+          "value": true,
+          "match": true
+        },
+        {
+          "key": "west",
+          "target": 2,
+          "value": 2,
+          "match": true
+        },
+        {
+          "key": "galleries",
+          "target": 2,
+          "value": 2,
+          "match": true
+        }
+      ],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 16,
+      "warnings": [
+        "n13 bank n12 unverified",
+        "n14 bank n12 unverified"
+      ],
+      "ms": 491,
+      "maxRSSKiB": 287604
+    },
+    {
+      "id": "glb",
+      "group": "dev",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "a707d463ce3279c9517d51b3dccde296c461eea2131b214315923b58b4f383d0"
+      ],
+      "attempts": [
+        [],
+        [],
+        []
+      ],
+      "labels": [],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 14,
+      "warnings": [
+        "n1 adjacent n2 conflict",
+        "n2 adjacent n3 conflict",
+        "n1 adjacent n4 conflict",
+        "n4 adjacent n5 conflict",
+        "n3 adjacent n6 conflict",
+        "n4 adjacent n7 conflict",
+        "n3 adjacent n8 conflict",
+        "n4 adjacent n9 conflict",
+        "n7 adjacent n10 conflict",
+        "n8 adjacent n11 conflict",
+        "n9 adjacent n12 conflict",
+        "n3 adjacent n13 conflict",
+        "n10 adjacent n14 conflict",
+        "n12 adjacent n15 conflict"
+      ],
+      "ms": 352,
+      "maxRSSKiB": 287604
+    },
+    {
+      "id": "film",
+      "group": "dev",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "cd97b81f2d81b89c97c62a3745a912743c7621629c66f975b21e75f702f67e98"
+      ],
+      "attempts": [
+        [],
+        [],
+        []
+      ],
+      "labels": [
+        {
+          "key": "cuts",
+          "target": true,
+          "value": true,
+          "match": true
+        }
+      ],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 0,
+      "warnings": [],
+      "ms": 1611,
+      "maxRSSKiB": 309072
+    },
+    {
+      "id": "gates",
+      "group": "dev",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "91d375a5fdec44d0689158bb6acef486f2bb522c6301acc82a3a48ad39fc328f"
+      ],
+      "attempts": [
+        [],
+        [],
+        []
+      ],
+      "labels": [],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 7,
+      "warnings": [],
+      "ms": 811,
+      "maxRSSKiB": 309072
+    },
+    {
+      "id": "valley",
+      "group": "dev",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "c32744df4ad08aefbed2f8414174e38c48cb7734235750702c0ed6f6d3d5f34c"
+      ],
+      "attempts": [
+        [],
+        [],
+        []
+      ],
+      "labels": [
+        {
+          "key": "channel",
+          "target": true,
+          "value": true,
+          "match": true
+        },
+        {
+          "key": "grove",
+          "target": true,
+          "value": true,
+          "match": true
+        }
+      ],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 2,
+      "warnings": [],
+      "ms": 702,
+      "maxRSSKiB": 309072
+    },
+    {
+      "id": "gallery",
+      "group": "dev",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "b0b6c1ea0b9057bbfda8b4d79cd196e465c0f10a4d697c27898073734f073335"
+      ],
+      "attempts": [
+        [],
+        [],
+        []
+      ],
+      "labels": [
+        {
+          "key": "galleries",
+          "target": 2,
+          "value": 2,
+          "match": true
+        },
+        {
+          "key": "grove",
+          "target": true,
+          "value": true,
+          "match": true
+        }
+      ],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 2,
+      "warnings": [],
+      "ms": 842,
+      "maxRSSKiB": 309072
+    },
+    {
+      "id": "veto",
+      "group": "dev",
+      "expected": false,
+      "accepted": false,
+      "hashes": [
+        "c8172fa50d172fefcfe08085c1712f6e2ac4fc03ea1926d6736dd56d28061697"
+      ],
+      "attempts": [
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ]
+      ],
+      "labels": [],
+      "ms": 3,
+      "maxRSSKiB": 309072
+    },
+    {
+      "id": "unknown",
+      "group": "dev",
+      "expected": false,
+      "accepted": false,
+      "hashes": [
+        "5d2ad6867153616ede24eac0fec165774461f5bc3a30407199a39086e4468675"
+      ],
+      "error": "Unknown brief",
+      "ms": 1,
+      "maxRSSKiB": 309072
+    },
+    {
+      "id": "height",
+      "group": "dev",
+      "expected": false,
+      "accepted": false,
+      "hashes": [
+        "ed53a9a24a94ba8f6bd83929bf12776cc70ed52b17db920fb0ca6b3252166c79"
+      ],
+      "attempts": [
+        [
+          "Semantic · height n4 / height n5"
+        ],
+        [
+          "Semantic · height n4 / height n5"
+        ],
+        [
+          "Semantic · height n4 / height n5"
+        ]
+      ],
+      "labels": [],
+      "ms": 2,
+      "maxRSSKiB": 309072
+    },
+    {
+      "id": "render",
+      "group": "dev",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "b2d918a7342bd97cd6098ce62ed549856d882f4205ae3c660778400a39ae3f71"
+      ],
+      "attempts": [
+        [],
+        [],
+        []
+      ],
+      "labels": [],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 2,
+      "warnings": [
+        "n1 adjacent n2 conflict",
+        "n1 adjacent n3 conflict"
+      ],
+      "ms": 709,
+      "maxRSSKiB": 309072
+    },
+    {
+      "id": "brief",
+      "group": "dev",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "9292206a188850da9634bb203aded05991a3f0ba8e93ab0fa2e52d5f19186a07"
+      ],
+      "attempts": [
+        [],
+        [
+          "n5 floodplain"
+        ],
+        []
+      ],
+      "labels": [
+        {
+          "key": "hall",
+          "target": 4,
+          "value": 4,
+          "match": true
+        },
+        {
+          "key": "west",
+          "target": 4,
+          "value": 4,
+          "match": true
+        },
+        {
+          "key": "connects",
+          "target": 3,
+          "value": 3,
+          "match": true
+        }
+      ],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 12,
+      "warnings": [],
+      "ms": 671,
+      "maxRSSKiB": 309072
+    },
+    {
+      "id": "room",
+      "group": "dev",
+      "expected": false,
+      "accepted": false,
+      "hashes": [
+        "5ed2430d8c757b3ed9b70f41b66766799c4ffa18a74eccf37d2d47c652e87a08"
+      ],
+      "error": "No sustained perspective cue for gates · 缺少航门所需的透视证据",
+      "ms": 782,
+      "maxRSSKiB": 309072
+    },
+    {
+      "id": "repeat",
+      "group": "dev",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "6d766c8358ab074035ea0a0b1e48abb26f523bf7ab01e04bd6874a6393b4c762",
+        "6d766c8358ab074035ea0a0b1e48abb26f523bf7ab01e04bd6874a6393b4c762"
+      ],
+      "attempts": [
+        [],
+        [],
+        []
+      ],
+      "labels": [
+        {
+          "key": "channel",
+          "target": true,
+          "value": true,
+          "match": true
+        },
+        {
+          "key": "grove",
+          "target": true,
+          "value": true,
+          "match": true
+        }
+      ],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 11,
+      "warnings": [
+        "n13 bank n12 unverified",
+        "n14 bank n12 unverified"
+      ],
+      "ms": 946,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "composite veto",
+      "group": "dev",
+      "expected": false,
+      "accepted": false,
+      "hashes": [
+        "6d766c8358ab074035ea0a0b1e48abb26f523bf7ab01e04bd6874a6393b4c762",
+        "c8172fa50d172fefcfe08085c1712f6e2ac4fc03ea1926d6736dd56d28061697"
+      ],
+      "attempts": [
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ]
+      ],
+      "labels": [],
+      "ms": 85,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "composite height",
+      "group": "dev",
+      "expected": false,
+      "accepted": false,
+      "hashes": [
+        "a707d463ce3279c9517d51b3dccde296c461eea2131b214315923b58b4f383d0",
+        "ed53a9a24a94ba8f6bd83929bf12776cc70ed52b17db920fb0ca6b3252166c79"
+      ],
+      "attempts": [
+        [
+          "Semantic · count hall / height n19 / height n20"
+        ],
+        [
+          "Semantic · count hall / height n19 / height n20"
+        ],
+        [
+          "Semantic · count hall / height n19 / height n20"
+        ]
+      ],
+      "labels": [],
+      "ms": 31,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "levels",
+      "group": "dev",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "30c347cd4509d640659ccf8289378ed4378a703466aafe8b8db95c6c44d16bbb"
+      ],
+      "attempts": [
+        [],
+        [],
+        []
+      ],
+      "labels": [
+        {
+          "key": "above",
+          "target": 2,
+          "value": 2,
+          "match": true
+        },
+        {
+          "key": "connects",
+          "target": 3,
+          "value": 3,
+          "match": true
+        }
+      ],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 14,
+      "warnings": [],
+      "ms": 695,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "bridge",
+      "group": "dev",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "e2ccbdfb33805793a30c563d5ce55c443d76666053809de965e433acce71e435"
+      ],
+      "attempts": [
+        [],
+        [],
+        [
+          "blocked flyover n15"
+        ]
+      ],
+      "labels": [
+        {
+          "key": "crosses",
+          "target": 1,
+          "value": 1,
+          "match": true
+        },
+        {
+          "key": "galleries",
+          "target": 2,
+          "value": 2,
+          "match": true
+        }
+      ],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 17,
+      "warnings": [
+        "n13 bank n12 unverified",
+        "n14 bank n12 unverified"
+      ],
+      "ms": 806,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "slope",
+      "group": "dev",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "9442f779b1a451a00ec274052179f2960c1e87e82890440bb26b8d799f9b436e"
+      ],
+      "attempts": [
+        [],
+        [],
+        []
+      ],
+      "labels": [
+        {
+          "key": "grove",
+          "target": true,
+          "value": true,
+          "match": true
+        },
+        {
+          "key": "channel",
+          "target": true,
+          "value": true,
+          "match": true
+        }
+      ],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 2,
+      "warnings": [],
+      "ms": 553,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "cycle",
+      "group": "dev",
+      "expected": false,
+      "accepted": false,
+      "hashes": [
+        "32e9b897efeb5daf6eace3e928c6ab918883eabbf81df9323a5cd24e8492e05a"
+      ],
+      "attempts": [
+        [
+          "Semantic · direction cycle #2,5 / n4 west n1 conflict"
+        ],
+        [
+          "Semantic · direction cycle #2,5 / n4 west n1 conflict"
+        ],
+        [
+          "Semantic · direction cycle #2,5 / n4 west n1 conflict"
+        ]
+      ],
+      "labels": [],
+      "ms": 2,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "empty",
+      "group": "dev",
+      "expected": false,
+      "accepted": false,
+      "hashes": [
+        "43c460d62dcd6250b790b3905539eae1b648d5ffd2aad071121bfd8f054d50ad"
+      ],
+      "error": "Unknown brief",
+      "ms": 0,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "village",
+      "group": "dev",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "e1c8030074d53c646bf78e74f86382650a049a0630ae5d71b18d9a7b323af8b9"
+      ],
+      "attempts": [
+        [],
+        [],
+        []
+      ],
+      "labels": [
+        {
+          "key": "hall",
+          "target": 2,
+          "value": 2,
+          "match": true
+        },
+        {
+          "key": "grove",
+          "target": true,
+          "value": true,
+          "match": true
+        }
+      ],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 1,
+      "warnings": [],
+      "ms": 523,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "mirror",
+      "group": "dev",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "2b3562e33da9372b6133256cea68b1cb97869e8478dc03a109b9cf9f101eccfe"
+      ],
+      "attempts": [
+        [
+          "n5 arterial"
+        ],
+        [],
+        []
+      ],
+      "labels": [
+        {
+          "key": "hall",
+          "target": 2,
+          "value": 2,
+          "match": true
+        },
+        {
+          "key": "west",
+          "target": 2,
+          "value": 2,
+          "match": true
+        },
+        {
+          "key": "connects",
+          "target": 1,
+          "value": 1,
+          "match": true
+        }
+      ],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 6,
+      "warnings": [],
+      "ms": 580,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "cross input",
+      "group": "dev",
+      "expected": null,
+      "accepted": true,
+      "hashes": [
+        "6d766c8358ab074035ea0a0b1e48abb26f523bf7ab01e04bd6874a6393b4c762",
+        "b2d918a7342bd97cd6098ce62ed549856d882f4205ae3c660778400a39ae3f71"
+      ],
+      "attempts": [
+        [],
+        [],
+        []
+      ],
+      "labels": [],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 13,
+      "warnings": [
+        "n13 bank n12 unverified",
+        "n14 bank n12 unverified",
+        "n15 adjacent n16 conflict",
+        "n15 adjacent n17 conflict"
+      ],
+      "ms": 1030,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "blind A",
+      "group": "held",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "636adee440a4b890c04be8bdde04f666f06986bb0be88d2cbb1022f79b73d062"
+      ],
+      "attempts": [
+        [],
+        [],
+        []
+      ],
+      "labels": [
+        {
+          "key": "channel",
+          "target": true,
+          "value": true,
+          "match": true
+        },
+        {
+          "key": "hall",
+          "target": 1,
+          "value": 1,
+          "match": true
+        },
+        {
+          "key": "grove",
+          "target": true,
+          "value": true,
+          "match": true
+        },
+        {
+          "key": "east",
+          "target": 1,
+          "value": 1,
+          "match": true
+        }
+      ],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 3,
+      "warnings": [],
+      "ms": 627,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "blind B",
+      "group": "held",
+      "expected": true,
+      "accepted": false,
+      "hashes": [
+        "fb17c42d759a7c85c75ae1ac6051dca72d5ee2781febf07b6727fbbdc1d7bded"
+      ],
+      "attempts": [
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ]
+      ],
+      "labels": [
+        {
+          "key": "hall",
+          "target": 0,
+          "value": 1,
+          "match": false
+        },
+        {
+          "key": "channel",
+          "target": true,
+          "value": true,
+          "match": true
+        },
+        {
+          "key": "grove",
+          "target": true,
+          "value": true,
+          "match": true
+        }
+      ],
+      "ms": 2,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "blind C",
+      "group": "held",
+      "expected": false,
+      "accepted": false,
+      "hashes": [
+        "86ccd7ed2287f12d77c9fbb2ac19b67106e9d41229a461e24c391e9b43b5cfa7"
+      ],
+      "attempts": [
+        [
+          "Semantic · height n4 / height n5 / height n6"
+        ],
+        [
+          "Semantic · height n4 / height n5 / height n6"
+        ],
+        [
+          "Semantic · height n4 / height n5 / height n6"
+        ]
+      ],
+      "labels": [],
+      "ms": 2,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "blind D",
+      "group": "held",
+      "expected": true,
+      "accepted": false,
+      "hashes": [
+        "748dba64bb8505bf1b6544e99884ed1817991c70389b07335fd9ebc3e4c8d91c"
+      ],
+      "attempts": [
+        [
+          "galleries"
+        ],
+        [
+          "galleries"
+        ],
+        [
+          "galleries"
+        ]
+      ],
+      "labels": [
+        {
+          "key": "galleries",
+          "target": 2,
+          "value": 2,
+          "match": true
+        },
+        {
+          "key": "west",
+          "target": 3,
+          "value": 3,
+          "match": true
+        },
+        {
+          "key": "connects",
+          "target": 2,
+          "value": 2,
+          "match": true
+        }
+      ],
+      "ms": 3,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "blind E",
+      "group": "held",
+      "expected": false,
+      "accepted": false,
+      "hashes": [
+        "f403bd4f8cea27e0b3d74954c032eb734aa7fe1b3161710c422f0ca9f7190381"
+      ],
+      "error": "Unknown brief",
+      "ms": 0,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "blind F",
+      "group": "held",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "457cef777398bd938a947bb95b670af47f170fb1f71d90ee6bd7cb60c55e397d"
+      ],
+      "attempts": [
+        [],
+        [],
+        []
+      ],
+      "labels": [
+        {
+          "key": "east",
+          "target": 4,
+          "value": 4,
+          "match": true
+        },
+        {
+          "key": "connects",
+          "target": 3,
+          "value": 3,
+          "match": true
+        },
+        {
+          "key": "hall",
+          "target": 4,
+          "value": 4,
+          "match": true
+        }
+      ],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 12,
+      "warnings": [],
+      "ms": 595,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "blind G",
+      "group": "held",
+      "expected": false,
+      "accepted": false,
+      "hashes": [
+        "35782c9625f6dfb1dc4f31baa0bd354a7785de8f7afdf8dfef0c6b2585b7a1d4"
+      ],
+      "attempts": [
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ]
+      ],
+      "labels": [],
+      "ms": 2,
+      "maxRSSKiB": 320052
+    },
+    {
+      "id": "blind H",
+      "group": "held",
+      "expected": true,
+      "accepted": true,
+      "hashes": [
+        "014a085b5cf1b978cc17737c449af9d2e25f37a6bdd32972631f4085ed35f8d3"
+      ],
+      "attempts": [
+        [],
+        [],
+        []
+      ],
+      "labels": [
+        {
+          "key": "galleries",
+          "target": 2,
+          "value": 2,
+          "match": true
+        },
+        {
+          "key": "grove",
+          "target": true,
+          "value": true,
+          "match": true
+        },
+        {
+          "key": "channel",
+          "target": true,
+          "value": true,
+          "match": true
+        }
+      ],
+      "replayed": true,
+      "geometry": true,
+      "topology": true,
+      "hard": 2,
+      "warnings": [],
+      "ms": 805,
+      "maxRSSKiB": 320052
+    }
+  ]
+}

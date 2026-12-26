@@ -1,8 +1,33 @@
 {
   "format": "v2w-contract-manifest-1",
-  "version": "0.9.1",
+  "version": "0.10.0-rc.1",
   "base": "../",
   "files": [
+    {
+      "path": "contracts/capabilities.json",
+      "bytes": 690,
+      "sha256": "f856e52781d270612c4799db12be455bf0640a69576fd275d406fba4dc3f1e46"
+    },
+    {
+      "path": "contracts/rigid-region-beta.1.json",
+      "bytes": 1330,
+      "sha256": "9f6273b083587f6ea585aacb3f3e8452a718e4da97c546a8d511f734722ea4e7"
+    },
+    {
+      "path": "examples/spatial/holdout.json",
+      "bytes": 12405,
+      "sha256": "b0fcdb8846382096b86deec46778a0f2690f67237da86affda712a2aa4887f8e"
+    },
+    {
+      "path": "schema/agent-1.json",
+      "bytes": 7116,
+      "sha256": "5587ece7de514dda9dff4500109c827dd0720df53aaa714273cad6ae89716084"
+    },
+    {
+      "path": "schema/agent-response-1.json",
+      "bytes": 1392,
+      "sha256": "edf1d0c424aa86b6b4415a6353ecc6b9301264889046ed40801126c6383e3fd6"
+    },
     {
       "path": "schema/flight-diagnostic-2.json",
       "bytes": 218,
@@ -44,9 +69,19 @@
       "sha256": "4a4cd92f23ab166446aae728330eec9e84b25b8cc5280fcd8054c2a2e564feb3"
     },
     {
+      "path": "schema/project-1.json",
+      "bytes": 1552,
+      "sha256": "cc808c1d6ac96704ee52082c1b161cfc4925d9af96835dd2d4959d9e3c6796ad"
+    },
+    {
       "path": "schema/scene-graph-1.json",
       "bytes": 4495,
       "sha256": "40bcda4540b659c8c3c02575b11bb750b09492868f53dc3c83d544b1ee9a60aa"
+    },
+    {
+      "path": "schema/semantic-1.json",
+      "bytes": 12524,
+      "sha256": "c10d90897b463921427090d34b3fef5493f0d933a0555ea0ccf8de74718b4a22"
     },
     {
       "path": "schema/worldir-1.0.json",
@@ -104,14 +139,24 @@
       "sha256": "a707d463ce3279c9517d51b3dccde296c461eea2131b214315923b58b4f383d0"
     },
     {
+      "path": "examples/toposemantics/acadia.mp4",
+      "bytes": 967641,
+      "sha256": "cd97b81f2d81b89c97c62a3745a912743c7621629c66f975b21e75f702f67e98"
+    },
+    {
+      "path": "examples/toposemantics/gallery.txt",
+      "bytes": 61,
+      "sha256": "b0b6c1ea0b9057bbfda8b4d79cd196e465c0f10a4d697c27898073734f073335"
+    },
+    {
       "path": "contracts/geography.json",
       "bytes": 813,
       "sha256": "7840adb1279edac69e63a6e468f7d6865472b77ebcff972d2e14246aac753014"
     },
     {
       "path": "contracts/rigid-region-experimental.json",
-      "bytes": 1322,
-      "sha256": "9e35cb0ded71c34e01fe6e44b267e9d526d9c858b8a1aee80c350a430bbf2cf8"
+      "bytes": 1328,
+      "sha256": "d4a8d5a80927010aec0708d4901f650160cac69ae166b3e04a9f9a6ca864ab2d"
     },
     {
       "path": "examples/meanders.jpg",

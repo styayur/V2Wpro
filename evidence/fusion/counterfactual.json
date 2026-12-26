@@ -1,0 +1,453 @@
+{
+  "reference": [
+    4.963289,
+    9.759744,
+    12.679333,
+    15.890867,
+    17.684333,
+    19.5612,
+    20.729033,
+    22.772744,
+    24.232533,
+    25.859167,
+    27.444078,
+    28.862167,
+    30.321956
+  ],
+  "comparison": [
+    {
+      "start": 5,
+      "key": 9.25,
+      "end": 9.5,
+      "match": 4.963289
+    },
+    {
+      "start": 9.75,
+      "key": 12.5,
+      "end": 12.5,
+      "match": 9.759744
+    },
+    {
+      "start": 12.75,
+      "key": 15.5,
+      "end": 15.75,
+      "match": 12.679333
+    },
+    {
+      "start": 16,
+      "key": 16,
+      "end": 17.5,
+      "match": 15.890867
+    },
+    {
+      "start": 17.75,
+      "key": 18.75,
+      "end": 19.25,
+      "match": 17.684333
+    },
+    {
+      "start": 19.5,
+      "key": 19.5,
+      "end": 20.5,
+      "match": 19.5612
+    },
+    {
+      "start": 20.75,
+      "key": 21.75,
+      "end": 22.5,
+      "match": 20.729033
+    },
+    {
+      "start": 22.75,
+      "key": 23.5,
+      "end": 24,
+      "match": 22.772744
+    },
+    {
+      "start": 24.25,
+      "key": 25.5,
+      "end": 25.5,
+      "match": 24.232533
+    },
+    {
+      "start": 25.75,
+      "key": 27.25,
+      "end": 27.25,
+      "match": 25.859167
+    },
+    {
+      "start": 27.5,
+      "key": 28.25,
+      "end": 28.5,
+      "match": 27.444078
+    },
+    {
+      "start": 28.75,
+      "key": 28.75,
+      "end": 30,
+      "match": 28.862167
+    },
+    {
+      "start": 30.25,
+      "key": 30.75,
+      "end": 35,
+      "match": 30.321956
+    }
+  ],
+  "unmatched": [],
+  "inliers": 3862,
+  "runs": [
+    {
+      "graph": {
+        "version": "v2w-semantic/1",
+        "seed": 8131,
+        "theme": "estuary",
+        "intent": {},
+        "sources": [
+          {
+            "file": "brief",
+            "kind": "text",
+            "text": "河流东岸一座塔"
+          }
+        ],
+        "shots": [],
+        "objects": [
+          {
+            "id": "n1",
+            "kind": "bend",
+            "position": [
+              110,
+              0,
+              -260
+            ],
+            "scale": [
+              50,
+              1,
+              22
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "river",
+            "confidence": 0.9,
+            "unknown": [
+              "survey"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false
+          },
+          {
+            "id": "n2",
+            "kind": "bend",
+            "position": [
+              110,
+              0,
+              0
+            ],
+            "scale": [
+              50,
+              1,
+              22
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "river",
+            "confidence": 0.9,
+            "unknown": [
+              "survey"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false
+          },
+          {
+            "id": "n3",
+            "kind": "bend",
+            "position": [
+              110,
+              0,
+              260
+            ],
+            "scale": [
+              50,
+              1,
+              22
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "river",
+            "confidence": 0.9,
+            "unknown": [
+              "survey"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false
+          },
+          {
+            "id": "n4",
+            "kind": "hall",
+            "position": [
+              345,
+              0,
+              55
+            ],
+            "scale": [
+              22,
+              52,
+              19
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "count and bank",
+            "confidence": 0.92,
+            "unknown": [
+              "facade"
+            ],
+            "subtype": "hall",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false
+          }
+        ],
+        "relations": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "confidence": 0.8,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "confidence": 0.8,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "relation": "east",
+            "confidence": 0.96,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 210
+          }
+        ],
+        "regions": [],
+        "constraints": [
+          {
+            "kind": "count",
+            "target": "hall",
+            "value": 1,
+            "strength": "hard"
+          }
+        ],
+        "measurements": []
+      },
+      "triangles": 85764,
+      "tower": {
+        "id": "n4",
+        "surface": "estuary.8131.anchor.n4",
+        "vertices": 636,
+        "minX": 342.9100036621094,
+        "maxX": 369.0899963378906,
+        "minZ": 43.41999816894531,
+        "maxZ": 66.58000183105469,
+        "bottom": 85.02218627929688,
+        "top": 143.02218627929688
+      }
+    },
+    {
+      "graph": {
+        "version": "v2w-semantic/1",
+        "seed": 8131,
+        "theme": "estuary",
+        "intent": {},
+        "sources": [
+          {
+            "file": "brief",
+            "kind": "text",
+            "text": "河流东岸一座塔"
+          }
+        ],
+        "shots": [],
+        "objects": [
+          {
+            "id": "n1",
+            "kind": "bend",
+            "position": [
+              110,
+              0,
+              -260
+            ],
+            "scale": [
+              50,
+              1,
+              22
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "river",
+            "confidence": 0.9,
+            "unknown": [
+              "survey"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false
+          },
+          {
+            "id": "n2",
+            "kind": "bend",
+            "position": [
+              110,
+              0,
+              0
+            ],
+            "scale": [
+              50,
+              1,
+              22
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "river",
+            "confidence": 0.9,
+            "unknown": [
+              "survey"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false
+          },
+          {
+            "id": "n3",
+            "kind": "bend",
+            "position": [
+              110,
+              0,
+              260
+            ],
+            "scale": [
+              50,
+              1,
+              22
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "river",
+            "confidence": 0.9,
+            "unknown": [
+              "survey"
+            ],
+            "subtype": "bend",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false
+          },
+          {
+            "id": "n4",
+            "kind": "hall",
+            "position": [
+              345,
+              0,
+              55
+            ],
+            "scale": [
+              22,
+              52,
+              19
+            ],
+            "yaw": 0,
+            "source": 0,
+            "evidence": "count and bank",
+            "confidence": 0.92,
+            "unknown": [
+              "facade"
+            ],
+            "subtype": "hall",
+            "shape": "box",
+            "material": null,
+            "motion": null,
+            "locked": false
+          }
+        ],
+        "relations": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "confidence": 0.8,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "confidence": 0.8,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 0
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "relation": "west",
+            "confidence": 0.96,
+            "strength": "hard",
+            "priority": 50,
+            "source": 0,
+            "gap": 210
+          }
+        ],
+        "regions": [],
+        "constraints": [
+          {
+            "kind": "count",
+            "target": "hall",
+            "value": 1,
+            "strength": "hard"
+          }
+        ],
+        "measurements": []
+      },
+      "triangles": 85748,
+      "tower": {
+        "id": "n4",
+        "surface": "estuary.8131.anchor.n4",
+        "vertices": 636,
+        "minX": -149.08999633789062,
+        "maxX": -122.91000366210938,
+        "minZ": 43.41999816894531,
+        "maxZ": 66.58000183105469,
+        "bottom": 85.02218627929688,
+        "top": 143.02218627929688
+      }
+    }
+  ]
+}

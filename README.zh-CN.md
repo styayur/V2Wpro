@@ -1,6 +1,22 @@
-# V2Wpro · 融合
+# V2Wpro · 收敛 · RC.1
 
-[进入创作空间](https://styayur.github.io/V2Wpro/) · [下载离线版](https://github.com/styayur/V2Wpro/releases) · [中文手册](docs/manual.zh-CN.md) · [发行说明](docs/release-0.9.1.md)
+[打开收敛测试版](https://styayur.github.io/V2Wpro/preview/convergence-rc/) · [下载离线包](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0-rc.1) · [发行说明](docs/release-0.10.0-rc.1.md) · [契约和已知限制](docs/convergence.md)
+
+这
+
+[工程迁移与 SDK](docs/sdk.md) · [历史 Beta.1](https://styayur.github.io/V2Wpro/preview/convergence/)
+
+手机默认铺满可用视口。轻触图层图标打开世界库，滑杆图标打开工具，i 查看说明和切换语言。在河口或融雪工程中选择「保存与导出 → Skimmer 飞行区」，导出可在 Skimmer 0.18.0 本地飞行的静态区域。是独立的预发行版本。[稳定版](https://styayur.github.io/V2Wpro/) 仍为 0.9.1。编辑前请先导出原工程。
+
+导入汇流盆地工程，按 E 打开生成规则，选择检查洞廊净空。进入上层洞廊后按 W 向西直飞，触碰后松开，重新检查净空。比较延伸距离，导出复核记录或应用方案。沿同一方向复飞约 50 米后松开，复查触碰情况。可回望入口并撤销修改。
+
+从世界库导入[视差峡谷](examples/spatial/falls/project.json)或[双桥台城](examples/spatial/quays/project.json)。按 **E → 生成规则 → 空间关系**，先预览优化，再决定是否生成。[研究与限制](docs/spatial.md)
+
+[查看历史 Alpha.3](https://styayur.github.io/V2Wpro/preview/spatial-cognition/) · [下载离线版](https://github.com/styayur/V2Wpro/releases) · [中文手册](docs/manual.zh-CN.md) · [Alpha.3 说明](docs/release-0.10.0-alpha.3.md)
+
+按 **B → 从素材生成**，同时选择 [河曲航拍](examples/meanders.jpg) 与 [盆地描述](examples/fusion/basin.txt)，再点「空间关系」。检查联结后的来源和冲突。也可从世界库直接导入 [汇流盆地](examples/fusion/basin/project.json) 或 [层城](examples/fusion/citadel/project.json)。本网站的 Beta 和 Alpha.2、Alpha.3 预览共用世界库。稳定版另有独立世界库。切换版本前请先导出备份。[协议与实测](docs/fusion.md) · [稳定站点](https://styayur.github.io/V2Wpro/)
+
+![双桥台城](evidence/spatial/quays.jpg)
 
 从天穹群岛出发，选中台地，沿曲面漫游，或切开地形查看洞厅。按 **B** 打开世界库，**E** 操作当前世界，**i** 查看手册。在 Genesis 里修改规则、对比结果，保存工程或把九块近景导出为静态 GLB。可用本地视频抽帧、图片、文字和 GLB 统计生成规则建议，逐项复核后再用于创作。
 
@@ -8,7 +24,7 @@
 
 ![雪融长谷](evidence/geogenesis/art/snowmelt-orbit.jpg)
 
-安装 FFmpeg 后运行 `node tools/geogenesis.js examples/reference.mp4 playtest/arches 4`。按 B 导入 playtest/arches/project.json。输出目录保留场景、评分、失败和素材摘要。详见[生成机制与验收边界](docs/integration.md)和 [Agent 操作流程](skills/v2wpro/SKILL.md)。
+安装 FFmpeg 后运行 `node tools/geogenesis.js examples/reference.mp4 playtest/arches 4`。按 B 导入 playtest/arches/project.json。输出目录保留场景、评分、失败和素材摘要。详见[生成机制与验收边界](docs/toposemantics.md)和 [Agent 操作流程](skills/v2wpro/SKILL.md)。
 
 ![种子 16838 的天穹群岛](evidence/cosmogenesis/desktop-zh.jpg)
 
@@ -54,4 +70,4 @@ node cli.js preview .v2w/reading-rooms.json
 
 [垂直核心城区](docs/urbanogenesis.md) · [连续体城区](docs/continuum.md) · [飞行验证](docs/contact-study.md) · [翠渊](docs/verdant-abyss.md)
 
-当前源码为 0.9.1。源码与原创素材采用 [MIT](LICENSE)，第三方素材按[来源说明](examples/CREDITS.md)使用。
+当前源码为 0.10.0-beta.1。源码与原创素材采用 [MIT](LICENSE)，第三方素材按[来源说明](examples/CREDITS.md)使用。
