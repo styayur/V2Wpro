@@ -1,10 +1,16 @@
-# V2Wpro · 空间认知 Alpha.3
+# V2Wpro · 收敛 · Beta.1
 
-从世界库导入[视差峡谷](examples/spatial/falls/project.json)或[双桥台城](examples/spatial/quays/project.json)。按 **E → 创生 → 空间语义**，先预览优化，再决定是否生成。[研究与限制](docs/spatial.md)
+[打开收敛测试版](https://styayur.github.io/V2Wpro/preview/convergence/) · [下载离线包](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0-beta.1) · [发行说明](docs/release-0.10.0-beta.1.md) · [契约和已知限制](docs/convergence.md)
 
-[进入创作空间](https://styayur.github.io/V2Wpro/preview/spatial-cognition/) · [下载离线版](https://github.com/styayur/V2Wpro/releases) · [中文手册](docs/manual.zh-CN.md) · [发行说明](docs/release-0.10.0-alpha.3.md)
+这是独立的预发行版本。[稳定版](https://styayur.github.io/V2Wpro/) 仍为 0.9.1。编辑前请先导出原工程。
 
-按 **B → 从素材生成**，同时选择 [河曲航拍](examples/meanders.jpg) 与 [盆地描述](examples/fusion/basin.txt)，再点「空间语义 · Alpha」。检查联结后的来源和冲突。也可从世界库直接导入 [汇流盆地](examples/fusion/basin/project.json) 或 [层城](examples/fusion/citadel/project.json)。实验项目独立保存。请保留原工程。[协议与实测](docs/fusion.md) · [稳定站点](https://styayur.github.io/V2Wpro/)
+导入汇流盆地工程，按 E 打开生成规则，选择检查洞廊净空。进入上层洞廊后按 W 向西直飞，触碰后松开，重新检查净空。比较延伸距离，导出复核记录或应用方案。沿同一方向复飞约 50 米后松开，复查触碰情况。可回望入口并撤销修改。
+
+从世界库导入[视差峡谷](examples/spatial/falls/project.json)或[双桥台城](examples/spatial/quays/project.json)。按 **E → 生成规则 → 空间关系**，先预览优化，再决定是否生成。[研究与限制](docs/spatial.md)
+
+[查看历史 Alpha.3](https://styayur.github.io/V2Wpro/preview/spatial-cognition/) · [下载离线版](https://github.com/styayur/V2Wpro/releases) · [中文手册](docs/manual.zh-CN.md) · [Alpha.3 说明](docs/release-0.10.0-alpha.3.md)
+
+按 **B → 从素材生成**，同时选择 [河曲航拍](examples/meanders.jpg) 与 [盆地描述](examples/fusion/basin.txt)，再点「空间关系」。检查联结后的来源和冲突。也可从世界库直接导入 [汇流盆地](examples/fusion/basin/project.json) 或 [层城](examples/fusion/citadel/project.json)。本网站的 Beta 和 Alpha.2、Alpha.3 预览共用世界库。稳定版另有独立世界库。切换版本前请先导出备份。[协议与实测](docs/fusion.md) · [稳定站点](https://styayur.github.io/V2Wpro/)
 
 ![双桥台城](evidence/spatial/quays.jpg)
 
@@ -60,4 +66,4 @@ node cli.js preview .v2w/reading-rooms.json
 
 [垂直核心城区](docs/urbanogenesis.md) · [连续体城区](docs/continuum.md) · [飞行验证](docs/contact-study.md) · [翠渊](docs/verdant-abyss.md)
 
-当前源码为 0.10.0-alpha.1。源码与原创素材采用 [MIT](LICENSE)，第三方素材按[来源说明](examples/CREDITS.md)使用。
+当前源码为 0.10.0-beta.1。源码与原创素材采用 [MIT](LICENSE)，第三方素材按[来源说明](examples/CREDITS.md)使用。

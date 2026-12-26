@@ -1,0 +1,67 @@
+{
+  "rows": [
+    {
+      "id": "river",
+      "soft": 2,
+      "prior": 62,
+      "cost": 62,
+      "unknown": 2,
+      "conflicts": 0
+    },
+    {
+      "id": "basin",
+      "soft": 2,
+      "prior": 62,
+      "cost": 62,
+      "unknown": 2,
+      "conflicts": 0
+    },
+    {
+      "id": "glb",
+      "soft": 14,
+      "prior": 560,
+      "cost": 0,
+      "unknown": 0,
+      "conflicts": 0
+    },
+    {
+      "id": "render",
+      "soft": 2,
+      "prior": 72,
+      "cost": 0,
+      "unknown": 0,
+      "conflicts": 0
+    },
+    {
+      "id": "repeat",
+      "soft": 2,
+      "prior": 62,
+      "cost": 62,
+      "unknown": 2,
+      "conflicts": 0
+    },
+    {
+      "id": "bridge",
+      "soft": 2,
+      "prior": 62,
+      "cost": 62,
+      "unknown": 2,
+      "conflicts": 0
+    },
+    {
+      "id": "cross input",
+      "soft": 4,
+      "prior": 134,
+      "cost": 62,
+      "unknown": 2,
+      "conflicts": 0
+    }
+  ],
+  "summary": {
+    "soft": 28,
+    "prior": 1014,
+    "cost": 310,
+    "unknown": 10,
+    "conflicts": 0
+  }
+}

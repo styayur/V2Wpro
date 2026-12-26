@@ -1,5 +1,5 @@
 import {geometryRules} from './project.js';
-import {assess,inspector,cavePath} from './survey.js';
+import {inspectScene,cavePath} from './survey.js';
 import {validateSemantic,compileSemantic,solve} from './semantic.js';
 import {stage,network} from '../stream/index.js';
 
@@ -17,10 +17,13 @@ export function verifySemantic(project){
   // A project may have been imported or edited at the rule level.
   // Never certify a stale plan against newer evidence.
   const compiled=compileSemantic(doc).project;
-  if(project.seed!==doc.seed||project.theme!==doc.theme||['plan','paths','galleries'].some(
-    k=>JSON.stringify(compiled.rules[k])!==JSON.stringify(project.rules[k])))throw Error('Semantic geometry mismatch');
-  const base=assess({...project,sources:[{kind:'scene',graph:{edges:doc.relations}}]});
-  const {tile,model,path,distance}=inspector(project);
+  const expected=geometryRules(compiled.rules),actual=geometryRules(project.rules);
+  if(project.seed!==doc.seed||project.theme!==doc.theme||
+    Object.keys(actual).length!==Object.keys(expected).length||Object.keys(expected).some(
+      k=>!Object.hasOwn(actual,k)||JSON.stringify(expected[k])!==JSON.stringify(actual[k])))
+    throw Error('Semantic geometry mismatch');
+  const {report:base,geometry}=inspectScene({...project,sources:[{kind:'scene',graph:{edges:doc.relations}}]});
+  const {tile,model,path,distance}=geometry;
   const bindings=[],links=[],failures=[...base.failures],warnings=[];
   for(const n of project.rules.plan){
     const packet=tile(Math.floor(n.x/220),Math.floor(n.z/220));
