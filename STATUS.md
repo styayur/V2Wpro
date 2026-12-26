@@ -2,9 +2,9 @@
 
 [Release scope](docs/release-0.10.0-rc.1.md) · [SDK and migration](docs/sdk.md) · [Preview](https://styayur.github.io/V2Wpro/preview/convergence-rc/)
 
-# Convergence 0.10.0-beta.1
+## Convergence 0.10.0-beta.1 archive
 
-[Convergence](https://styayur.github.io/V2Wpro/preview/convergence/) is the prerelease track. [Stable 0.9.1](https://styayur.github.io/V2Wpro/) and both historical Alpha previews stay available. See the [field manual](docs/manual.md), [release notes](docs/release-0.10.0-beta.1.md) and [integration limits](docs/convergence.md).
+[Convergence](https://styayur.github.io/V2Wpro/preview/convergence/) is the archived Beta. [Stable 0.9.1](https://styayur.github.io/V2Wpro/) and both historical Alpha previews stay available. See the [field manual](docs/manual.md), [release notes](docs/release-0.10.0-beta.1.md) and [integration limits](docs/convergence.md).
 
 [Skimmer-Scraper 0.18.0](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.18.0) uses the 0.9.1 terrain provider and Jielliuq 0.7.0 on designated links. The 0.10.0-beta.1 stream package remains a separate research and authoring release.
 

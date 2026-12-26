@@ -1,10 +1,10 @@
-# Convergence · Beta.1 · Field manual
+# Convergence · RC.1 · Field manual
 
 ## Convergence controls
 
 Layers opens the library, sliders opens tools and i opens language and help. The viewport follows browser resizing. Request native fullscreen explicitly in tools and exit there or using browser controls. Use the [SDK and migration guide](sdk.md) for storage recovery and the edit, export, fly and revise workflow.
 
-[Try Convergence](https://styayur.github.io/V2Wpro/preview/convergence/) · [Offline build](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0-beta.1) · [Release notes](release-0.10.0-beta.1.md) · [Contracts and limits](convergence.md)
+[Try Convergence](https://styayur.github.io/V2Wpro/preview/convergence-rc/) · [Offline build](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0-rc.1) · [Release notes](release-0.10.0-rc.1.md) · [Contracts and limits](convergence.md)
 
 This prerelease uses a separate preview. [Stable](https://styayur.github.io/V2Wpro/) remains on 0.9.1. Export your original project before editing.
 
@@ -27,8 +27,7 @@ Extract the entire offline ZIP and open Open.html, or use the separate preview. 
 
 Try “river, dense forest on the west bank, steep cliffs, two-level branch caves”. Look below the surface or use a section. For an artificial layout try “river, 3 towers on the east bank within a district, connect by footpath”. The middle tower starts on an arterial. Change the south coordinate of n5 to 82 m before generation. Reopen with E and Genesis. Wait for terrain to finish before saving. Export through Exchange and import via B. Esc returns and i opens help. Check media rights before sharing a project containing a thumbnail.
 
-On this site, Beta shares the project library with the Alpha.2 and Alpha.3 previews. Stable uses a separate library. Export a backup before switching versions. Old projects and scene graphs are readable. Single views lack reliable scale and depth. Cuts may cross unrelated spaces. Only specified meshes and probes are tested. Motion attributes are descriptive. Video support depends on local codecs. See [protocol and limits](toposemantics.md).
-
+RC reads the old preview library on first use. Subsequent saves go to a separate library. Export a backup before switching versions. Old projects and scene graphs are readable. Single views lack reliable scale and depth. Cuts may cross unrelated spaces. Only specified meshes and probes are tested. Motion attributes are descriptive. Video support depends on local codecs. See [protocol and limits](toposemantics.md).
 
 ## Follow a watershed
 
