@@ -280,12 +280,18 @@ export function brief(text,seed=8131){
   if(h)for(const house of houses)d.constraints.push({kind:'height',target:house.id,value:+h[1],strength:'hard'});
   if(/连接|道路|connect|footpath/i.test(text))for(let i=1;i<houses.length;i++)
     d.relations.push({from:houses[i-1].id,to:houses[i].id,relation:'connects',strength:'hard',source:0,priority:75,gap:10,confidence:.86});
-  if(/园区内|within.*district/i.test(text)&&houses.length){
+  // Match ordered phrases within the same line without backtracking.
+  const lines=text.toLowerCase().split(/[\r\n\u2028\u2029]/);
+  const ordered=(first,last)=>lines.some(line=>{
+    const i=line.indexOf(first);
+    return i>=0&&line.includes(last,i+first.length);
+  });
+  if(houses.length&&(text.includes('园区内')||ordered('within','district'))){
     const west=houses[0].position[0]<110;
     d.regions.push({id:'district',kind:'outdoor-settlement',min:[west?-360:320,-50,-380],
       max:[west?-100:600,180,330],members:houses.map(o=>o.id),strength:'hard'});
   }
-  if(/既在西.*又在东|both west and east/i.test(text)){
+  if(ordered('既在西','又在东')||/both west and east/i.test(text)){
     const e=d.relations.find(e=>e.relation==='west');
     check(e,'missing reference');
     d.relations.push({...e,relation:'east'});

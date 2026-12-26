@@ -57,3 +57,21 @@ test('a pre-grouped graph cannot bypass registration checks',()=>{
   d.sources=[{kind:'image',file:'a',sha256:'1'.repeat(64)},{kind:'image',file:'b',sha256:'2'.repeat(64)}];
   assert.throws(()=>fuse([d]),/unregistered images/);
 });
+
+test('district phrases keep order, case folding and same-line scope',()=>{
+  const matched=text=>brief('Tower '+text).regions.some(x=>x.id==='district');
+  assert(matched('WITHIN a District'));
+  assert(matched('园区内'));
+  assert(!matched('district within'));
+  assert(!matched('within\ndistrict'));
+  assert(!matched('within'.repeat(950)));
+});
+test('a denied relation field cannot change committed state or replay',async()=>{
+  const {session,replay}=await import('../src/semantic-session.js');
+  const d=brief('two towers connected');
+  assert(d.relations.length);
+  const s=session(d),scope=d.objects.map(o=>o.id);
+  assert.throws(()=>s.preview({scope,edits:[{index:0,change:{extra:1}}]}),/Relation edit/);
+  assert.deepEqual(s.snapshot().doc,d);
+  assert.deepEqual(replay(s.export()).doc,d);
+});
