@@ -1,8 +1,12 @@
-# V2Wpro · Convergence · Beta.1
+# V2Wpro · Convergence · RC.1
 
-[Try Convergence](https://styayur.github.io/V2Wpro/preview/convergence/) · [Offline build](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0-beta.1) · [Release notes](docs/release-0.10.0-beta.1.md) · [Contracts and limits](docs/convergence.md)
+[Try Convergence](https://styayur.github.io/V2Wpro/preview/convergence-rc/) · [Offline build](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0-rc.1) · [Release notes](docs/release-0.10.0-rc.1.md) · [Contracts and limits](docs/convergence.md)
 
-This prerelease uses a separate preview. [Stable](https://styayur.github.io/V2Wpro/) remains on 0.9.1. Export your original project before editing.
+T
+
+[Migration and SDK](docs/sdk.md) · [Beta.1 archive](https://styayur.github.io/V2Wpro/preview/convergence/)
+
+On mobile the world fills the available viewport. Tap the layers icon for the library, sliders for tools and i for language and help. For Copper Quays or Snowmelt Reach use **Save & export → Skimmer GLB** to fly a static region in Skimmer 0.18.0.his prerelease uses a separate preview. [Stable](https://styayur.github.io/V2Wpro/) remains on 0.9.1. Export your original project before editing.
 
 Import Confluence Basin. Press E, choose Genesis and check gallery clearance. Select the upper gallery and hold W until contact. Release W, reopen the check and compare the extensions. Export the review or apply the proposal. Fly west again for 50 m and release W. Reopen the check to see the result. Look back toward the entrance or undo the edit in Genesis.
 

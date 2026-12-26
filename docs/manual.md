@@ -1,5 +1,9 @@
 # Convergence · Beta.1 · Field manual
 
+## Convergence controls
+
+Layers opens the library, sliders opens tools and i opens language and help. The viewport follows browser resizing. Request native fullscreen explicitly in tools and exit there or using browser controls. Use the [SDK and migration guide](sdk.md) for storage recovery and the edit, export, fly and revise workflow.
+
 [Try Convergence](https://styayur.github.io/V2Wpro/preview/convergence/) · [Offline build](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0-beta.1) · [Release notes](release-0.10.0-beta.1.md) · [Contracts and limits](convergence.md)
 
 This prerelease uses a separate preview. [Stable](https://styayur.github.io/V2Wpro/) remains on 0.9.1. Export your original project before editing.

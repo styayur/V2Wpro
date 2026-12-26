@@ -1,0 +1,75 @@
+{
+  "format": "v2w-rigid-region/1-experimental",
+  "producer": "v2w-stream/1@0.10.0-beta.1",
+  "theme": "celestial-archipelago",
+  "seed": 24757,
+  "cell": [
+    0,
+    0
+  ],
+  "units": "metre",
+  "frame": "tile-local-Y-up",
+  "clock": {
+    "hz": 120,
+    "first": 0,
+    "end": 240
+  },
+  "motion": "rigid-translation",
+  "surface": {
+    "id": "celestial-archipelago.24757.0.0",
+    "revision": 1,
+    "origin": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "linear": {
+      "x": 8,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "sweptBounds": {
+      "min": [
+        5.5746331214904785,
+        -591.7328491210938,
+        0
+      ],
+      "max": [
+        226.7089080810547,
+        340.65191650390625,
+        220
+      ]
+    }
+  },
+  "collision": {
+    "version": "triangle-f32le/1",
+    "sha256": "df5577fa86092a83e88f8433ccf7d812c6256ebdd2fe656a7cea91818acdb13d",
+    "triangles": 4290
+  },
+  "spawn": {
+    "position": {
+      "x": 107.12035977438973,
+      "y": 109.73057699408382,
+      "z": 192.5
+    },
+    "velocity": {
+      "x": 8,
+      "y": 0,
+      "z": -66
+    }
+  },
+  "consumer": {
+    "version": "jielliuq/0.7.0-alpha.1",
+    "preflight": true,
+    "capture": 0,
+    "release": 144,
+    "replayThrough": 192,
+    "unavailable": "reject"
+  }
+}

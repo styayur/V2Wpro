@@ -30,13 +30,21 @@ export function popover(canvas,interrupt){
   let opener,anchor=[0,0];
   function place(){
     if(menu.hidden)return;
-    const [x,y]=anchor,rect=menu.getBoundingClientRect();
-    const centered=menu.matches('.library,.manual');
-    const left=Math.max(8,centered?(innerWidth-rect.width)/2:Math.min(innerWidth-rect.width-8,x));
+    const [x,y]=anchor,centered=menu.matches('.library,.manual');
+    const viewport=window.visualViewport,style=getComputedStyle(menu.parentElement);
+    const inset=side=>Math.max(10,parseFloat(style.getPropertyValue('--'+side))||0);
+    const x0=(viewport?.offsetLeft??0)+inset('left'),y0=(viewport?.offsetTop??0)+inset('top');
+    const right=(viewport?.offsetLeft??0)+(viewport?.width??innerWidth)-inset('right');
+    const bottom=(viewport?.offsetTop??0)+(viewport?.height??innerHeight)-inset('bottom');
+    menu.style.maxWidth=Math.max(1,right-x0)+'px';
+    const width=menu.getBoundingClientRect().width;
+    const left=Math.max(x0,centered?(x0+right-width)/2:Math.min(right-width,x));
     const quick=$('quick').getBoundingClientRect();
-    const top=!centered&&left+rect.width>quick.left?quick.bottom+8:8;
+    const top=!centered&&left+width>quick.left?Math.max(y0,quick.bottom+8):y0;
+    menu.style.setProperty('--available',Math.max(1,bottom-top)+'px');
+    const height=menu.getBoundingClientRect().height;
     menu.style.left=left+'px';
-    menu.style.top=Math.max(top,centered?(innerHeight-rect.height)/2:Math.min(innerHeight-rect.height-10,y))+'px';
+    menu.style.top=Math.max(top,centered?(top+bottom-height)/2:Math.min(bottom-height,y))+'px';
   }
   function render(){
     const layer=stack.at(-1);
@@ -78,6 +86,8 @@ export function popover(canvas,interrupt){
   }
   $('shade').onclick=close;
   window.addEventListener('resize',place);
+  window.visualViewport?.addEventListener('resize',place);
+  window.visualViewport?.addEventListener('scroll',place);
   const observer=new ResizeObserver(place);observer.observe(menu);
   menu.addEventListener('keydown',e=>{
     if(e.key!=='Tab')return;

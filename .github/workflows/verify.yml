@@ -97,6 +97,7 @@ jobs:
             playtest/morph/recordings
       - run: npm run build
       - run: node tools/geo-play.js dist playtest/geography touch
+      - run: node tools/viewport.js dist playtest/viewport
       - run: node tools/semantic-compare.js playtest/cuts.json
       - run: node tools/toposemantics.js examples/toposemantics/harbor.txt playtest/harbor 3 8131 dist
       - run: node tools/stamp-site.js

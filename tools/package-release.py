@@ -15,6 +15,9 @@ if not __debug__:
 action, site_name, out_name, *options = sys.argv[1:]
 site, out = Path(site_name), Path(out_name)
 version = json.loads(Path("package.json").read_bytes())["version"]
+candidate = version == "0.10.0-rc.1"
+stable = version == "0.10.0"
+convergence = candidate or stable
 tag = "v" + version
 base = "V2Wpro-" + tag
 revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
@@ -90,7 +93,7 @@ if action == "build":
         for name in sorted(files):
             if name.startswith(("schema/","contracts/","examples/")) or name in ("LICENSE","worlds.json"):
                 add(archive, site/name, name)
-        if version in ('0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1'):
+        if convergence or version in ('0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1'):
             add(archive, Path("evidence/geogenesis/art/estuary-market.jpg"))
             add(archive, Path("tools/fusion-benchmark.js"))
             add(archive, Path("docs/fusion.md"))
@@ -100,6 +103,8 @@ if action == "build":
             add(archive, Path("docs")/name)
         add(archive, Path("LICENSE"))
         add(archive, site/"build-manifest.json", "build-manifest.json")
+        if convergence:
+            add(archive, Path('docs/sdk.md'))
         tree(archive, proof, "verification")
     header = json.loads((proof/"combination.json").read_bytes())
     header.update(project="styayur/V2Wpro", tag=tag, commit=revision, pullRequest=int(pr), pagesRun=run,
@@ -142,17 +147,17 @@ with ZipFile(worlds) as archive:
         if name in files:
             assert sha256(data).hexdigest() == files[name]
         else:
-            assert version in ('0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1')
+            assert convergence or version in ('0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1')
             assert name in ['evidence/geogenesis/art/estuary-market.jpg','tools/fusion-benchmark.js','docs/fusion.md']
             assert data == Path(name).read_bytes()
-    if version in ('0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1'):
+    if convergence or version in ('0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1'):
         suite = json.loads(archive.read("examples/fusion/benchmark.json"))
         assert len(suite) >= 30 and 5*sum(c['split']=='held' for c in suite) >= len(suite)
         for case in suite:
             if isinstance(case['input'], list):
                 for member in case['input']:
                     assert archive.read(member)
-    if version in ('0.10.0-alpha.3','0.10.0-beta.1'):
+    if convergence or version in ('0.10.0-alpha.3','0.10.0-beta.1'):
         holdout = json.loads(archive.read("examples/spatial/holdout.json"))
         assert len(holdout) == 27 and len({c["sha256"] for c in holdout}) == len(holdout)
         for case in holdout:
@@ -169,15 +174,36 @@ with ZipFile(evidence) as archive:
         links = json.loads(archive.read("verification/all-online/report.json"))
         assert live["source"] == "https://styayur.github.io/V2Wpro/"
         assert len(live["cases"]) == 4 and not live["errors"]
-        if version in ('0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1'):
+        if convergence or version in ('0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1'):
             preview = live["source"]+("preview/convergence/" if version.endswith("beta.1") else "preview/spatial-cognition/" if version.endswith("alpha.3") else "preview/toposemantics/")
+            if convergence:
+                preview = live["source"] + ("preview/convergence-rc/" if candidate else "")
             assert links["base"] == preview
             semantic = json.loads(archive.read("verification/semantic/browser.json"))
             editor = json.loads(archive.read("verification/fusion/ui.json"))
             assert semantic["pass"] and not semantic["errors"] and not semantic["offline"]
             assert editor["pass"] and editor["migration"]["unchangedRulesAndGraph"] and not editor["errors"]
             assert editor["fusion"]["kinds"] == ["image","text"] and editor["history"]
-            if version == "0.10.0-beta.1":
+            if convergence:
+                def proof(name):
+                    return json.loads(archive.read("verification/"+name))
+                assert info["physicalMobile"] == "NOT_VERIFIED"
+                assert info["endurance"]["inheritedFrom"] == "v0.10.0-beta.1"
+                assert info["integrationReview"]["status"] == "PASS"
+                assert info["track"] == ("prerelease" if candidate else "stable")
+                assert proof("viewport/viewport.json")["pass"]
+                route = proof("region/report.json")
+                assert route["pass"] and not route["errors"] and route["source"] == preview
+                before, after = route["runs"]
+                assert before["feedback"]["impacts"] > 0 and after["feedback"]["impacts"] == 0
+                assert before["sha"] != after["sha"]
+                for row in route["runs"]:
+                    motion = proof("region/"+row["label"]+"-motion.json")
+                    assert motion["VERSION"] == "0.7.0" and motion["sha256"] == row["sha"]
+                assert len(proof("cognition.json")["rows"]) == 61
+                assert len(proof("legacy.json")["rows"]) == 34
+                assert proof("verification.json")["manifestSha256"] == info["siteManifestSha256"]
+            elif version == "0.10.0-beta.1":
                 soak = json.loads(archive.read("verification/soak/report.json"))
                 assert soak["pass"] and not soak["errors"] and soak["manifest"]["files"] == files
                 assert soak["verifiedMotionSeconds"] >= 28800 and soak["wallSeconds"] >= 28800

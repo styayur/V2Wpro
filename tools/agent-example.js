@@ -1,5 +1,4 @@
-import {createAgent} from '../src/agent.js';
-import {brief} from '../src/semantic.js';
+import {createAgent,brief} from 'v2wpro';
 const agent=createAgent(brief('Tower'),{writeIds:['n1'],budget:2});
 let revision=0;
 async function run(method,params={}){

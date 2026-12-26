@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {serve} from '../src/server.js';
 const [dir,out,locale='zh-CN']=process.argv.slice(2);
 fs.mkdirSync(out);
-const server=await serve(dir);
+const server=dir.startsWith('https://')?{url:dir,close(){}}:await serve(dir);
 const browser=await chromium.launch({channel:'chromium',args:['--use-angle=d3d11','--ignore-gpu-blocklist']});
 const context=await browser.newContext({locale,viewport:{width:1280,height:800},recordVideo:{dir:out,size:{width:960,height:600}}});
 const page=await context.newPage(),video=page.video(),errors=[],report={locale,errors};

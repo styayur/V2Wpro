@@ -13,7 +13,7 @@ export function fuse(inputs){
   const images=parts.flatMap(p=>p.sources.filter(s=>s.kind==='image'));
   // An image fingerprint can establish repeated evidence. Similar masks,
   // file names and capture order cannot establish a common camera frame.
-  if(images.length>1&&parts.length>1)
+  if(images.length>1)
     requireFit(images[0].sha256&&images.every(s=>s.sha256===images[0].sha256),'unregistered images');
   const d=parts[0];
   for(const [i,p] of parts.entries()){

@@ -1,8 +1,18 @@
 {
   "format": "v2w-contract-manifest-1",
-  "version": "0.10.0-beta.1",
+  "version": "0.10.0-rc.1",
   "base": "../",
   "files": [
+    {
+      "path": "contracts/capabilities.json",
+      "bytes": 690,
+      "sha256": "f856e52781d270612c4799db12be455bf0640a69576fd275d406fba4dc3f1e46"
+    },
+    {
+      "path": "contracts/rigid-region-beta.1.json",
+      "bytes": 1330,
+      "sha256": "9f6273b083587f6ea585aacb3f3e8452a718e4da97c546a8d511f734722ea4e7"
+    },
     {
       "path": "examples/spatial/holdout.json",
       "bytes": 12405,
@@ -57,6 +67,11 @@
       "path": "schema/motion-topology-1.json",
       "bytes": 2462,
       "sha256": "4a4cd92f23ab166446aae728330eec9e84b25b8cc5280fcd8054c2a2e564feb3"
+    },
+    {
+      "path": "schema/project-1.json",
+      "bytes": 1552,
+      "sha256": "cc808c1d6ac96704ee52082c1b161cfc4925d9af96835dd2d4959d9e3c6796ad"
     },
     {
       "path": "schema/scene-graph-1.json",
@@ -140,8 +155,8 @@
     },
     {
       "path": "contracts/rigid-region-experimental.json",
-      "bytes": 1330,
-      "sha256": "9f6273b083587f6ea585aacb3f3e8452a718e4da97c546a8d511f734722ea4e7"
+      "bytes": 1328,
+      "sha256": "d4a8d5a80927010aec0708d4901f650160cac69ae166b3e04a9f9a6ca864ab2d"
     },
     {
       "path": "examples/meanders.jpg",

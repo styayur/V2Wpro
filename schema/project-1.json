@@ -1,0 +1,26 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "$id":"urn:v2w:project:1",
+  "description":"Project envelope. Run readProject to validate the generator-specific rules and WorldIR bindings.",
+  "type":"object",
+  "required":["format","name","theme","seed","generator","sources","view"],
+  "properties":{
+    "format":{"const":"v2w-project/1"},
+    "generator":{"type":"string","pattern":"^(WorldIR/[12]\\.0|v2w-(stream|geography)/1@[0-9]+\\.[0-9]+\\.[0-9]+(-[a-z]+\\.[0-9]+)?)$"},
+    "name":{"type":"string","minLength":1,"maxLength":120,"pattern":"\\S"},
+    "seed":{"type":"integer","minimum":0,"maximum":4294967295},
+    "sources":{"type":"array","maxItems":32,"items":{"type":"object"}},
+    "rules":{"type":"object"},
+    "ir":{"type":"object"},
+    "view":{"oneOf":[{"type":"null"},{"type":"object","required":["position","target","cut","mode"],"properties":{
+      "mode":{"enum":["orbit","overview","flight","detail","section","surface","lower"]},
+      "position":{"$ref":"#/definitions/point"},"target":{"$ref":"#/definitions/point"},
+      "cut":{"type":"number","minimum":-2000,"maximum":2000}
+    }}]}
+  },
+  "oneOf":[
+    {"properties":{"theme":{"const":"local"}},"required":["ir"],"not":{"required":["rules"]}},
+    {"properties":{"theme":{"enum":["celestial-archipelago","silk-expanse","luminous-subterra","snowmelt","estuary"]}},"required":["rules"],"not":{"required":["ir"]}}
+  ],
+  "definitions":{"point":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"number","minimum":-10000000000,"maximum":10000000000}}}
+}
