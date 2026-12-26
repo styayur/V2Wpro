@@ -1,5 +1,9 @@
 # 收敛 · Beta.1 · 使用手册
 
+## 收敛版操作
+
+图层打开世界库，滑杆打开工具，i 查看手册并切换语言。视口跟随浏览器尺寸变化。在工具中主动选择原生全屏，可用相同入口或浏览器控件退出。世界库恢复、编辑、导出、飞行与复飞见[接入与迁移](sdk.md)。
+
 [打开收敛测试版](https://styayur.github.io/V2Wpro/preview/convergence/) · [下载离线包](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0-beta.1) · [发行说明](release-0.10.0-beta.1.md) · [契约和已知限制](convergence.md)
 
 这是独立的预发行版本。[稳定版](https://styayur.github.io/V2Wpro/) 仍为 0.9.1。编辑前请先导出原工程。

@@ -42,6 +42,7 @@ function help(){
     switchLocale();
     if(useLocalizedName){state.p={...state.p,name:builtin(state.p.theme).name};state.runtime.change(state.p)}
     quick();menu.close();
+    for(const [i,b] of [...$('pilot').children].entries())b.setAttribute('aria-label',pilotLabels()[i][2]);
     track(urlFor({world:state.p.theme,...(state.id?{project:state.id}:{seed:state.p.seed})}));
   },'language'));
   for(const [label,url] of [['GitHub','https://github.com/styayur/V2Wpro'],['Pearlite727','https://github.com/styayur/pearlite727'],[t('Flight guide','飞行研究教程'),'./guide.html'+(chinese?'#zh':'#en')],['MIT','./LICENSE']])
@@ -51,7 +52,7 @@ function help(){
 function actions(x=innerWidth/2,y=innerHeight/2){
   menu.start(x+9,y-10);
   const {runtime}=state;
-  const content=box('choices',button(t('Library · B','世界库 · B'),()=>library()),button(t('Save & export','保存与导出'),exchange,'exchange'));
+  const content=box('choices',button(t('Save & export','保存与导出'),exchange,'exchange'));
   if(runtime){
     const {editor,cameraMenu,inspect}=editing(state,menu,saveCurrent);
     content.append(button(t('Genesis','生成规则'),()=>editor(),'genesis'),button(t('View','观察方式'),cameraMenu,'views'),
@@ -60,7 +61,14 @@ function actions(x=innerWidth/2,y=innerHeight/2){
     archive.hidden=false;menu.show(t('Research','研究面板'),archive,'archive');
   },'research'),button(t('Restart','重新开始'),()=>{$('reset').click();menu.close()}));
   if(runtime?.selected)content.append(button(t('Focus here','对象特写'),()=>{runtime.pose('detail');menu.close()}));
-  content.append(button(t('Manual · i','手册 · i'),help));
+  if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
+    content.append(button(document.fullscreenElement?t('Exit fullscreen','退出全屏'):t('Fullscreen','全屏'),async()=>{
+      // Keep the request inside this explicit user gesture. Never re-enter on resize.
+      const operation=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+      menu.close();
+      try{await operation}catch{throw Error(t('Browser fullscreen unavailable. The canvas still fills this tab.','浏览器不允许全屏，画布仍会铺满当前标签页。'))}
+    },'fullscreen'));
+  }
   menu.show('',content,'context');
 }
 function quick(){
@@ -73,14 +81,42 @@ function quick(){
     const b=$(id);b.setAttribute('aria-label',label);b.title=label;b.onclick=safe(fn);
   }
   canvas.setAttribute('aria-label',t('3D world. B library, E actions, I manual.','三维世界。B 世界库，E 操作，I 手册。'));
-  document.title='V2Wpro · '+t('Semantic Fusion','语义融合');
+  document.title='V2Wpro · '+t('Convergence','收敛');
+}
+function pilotLabels(){
+  return [['KeyW','↑',t('Forward','前进')],['KeyS','↓',t('Back','后退')],['KeyA','←',t('Left','左移')],
+    ['KeyD','→',t('Right','右移')],['ArrowUp','＋',t('Rise','上升')],['ArrowDown','−',t('Lower','下降')]];
+}
+// Chromium can suppress the compatibility click immediately after a pinch
+// and viewport resize. Complete a single, stationary touch on its own button.
+// Native click remains responsible for keyboard, mouse and assistive input.
+function quickTouch(button){
+  let start;
+  button.addEventListener('touchstart',e=>{
+    start=e.touches.length===1?e.touches[0]:null;
+  },{passive:true});
+  button.addEventListener('touchmove',e=>{
+    const p=e.touches[0];
+    if(e.touches.length!==1||!start||Math.hypot(p.clientX-start.clientX,p.clientY-start.clientY)>8)start=null;
+  },{passive:true});
+  button.addEventListener('touchcancel',()=>{start=null});
+  button.addEventListener('touchend',e=>{
+    if(!e.cancelable)return;
+    e.preventDefault();
+    const p=e.changedTouches[0],initial=start;
+    start=null;
+    if(initial&&p.identifier===initial.identifier&&!e.touches.length&&
+      Math.hypot(p.clientX-initial.clientX,p.clientY-initial.clientY)<=8&&
+      button.contains(document.elementFromPoint(p.clientX,p.clientY)))button.click();
+  },{passive:false});
 }
 function controls(){
   quick();
+  for(const b of document.querySelectorAll('#quick button'))quickTouch(b);
   const {runtime}=state,coarse=matchMedia('(pointer:coarse)').matches;
   const pilot=$('pilot');
-  for(const [code,label,en,zh] of [['KeyW','↑','Forward','前进'],['KeyS','↓','Back','后退'],['KeyA','←','Left','左移'],['KeyD','→','Right','右移'],['ArrowUp','＋','Rise','上升'],['ArrowDown','−','Lower','下降']]){
-    const b=el('button',label);b.setAttribute('aria-label',t(en,zh));
+  for(const [code,label,description] of pilotLabels()){
+    const b=el('button',label);b.setAttribute('aria-label',description);
     b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);window.v2w.press(code)};
     b.onlostpointercapture=()=>window.v2w.keys.delete(code);pilot.append(b);
   }
@@ -91,7 +127,7 @@ function controls(){
     if(menu.open){stop();menu.close();return}
     $('hint').hidden=true;canvas.focus();
     if(!e.isPrimary){gesture=null;clearTimeout(timer);return}
-    gesture={x:e.clientX,y:e.clientY};
+    gesture={id:e.pointerId,x:e.clientX,y:e.clientY};
     if(e.pointerType==='touch')timer=setTimeout(()=>{if(gesture)context(e)},490);
   });
   canvas.addEventListener('pointermove',e=>{
@@ -100,12 +136,17 @@ function controls(){
   function context(e){
     clearTimeout(timer);gesture=null;e.preventDefault();runtime?.pick(e.clientX,e.clientY);actions(e.clientX,e.clientY);
   }
-  canvas.addEventListener('pointerup',e=>{if(gesture&&runtime)context(e)});
+  canvas.addEventListener('pointerup',e=>{if(gesture?.id===e.pointerId&&runtime)context(e)});
   canvas.addEventListener('pointercancel',()=>{gesture=null;clearTimeout(timer)});
-  canvas.oncontextmenu=context;
+  canvas.oncontextmenu=e=>{
+    if(e.pointerType==='touch'){e.preventDefault();return}
+    context(e);
+  };
+  window.addEventListener('blur',()=>{gesture=null;clearTimeout(timer)});
   window.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return;
     if(e.key==='Escape'){
+      if(document.fullscreenElement)return;
       e.preventDefault();stop();
       if(menu.open)menu.back();else if(runtime)runtime.pose('orbit');
       return;
@@ -139,7 +180,7 @@ function controls(){
   addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   try{
     if(!localStorage.getItem('v2w.toposemantics.intro')){
-      $('hint').textContent=coarse?t('Drag to orbit · Pinch to zoom · Long press for actions','拖动环绕 · 双指缩放 · 长按操作'):t('Drag to explore · B Library · E Actions · i Manual','拖动探索 · B 世界库 · E 操作 · i 手册');
+      $('hint').textContent=coarse?t('Drag to orbit · Pinch to zoom','拖动环绕 · 双指缩放'):t('Drag to explore · B Library · E Actions · i Manual','拖动探索 · B 世界库 · E 操作 · i 手册');
       localStorage.setItem('v2w.toposemantics.intro','1');
     }
   }catch{}

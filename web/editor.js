@@ -80,7 +80,7 @@ export function editing(state,menu,saveCurrent){
         editor(true);
       },runtime.selected?.id.split('.anchor.')[1]));
     },'edit-semantic'));
-    const scene=p.sources.find(s=>s.kind==='scene'&&s.graph);
+    const scene=p.sources.find(s=>s?.kind==='scene'&&s.graph);
     if(scene&&isGeo(p.theme))body.append(button(t('Scene graph','场景图'),()=>{
       menu.show(t('Scene graph','场景图'),graphEditor(scene.graph,g=>{
         const [dx,dz]=scene.placement??[0,0];
@@ -115,7 +115,7 @@ export function editing(state,menu,saveCurrent){
     },'apply-json'));
     body.append(advanced,button(t('Save project','保存工程'),()=>saveCurrent(),'save-genesis','primary'));
     if(state.compare)for(const item of body.querySelectorAll('input,textarea,button:not(#compare)'))item.disabled=true;
-    menu.show(t('Genesis · Rules','Genesis · 生成规则'),body,'panel',replace);
+    menu.show(t('Genesis','生成规则'),body,'panel',replace);
   }
   const names=[['Orbit','自由环绕'],['Overview','俯瞰'],['Fly','第一人称'],['Focus here','对象特写'],['Section','剖视'],['Surface','地表'],['Underpass','地下 / 谷底']];
   function cameraMenu(){

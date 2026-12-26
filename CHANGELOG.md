@@ -1,3 +1,7 @@
+# Convergence 0.10.0-rc.1
+
+[Release scope](docs/release-0.10.0-rc.1.md) · [SDK and migration](docs/sdk.md) · [Preview](https://styayur.github.io/V2Wpro/preview/convergence-rc/)
+
 # Changelog
 
 ## v0.10.0-beta.1 — Convergence / 收敛 · candidate

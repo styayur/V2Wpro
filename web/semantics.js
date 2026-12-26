@@ -3,6 +3,7 @@ import {el,box,button,field,save} from './popover.js';
 import {brief,migrate,validateSemantic,solve,compileSemantic} from '../src/semantic.js';
 import {verifySemantic} from '../src/semantic-study.js';
 import {inspectFrame,structure,photograph,film} from '../src/observations.js';
+import {evidenceState} from '../src/evidence-state.js';
 import {fuse} from '../src/fusion.js';
 import {input} from './spatial.js';
 
@@ -56,7 +57,11 @@ export function semanticEditor(source,start,selected){
       ctx.fillStyle=o===node?'#bf552e':o.kind==='bend'?'#4191ac':'#466555';
       ctx.fillRect(X(o)-w/2,Z(o)-h/2,w,h);ctx.fillStyle='#233e3b';ctx.fillText(o.id,X(o)+w/2+4,Z(o));
     }
-    facts.replaceChildren();
+    const assessment=evidenceState(node);
+    const labels={specified:t('Specified','已指定'),inferred:t('Inferred','推测'),unknown:t('Unknown · check the source','未知 · 请核对来源')};
+    facts.replaceChildren(el('strong',labels[assessment.object]));
+    for(const m of d.measurements)if(m.override)
+      facts.append(el('small',t('Text overrides the source setting · ','文字覆盖了素材参数 · ')+m.override+' ('+m.previous+')'));
     for(const s of node.support??[node]){
       const line=el('small',[d.sources[s.source].file,term(s.origin??'unknown'),t('Heuristic ','启发式评分 ')+s.confidence.toFixed(2)].join(' · '));
       const row=/^row (\d+) · x ([\d.]+) · width (\d+)$/.exec(s.evidence);
@@ -81,6 +86,9 @@ export function semanticEditor(source,start,selected){
     fixed.onchange=()=>{node.locked=fixed.checked;mark();draw()};
     form.append(field(t('Lock position','锁定位置'),fixed));
     if(edge){
+      const {relation}=evidenceState(index.get(edge.from),edge,index.get(edge.to));
+      form.append(el('small',relation==='unknown'?t('Weak evidence. Verify both endpoints.','关系证据不足，请核对两端对象。'):
+        t('Design relation. Check against geometry before flight.','设计关系，飞行前请对照几何验证。')));
       const rel=el('select','',{id:'semantic-relation'});
       for(const op of new Set([edge.relation,'west','east','north','south','adjacent','contains','separate','connects','distance','above','below','crosses','disconnected']))
         rel.add(new Option(term(op),op,false,op===edge.relation));

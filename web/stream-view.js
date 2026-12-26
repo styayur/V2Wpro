@@ -223,8 +223,18 @@ export function streamView(canvas,events) {
     };
     worker.onmessage=({data})=>{
       if(disposed||!workers.includes(slot)||!slot.job)return;
-      clearTimeout(slot.deadline);
-      const {id,far,epoch}=slot.job;slot.job=null;
+      const {id,far,epoch,x,z}=slot.job;
+      if(data?.id!==id||data?.epoch!==epoch||(!data.error&&
+          (data.tile?.x!==x||data.tile.z!==z||data.tile.far!==far||
+           !(data.tile.positions instanceof Float32Array)||!data.tile.positions.length||
+           data.tile.positions.length%9||data.tile.colors?.length!==data.tile.positions.length||
+           !(data.tile.colors instanceof Float32Array)||!(data.tile.groups instanceof Float32Array)||
+           data.tile.groups.length!==6*(far?1:Math.ceil(data.tile.positions.length/coordinatesPerGroup))||
+           !Array.isArray(data.tile.box)||data.tile.box.length!==6||!data.tile.box.every(Number.isFinite)||
+           !Number.isFinite(data.ms)||data.ms<0))){
+        slot.fail('Invalid terrain reply');return;
+      }
+      clearTimeout(slot.deadline);slot.job=null;
       if(epoch===generation&&wanted.get(id)===far){
         if(data.error){
           events.error(data.error);
@@ -512,22 +522,24 @@ export function streamView(canvas,events) {
   }
   function resize(){
     resolution();
-    renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();redraw();
+    const width=Math.max(1,canvas.clientWidth),height=Math.max(1,canvas.clientHeight);
+    renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();redraw();
   }
-  window.addEventListener('resize',resize);resize();
+  const observer=new ResizeObserver(resize),input=new AbortController();
+  observer.observe(canvas);resize();
   canvas.addEventListener('pointerdown',e=>{
-    if(flight()){drag={x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture(e.pointerId)}
-  });
+    if(flight()&&!drag&&e.button===0){drag={x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture(e.pointerId)}
+  },{signal:input.signal});
   canvas.addEventListener('pointermove',e=>{
     if(drag?.id===e.pointerId){
       steer(camera,(drag.x-e.clientX)*.004,(drag.y-e.clientY)*.004);
       drag.x=e.clientX;drag.y=e.clientY;redraw();
     }
-  });
-  canvas.addEventListener('lostpointercapture',()=>{drag=null});
+  },{signal:input.signal});
+  canvas.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)drag=null},{signal:input.signal});
   canvas.addEventListener('wheel',e=>{
     if(flight()){e.preventDefault();travel(camera.getWorldDirection(v()).multiplyScalar(Math.sign(-e.deltaY)*6));stream();redraw()}
-  },{passive:false});
+  },{passive:false,signal:input.signal});
   function snapshot(width=0){
     if(lost)throw Error('WebGL context lost');
     renderer.render(scene,camera);
@@ -571,14 +583,17 @@ export function streamView(canvas,events) {
       return exportTiles(ready.map(t=>t.tile),project);
     },
     dispose(){
+      if(disposed)return;
       disposed=true;cancelAnimationFrame(frame);orbit.dispose();
       for(const g of pool)g.dispose();pool.length=0;
       canvas.removeEventListener('webglcontextlost',contextLost);
-      canvas.removeEventListener('webglcontextrestored',restored);window.removeEventListener('resize',resize);
+      canvas.removeEventListener('webglcontextrestored',restored);observer.disconnect();input.abort();
       for(const s of workers){clearTimeout(s.deadline);s.worker.terminate()}
       workers.length=queue.length=0;
       scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose()});
       scene.traverse(o=>o.shadow?.dispose());
+      tiles.clear();wanted.clear();refreshIds.clear();staged.clear();keys.clear();scene.clear();
+      stats.bytes=stats.groupBytes=stats.pooledBytes=stats.pending=stats.tiles=stats.near=0;
       river.dispose();material.dispose();wire.dispose();renderer.dispose();
     }
   };

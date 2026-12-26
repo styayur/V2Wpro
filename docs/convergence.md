@@ -1,3 +1,7 @@
+# Convergence 0.10
+
+See [the SDK](sdk.md) for the static flight region, migration, replay and limits. 下文保留 Beta.1 历史数据。当前接口、迁移与飞行区范围见[接入指南](sdk.md)。
+
 # Convergence 开发与验证手册
 
 ## 边界与迁移

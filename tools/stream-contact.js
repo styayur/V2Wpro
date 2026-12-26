@@ -6,6 +6,14 @@ import path from 'node:path';
 import {serve} from '../src/server.js';
 const [dir,world,seed,out,goal='1100']=process.argv.slice(2);
 const build=JSON.parse(fs.readFileSync(path.join(dir,'build-info.json')));
+const production=build.version==='0.18.0'&&!build.experiment;
+if(production){
+  assert.equal(build.sourceCommit,'2de63391af87535e1068ff553feb0f05a7b8a67e');
+  assert(!build.dirty);
+  assert.equal(build.provider,'v2w-stream/0.9.1');
+  assert.equal(build.streamEngine,'jielliuq/0.7.0');
+}
+const host=await serve(dir);
 if(process.env.REVIEW_HEAD){
   assert(!process.env.FUSION_PROJECT&&!build.dirty);
   assert.match(process.env.REVIEW_HEAD,/^[0-9a-f]{40}$/);
@@ -21,7 +29,7 @@ if(process.env.REVIEW_HEAD){
   assert.equal(JSON.parse(bytes).theme,world);
   assert.equal(JSON.parse(bytes).seed,Number(seed));
 }else assert(!build.experiment);
-const host=await serve(dir);
+
 const browser=await chromium.launch({channel:'chromium',args:['--use-angle=d3d11','--ignore-gpu-blocklist']});
 fs.mkdirSync(out,{recursive:true});
 const context=await browser.newContext({viewport:{width:960,height:600},locale:'zh-CN',
@@ -40,7 +48,7 @@ const sample=()=>page.evaluate(()=>{
 const key=async(k,action='press')=>{keys.push({t:(await sample()).t,k,action});await page.keyboard[action](k)};
 const shot=name=>page.screenshot({path:path.join(out,name+'.jpg'),quality:88});
 try{
-  await page.goto(host.url+'/?theme=v2w091-'+world+'&seed='+seed);
+  await page.goto(host.url+'/?theme=v2w091-'+world+'&seed='+seed+(production?'&gen=4':''));
   await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().ready,null,{timeout:90000});
   const entry=result.entry=await sample();console.log(entry);
   if(build.experimentalEngine)assert.equal(build.experimentalEngine,'jielliuq/0.7.0');

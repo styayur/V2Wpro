@@ -6,7 +6,7 @@ import path from "node:path";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const resolve=name=>path.join(root,name);
 const schemas=readdirSync(resolve("schema")).filter(name=>name.endsWith(".json")).sort();
-const paths=["examples/spatial/holdout.json",...schemas.map(name=>"schema/"+name),"examples/profiles/skimmer-cruise.json",
+const paths=["contracts/capabilities.json","contracts/rigid-region-beta.1.json","examples/spatial/holdout.json",...schemas.map(name=>"schema/"+name),"examples/profiles/skimmer-cruise.json",
   "examples/profiles/skimmer-boost.json","examples/kinetic-flight-modules.json",
   "examples/switchyard.json","examples/switchyard.glb","examples/s-curve-study.json",
   "examples/s-curve-study.glb","examples/contact.glb","examples/district.glb",

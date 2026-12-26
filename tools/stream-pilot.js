@@ -5,9 +5,17 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {serve} from '../src/server.js';
 const [dir,theme,seed,out,meters='10300']=process.argv.slice(2);
-const host=await serve(dir);
+
 const build=JSON.parse(fs.readFileSync(path.join(dir,'build-info.json')));
 const engine=build.streamEngine??build.experimentalEngine??'jielliuq/0.6.0';
+const production=build.version==='0.18.0'&&!build.experiment;
+if(production){
+  assert.equal(build.sourceCommit,'2de63391af87535e1068ff553feb0f05a7b8a67e');
+  assert(!build.dirty);
+  assert.equal(build.provider,'v2w-stream/0.9.1');
+  assert.equal(build.streamEngine,'jielliuq/0.7.0');
+}
+const host=await serve(dir);
 if(process.env.REVIEW_HEAD){
   assert(!process.env.FUSION_PROJECT&&!build.dirty);
   assert.match(process.env.REVIEW_HEAD,/^[0-9a-f]{40}$/);
@@ -50,7 +58,7 @@ const input=async(k,act)=>{
 };
 const shot=name=>page.screenshot({path:save(name+'.jpg'),quality:88});
 try{
-  await page.goto(host.url+'/?theme='+theme+'&seed='+seed+'&gen=3');
+  await page.goto(host.url+'/?theme='+theme+'&seed='+seed+(production?'&gen=4':'&gen=3'));
   await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().ready);
   const entry=obs.entry=await sample();
   console.log(entry);assert.equal(entry.engine,engine);

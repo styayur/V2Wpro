@@ -1,8 +1,12 @@
-# V2Wpro · 收敛 · Beta.1
+# V2Wpro · 收敛 · RC.1
 
-[打开收敛测试版](https://styayur.github.io/V2Wpro/preview/convergence/) · [下载离线包](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0-beta.1) · [发行说明](docs/release-0.10.0-beta.1.md) · [契约和已知限制](docs/convergence.md)
+[打开收敛测试版](https://styayur.github.io/V2Wpro/preview/convergence-rc/) · [下载离线包](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0-rc.1) · [发行说明](docs/release-0.10.0-rc.1.md) · [契约和已知限制](docs/convergence.md)
 
-这是独立的预发行版本。[稳定版](https://styayur.github.io/V2Wpro/) 仍为 0.9.1。编辑前请先导出原工程。
+这
+
+[工程迁移与 SDK](docs/sdk.md) · [历史 Beta.1](https://styayur.github.io/V2Wpro/preview/convergence/)
+
+手机默认铺满可用视口。轻触图层图标打开世界库，滑杆图标打开工具，i 查看说明和切换语言。在河口或融雪工程中选择「保存与导出 → Skimmer 飞行区」，导出可在 Skimmer 0.18.0 本地飞行的静态区域。是独立的预发行版本。[稳定版](https://styayur.github.io/V2Wpro/) 仍为 0.9.1。编辑前请先导出原工程。
 
 导入汇流盆地工程，按 E 打开生成规则，选择检查洞廊净空。进入上层洞廊后按 W 向西直飞，触碰后松开，重新检查净空。比较延伸距离，导出复核记录或应用方案。沿同一方向复飞约 50 米后松开，复查触碰情况。可回望入口并撤销修改。
 
