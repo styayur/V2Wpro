@@ -18,6 +18,7 @@ on:
           - 0.10.0-alpha.2
           - 0.10.0-alpha.3
           - 0.10.0-beta.1
+          - 0.10.0-rc.1
       preview_run:
         description: Optional preview review push run ID for a prepublication bundle
         type: string
@@ -109,14 +110,18 @@ jobs:
           branch=codex/toposemantics-alpha
           case "$PREVIEW_VERSION" in
             0.10.0-alpha.1|0.10.0-alpha.2) ;;
-            0.10.0-alpha.3|0.10.0-beta.1)
+            0.10.0-alpha.3|0.10.0-beta.1|0.10.0-rc.1)
               # Keep the established Alpha.2 URL and byte-for-byte Stable site.
               gh release download v0.10.0-alpha.2 -p V2Wpro-v0.10.0-alpha.2-offline.zip
               python tools/preview.py V2Wpro-v0.10.0-alpha.2-offline.zip 1b8b17eb7f4d8e37aee2cfdc03f99801851b2493a6f8f19df35826f7b75906c3 675247ae861ab7319582db4929cadd015a6b6ef1 0.10.0-alpha.2
-              if [[ "$PREVIEW_VERSION" == "0.10.0-beta.1" ]]; then
-                branch=codex/convergence
+              if [[ "$PREVIEW_VERSION" != "0.10.0-alpha.3" ]]; then
+                if [[ "$PREVIEW_VERSION" == "0.10.0-beta.1" ]]; then branch=codex/convergence; fi
                 gh release download v0.10.0-alpha.3 -p V2Wpro-v0.10.0-alpha.3-offline.zip
                 python tools/preview.py V2Wpro-v0.10.0-alpha.3-offline.zip c79046a56d59068564929b2279f1dad0e51a30ef4e32a0fcf5deeab7e49f1df2 c88a77a6ba26aec514ef5a8681cc3dd87b96747a 0.10.0-alpha.3
+              fi
+              if [[ "$PREVIEW_VERSION" == "0.10.0-rc.1" ]]; then
+                gh release download v0.10.0-beta.1 -p V2Wpro-v0.10.0-beta.1-offline.zip
+                python tools/preview.py V2Wpro-v0.10.0-beta.1-offline.zip 291003fb05d765c336ff887ff2a14c28f292ca48be04af3aab97aa7a0dd59c1d 30860ce0ca5cc7bf66341297130a50ea1e13a57f 0.10.0-beta.1
               fi
               ;;
             *) exit 1 ;;
