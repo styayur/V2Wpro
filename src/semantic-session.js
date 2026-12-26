@@ -35,7 +35,12 @@ export function session(input,budget=6){
           if(!Number.isInteger(edit.index)||!d.relations[edit.index]||
             Object.keys(edit.change).some(k=>!['relation','strength','gap','maxGap','priority'].includes(k)))throw Error('Relation edit');
           const e=d.relations[edit.index];check(e.from);check(e.to);
-          Object.assign(e,structuredClone(edit.change));
+          const patch=structuredClone(edit.change);
+          if(Object.hasOwn(patch,'relation'))e.relation=patch.relation;
+          if(Object.hasOwn(patch,'strength'))e.strength=patch.strength;
+          if(Object.hasOwn(patch,'gap'))e.gap=patch.gap;
+          if(Object.hasOwn(patch,'maxGap'))e.maxGap=patch.maxGap;
+          if(Object.hasOwn(patch,'priority'))e.priority=patch.priority;
         }else{check(edit.id);d=revise(d,edit.id,edit.change)}
       }
       const {project}=compileSemantic(d);
