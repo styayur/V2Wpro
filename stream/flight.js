@@ -35,6 +35,9 @@ function alignment(b){
     return [110+.12*(b.bank(110,z)-110),y+4*Math.sin(z/270),z];
   };
 }
+export function crossingPath(theme,seed,rules={}){
+  return alignment(basin(theme,seed,rules));
+}
 export function crossingSpawn(theme,seed,rules={}){
   const b=basin(theme,seed,rules),[x,y,z]=alignment(b)(180);
   return {position:{x,y:y+8,z},yaw:0,pitch:-.008,speed:66};

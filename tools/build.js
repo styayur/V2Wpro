@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { sourceCommit } from "./source-commit.js";
 import { build } from "esbuild";
 import pkg from "../package.json" with { type: "json" };
 import {
@@ -74,7 +74,7 @@ export async function buildSite(out = "dist", custom) {
   writeFileSync(path.join(out, "worlds.json"), JSON.stringify(worlds));
   await build({
     entryPoints: [path.join(root, "web/app.js")],
-    define: {__V2W_SOURCE__: JSON.stringify(execFileSync("git", ["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}).trim())},
+    define: {__V2W_SOURCE__: JSON.stringify(sourceCommit())},
     bundle: true,
     minify: true,
     legalComments: "eof",

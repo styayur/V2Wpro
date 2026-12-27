@@ -1,0 +1,67 @@
+{
+  "source": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+  "torch": "2.16.0+cpu",
+  "mapSeconds": 37.57784340000944,
+  "rows": [
+    {
+      "shape": [
+        2,
+        224,
+        336
+      ],
+      "seconds": 1375.783214199997,
+      "baselineM": 0.48,
+      "relativeRotationErrorDeg": 0.4877876043319702,
+      "directionErrorDeg": 4.228785601375932,
+      "valid": 150528,
+      "pooledMedianAlignedAbsRel": 0.016946245011787788,
+      "alignedBaselineM": 0.31065648794174194,
+      "scale": "UNKNOWN",
+      "estimatedFocalPixels": [
+        245.8361053466797,
+        246.34024047851562
+      ],
+      "targetFocalPixels": 259.0
+    },
+    {
+      "shape": [
+        2,
+        224,
+        336
+      ],
+      "seconds": 18.263957799994387,
+      "baselineM": -0.48,
+      "relativeRotationErrorDeg": 0.46980583667755127,
+      "directionErrorDeg": 4.6820894824378625,
+      "valid": 150528,
+      "pooledMedianAlignedAbsRel": 0.025229327229855138,
+      "alignedBaselineM": 0.34528735280036926,
+      "scale": "UNKNOWN",
+      "estimatedFocalPixels": [
+        245.00804138183594,
+        244.68312072753906
+      ],
+      "targetFocalPixels": 259.0
+    },
+    {
+      "shape": [
+        2,
+        224,
+        336
+      ],
+      "seconds": 20.76310540002305,
+      "baselineM": 0.0,
+      "relativeRotationErrorDeg": 0.1251145303249359,
+      "directionErrorDeg": null,
+      "valid": 150528,
+      "pooledMedianAlignedAbsRel": 0.030190856089989785,
+      "alignedBaselineM": 0.0011994305532425642,
+      "scale": "UNKNOWN",
+      "estimatedFocalPixels": [
+        244.0432891845703,
+        244.92974853515625
+      ],
+      "targetFocalPixels": 259.0
+    }
+  ]
+}

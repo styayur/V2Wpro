@@ -3,7 +3,9 @@ import {validateSemantic} from './semantic.js';
 import {boundDocument} from './morph.js';
 import {validate} from './validate.js';
 import {recipe,parameters,isStreamTheme,isGeo,geoRules,geoVersion} from '../stream/index.js';
-import pkg from '../stream/package.json' with {type:'json'};
+// Project storage and historical recipes follow the authoring application.
+// Optional stream packages carry their own identities (e.g. v2w-tidal/1).
+import pkg from '../package.json' with {type:'json'};
 
 export const generator = recipe+'@'+pkg.version;
 export const format = 'v2w-project/1';
@@ -65,7 +67,7 @@ export function readProject(data) {
   if(!ir&&isStreamTheme(theme)&&[recipe+'@0.8.0',recipe+'@0.8.1'].includes(data.generator))p.generator=data.generator;
   if(!ir&&['0.9.0','0.9.1'].some(v=>data.generator===(isGeo(theme)?geoVersion:recipe)+'@'+v))p.generator=data.generator;
   const prefix=(isGeo(theme)?geoVersion:recipe)+'@';
-  const priorFusion=['0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1','0.10.0-rc.1'].some(v=>data.generator===prefix+v);
+  const priorFusion=['0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1','0.10.0-rc.1','0.10.0'].some(v=>data.generator===prefix+v);
   if(!ir&&(priorFusion||data.generator===prefix+'0.10.0-alpha.1'))p.generator=data.generator;
   if(!ir&&!priorFusion&&!p.generator.endsWith('@0.10.0-alpha.1')&&p.generator!==(isGeo(theme)?geoVersion:recipe)+'@'+pkg.version)
     check(!Object.hasOwn(rules,'galleries')&&!Object.hasOwn(rules,'paths')&&!sources.some(s=>s?.kind==='semantic'),'historical capabilities');
@@ -82,9 +84,9 @@ export function readProject(data) {
 }
 
 // Never write into a library still used by an older live site.
-const preview=pkg.version.includes('-');
-export const libraryKey='v2w.library.toposemantics.'+(preview?'rc.1':'stable.1');
-export const previousLibraryKey=preview?'v2w.library.toposemantics.1':'v2w.library.1';
+export const libraryKey='v2w.library.toposemantics.autogenesis.1';
+export const previousLibraryKey='v2w.library.toposemantics.stable.1';
+const historicalLibraries=[previousLibraryKey,'v2w.library.1'];
 function decode(text) {
   const entries=JSON.parse(text);
   check(Array.isArray(entries)&&entries.length<=100,'library');
@@ -97,8 +99,11 @@ function decode(text) {
   });
 }
 export function loadLibrary(store) {
-  const primary=store.getItem(libraryKey)===null&&store.getItem(libraryKey+'.previous')===null
-    ?previousLibraryKey:libraryKey;
+  // An empty or damaged shelf is still authoritative. Never resurrect
+  // deletions by falling back beyond the first generation that exists.
+  const primary=[libraryKey,...historicalLibraries].find(
+    key=>store.getItem(key)!==null||store.getItem(key+'.previous')!==null
+  )??libraryKey;
   for(const key of [primary,primary+'.previous']) {
     try {
       const raw=store.getItem(key);

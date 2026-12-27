@@ -7,15 +7,34 @@ const round=x=>Math.round(x*1000)/1000;
 const coord=x=>Math.floor(x/size);
 
 // Audit the transmitted Float32 triangles, including objects and ceilings.
-export function inspector(project){
+// Only the owner emits an anchor's mesh. Other tiles read its footprint
+// for plots, vegetation and grading. Links also read endpoint lifts.
+// Preserve ordering and the complete river, road and gallery inputs.
+export function packetKey(project,rules,x,z){
+  const {plan,paths=[],...global}=rules;
+  const dependencies=plan.map(n=>{
+    if(n.kind==='bend'||n.kind==='waypoint'||coord(n.x)===x&&coord(n.z)===z)return n;
+    const {h,yaw,lift,...footprint}=n;
+    if(lift&&paths.some(e=>e.from===n.id||e.to===n.id))footprint.lift=lift;
+    return footprint;
+  });
+  // Exact serialized inputs are the key. No truncated digest is trusted.
+  return JSON.stringify([project.generator,project.theme,project.seed,x,z,global,paths,dependencies],
+    (_,v)=>Object.is(v,-0)?'-0':v);
+}
+
+export function inspector(project,cache){
   const {theme,seed}=project,rules=geometryRules(project.rules);
   const model=basin(theme,seed,rules),tiles=new Map();
   function tile(x,z){
     const key=x+','+z;
     if(!tiles.has(key)){
       if(tiles.size>=99)throw RangeError('99 tile budget');
-      const p=geography(theme,seed,x,z,rules);
-      Object.assign(p,tileBounds(p.positions));
+      const build=()=>{
+        const p=geography(theme,seed,x,z,rules);
+        return Object.assign(p,tileBounds(p.positions));
+      };
+      const p=cache?cache(packetKey(project,rules,x,z),build):build();
       tiles.set(key,p);
     }
     return tiles.get(key);
@@ -79,10 +98,9 @@ export function assess(project){
   return inspectScene(project).report;
 }
 
-// Share triangle packets only inside one synchronous verification. Reusing
-// this snapshot across revisions would mix two different sets of geometry.
-export function inspectScene(project){
-  const inspector0=inspector(project);
+// The inspector, bindings and all safety checks are fresh on every call.
+export function inspectScene(project,cache){
+  const inspector0=inspector(project,cache);
   const {model:b,tile,tiles,path}=inspector0;
   const {theme,seed}=project,rules=b.r;
   const failures=[],anchors=[];

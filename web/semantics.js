@@ -1,13 +1,15 @@
 import {local as t} from './locale.js';
 import {el,box,button,field,save} from './popover.js';
 import {brief,migrate,validateSemantic,solve,compileSemantic} from '../src/semantic.js';
-import {verifySemantic} from '../src/semantic-study.js';
+import {createVerifier,semanticCandidates} from '../src/semantic-study.js';
+const {verify:verifySemantic}=createVerifier();
+import {depthScene} from '../src/depth-scene.js';
 import {inspectFrame,structure,photograph,film} from '../src/observations.js';
 import {evidenceState} from '../src/evidence-state.js';
 import {fuse} from '../src/fusion.js';
 import {input} from './spatial.js';
 
-const terms={hall:'建筑',plaza:'平台',bend:'河曲',grove:'林地',rock:'岩体',waypoint:'航点',beacon:'标记',
+const terms={'depth patch':'估计表面','metric scale':'实际比例','category':'类别',hall:'建筑',plaza:'平台',bend:'河曲',grove:'林地',rock:'岩体',waypoint:'航点',beacon:'标记',
   west:'在西侧',east:'在东侧',north:'在北侧',south:'在南侧',contains:'包含',separate:'分离',overlaps:'相交',
   adjacent:'邻接',above:'位于上方',below:'位于下方',crosses:'跨越河流',connects:'桥面连接',route:'航路',
   flows:'流向',bank:'河岸',distance:'距离',disconnected:'桥面不连通',inferred:'推断',procedural:'程序补全',
@@ -29,7 +31,64 @@ export function semanticEditor(source,start,selected){
   const details=el('details');
   details.append(el('summary',t('Edit constraints and evidence','修订约束与证据')),raw,
     button(t('Read changes','读取修改'),()=>{d=structuredClone(validateSemantic(JSON.parse(raw.value)));refresh()},'semantic-read'));
-  const mark=()=>{raw.value=JSON.stringify(d,null,2)};
+  const study=el('details','',{id:'semantic-options'});
+  const choices=box('semantic-choices');
+  const progress=el('p','',{role:'status'});
+  let token=0;
+  const invalidate=()=>{
+    token++;compare.dataset.busy='false';choices.replaceChildren();progress.textContent='';
+    compare.textContent=t('Evaluate layouts','比较布局');
+  };
+  const mark=()=>{invalidate();raw.value=JSON.stringify(d,null,2)};
+  const compare=button(t('Evaluate layouts','比较布局'),async()=>{
+    const running=compare.dataset.busy==='true';
+    invalidate();
+    compare.dataset.busy='false';
+    if(running)return;
+    const ticket=token,original=structuredClone(d);
+    const candidates=semanticCandidates(original,3,{joint:true});
+    const seen=new Set(),rows=[];
+    compare.dataset.busy='true';
+    compare.textContent=t('Stop','停止');
+    try{
+      for(let i=0;i<3;i++){
+        progress.textContent=t('Checking mesh ','检查网格 ')+(i+1)+' / 3';
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        if(!panel.isConnected||ticket!==token)return;
+        const row=candidates.next().value;
+        const identity=JSON.stringify(row.doc);
+        if(!seen.has(identity)){rows.push(row);seen.add(identity)}
+      }
+      const valid=rows.filter(x=>!x.failures.length).sort((a,b)=>b.score-a.score);
+      progress.textContent=valid.length+' / '+rows.length+t(' distinct layouts passed',' 个不同布局通过验证');
+      for(const row of rows){
+        const label=t('Layout ','方案 ')+(row.index+1);
+        if(row.failures.length){
+          const reason=String(row.failures[0]).replace(/ arterial$/,t(' overlaps a main road',' 与干道重叠'));
+          choices.append(el('p',label+' · '+reason));
+          continue;
+        }
+        const score=row.score.toFixed(2);
+        const heading=t('Preview ','预览')+label+' · '+score;
+        const preview=button(heading,()=>{
+          if(ticket!==token)return;
+          restore=structuredClone(d);undo.disabled=false;
+          undo.textContent=t('Undo preview','撤销预览');
+          d=structuredClone(row.doc);
+          refresh();study.open=false;
+          status.textContent=label+t(' preview · Generate to apply',' 预览 · 验证并生成后应用');
+          map.scrollIntoView({block:'nearest'});
+        },'semantic-choice-'+row.index);
+        choices.append(preview);
+      }
+    }finally{
+      if(ticket===token){compare.dataset.busy='false';compare.textContent=t('Evaluate layouts','比较布局')}
+    }
+  },'semantic-compare');
+  study.append(el('summary',t('Compare possible layouts','候选布局')),
+    el('p',t('Three trials. Locked objects stay fixed. Check a preview before generating.',
+      '尝试三种布局，保留锁定对象。先预览，再决定是否生成。')),compare,progress,choices);
+  study.ontoggle=()=>{if(!study.open){invalidate();compare.dataset.busy='false'}};
   const draw=()=>{
     const node=d.objects[objects.selectedIndex],edge=d.relations[edges.selectedIndex];
     const index=new Map(d.objects.map(o=>[o.id,o]));
@@ -65,7 +124,8 @@ export function semanticEditor(source,start,selected){
     for(const s of node.support??[node]){
       const line=el('small',[d.sources[s.source].file,term(s.origin??'unknown'),t('Heuristic ','启发式评分 ')+s.confidence.toFixed(2)].join(' · '));
       const row=/^row (\d+) · x ([\d.]+) · width (\d+)$/.exec(s.evidence);
-      const value=row?t(s.evidence,'第 '+row[1]+' 行 · X '+row[2]+' · 宽 '+row[3]+' px'):term(s.evidence);
+      const match=/^mutual projection · (patch\d+) · (\d+%)$/.exec(s.evidence);
+      const value=match?t(s.evidence,'双向投影 · '+match[1]+' · '+match[2]):row?t(s.evidence,'第 '+row[1]+' 行 · X '+row[2]+' · 宽 '+row[3]+' px'):term(s.evidence);
       facts.append(line,el('div',value));
     }
     if(node.unknown.length)facts.append(el('small',t('Unknown · ','未知 · ')+node.unknown.map(term).join(' / ')));
@@ -144,11 +204,12 @@ export function semanticEditor(source,start,selected){
       const checked=verifySemantic(compileSemantic(doc).project);
       if(checked.failures.length)throw Error(checked.failures.join(' · '));
       restore=d;undo.disabled=false;d=doc;refresh();
+      undo.textContent=t('Undo optimization','撤销优化');
       status.textContent=t('Preview · cost ','预览 · 代价 ')+initial.penalty+' → '+best.penalty+
         t(' · Generate to apply',' · 验证并生成后应用');
     }catch(error){status.textContent=error.message}
   },'semantic-optimize');
-  panel.append(map,field(t('Relation lines','显示关系线'),overlay),field(t('Object','对象'),objects),facts,field(t('Relations','空间关系'),edges),form,status,optimize,undo,details,
+  panel.append(map,field(t('Relation lines','显示关系线'),overlay),field(t('Object','对象'),objects),facts,field(t('Relations','空间关系'),edges),form,status,optimize,undo,study,details,
     button(t('Check and generate','验证并生成'),async()=>{
       const confirmed=performance.now();
       status.textContent=t('Checking triangles…','正在检查三角网格…');
@@ -194,7 +255,10 @@ export function semanticAction(files,text,result,status,start){
         const bytes=await f.arrayBuffer();
         const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
         const info={file:f.name,sha256,bytes:f.size};
-        if(/\.json$/i.test(f.name)){
+        if(/\.depth\.json$/i.test(f.name)){
+          if(f.size>24000000)throw Error('24 MB');
+          doc=depthScene(JSON.parse(new TextDecoder().decode(bytes)),info);
+        }else if(/\.json$/i.test(f.name)){
           if(f.size>250000)throw Error('250 kB');
           doc=migrate(JSON.parse(await f.text()));
         }else if(/\.glb$/i.test(f.name))doc=structure(new Uint8Array(bytes),info,8131);
@@ -209,7 +273,11 @@ export function semanticAction(files,text,result,status,start){
       if(notes)parts.push(brief(notes,parts[0]?.seed));
       if(!parts.length)throw Error(t('Choose a file or describe the place first.','请先选择素材或描述想要的空间。'));
       const doc=fuse(parts);
-      status.textContent='';
+      const views=doc.measurements.filter(m=>m.kind==='depth-reprojection');
+      const supported=views.filter(m=>m.status==='INFERRED').length;
+      const count=views.length?supported+' / '+views.length+t(' extra views matched. ',' 个补充视角已匹配。'):'';
+      status.textContent=doc.measurements.some(m=>m.kind==='point-map')?
+        count+t('Estimated patches. Check scale and category before generating.','推断表面。生成前请核对比例与类别。'):'';
       result.append(semanticEditor(doc,start));result.scrollIntoView({block:'nearest'});
     }catch(e){status.textContent=e.message}
     finally{controller=null;run.disabled=false;cancel.remove()}

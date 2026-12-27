@@ -1,7 +1,7 @@
 export {createAgent} from './src/agent.js';
 export {readProject,makeProject} from './src/project.js';
 export {compileSemantic,brief,validateSemantic} from './src/semantic.js';
-export {verifySemantic} from './src/semantic-study.js';
+export {verifySemantic,createVerifier} from './src/semantic-study.js';
 export {spatialQuery} from './src/spatial-query.js';
 export {replay} from './src/semantic-session.js';
 export {flightRegion} from './src/flight-region.js';
@@ -9,3 +9,8 @@ export {readDiagnostic} from './src/flight-diagnostic.js';
 export {evidenceState} from './src/evidence-state.js';
 export {fuse} from './src/fusion.js';
 export {default as capabilities} from './contracts/capabilities.json' with {type:'json'};
+export {pointMap,inferGeometry,locateView,registerScene} from './src/perception.js';
+export {studyTidalFlight} from './stream/study.js';
+export {planWorld,createWorkshop,restoreWorkshop} from './src/autogenesis.js';
+export {depthViews} from './src/depth-views.js';
+export {depthScene} from './src/depth-scene.js';

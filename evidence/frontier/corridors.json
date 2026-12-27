@@ -1,0 +1,286 @@
+{
+  "scope": "synthetic centreline swept sphere, no controls, 12 arches and 3 moving decks per case",
+  "node": "v24.24.0",
+  "rows": [
+    {
+      "theme": "snowmelt",
+      "seed": 0,
+      "speed": 66,
+      "ticks": 4677,
+      "elapsedMs": 643.2209999999905,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 4677
+        }
+      ]
+    },
+    {
+      "theme": "snowmelt",
+      "seed": 0,
+      "speed": 132,
+      "ticks": 2339,
+      "elapsedMs": 436.56810000000405,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 2339
+        }
+      ]
+    },
+    {
+      "theme": "snowmelt",
+      "seed": 8131,
+      "speed": 66,
+      "ticks": 4677,
+      "elapsedMs": 631.3898999999947,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 4677
+        }
+      ]
+    },
+    {
+      "theme": "snowmelt",
+      "seed": 8131,
+      "speed": 132,
+      "ticks": 2339,
+      "elapsedMs": 750.7784000000102,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 2339
+        }
+      ]
+    },
+    {
+      "theme": "snowmelt",
+      "seed": 8207,
+      "speed": 66,
+      "ticks": 4677,
+      "elapsedMs": 731.1880999999994,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 4677
+        }
+      ]
+    },
+    {
+      "theme": "snowmelt",
+      "seed": 8207,
+      "speed": 132,
+      "ticks": 2339,
+      "elapsedMs": 506.59520000001066,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 2339
+        }
+      ]
+    },
+    {
+      "theme": "snowmelt",
+      "seed": 334458,
+      "speed": 66,
+      "ticks": 4677,
+      "elapsedMs": 425.64659999999276,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 4677
+        }
+      ]
+    },
+    {
+      "theme": "snowmelt",
+      "seed": 334458,
+      "speed": 132,
+      "ticks": 2339,
+      "elapsedMs": 396.03630000000703,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 2339
+        }
+      ]
+    },
+    {
+      "theme": "snowmelt",
+      "seed": 4294967295,
+      "speed": 66,
+      "ticks": 4677,
+      "elapsedMs": 645.1674999999959,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 4677
+        }
+      ]
+    },
+    {
+      "theme": "snowmelt",
+      "seed": 4294967295,
+      "speed": 132,
+      "ticks": 2339,
+      "elapsedMs": 601.7641000000003,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 2339
+        }
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 0,
+      "speed": 66,
+      "ticks": 4677,
+      "elapsedMs": 716.9945999999909,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 4677
+        }
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 0,
+      "speed": 132,
+      "ticks": 2339,
+      "elapsedMs": 571.0610000000015,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 2339
+        }
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 8131,
+      "speed": 66,
+      "ticks": 4677,
+      "elapsedMs": 628.955999999991,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 4677
+        }
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 8131,
+      "speed": 132,
+      "ticks": 2339,
+      "elapsedMs": 525.9438999999984,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 2339
+        }
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 8207,
+      "speed": 66,
+      "ticks": 4677,
+      "elapsedMs": 457.2314000000042,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 4677
+        }
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 8207,
+      "speed": 132,
+      "ticks": 2339,
+      "elapsedMs": 583.0808000000106,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 2339
+        }
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 334458,
+      "speed": 66,
+      "ticks": 4677,
+      "elapsedMs": 405.9158999999927,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 4677
+        }
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 334458,
+      "speed": 132,
+      "ticks": 2339,
+      "elapsedMs": 369.9392999999982,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 2339
+        }
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 4294967295,
+      "speed": 66,
+      "ticks": 4677,
+      "elapsedMs": 481.49610000000393,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 4677
+        }
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 4294967295,
+      "speed": 132,
+      "ticks": 2339,
+      "elapsedMs": 523.2635000000009,
+      "trials": [
+        {
+          "opening": 0,
+          "status": "NO_CONTACT",
+          "ticks": 2339
+        }
+      ]
+    }
+  ]
+}

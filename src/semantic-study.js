@@ -13,6 +13,42 @@ export function revise(doc,id,changes){
 }
 
 export function verifySemantic(project){
+  return verify(project);
+}
+
+// Own the buffers privately. Callers cannot inject meshes or mutate them
+// through the returned reports. Bound both typed storage and metadata.
+export function createVerifier({bytes=32*1024*1024}={}){
+  if(!Number.isSafeInteger(bytes)||bytes<0||bytes>256*1024*1024)throw RangeError('cache bytes');
+  const entries=new Map();
+  let resident=0,hits=0,builds=0;
+  function packet(key,build){
+    let item=entries.get(key);
+    if(item){
+      hits++;
+      entries.delete(key);entries.set(key,item);
+      return item.p;
+    }
+    builds++;
+    const p=build();
+    const cost=Object.values(p).reduce((size,v)=>size+(ArrayBuffer.isView(v)?v.byteLength:0),key.length*2);
+    if(cost>bytes)return p;
+    while(entries.size>=96||resident+cost>bytes){
+      const first=entries.keys().next().value;
+      resident-=entries.get(first).cost;
+      entries.delete(first);
+    }
+    entries.set(key,{p,cost});resident+=cost;
+    return p;
+  }
+  return Object.freeze({
+    verify:project=>verify(project,packet),
+    stats:()=>({resident,entries:entries.size,hits,builds}),
+    clear(){entries.clear();resident=hits=builds=0}
+  });
+}
+
+function verify(project,cache){
   const doc=validateSemantic(project.sources.find(s=>s.kind==='semantic').graph);
   // A project may have been imported or edited at the rule level.
   // Never certify a stale plan against newer evidence.
@@ -22,7 +58,7 @@ export function verifySemantic(project){
     Object.keys(actual).length!==Object.keys(expected).length||Object.keys(expected).some(
       k=>!Object.hasOwn(actual,k)||JSON.stringify(expected[k])!==JSON.stringify(actual[k])))
     throw Error('Semantic geometry mismatch');
-  const {report:base,geometry}=inspectScene({...project,sources:[{kind:'scene',graph:{edges:doc.relations}}]});
+  const {report:base,geometry}=inspectScene({...project,sources:[{kind:'scene',graph:{edges:doc.relations}}]},cache);
   const {tile,model,path,distance}=geometry;
   const bindings=[],links=[],failures=[...base.failures],warnings=[];
   for(const n of project.rules.plan){
@@ -137,10 +173,8 @@ export function verifySemantic(project){
 
 // Repair only unlocked design coordinates after a failed candidate. Keep
 // all other rules fixed, including the seed and constraints.
-export function searchSemantic(input,budget=4,{joint=false}={}){
+export function* semanticCandidates(input,budget=4,{joint=false}={}){
   if(!Number.isInteger(budget)||budget<1||budget>8)throw Error('Budget must be 1..8');
-  const history=[];
-  let best=null;
   for(let i=0;i<budget;i++){
     const doc=structuredClone(input);
     const row={index:i,doc,failures:[]};
@@ -165,9 +199,14 @@ export function searchSemantic(input,budget=4,{joint=false}={}){
       const metrics=verifySemantic(project);
       row.metrics=metrics;row.failures=metrics.failures;
       row.score=metrics.score-2*warnings.length-Math.abs(dz)*.01-(joint?solve(doc).softPenalty:0);
-      if(!row.failures.length&&(!best||row.score>best.score))best=row;
     }catch(e){row.failures.push(e.message)}
-    history.push(row);
+    yield row;
   }
+}
+
+export function searchSemantic(input,budget=4,options={}){
+  const history=Array.from(semanticCandidates(input,budget,options));
+  let best=null;
+  for(const row of history)if(!row.failures.length&&(!best||row.score>best.score))best=row;
   return {version:'v2w-study/1',budget,history,best};
 }

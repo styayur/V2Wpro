@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "baselineM": 0.12,
+      "textured": false,
+      "status": "UNKNOWN"
+    },
+    {
+      "baselineM": 0.48,
+      "textured": false,
+      "status": "UNKNOWN"
+    },
+    {
+      "baselineM": -0.48,
+      "textured": false,
+      "status": "UNKNOWN"
+    },
+    {
+      "baselineM": 0.12,
+      "textured": true,
+      "status": "UNKNOWN"
+    },
+    {
+      "baselineM": 0.48,
+      "textured": true,
+      "status": "DIRECTION_ONLY",
+      "directionErrorDeg": 0.6032595740383342,
+      "rotationErrorDeg": 0.11735344791946033,
+      "inliers": 500
+    },
+    {
+      "baselineM": -0.48,
+      "textured": true,
+      "status": "DIRECTION_ONLY",
+      "directionErrorDeg": 0.27008008401402855,
+      "rotationErrorDeg": 0.19535739027808277,
+      "inliers": 514
+    }
+  ],
+  "controls": {
+    "blank": "UNKNOWN",
+    "stationary": "UNKNOWN",
+    "plane": "UNKNOWN",
+    "rotation": "UNKNOWN"
+  }
+}

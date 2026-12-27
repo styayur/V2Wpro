@@ -17,7 +17,8 @@ site, out = Path(site_name), Path(out_name)
 version = json.loads(Path("package.json").read_bytes())["version"]
 candidate = version == "0.10.0-rc.1"
 stable = version == "0.10.0"
-convergence = candidate or stable
+autogenesis = version == "0.13.0"
+convergence = candidate or stable or autogenesis
 tag = "v" + version
 base = "V2Wpro-" + tag
 revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
@@ -25,6 +26,11 @@ manifest = json.loads((site/"build-manifest.json").read_bytes())
 assert manifest["commit"] == revision and manifest["version"] == version
 files = manifest["files"]
 assert len(files) >= 92 and "terrain-worker.js" in files
+if autogenesis:
+    assert {"APPLICATION-LICENSE.txt", "LICENSING.md", "licensing.json", "LICENSE"} <= files.keys()
+    assert (site/"APPLICATION-LICENSE.txt").read_bytes() == Path("web/LICENSE").read_bytes()
+    assert (site/"LICENSE").read_bytes() == Path("LICENSE").read_bytes()
+    assert revision.encode() in (site/"app.js").read_bytes()
 offline, source, worlds, evidence = [out / (base + "-" + suffix + ".zip")
                                     for suffix in ("offline", "source", "worlds-and-contracts", "evidence")]
 stream = out/("v2w-stream-" + version + ".tgz")
@@ -51,6 +57,30 @@ def tree(archive, folder, prefix):
     for file in paths:
         assert not file.is_symlink()
         add(archive, file, prefix + "/" + file.relative_to(folder).as_posix())
+
+def verify_soak(archive):
+    soak = json.loads(archive.read("verification/soak/report.json"))
+    assert soak["pass"] and not soak["errors"] and soak["manifest"]["files"] == files
+    assert soak["verifiedMotionSeconds"] >= 28800 and soak["wallSeconds"] >= 28800
+    assert soak["maxInterval"] < 120 and soak["edits"] >= 32
+    samples = [json.loads(line) for line in archive.read("verification/soak/samples.jsonl").splitlines()]
+    assert samples[0]["type"] == "start" and samples[-1]["type"] == "end"
+    assert all(s["origin"] == soak["origin"] for s in samples)
+    assert all(0 < s["interval"] < 120 for s in samples)
+    assert abs(sum(s["interval"] for s in samples) - soak["wallSeconds"]) < .01
+    assert all(a["utc"] < b["utc"] for a,b in zip(samples,samples[1:]))
+    legs = [s for s in samples if s["type"] == "flight"]
+    assert len(legs) == soak["intervals"] and all(0 < s["elapsed"] <= s["interval"] and s["distance"] > 0 for s in legs)
+    assert sum(min(s["elapsed"],15) for s in legs) >= 28800
+    if autogenesis:
+        assert soak["manifest"] == manifest and not any(row["type"] == "impact" for row in samples)
+        assert sum(row["type"] == "edit-undo-redo-export-reload-navigation" for row in samples) == soak["edits"]
+        for row in samples:
+            assert row["loaded"] - row["unloaded"] == row["tiles"] == 81 and row["near"] == 9
+            assert row["peakBytes"] <= 48*1048576 and row["pooledBytes"] <= 2097152
+            assert row["geometries"] <= 90 and row["heap"] < 256*1048576
+        assert all(a["frames"] < b["frames"] and a["hits"] == b["hits"] for a,b in zip(samples,samples[1:]) if b["type"] == "flight")
+
 
 for name, expected in files.items():
     assert (site/name).resolve().is_relative_to(site.resolve())
@@ -99,12 +129,15 @@ if action == "build":
             add(archive, Path("docs/fusion.md"))
     with ZipFile(evidence, "w") as archive:
         tree(archive, Path("evidence")/series, "evidence/"+series)
-        for name in ("manual.md", "manual.zh-CN.md", "release-"+version+".md", series+".md"):
+        guide = "autogenesis.md" if autogenesis else series+".md"
+        for name in ("manual.md", "manual.zh-CN.md", "release-"+version+".md", guide):
             add(archive, Path("docs")/name)
         add(archive, Path("LICENSE"))
         add(archive, site/"build-manifest.json", "build-manifest.json")
         if convergence:
             add(archive, Path('docs/sdk.md'))
+        if autogenesis:
+            add(archive, Path('docs/frontier-research.md'))
         tree(archive, proof, "verification")
     header = json.loads((proof/"combination.json").read_bytes())
     header.update(project="styayur/V2Wpro", tag=tag, commit=revision, pullRequest=int(pr), pagesRun=run,
@@ -131,6 +164,8 @@ for file in [source, worlds, offline, evidence]:
         print(file.name, len(archive.namelist()), "entries")
 with ZipFile(source) as archive:
     assert archive.comment.decode() == revision
+    if autogenesis:
+        assert revision.encode() in archive.read(base+"/tools/source-commit.js")
     # Check every member, including binary assets, against a fresh archive
     # of the accepted Git tree. Do not trust a ZIP comment as provenance.
     original = subprocess.check_output(["git", "-c", "core.autocrlf=false", "archive",
@@ -188,7 +223,25 @@ with ZipFile(evidence) as archive:
                 def proof(name):
                     return json.loads(archive.read("verification/"+name))
                 assert info["physicalMobile"] == "NOT_VERIFIED"
-                assert info["endurance"]["inheritedFrom"] == "v0.10.0-beta.1"
+                if autogenesis:
+                    assert info["endurance"]["commit"] == revision and "inheritedFrom" not in info["endurance"]
+                    verify_soak(archive)
+                    actual = proof("tidal/repair.json")
+                    assert actual["pane"] is True and len(actual["rows"]) == 2
+                    assert {(r["name"], r["seed"]) for r in actual["rows"]} == {("snowmelt",8131),("estuary",8207)}
+                    assert actual["sourceCommit"] == info["integrationReview"]["commit"]
+                    for row in actual["rows"]:
+                        before, after = row["before"], row["after"]
+                        assert before["first"]["editable"] and before["first"]["status"] == "HIT"
+                        assert before["impacts"] and before["first"]["tick"] in before["impacts"]
+                        assert before["revision"] == dict(theme=after["key"], seed=row["seed"])
+                        assert after["key"] != before["key"] and after["ticks"] > before["ticks"]
+                        assert not after["impacts"] and after["first"]["status"] == "NO_CONTACT"
+                        for stage in ("original", "revised"):
+                            packet = proof("tidal/" + row["name"] + "-" + stage + "-flight.json")
+                            assert packet["generator"] == "v2w-stream/0.13.0" and packet["engine"] == "jielliuq/0.10.0"
+                else:
+                    assert info["endurance"]["inheritedFrom"] == "v0.10.0-beta.1"
                 assert info["integrationReview"]["status"] == "PASS"
                 assert info["track"] == ("prerelease" if candidate else "stable")
                 assert proof("viewport/viewport.json")["pass"]
@@ -204,19 +257,7 @@ with ZipFile(evidence) as archive:
                 assert len(proof("legacy.json")["rows"]) == 34
                 assert proof("verification.json")["manifestSha256"] == info["siteManifestSha256"]
             elif version == "0.10.0-beta.1":
-                soak = json.loads(archive.read("verification/soak/report.json"))
-                assert soak["pass"] and not soak["errors"] and soak["manifest"]["files"] == files
-                assert soak["verifiedMotionSeconds"] >= 28800 and soak["wallSeconds"] >= 28800
-                assert soak["maxInterval"] < 120 and soak["edits"] >= 32
-                samples = [json.loads(line) for line in archive.read("verification/soak/samples.jsonl").splitlines()]
-                assert samples[0]["type"] == "start" and samples[-1]["type"] == "end"
-                assert all(s["origin"] == soak["origin"] for s in samples)
-                assert all(0 < s["interval"] < 120 for s in samples)
-                assert abs(sum(s["interval"] for s in samples) - soak["wallSeconds"]) < .01
-                assert all(a["utc"] < b["utc"] for a,b in zip(samples,samples[1:]))
-                legs = [s for s in samples if s["type"] == "flight"]
-                assert len(legs) == soak["intervals"] and all(0 < s["elapsed"] <= s["interval"] and s["distance"] > 0 for s in legs)
-                assert sum(min(s["elapsed"],15) for s in legs) >= 28800
+                verify_soak(archive)
                 assert info["integrationReview"]["status"] == "PASS"
             else:
                 hour = json.loads(archive.read("verification/final-hour.json"))

@@ -1,0 +1,35 @@
+{
+  "scope": "analytic depth, known focal, majority face >90%, reference IDs only",
+  "results": [
+    {
+      "tag": "right",
+      "dx": 0.48,
+      "status": "INFERRED",
+      "sharedFaces": 7,
+      "links": 9,
+      "correct": 6,
+      "wrong": 0,
+      "unresolved": 3
+    },
+    {
+      "tag": "left",
+      "dx": -0.48,
+      "status": "INFERRED",
+      "sharedFaces": 7,
+      "links": 9,
+      "correct": 6,
+      "wrong": 0,
+      "unresolved": 3
+    },
+    {
+      "tag": "weak",
+      "dx": 0.48,
+      "status": "UNKNOWN",
+      "sharedFaces": 7,
+      "links": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unresolved": 0
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "scope": "One project, 9 explicit owners, static resident Float32 triangles only. Unsigned bounds for planning.",
+  "node": "v24.24.0",
+  "platform": "win32",
+  "gc": true,
+  "theme": "snowmelt",
+  "seed": 8131,
+  "options": {
+    "cell": 4,
+    "range": 40,
+    "capacity": 4096
+  },
+  "triangles": 43036,
+  "before": {
+    "heapUsed": 11817584,
+    "arrayBuffers": 218167
+  },
+  "loaded": {
+    "heapUsed": 13648344,
+    "arrayBuffers": 3450607
+  },
+  "prepMs": 469.21180000000004,
+  "rows": [
+    {
+      "name": "nearby",
+      "count": 4096,
+      "missing": 120,
+      "firstHits": 3665,
+      "firstMisses": 311,
+      "coldSampleUs": 40.60895996093761,
+      "preciseUs": [
+        40.50483398437499,
+        57.66938476562511,
+        41.2445556640626,
+        39.892309570312534
+      ],
+      "reusedSampleUs": [
+        28.9464599609377,
+        3.6574218750000664,
+        5.402001953124902,
+        4.193115234375044
+      ],
+      "medianPreciseUs": 40.87469482421879,
+      "medianSampleUs": 4.797558593749973,
+      "boundsP95Metres": 5.350978491809881,
+      "unbounded": 0,
+      "outside": 0,
+      "independentFullScans": 63,
+      "maxError": 0
+    },
+    {
+      "name": "scattered",
+      "count": 4096,
+      "missing": 0,
+      "firstHits": 119,
+      "firstMisses": 3977,
+      "coldSampleUs": 68.5488037109374,
+      "preciseUs": [
+        48.04245605468749,
+        69.05222167968739,
+        43.1343994140625,
+        41.54877929687495
+      ],
+      "reusedSampleUs": [
+        5.826049804687594,
+        6.303686523437602,
+        3.4572998046873415,
+        3.9066650390624513
+      ],
+      "medianPreciseUs": 45.588427734374996,
+      "medianSampleUs": 4.866357421875023,
+      "boundsP95Metres": 5.43797838281076,
+      "unbounded": 0,
+      "outside": 0,
+      "independentFullScans": 64,
+      "maxError": 0
+    }
+  ],
+  "final": {
+    "tiles": 9,
+    "cells": 4096,
+    "hits": 36063,
+    "misses": 4297
+  }
+}

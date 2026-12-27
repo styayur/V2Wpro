@@ -1,6 +1,6 @@
-# V2W Stream 0.9.1 · Integration
+# V2W Stream 0.13.0 · Autogenesis
 
-The existing three-entry themes array and v2w-stream/1 entry points remain stable. For catchments and towns import the separate geography contract. The package runs offline without dependencies.
+The existing three-entry themes array and v2w-stream/1 entry points remain stable. For catchments and towns import the separate geography contract. The core runs offline without dependencies. The optional flight study uses Three.js 0.187.0. Pair Tidal recordings from this build with Jielliuq 0.10.0.
 
 ```js
 import {geography, geoRules, network, watershed} from 'v2w-stream'
@@ -81,3 +81,9 @@ physical piers. Never substitute it for a saved geography project. Treat
 `liquid` as visual only. The unsigned tile signature detects stale packets.
 Authenticate the archive separately against a trusted release digest.
 Static GLB imports have no generator authority or streaming entitlement.
+
+## Tidal routes and motion feedback
+
+Use `v2w-stream/tidal` for the recipe, launch point, scored gates and sampled deck translations. The three development archives have identical geometry sources. The study subpath arrived in dev.2. Flight records from dev.1 and dev.2 pair with Jielliuq 0.10.0-dev.1. New records from dev.3 pair with Jielliuq 0.10.0-dev.2. The latter corrects an intrinsic hinge traversal error. Keep the original SDK for historical engine replays. Only a host using `v2w-stream/study` supplies Three 0.187.0 and a compatible sphere sweep adapter. No inference or network service is required.
+
+`studyTidalFlight(trace, ChunkedWorldAdapter, {revise:true})` rechecks a bounded recording. Call it in a worker outside the simulation loop. Keep the original seed and offer the returned revision as a separate route. A no-contact result applies only to the tested chords and time interval. Unknown space, missed shield contacts and incomplete evidence do not authorize changes. Check that the recording is complete before offering an alternate route. Test the policy again on the new geometry. Different contacts can change the following trajectory.

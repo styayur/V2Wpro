@@ -1,5 +1,5 @@
 import {validateSemantic,compileSemantic,solve} from './semantic.js';
-import {verifySemantic,revise} from './semantic-study.js';
+import {createVerifier,revise} from './semantic-study.js';
 import {dirtyTiles} from './incremental.js';
 import {boundDocument} from './morph.js';
 
@@ -9,6 +9,7 @@ export function session(input,budget=6){
   if(!Number.isInteger(budget)||budget<1||budget>8)throw Error('Budget 1–8');
   const initial=structuredClone(validateSemantic(input));
   let doc=initial,pending,remaining=budget;
+  const {verify:verifySemantic}=createVerifier();
   const past=[],future=[],log=[];
   function snapshot(){
     return structuredClone({doc,remaining,budget,log,conflicts:solve(doc).conflicts});

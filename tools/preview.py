@@ -1,4 +1,4 @@
-"""Build a new Pages tree from a verified root and four immutable previews."""
+"""Build a new Pages tree from a verified root and four immutable previews and the previous stable release."""
 import argparse
 from hashlib import sha256
 import json
@@ -8,7 +8,11 @@ import subprocess
 from zipfile import ZipFile
 
 # Version, folder, Git revision, offline archive digest, site manifest digest.
+PREVIOUS = ("0.10.0", "convergence-stable", "ecaf48fe345df6ff258a4e9492bb9b301c014081",
+            "77a2510b94b05c13c1a7ed412542bd7181c18438a06787b47afa99089d7b7de6",
+            "0fbe75fb24410054aeea753ece7a009315f73578b0fae7bcd6cb824028ddeceb")
 PINS = [
+    PREVIOUS,
     ("0.10.0-alpha.2", "toposemantics", "675247ae861ab7319582db4929cadd015a6b6ef1",
      "1b8b17eb7f4d8e37aee2cfdc03f99801851b2493a6f8f19df35826f7b75906c3",
      "41ebb2ffa3ce06b522cc18e8826e5211b2b6a212afb7ed5147115a50578512cc"),
@@ -71,11 +75,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("destination", type=Path)
     parser.add_argument("--cache", type=Path, default=Path(".v2w/archives"))
-    parser.add_argument("--rollback-091", action="store_true")
+    choose = parser.add_mutually_exclusive_group()
+    choose.add_argument("--rollback-091", action="store_true")
+    choose.add_argument("--rollback-010", action="store_true")
     args = parser.parse_args()
     root = args.destination
     if args.rollback_091:
         restore(root, RECOVERY, args.cache)
+    elif args.rollback_010:
+        restore(root, PREVIOUS, args.cache)
     else:
         site = Path("dist")
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()

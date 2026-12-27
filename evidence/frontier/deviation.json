@@ -1,0 +1,39 @@
+{
+  "input": "ca261ee1b4c466abe1bfab0ff9990950404f128d17e40059cec820ac7f17cffa",
+  "variant": "synthetic lateral deviation",
+  "format": "v2w-tidal-study/1",
+  "theme": "snowmelt",
+  "seed": 8131,
+  "world": "v2w-tidal/1",
+  "scope": "recorded chords",
+  "startCell": -1,
+  "endCell": 1,
+  "trials": [
+    {
+      "opening": 0,
+      "status": "HIT",
+      "tick": 168,
+      "fraction": 0.8519576920959394,
+      "surface": "0,0"
+    },
+    {
+      "opening": 8,
+      "status": "HIT",
+      "tick": 191,
+      "fraction": 0.6426578314140863,
+      "surface": "0,0"
+    },
+    {
+      "opening": 16,
+      "status": "NO_CONTACT",
+      "ticks": 236
+    }
+  ],
+  "recommendation": 16,
+  "revision": {
+    "theme": "v2w013-snowmelt-o16",
+    "seed": 8131
+  },
+  "interior": "UNKNOWN",
+  "coverageOutsideCorridor": "UNKNOWN"
+}

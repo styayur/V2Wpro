@@ -1,14 +1,10 @@
 // Stamp the exact artifact uploaded to Pages. Hash the shipped bytes, including media.
 import { createHash } from "node:crypto";
-import { execFileSync } from "node:child_process";
+import { sourceCommit } from "./source-commit.js";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 const dir = process.argv[2] || "dist";
-const commit = execFileSync("git", ["rev-parse", "HEAD"], {
-  encoding: "utf8",
-}).trim();
-if (process.env.GITHUB_SHA && process.env.GITHUB_SHA !== commit)
-  throw Error("Checkout SHA differs from Actions SHA");
+const commit = sourceCommit();
 const files = {};
 function visit(relative) {
   for (const entry of readdirSync(path.join(dir, relative), {

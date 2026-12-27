@@ -1,0 +1,76 @@
+{
+  "scope": "analytic depth, synthetic fixture, truth withheld during registration",
+  "rows": [
+    {
+      "dx": 0.12,
+      "textured": false,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "reciprocal": 122,
+      "supported": 121,
+      "inliers": 100,
+      "rms": 0.013646860366963746,
+      "anchors": 24,
+      "positionError": 0.008257628339010102,
+      "angleErrorDeg": 0.09156931479417461
+    },
+    {
+      "dx": 0.48,
+      "textured": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": -0.48,
+      "textured": false,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "reciprocal": 40,
+      "supported": 40,
+      "inliers": 21,
+      "rms": 0.014176095718242463,
+      "anchors": 17,
+      "positionError": 0.006391444397262721,
+      "angleErrorDeg": 0.09669595317087656
+    },
+    {
+      "dx": 0.12,
+      "textured": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "reciprocal": 778,
+      "supported": 778,
+      "inliers": 756,
+      "rms": 0.01026998411326079,
+      "anchors": 24,
+      "positionError": 0.00419157039500611,
+      "angleErrorDeg": 0.03584733532431773
+    },
+    {
+      "dx": 0.48,
+      "textured": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "reciprocal": 506,
+      "supported": 506,
+      "inliers": 473,
+      "rms": 0.011970033672894856,
+      "anchors": 24,
+      "positionError": 0.00273978141066668,
+      "angleErrorDeg": 0.03492877069305098
+    },
+    {
+      "dx": -0.48,
+      "textured": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "reciprocal": 522,
+      "supported": 522,
+      "inliers": 494,
+      "rms": 0.011674085813532954,
+      "anchors": 24,
+      "positionError": 0.00848528558936501,
+      "angleErrorDeg": 0.08015792268594166
+    }
+  ]
+}

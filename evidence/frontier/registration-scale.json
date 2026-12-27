@@ -1,0 +1,479 @@
+{
+  "scope": "synthetic fixture, known intrinsics, true relative pose withheld during registration",
+  "rows": [
+    {
+      "dx": 0.12,
+      "textured": false,
+      "model": "rigid",
+      "seconds": 0.15505589998792857,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "reciprocal": 122,
+      "supported": 118,
+      "inliers": 69,
+      "rms": 0.03009133519446227,
+      "anchors": 24,
+      "positionError": 0.05298454433130194,
+      "angleErrorDeg": 0.4451018096824748
+    },
+    {
+      "dx": 0.12,
+      "textured": false,
+      "model": "relative",
+      "seconds": 0.13753070001257583,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "relativeDepth": 0.9928889882352622,
+      "reciprocal": 122,
+      "supported": 118,
+      "inliers": 71,
+      "rms": 0.0290969248601204,
+      "anchors": 24,
+      "positionError": 0.07473156081479113,
+      "angleErrorDeg": 0.3430017580302704
+    },
+    {
+      "dx": 0.48,
+      "textured": false,
+      "model": "rigid",
+      "seconds": 0.13996400003088638,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.48,
+      "textured": false,
+      "model": "relative",
+      "seconds": 0.13766409998061135,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": -0.48,
+      "textured": false,
+      "model": "rigid",
+      "seconds": 0.13204359996598214,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": -0.48,
+      "textured": false,
+      "model": "relative",
+      "seconds": 0.13015380001161247,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": -0.24,
+      "textured": false,
+      "model": "rigid",
+      "seconds": 0.12893089995486662,
+      "status": "UNKNOWN",
+      "reason": "unstable"
+    },
+    {
+      "dx": -0.24,
+      "textured": false,
+      "model": "relative",
+      "seconds": 0.13007010001456365,
+      "status": "UNKNOWN",
+      "reason": "unstable"
+    },
+    {
+      "dx": 0.27,
+      "textured": false,
+      "model": "rigid",
+      "seconds": 0.1237027999595739,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "reciprocal": 71,
+      "supported": 68,
+      "inliers": 38,
+      "rms": 0.03000381361861717,
+      "anchors": 24,
+      "positionError": 0.07016209902958707,
+      "angleErrorDeg": 0.41121093187608204
+    },
+    {
+      "dx": 0.27,
+      "textured": false,
+      "model": "relative",
+      "seconds": 0.13287879998097196,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "relativeDepth": 0.9910956279034792,
+      "reciprocal": 71,
+      "supported": 68,
+      "inliers": 40,
+      "rms": 0.024750365284090522,
+      "anchors": 24,
+      "positionError": 0.028618149784355944,
+      "angleErrorDeg": 0.27072216675056976
+    },
+    {
+      "dx": -0.67,
+      "textured": false,
+      "model": "rigid",
+      "seconds": 0.14301180001348257,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": -0.67,
+      "textured": false,
+      "model": "relative",
+      "seconds": 0.14925810002023354,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.71,
+      "textured": false,
+      "model": "rigid",
+      "seconds": 0.1366732000024058,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.71,
+      "textured": false,
+      "model": "relative",
+      "seconds": 0.1321485000080429,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.12,
+      "textured": true,
+      "model": "rigid",
+      "seconds": 0.24614740000106394,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.12,
+      "textured": true,
+      "model": "relative",
+      "seconds": 0.26517349999630824,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "relativeDepth": 1.1078644642658657,
+      "reciprocal": 778,
+      "supported": 772,
+      "inliers": 451,
+      "rms": 0.02721209954636009,
+      "anchors": 24,
+      "positionError": 0.12774578896886563,
+      "angleErrorDeg": 0.8066107128061073
+    },
+    {
+      "dx": 0.48,
+      "textured": true,
+      "model": "rigid",
+      "seconds": 0.2946036000503227,
+      "status": "UNKNOWN",
+      "reason": "unstable",
+      "bearing": {
+        "status": "DIRECTION_ONLY",
+        "metric": "UNKNOWN",
+        "inliers": 500,
+        "axis": [
+          0.9999445720044168,
+          0.008052371835247745,
+          0.006783231289775342
+        ],
+        "rotation": [
+          [
+            0.9999984798728463,
+            0.0011753113112201435,
+            0.0012879811016590819
+          ],
+          [
+            -0.001176694768626087,
+            0.9999987310656617,
+            0.0010738978012767113
+          ],
+          [
+            -0.0012867173030627014,
+            -0.0010754117294398896,
+            0.9999985939231086
+          ]
+        ]
+      }
+    },
+    {
+      "dx": 0.48,
+      "textured": true,
+      "model": "relative",
+      "seconds": 0.4589519000146538,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose",
+      "bearing": {
+        "status": "DIRECTION_ONLY",
+        "metric": "UNKNOWN",
+        "inliers": 500,
+        "axis": [
+          0.9999445720044168,
+          0.008052371835247745,
+          0.006783231289775342
+        ],
+        "rotation": [
+          [
+            0.9999984798728463,
+            0.0011753113112201435,
+            0.0012879811016590819
+          ],
+          [
+            -0.001176694768626087,
+            0.9999987310656617,
+            0.0010738978012767113
+          ],
+          [
+            -0.0012867173030627014,
+            -0.0010754117294398896,
+            0.9999985939231086
+          ]
+        ]
+      }
+    },
+    {
+      "dx": -0.48,
+      "textured": true,
+      "model": "rigid",
+      "seconds": 0.4528759999666363,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose",
+      "bearing": {
+        "status": "DIRECTION_ONLY",
+        "metric": "UNKNOWN",
+        "inliers": 514,
+        "axis": [
+          -0.9999888901279974,
+          -0.004024598756808817,
+          -0.002454022294627471
+        ],
+        "rotation": [
+          [
+            0.9999942100898125,
+            -0.00003716559963839582,
+            0.0034027056249048655
+          ],
+          [
+            0.00003789335661237483,
+            0.9999999764243137,
+            -0.00021381175195677487
+          ],
+          [
+            -0.003402697598241774,
+            0.00021393945394397807,
+            0.9999941879225924
+          ]
+        ]
+      }
+    },
+    {
+      "dx": -0.48,
+      "textured": true,
+      "model": "relative",
+      "seconds": 0.4683212999952957,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose",
+      "bearing": {
+        "status": "DIRECTION_ONLY",
+        "metric": "UNKNOWN",
+        "inliers": 514,
+        "axis": [
+          -0.9999888901279974,
+          -0.004024598756808817,
+          -0.002454022294627471
+        ],
+        "rotation": [
+          [
+            0.9999942100898125,
+            -0.00003716559963839582,
+            0.0034027056249048655
+          ],
+          [
+            0.00003789335661237483,
+            0.9999999764243137,
+            -0.00021381175195677487
+          ],
+          [
+            -0.003402697598241774,
+            0.00021393945394397807,
+            0.9999941879225924
+          ]
+        ]
+      }
+    },
+    {
+      "dx": -0.24,
+      "textured": true,
+      "model": "rigid",
+      "seconds": 0.45443730003898963,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose",
+      "bearing": {
+        "status": "DIRECTION_ONLY",
+        "metric": "UNKNOWN",
+        "inliers": 677,
+        "axis": [
+          -0.9998689409189985,
+          0.007170141565387595,
+          -0.014515166394247402
+        ],
+        "rotation": [
+          [
+            0.9999988551936017,
+            0.0005690335530156932,
+            -0.0014020742853833468
+          ],
+          [
+            -0.0005687347431460738,
+            0.9999998154772589,
+            0.00021350934418862976
+          ],
+          [
+            0.0014021955206494872,
+            -0.00021271169140222814,
+            0.9999989943002233
+          ]
+        ]
+      }
+    },
+    {
+      "dx": -0.24,
+      "textured": true,
+      "model": "relative",
+      "seconds": 0.5090474999742582,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "relativeDepth": 0.9440247180400199,
+      "reciprocal": 685,
+      "supported": 683,
+      "inliers": 357,
+      "rms": 0.02661628901532019,
+      "anchors": 24,
+      "positionError": 0.040842148010717415,
+      "angleErrorDeg": 0.6665666105884329
+    },
+    {
+      "dx": 0.27,
+      "textured": true,
+      "model": "rigid",
+      "seconds": 0.4491695999749936,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.27,
+      "textured": true,
+      "model": "relative",
+      "seconds": 0.4594953000196256,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": -0.67,
+      "textured": true,
+      "model": "rigid",
+      "seconds": 0.44004219997441396,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose",
+      "bearing": {
+        "status": "DIRECTION_ONLY",
+        "metric": "UNKNOWN",
+        "inliers": 373,
+        "axis": [
+          -0.9997558761097715,
+          -0.009108422373806069,
+          -0.020130196865491147
+        ],
+        "rotation": [
+          [
+            0.9999934442039293,
+            -0.00025026686475108396,
+            -0.003612328287818937
+          ],
+          [
+            0.0002476268858031781,
+            0.9999997019745674,
+            -0.000731253513774923
+          ],
+          [
+            0.0036125102197774664,
+            0.0007303542102218006,
+            0.9999932081532552
+          ]
+        ]
+      }
+    },
+    {
+      "dx": -0.67,
+      "textured": true,
+      "model": "relative",
+      "seconds": 0.42862800002330914,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose",
+      "bearing": {
+        "status": "DIRECTION_ONLY",
+        "metric": "UNKNOWN",
+        "inliers": 373,
+        "axis": [
+          -0.9997558761097715,
+          -0.009108422373806069,
+          -0.020130196865491147
+        ],
+        "rotation": [
+          [
+            0.9999934442039293,
+            -0.00025026686475108396,
+            -0.003612328287818937
+          ],
+          [
+            0.0002476268858031781,
+            0.9999997019745674,
+            -0.000731253513774923
+          ],
+          [
+            0.0036125102197774664,
+            0.0007303542102218006,
+            0.9999932081532552
+          ]
+        ]
+      }
+    },
+    {
+      "dx": 0.71,
+      "textured": true,
+      "model": "rigid",
+      "seconds": 0.4262336000101641,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "reciprocal": 355,
+      "supported": 353,
+      "inliers": 199,
+      "rms": 0.025616919161941924,
+      "anchors": 24,
+      "positionError": 0.09743271905798326,
+      "angleErrorDeg": 1.6065391487085725
+    },
+    {
+      "dx": 0.71,
+      "textured": true,
+      "model": "relative",
+      "seconds": 0.45070899999700487,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "relativeDepth": 1.0083904824611465,
+      "reciprocal": 355,
+      "supported": 353,
+      "inliers": 198,
+      "rms": 0.025534902607870006,
+      "anchors": 24,
+      "positionError": 0.028074404495672264,
+      "angleErrorDeg": 1.6918611439162954
+    }
+  ]
+}

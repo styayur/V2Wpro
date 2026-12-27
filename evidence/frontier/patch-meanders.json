@@ -1,0 +1,13 @@
+{
+  "browser": "160.0.8195.19",
+  "objects": 4,
+  "metric": "UNKNOWN",
+  "valid": 174592,
+  "backend": "MoGe-2",
+  "stats": {
+    "tiles": 81,
+    "restarts": 0,
+    "failure": null
+  },
+  "errors": []
+}

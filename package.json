@@ -1,6 +1,6 @@
 {
   "name": "v2wpro",
-  "version": "0.10.0",
+  "version": "0.13.0",
   "description": "Create, explore and exchange deterministic procedural worlds",
   "scripts": {
     "test": "node --test",
@@ -32,6 +32,7 @@
   "exports": {
     ".": {"types": "./sdk.d.ts", "import": "./sdk.js"},
     "./stream": {"types": "./stream/index.d.ts", "import": "./stream/index.js"},
+    "./tidal": {"types": "./stream/tidal.d.ts", "import": "./stream/tidal.js"},
     "./flight": {"types": "./stream/flight.d.ts", "import": "./stream/flight.js"},
     "./schema/*": "./schema/*"
   },

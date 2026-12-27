@@ -1,0 +1,54 @@
+{
+  "scope": "synthetic fixture, known intrinsics, true relative pose withheld during registration",
+  "rows": [
+    {
+      "dx": 0.12,
+      "textured": false,
+      "depth": "MoGe-2, known fov",
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "reciprocal": 122,
+      "supported": 118,
+      "inliers": 69,
+      "rms": 0.03009133519446227,
+      "anchors": 24,
+      "positionError": 0.05298454433130194,
+      "angleErrorDeg": 0.4451018096824748
+    },
+    {
+      "dx": 0.48,
+      "textured": false,
+      "depth": "MoGe-2, known fov",
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": -0.48,
+      "textured": false,
+      "depth": "MoGe-2, known fov",
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.12,
+      "textured": true,
+      "depth": "MoGe-2, known fov",
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.48,
+      "textured": true,
+      "depth": "MoGe-2, known fov",
+      "status": "UNKNOWN",
+      "reason": "unstable"
+    },
+    {
+      "dx": -0.48,
+      "textured": true,
+      "depth": "MoGe-2, known fov",
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    }
+  ]
+}
