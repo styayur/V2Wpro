@@ -1,8 +1,8 @@
-# V2Wpro · 收敛 · 0.10.0
+# V2Wpro · 自生世界 · 0.13.0
 
-[自生世界开发指南](docs/autogenesis.md)介绍本机深度图导入、增量验证、有限范围编辑与航迹驱动修订。下方链接仍指向已发布的稳定版。
+[自生世界指南](docs/autogenesis.md)介绍本机深度图导入、增量验证、有限范围编辑与航迹驱动修订。详见[本版说明](docs/release-0.13.0.md)及[已发行版本](https://github.com/styayur/V2Wpro/releases)。
 
-[打开正式版](https://styayur.github.io/V2Wpro/) · [下载离线包](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0) · [发行说明](docs/release-0.10.0.md) · [契约和已知限制](docs/convergence.md)
+[打开正式版](https://styayur.github.io/V2Wpro/) · [0.10 离线包](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0) · [0.10 说明](docs/release-0.10.0.md) · [契约和已知限制](docs/convergence.md)
 
 [工程迁移与 SDK](docs/sdk.md) · [历史 Beta.1](https://styayur.github.io/V2Wpro/preview/convergence/)
 

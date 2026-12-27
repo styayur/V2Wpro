@@ -84,7 +84,7 @@ test('reject unknown motion, altered spawn, non-canonical width and uncovered pa
   }
 });
 
-test('the worker entry is the SDK study and validates three geometry-identical packages and their corresponding engines', async()=>{
+test('the worker entry is the SDK study and validates four geometry-identical packages and their corresponding engines', async()=>{
   const study=await import('../stream/study.js');
   assert.equal(study.studyTidalFlight,studyTidalFlight);
   const theme='snowmelt',seed=8131,spawn=tidalSpawn(theme,seed).position;
@@ -94,6 +94,10 @@ test('the worker entry is the SDK study and validates three geometry-identical p
   assert.deepEqual(trial('v2w-stream/0.13.0-dev.1'),trial('v2w-stream/0.13.0-dev.2'));
   assert.throws(()=>trial('v2w-stream/0.13.0-dev.3'),/Trace identity/);
   const corrected='jielliuq/0.10.0-dev.2';
+  const target='jielliuq/0.10.0';
+  assert.throws(()=>trial('v2w-stream/0.13.0',corrected),/Trace identity/);
+  assert.throws(()=>trial('v2w-stream/0.13.0-dev.3',target),/Trace identity/);
+  assert.deepEqual(trial('v2w-stream/0.13.0-dev.3',corrected),trial('v2w-stream/0.13.0',target));
   assert.throws(()=>trial('v2w-stream/0.13.0-dev.2',corrected),/Trace identity/);
   assert.deepEqual(trial('v2w-stream/0.13.0-dev.1'),trial('v2w-stream/0.13.0-dev.3',corrected));
 });

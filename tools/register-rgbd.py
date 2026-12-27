@@ -76,7 +76,7 @@ def _bearing(source,target,Ks,Kt):
                 axis=(axes@t[:,0]).tolist(),rotation=(axes@R@axes).tolist())
 
 
-def landmarks(reference,current,*,direction_only=False):
+def landmarks(reference,current,*,direction_only=False,research_scale=False):
     cv2.setNumThreads(1)
     unknown=lambda why:dict(status="UNKNOWN",reason=why,pairs=[])
     sift=cv2.SIFT_create(nfeatures=1200,contrastThreshold=.015)
@@ -125,7 +125,12 @@ def landmarks(reference,current,*,direction_only=False):
         u,s,vt=np.linalg.svd((x-x.mean(0)).T@(y-y.mean(0)))
         if s[1]<=max(1e-8,s[0]*.0001):return None
         R=u@np.diag([1.,1.,np.linalg.det(u@vt)])@vt
-        return R,y.mean(0)-x.mean(0)@R
+        # Negative control for the scale experiment. Never enabled by the CLI.
+        if research_scale:
+            scale=np.sum(((x-x.mean(0))@R)*(y-y.mean(0)))/np.sum((x-x.mean(0))**2)
+            if not .85<=scale<=1.15:return None
+            return R,y.mean(0)-scale*x.mean(0)@R,scale
+        return R,y.mean(0)-x.mean(0)@R,1.
     def consistent(x,frame):
         _,depth,K=frame
         valid=x[:,2]>1e-4
@@ -136,11 +141,11 @@ def landmarks(reference,current,*,direction_only=False):
         valid[valid]=np.abs(d-x[valid,2])<.03*d
         return valid
     def inliers(model):
-        R,t=model
-        predicted=b@R+t
+        R,t,scale=model
+        predicted=scale*b@R+t
         residual=np.linalg.norm(predicted-a,axis=1)
         subset=residual<.05
-        subset&=consistent(predicted,reference)&consistent((a-t)@R.T,current)
+        subset&=consistent(predicted,reference)&consistent((a-t)@R.T/scale,current)
         return np.flatnonzero(subset),residual
     best=None
     rng=np.random.default_rng(8131)
@@ -164,9 +169,9 @@ def landmarks(reference,current,*,direction_only=False):
         kept.append(ids[np.argmax(d)])
     if len(kept)<6:return unknown("insufficient spread")
     rh=np.array([1.,-1.,-1.])
-    return dict(status="INFERRED",metric="UNKNOWN",reciprocal=len(matches),supported=len(a),
+    return dict(status="INFERRED",metric="UNKNOWN",**(dict(relativeDepth=model[2]) if research_scale else {}),reciprocal=len(matches),supported=len(a),
                 inliers=len(ids),rms=float(np.sqrt(np.mean(res[ids]**2))),
-                pairs=[dict(local=(b[i]*rh).tolist(),world=(a[i]*rh).tolist()) for i in kept])
+                pairs=[dict(local=(b[i]*model[2]*rh).tolist(),world=(a[i]*rh).tolist()) for i in kept])
 
 
 if __name__=="__main__":

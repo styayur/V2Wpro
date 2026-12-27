@@ -1,8 +1,8 @@
-# V2Wpro · Convergence · 0.10.0
+# V2Wpro · Autogenesis · 0.13.0
 
-[Autogenesis development guide](docs/autogenesis.md) covers local depth packets, incremental verification, bounded world edits and flight-based revisions. The public links below refer to the stable build.
+[Autogenesis guide](docs/autogenesis.md) covers local depth packets, incremental verification, bounded world edits and flight-based revisions. See the [release notes](docs/release-0.13.0.md) and [published builds](https://github.com/styayur/V2Wpro/releases).
 
-[Try Convergence](https://styayur.github.io/V2Wpro/) · [Offline build](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0) · [Release notes](docs/release-0.10.0.md) · [Contracts and limits](docs/convergence.md)
+[Web editor](https://styayur.github.io/V2Wpro/) · [0.10 offline build](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0) · [0.10 notes](docs/release-0.10.0.md) · [Contracts and limits](docs/convergence.md)
 
 [Migration and SDK](docs/sdk.md) · [Beta.1 archive](https://styayur.github.io/V2Wpro/preview/convergence/)
 

@@ -38,8 +38,18 @@ def view(dx,texture):
 
 
 if __name__=="__main__":
+    import time
+    experiment="--study-scale" in sys.argv[2:]
     for textured in (False,True):
-        for dx in [.12,.48,-.48]:
-            print(json.dumps(dict(dx=dx,textured=textured,depth="MoGe-2, known fov" if model else "analytic",**landmarks(view(0,textured),view(dx,textured)))))
+        for dx in ([.12,.48,-.48,-.24,.27,-.67,.71] if experiment else [.12,.48,-.48]):
+            ref,other=view(0,textured),view(dx,textured)
+            for relative in ([False,True] if experiment else [False]):
+                start=time.perf_counter()
+                record=landmarks(ref,other,research_scale=relative)
+                if experiment:
+                    record.update(model="relative" if relative else "rigid",seconds=time.perf_counter()-start)
+                else:
+                    record["depth"]="MoGe-2, known fov" if model else "analytic"
+                print(json.dumps(dict(dx=dx,textured=textured,**record)))
     blank=(np.zeros((320,480),np.uint8),np.ones((320,480)),np.array([370,370,239.5,159.5]))
     assert landmarks(blank,blank)["status"]=="UNKNOWN"

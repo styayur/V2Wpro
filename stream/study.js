@@ -13,7 +13,8 @@ function validate(t){
   // producer/consumer pairs, including the two earlier research archives.
   const compatible=(t?.engine==='jielliuq/0.10.0-dev.1'&&
     ['v2w-stream/0.13.0-dev.1','v2w-stream/0.13.0-dev.2'].includes(t.generator))||
-    (t?.engine==='jielliuq/0.10.0-dev.2'&&t.generator==='v2w-stream/0.13.0-dev.3');
+    (t?.engine==='jielliuq/0.10.0-dev.2'&&t.generator==='v2w-stream/0.13.0-dev.3')||
+    (t?.engine==='jielliuq/0.10.0'&&t.generator==='v2w-stream/0.13.0');
   if(!compatible||t?.format!=='v2w-tidal-flight/1'||t.world!==tidalVersion||t.hz!==120||
     (t.opening!==undefined&&![0,8,16,24].includes(t.opening))||
     t.seed!==(t.seed>>>0)||!['estuary','snowmelt'].includes(t.theme)||

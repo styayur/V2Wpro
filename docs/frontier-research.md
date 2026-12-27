@@ -12,7 +12,7 @@
 |[ConceptGraphs](https://github.com/concept-graphs/concept-graphs) · 93277a0|MIT。依赖的分割、描述与语言模型各有条款。|只运行源码的批量关联规则，手工给出相似度。未导入第三方训练集、权重、对象库。完整识别与输出再利用 NOT_VERIFIED。|
 |[OpenScene](https://github.com/pengsongyou/openscene) · 0f369bc|Apache 2.0。OpenSeg、CLIP 和各数据集的条件独立。|只运行 NumPy 点图映射。无预训练语义特征或数据集。整套识别与语义输出授权 NOT_VERIFIED。|
 
-[MoGe-2 的模型卡](https://huggingface.co/microsoft/moge-2-vits-normal)列出 Waymo Open Dataset、Argoverse 2、ARKitScenes、Taskonomy、Structured3D、3D Ken Burns、Mid-Air、SYNTHIA、ScanNet++ 和 Synscapes。Waymo LLC 的[非商业数据许可](https://waymo.com/open/terms/)对使用和模型传播另有约束。其余九项的数据授权及输出复用范围待逐项核实。未取用训练集或分发模型。
+[MoGe-2 的模型卡](https://huggingface.co/microsoft/moge-2-vits-normal)列出 Waymo Open Dataset、Argoverse 2、ARKitScenes、Taskonomy、Structured3D、3D Ken Burns、Mid-Air、SYNTHIA、ScanNet++ 和 Synscapes。Waymo LLC 的[非商业数据许可](https://waymo.com/open/terms/)对使用和模型传播另有约束。逐项核查见下文。部分许可和具体使用权仍待确认。未取用训练集或分发模型。
 
 `experiments/metric-room.py` 生成带遮挡、地面和三个盒体的解析 RGB-D。已知真值中位深度构造的常量基线 AbsRel 0.2373。MoGe 自估视角 0.0734，提供视角 0.0536。这是单个解析房间的尺度实验。旧照片任务精确率 6/7、召回率 6/20 没有得到可证实的提升。[数值](../evidence/frontier/depth-room.json)与[浏览器导入](../evidence/frontier/depth-import.json)分开记录。
 
@@ -57,3 +57,46 @@
 首次断言把整条路径当作已覆盖。末段 120 个点的 40 米探测球伸出第三排区块，实际返回 UNKNOWN。保留原坐标，用独立矩形覆盖条件核对。两组共 8,192 个点，余下 8,072 个精查值都在预测区间内。对其中 127 点额外扫描全部三角形，截断精查值一致。检查范围限于提供的三角形，不推断未知实体的内部。
 
 [带速度输入的复测](../evidence/frontier/resident-field.json)使用相同静态场景。准备耗时 330.7 ms，GC 后 ArrayBuffer 增量约 3.08 MiB，尚未填充采样表。连续路径重复查询每点中位数从精查 23.88 降到 4.62 微秒，离散采样从 48.34 降到 5.33 微秒。区间宽度 p95 分别为 5.35 和 5.44 米。离散冷查每点 44.25 微秒，首轮只有 119 个缓存命中。[先前一轮](../evidence/frontier/resident-field-before.json)离散冷查为 68.55 微秒，高于当轮精查的 45.59 微秒。机器存在并发负载，未证明首次查询有收益。只供选址和粗筛，连续扫掠仍由 Jielliuq 执行。
+
+## 数据来源与输出边界
+
+2026-12-28 核查。下列条件用于决定本项目的打包范围。公开模型卡、论文与数据入口不能证明某一批次的授权链。没有下载训练集、接受额外协议或代用户承诺用途。模型工具在可信的本地环境单独运行。SDK 不含这些权重、数据、推断结果、训练集转换器或自动下载器。
+
+### MoGe-2 ViT-S
+
+[模型卡](https://huggingface.co/microsoft/moge-2-vits-normal)使用开放式列举。以下覆盖点名的十项。条件相同的项目各自链接原文。
+
+|来源|已查明的范围|
+|---|---|
+|[Waymo Open Dataset](https://waymo.com/open/terms/)|适用 Waymo LLC 非商业数据协议，模型卡另指明本模型使用该数据。未验证模型或衍生物的再分发资格。|
+|[Argoverse 2](https://github.com/argoverse/av2-api/blob/main/NOTICE) · [3D Ken Burns](https://github.com/sniklaus/3d-ken-burns/blob/master/README.md) · [Mid-Air](https://midair.ulg.ac.be/index.html)|各自列出 CC BY-NC-SA 4.0，需注意署名、非商业和相同方式共享条件。|
+|[ARKitScenes](https://github.com/apple-aiml-research/ARKitScenes/blob/main/LICENSE)|Apple 文本以软件为标的，含非商业条款和依赖历史月活门槛的另一组条件。未核实对原始数据、模型、输出及具体主体的适用性。|
+|[Taskonomy](https://github.com/StanfordVL/taskonomy/blob/master/data/LICENSE)|研究与教学用途有约束。新用户须通过正式渠道取得，禁止私下再发布。|
+|[Structured3D](https://drive.google.com/file/d/13ZwWpU_557ZQccwOUJ8H5lvXD7MeZFMa/view)|须获准访问，限非商业研究与教学，要求引用，不得分发全部或部分数据。|
+|[SYNTHIA](https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/Ros_The_SYNTHIA_Dataset_CVPR_2016_paper.html)|已确认论文及数据来源。官方数据入口未能返回可核实的适用许可，NOT_VERIFIED。|
+|[ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf)|须获准访问，非商业研究与教学，接收者也须签署，另有个人数据处理责任。|
+|[Synscapes](https://synscapes.on.liu.se/download.html)|非商业，明确限制原数据及其改编传播，允许在不复现数据的条件下交流研究。|
+
+### VGGT-1B
+
+[原论文训练数据段](https://arxiv.org/html/2503.11651v1)给出以下线索。权重按[实际检查点](https://huggingface.co/facebook/VGGT-1B)核查。未使用另行提供的商业版本。没有把此表解释为研究人员拥有公开发布模型、原始素材或输出的权利。
+
+|来源|已查明的范围|
+|---|---|
+|[CO3Dv2](https://github.com/facebookresearch/co3d/blob/main/README.md) · [DL3DV](https://github.com/DL3DV-10K/Dataset/blob/main/License.md)|CC BY-NC 4.0。DL3DV 另有数据集条款。|
+|[BlendedMVS](https://github.com/YoYo000/BlendedMVS) · [MegaDepth](https://research.cs.cornell.edu/megadepth/)|当前页面列出 CC BY 4.0。MegaDepth 的深度、重建和原照片分开，照片权利各异。|
+|[Kubric](https://github.com/google-research/kubric/blob/main/docs/source/X_assets.rst) · [Habitat](https://github.com/facebookresearch/habitat-sim)|工具与各自加载的场景、素材分开。训练使用的资产清单未确认。|
+|[WildRGB-D](https://github.com/wildrgbd/wildrgbd) · [PointOdyssey](https://github.com/y-zheng18/point_odyssey/blob/main/README.md)|项目仓库和下载说明不足以确认全部原始资产权利。|
+|[ScanNet](https://github.com/ScanNet/ScanNet) · [Replica](https://github.com/facebookresearch/Replica-Dataset/blob/main/LICENSE)|前者要求提交数据使用协议，后者有非商业或非营利研究等用途限制。|
+|[Hypersim](https://github.com/apple-aiml-research/ml-hypersim) · [Virtual KITTI](https://europe.naverlabs.com/research/computer-vision/proxy-virtual-worlds-vkitti-1/)|前者列 CC BY-SA 3.0，后者原版列 CC BY-NC-SA 3.0。实际训练版本未独立核实。|
+|[Mapillary](https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data) · [MVS-Synth](https://huggingface.co/datasets/phuang17/MVS-Synth/blob/main/README.md)|开放街景与特定打包集合的许可范围需区分。MVS-Synth 涉及第三方游戏画面，复用权未确认。|
+|[Aria Synthetic Environments 与 Aria Digital Twin](https://github.com/facebookresearch/projectaria_tools/blob/main/README.md)|工具许可单列。两个数据集各自使用条件仍未得到验证。|
+|艺术家制作的合成资产|论文只给出相似来源，文件清单与各自权利信息未知。|
+
+未得到明确授权的环节保留 NOT_VERIFIED。保留独立编写的适配代码，以及研究数据上误差、耗时和失败计数。一项数据源的条款不能直接决定每个新场景推断输出的权利。外部输入、模型的具体合同与拟进行的输出使用仍需分别核实。
+
+## 跨帧尺度反例
+
+在已知视角、相同解析房间上补做八组横移，共十四组。用两边已配对的深度点估计带相对尺度的三维变换，倍率限制在 0.85 到 1.15 之间。保持 5 厘米残差门槛、双向 3% 深度检查和过半内点要求。固定尺度通过 3/14，拟合尺度通过 5/14。配准中位耗时分别为 201、207 毫秒，不含模型推断。纹理组真实位移 0.12 米时，拟合倍率为 1.108，位移误差 0.128 米。内点增多没有保证相机位置可信。保留固定尺度，命令行与浏览器均不启用此修正。
+
+在已准备模型的研究环境以 `python experiments/register-room.py CHECKPOINT --study-scale > pairs.jsonl` 生成两组对照，运行 `node experiments/register-room.mjs pairs.jsonl` 计算[误差](../evidence/frontier/registration-scale.json)。额外视角仍来自同一间房，不是对未知地点的泛化验证。

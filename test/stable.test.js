@@ -8,8 +8,8 @@ import {consumeRegion,movingRegion} from '../src/moving-region.js';
 import schema from '../schema/project-1.json' with {type:'json'};
 const sample=()=>makeProject('estuary',8131);
 test('Stable imports RC edits and keeps the 0.9.1 and preview shelves isolated',()=>{
-  assert.equal(previousLibraryKey,'v2w.library.1');
-  assert.equal(libraryKey,'v2w.library.toposemantics.stable.1');
+  assert.equal(previousLibraryKey,'v2w.library.toposemantics.stable.1');
+  assert.equal(libraryKey,'v2w.library.toposemantics.autogenesis.1');
   const p=compileSemantic(brief('tower')).project;
   const old={...p,generator:'v2w-geography/1@0.10.0-rc.1'};
   assert.deepEqual(readProject(old),old);
@@ -32,7 +32,7 @@ test('Stable imports RC edits and keeps the 0.9.1 and preview shelves isolated',
   const legacy={...sample(),generator:'v2w-geography/1@0.9.1'};
   const init=JSON.stringify([{id:'earlier',project:legacy}]);
   const key='v2w.library.toposemantics.rc.1';
-  const data=new Map([[key,beta],[previousLibraryKey,init]]);
+  const data=new Map([ [key,beta],['v2w.library.1',init] ]);
   const store={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
   const {entries}=loadLibrary(store);
   assert.deepEqual(entries.map(x=>x.id),['earlier']);
@@ -40,7 +40,7 @@ test('Stable imports RC edits and keeps the 0.9.1 and preview shelves isolated',
   assert.deepEqual(loadLibrary(store).entries.map(x=>x.project),[legacy,old]);
   assert.deepEqual(flightRegion(loadLibrary(store).entries[1].project).bytes,imported.bytes);
   assert.equal(data.get(key),beta);
-  assert.equal(data.get(previousLibraryKey),init);
+  assert.equal(data.get('v2w.library.1'),init);
 });
 test('Beta identity and camera survive an isolated library migration',()=>{
   const valid=new Ajv().compile(schema);
@@ -109,4 +109,40 @@ test('a denied relation field cannot change committed state or replay',async()=>
   assert.throws(()=>s.preview({scope,edits:[{index:0,change:{extra:1}}]}),/Relation edit/);
   assert.deepEqual(s.snapshot().doc,d);
   assert.deepEqual(replay(s.export()).doc,d);
+});
+
+test('0.13 reads 0.10 without rewriting its generator, recovery copy or previews',()=>{
+  const p=compileSemantic(brief('tower')).project;
+  assert.equal(p.generator,'v2w-geography/1@0.13.0');
+  const prior={...p,generator:'v2w-geography/1@0.10.0'};
+  assert.deepEqual(readProject(prior),prior);
+  assert.deepEqual(flightRegion(prior).colliders,flightRegion(p).colliders);
+  assert.throws(()=>readProject({...prior,generator:'v2w-geography/1@0.12.0'}));
+  const sidecar={...movingRegion().region,producer:'v2w-stream/1@0.10.0'};
+  assert.deepEqual(consumeRegion(sidecar).region,sidecar);
+  const old=JSON.stringify([{id:'saved',star:true,project:prior}]);
+  const backup=JSON.stringify([{id:'saved',deleted:true,project:prior}]);
+  const data=new Map([['v2w.library.1',old],[previousLibraryKey,old],[previousLibraryKey+'.previous',backup]]);
+  const store={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+  assert.equal(loadLibrary(store).entries[0].star,true);
+  data.set(previousLibraryKey,'[]');
+  assert.deepEqual(loadLibrary(store),{entries:[],recovered:false});
+  data.set(previousLibraryKey,'corrupt');
+  const recovered=loadLibrary(store);
+  assert(recovered.recovered&&recovered.entries[0].deleted);
+  writeLibrary(store,recovered.entries,null);
+  assert.equal(data.get(previousLibraryKey),'corrupt');
+  assert.equal(data.get(previousLibraryKey+'.previous'),backup);
+  data.set(previousLibraryKey,old);
+  assert.deepEqual(loadLibrary(store).entries,recovered.entries);
+  writeLibrary(store,[],data.get(libraryKey));
+  assert.deepEqual(loadLibrary(store),{entries:[],recovered:false});
+  assert.equal(data.get(previousLibraryKey),old);
+});
+
+test('the archived 0.10.0 rigid sample is byte-bound to its own generator',()=>{
+  const previous=JSON.parse(readFileSync('contracts/rigid-region-0.10.0.json'));
+  assert.equal(previous.producer,'v2w-stream/1@0.10.0');
+  assert.deepEqual(consumeRegion(previous).region,previous);
+  assert.deepEqual({...movingRegion().region,producer:previous.producer},previous);
 });

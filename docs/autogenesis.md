@@ -1,6 +1,6 @@
-# Autogenesis · 开发版使用指南
+# Autogenesis · 使用指南
 
-当前主程序仍使用 0.10 工程与存储身份。潮门生成包单独标记为 0.13.0-dev.3，使用版本化的可选入口。历史世界和航线按各自的原始运行时打开。
+0.13.0 主程序使用独立的本地工程库，初次打开可读取 0.10.0 或更早的库。保留旧库及其恢复副本。潮门生成包与主程序同版，搭配 Jielliuq 0.10.0。历史世界和航线按各自的原始运行时打开。
 
 ## 创作
 
@@ -43,7 +43,7 @@ console.log(restored.snapshot().revision)
 
 `v2wpro/tidal` 固定地貌、三座运动平台、12 个潮门及共享姿态。右手系，+Y 向上，米，120 Hz。默认路线的主题键为 v2w013-snowmelt 或 v2w013-estuary。新增的 -o8、-o16、-o24 后缀影响中央列拱门的每侧偏移。主题键是数据，不接受脚本、网络地址或任意模块。
 
-在开发版游戏中按 K 导出最多 60 秒的采样。游戏可在本机利用独立 Worker 检查，也可用本机已核实的 Jielliuq three 入口手动检查。参数由操作者指定，不能从轨迹记录读入代码路径。
+在游戏的潮门航线中按 K 导出最多 60 秒的采样。游戏可在本机利用独立 Worker 检查，也可用本机已核实的 Jielliuq three 入口手动检查。参数由操作者指定，不能从轨迹记录读入代码路径。
 
 ```sh
 node tools/tidal-feedback.js JIELLIUQ_THREE_ENTRY flight.json
@@ -54,7 +54,7 @@ node tools/tidal-feedback.js JIELLIUQ_THREE_ENTRY flight.json --stress
 
 ## English quick start
 
-Build with Node 24 using `npm ci` and `npm run build`. In the reference panel, select a local .depth.json file and choose Spatial relationships. Review inferred scale and category before generating. Expand Compare possible layouts to evaluate, preview and undo a verified candidate. The optional offline Python commands above require a trusted local environment. No model weights ship in the browser. Use the SDK example to compare verified candidates and restore a scoped editing session. In the experimental game press K to save a flight. Run the first feedback command against an installed Jielliuq Three entry. The returned revision names a seed and versioned route. Only recorded chords were examined. See [research notes and measured limits](frontier-research.md).
+Build with Node 24 using `npm ci` and `npm run build`. In the reference panel, select a local .depth.json file and choose Spatial relationships. Review inferred scale and category before generating. Expand Compare possible layouts to evaluate, preview and undo a verified candidate. The optional offline Python commands above require a trusted local environment. No model weights ship in the browser. Use the SDK example to compare verified candidates and restore a scoped editing session. On a Tidal flight press K to save a flight. Run the first feedback command against an installed Jielliuq Three entry. The returned revision names a seed and versioned route. Only recorded chords were examined. See [research notes and measured limits](frontier-research.md).
 
 ## 局部距离场
 

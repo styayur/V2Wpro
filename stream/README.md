@@ -1,6 +1,6 @@
-# V2W Stream 0.9.1 · Integration
+# V2W Stream 0.13.0 · Autogenesis
 
-The existing three-entry themes array and v2w-stream/1 entry points remain stable. For catchments and towns import the separate geography contract. The package runs offline without dependencies.
+The existing three-entry themes array and v2w-stream/1 entry points remain stable. For catchments and towns import the separate geography contract. The core runs offline without dependencies. The optional flight study uses Three.js 0.187.0. Pair Tidal recordings from this build with Jielliuq 0.10.0.
 
 ```js
 import {geography, geoRules, network, watershed} from 'v2w-stream'
