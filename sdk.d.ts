@@ -18,8 +18,14 @@ export function replay(record:object):{doc:Semantic,remaining:number,budget:numb
 export function spatialQuery(project:Project):{
   readonly epoch:number;
   replace(p:Project):number;
-  occupy(items:{id:string,center:Point,radius:number,start:number,end:number}[]):number;
+  occupy(items:{id:string,center:Point,radius:number,start:number,end:number,velocity?:Point}[]):number;
   probe(p:Point,t:number,epoch:number):{epoch:number,distance:number,capped:boolean,normal:Point|null,sign:'unknown'|'inside-sphere'};
+  field(owners:[number,number][],epoch:number,options?:{cell?:number;range?:number;capacity?:number}):{
+    readonly epoch:number;
+    sample(p:Point,time:number,refine?:boolean):{epoch:number,status:'RESIDENT',sign:'unknown'|'inside-sphere',lower:number,upper:number|null}|
+      {epoch:number,status:'UNKNOWN',sign:'unknown',lower:null,upper:null};
+    stats():{tiles:number,cells:number,hits:number,misses:number}
+  };
   gallery(id:string,t:number,epoch:number):{epoch:number,id:string,layer:number,collision:object,blocked:string[],clear:boolean};
 };
 export function flightRegion(input:unknown):{

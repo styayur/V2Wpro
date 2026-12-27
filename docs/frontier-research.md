@@ -49,3 +49,11 @@
 更长的无操舵对照发现护盾已修改轨迹终点，原先仅检查修正后的位置会漏掉接触。保留旧反例。游戏版本 [e94e6cb](https://github.com/styayur/Skimmer-Scraper/commit/e94e6cb1fc9f632b52432b902aaa49887c8e5420) 同时记录目标与修正位置。用 3.26 米护盾包络在第 [1847](../evidence/frontier/snowmelt-contact.json) 和 [1232](../evidence/frontier/estuary-contact.json) 步复现桥面接触。四种拱门开口都无法解决。现在只对唯一命中拱肋的记录试改，两个反例各由四次降为一次验证。[偏航反例再测](../evidence/frontier/arch-witness.json)仍在第 168、191 步命中两根不同拱肋，单侧多 16 米后通过该段扫掠。
 
 [布局编辑器](../evidence/frontier/layouts2.png)的[浏览器记录](../evidence/frontier/layouts2.json)涵盖停止、预览、撤销与生成。每轮上限三种方案，相同布局去重，干道重叠的方案保留原因并禁止选择。
+
+## 驻留区块的距离界
+
+`node --expose-gc experiments/resident-field.mjs` 对照九块融雪地形中 43,036 个三角形。方法利用到固定表面距离的 1-Lipschitz 性质。以中心值 d 和离中心的距离 r 构造下界 max(0,d−r) 和上界 d+r。中心采样已截断时放弃后者。精查按每块的实际包围盒筛选，纳入跨越区块归属边界的几何。给定的运动球按查询时刻单独合并。活动球或工程变化会使快照失效。
+
+首次断言把整条路径当作已覆盖。末段 120 个点的 40 米探测球伸出第三排区块，实际返回 UNKNOWN。保留原坐标，用独立矩形覆盖条件核对。两组共 8,192 个点，余下 8,072 个精查值都在预测区间内。对其中 127 点额外扫描全部三角形，截断精查值一致。检查范围限于提供的三角形，不推断未知实体的内部。
+
+[带速度输入的复测](../evidence/frontier/resident-field.json)使用相同静态场景。准备耗时 330.7 ms，GC 后 ArrayBuffer 增量约 3.08 MiB，尚未填充采样表。连续路径重复查询每点中位数从精查 23.88 降到 4.62 微秒，离散采样从 48.34 降到 5.33 微秒。区间宽度 p95 分别为 5.35 和 5.44 米。离散冷查每点 44.25 微秒，首轮只有 119 个缓存命中。[先前一轮](../evidence/frontier/resident-field-before.json)离散冷查为 68.55 微秒，高于当轮精查的 45.59 微秒。机器存在并发负载，未证明首次查询有收益。只供选址和粗筛，连续扫掠仍由 Jielliuq 执行。

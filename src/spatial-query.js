@@ -1,25 +1,27 @@
+import {residentField} from './resident-field.js';
 import {inspector} from './survey.js';
 import {readProject} from './project.js';
 import {verifySemantic} from './semantic-study.js';
 
-const point=p=>Array.isArray(p)&&p.length===3&&p.every(n=>Number.isFinite(n)&&Math.abs(n)<1e6);
+const point=p=>Array.isArray(p)&&p.length===3&&[p[0],p[1],p[2]].every(n=>Number.isFinite(n)&&Math.abs(n)<1e6);
 const norm=p=>Math.hypot(...p);
 const delta=(a,b)=>a.map((x,i)=>x-b[i]);
 
 // Snapshot per revision. The procedural terrain is an open triangle soup.
 // Unsigned distance is valid on either side, solid occupancy is unknown.
 export function spatialQuery(input){
-  let epoch=0,geometry,nav,obstacles=[];
+  let epoch=0,geometry,nav,source,obstacles=[];
   function replace(project){
     const p=readProject(structuredClone(project)),m=verifySemantic(p);
     if(m.failures.length)throw Error(m.failures.join(' / '));
-    geometry=inspector(p);nav=m.navigation;obstacles=[];return ++epoch;
+    geometry=inspector(p);source=p;nav=m.navigation;obstacles=[];return ++epoch;
   }
   replace(input);
   function occupy(list){
     if(!Array.isArray(list)||list.length>32||new Set(list.map(o=>o?.id)).size!==list.length||
       !list.every(o=>typeof o?.id==='string'&&o.id.length>0&&o.id.length<=80&&point(o.center)&&
-        Number.isFinite(o.radius)&&o.radius>0&&o.radius<=100&&Number.isFinite(o.start)&&Number.isFinite(o.end)&&o.start<o.end))
+        Number.isFinite(o.radius)&&o.radius>0&&o.radius<=100&&Number.isFinite(o.start)&&Number.isFinite(o.end)&&o.start<o.end&&
+        (o.velocity===undefined||point(o.velocity)&&point(o.center.map((v,i)=>v+o.velocity[i]*(o.end-o.start))))))
       throw RangeError('Obstacle budget');
     obstacles=structuredClone(list);
     return ++epoch;
@@ -27,7 +29,8 @@ export function spatialQuery(input){
   function revision(version,t){
     if(version!==epoch)throw Error('Stale spatial revision');
     if(!Number.isFinite(t))throw RangeError('Time');
-    return obstacles.filter(o=>t>=o.start&&t<o.end);
+    return obstacles.filter(o=>t>=o.start&&t<o.end).map(o=>o.velocity===undefined?o:
+      {...o,center:o.center.map((v,i)=>v+o.velocity[i]*(t-o.start))});
   }
   function probe(p,t,version){
     if(!point(p))throw RangeError('Position');
@@ -55,5 +58,19 @@ export function spatialQuery(input){
     }).map(o=>o.id);
     return {epoch,id,layer:route.layer,collision,blocked,clear:collision.clear&&!blocked.length};
   }
-  return {replace,occupy,probe,gallery,get epoch(){return epoch}};
+  function field(owners,version,options){
+    revision(version,0);
+    if(!Array.isArray(owners)||!owners.length||owners.length>81)throw RangeError('Owner budget');
+    const set=new Set();
+    for(const pair of owners){
+      if(!Array.isArray(pair)||pair.length!==2||
+          ![pair[0],pair[1]].every(v=>Number.isSafeInteger(v)&&Math.abs(v)<=4096)||
+          set.has(pair.join(',')))throw RangeError('Invalid owner');
+      set.add(pair.join(','));
+    }
+    // Isolate the 99-tile inspection budget from galleries and direct probes.
+    const view=inspector(source);
+    return residentField(owners.map(([x,z])=>view.tile(x,z)),version,revision,options);
+  }
+  return {replace,occupy,probe,gallery,field,get epoch(){return epoch}};
 }

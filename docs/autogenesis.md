@@ -55,3 +55,20 @@ node tools/tidal-feedback.js JIELLIUQ_THREE_ENTRY flight.json --stress
 ## English quick start
 
 Build with Node 24 using `npm ci` and `npm run build`. In the reference panel, select a local .depth.json file and choose Spatial relationships. Review inferred scale and category before generating. Expand Compare possible layouts to evaluate, preview and undo a verified candidate. The optional offline Python commands above require a trusted local environment. No model weights ship in the browser. Use the SDK example to compare verified candidates and restore a scoped editing session. In the experimental game press K to save a flight. Run the first feedback command against an installed Jielliuq Three entry. The returned revision names a seed and versioned route. Only recorded chords were examined. See [research notes and measured limits](frontier-research.md).
+
+## 局部距离场
+
+`spatialQuery(project).field` 接收编译工程中明确驻留的区块坐标。坐标按 X、Z 顺序给出，每轴每块 220 米。最多 81 块。调用方选择需要检查的完整范围和周围区块。探测球跨出已声明的覆盖时返回 UNKNOWN。RESIDENT 只表示在指定区块内查询已知三角形，不能保证没有其他区块的几何伸入，也不表示该点可通行。开放网格两侧的内外符号都未知。水面只用于画面。
+
+```js
+import {spatialQuery} from 'v2wpro'
+const q = spatialQuery(project)
+const epoch = q.occupy([{id:'platform', center:[110,50,110],
+  velocity:[20,0,0], start:0, end:1, radius:2}])
+const f = q.field([[0,0]], epoch, {cell:4, range:40, capacity:4096})
+const estimated = f.sample([120,50,110], .5)
+const direct = f.sample([120,50,110], .5, true)
+console.log(estimated, direct, f.stats())
+```
+
+速度可选，单位为米每秒。中心位置对应 start，生效窗口左闭右开。每次查询独立计算运动球的距离。只有已知球内部才返回 inside-sphere。replace 和 occupy 均产生新版本，旧距离场拒绝查询。默认网格边长 4 米，范围 40 米，最多 4096 个采样。upper 为 null 表示没有有限上界。精查参数 true 使用同一截断半径逐三角形计算，仍只覆盖指定几何和时刻。预处理和冷查询放在编辑任务或工作线程，飞行期间由运动引擎执行最终连续碰撞检查。
