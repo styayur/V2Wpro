@@ -60,7 +60,7 @@ export function glbSolids(bytes){
   boundDocument(doc);
   check(doc.asset?.version==='2.0'&&doc.buffers?.length===1&&!doc.buffers[0].uri&&
     Number.isSafeInteger(doc.buffers[0].byteLength)&&doc.buffers[0].byteLength<=v.byteLength-bin&&
-    !doc.skins?.length&&!doc.extensionsRequired?.length&&doc.nodes?.length<=4096,'static embedded GLB');
+    !doc.skins?.length&&!doc.images?.some(i=>Object.hasOwn(i,'uri'))&&!doc.animations?.length&&!doc.extensionsRequired?.length&&doc.nodes?.length<=4096,'static embedded GLB');
   const ref=(arr,i)=>{check(Array.isArray(arr)&&Number.isInteger(i)&&i>=0&&i<arr.length,'index');return arr[i]};
   function accessor(id,index){
     const a=ref(doc.accessors,id),b=ref(doc.bufferViews,a.bufferView);
@@ -81,7 +81,7 @@ export function glbSolids(bytes){
   let count=0;
   function visit(id,parent,path){
     const n=ref(doc.nodes,id);
-    check(!visited.has(id)&&path.length<32&&!n.skin,'cyclic or shared parent');
+    check(!visited.has(id)&&path.length<32&&n.skin===undefined,'cyclic or shared parent');
     visited.add(id);
     const tr=n.translation??[0,0,0],s=n.scale??[1,1,1],q=n.rotation??[0,0,0,1];
     check(vec(tr)&&vec(s)&&Array.isArray(q)&&q.length===4&&q.every(Number.isFinite)&&
@@ -149,7 +149,7 @@ export function addBrief(g,text,source={file:'brief'}){
   if(/forest|grove|树|林/i.test(text))g.intent.forest=.96;
   if(/gorge|canyon|峡谷/i.test(text))Object.assign(g.intent,{relief:1.37,erosion:.29});
   if(/snow|cold|雪|寒/i.test(text))g.intent.temperature=-.17;
-  const count=clamp(Number(/(\d{1,2})\s*(?:座|栋|个|towers|houses)/i.exec(text)?.[1]??1),1,6);
+  const count=clamp(Number(/(\d{1,2})\s*(?:座|栋|个|towers?|houses?|halls?)/i.exec(text)?.[1]??1),1,6);
   const west=/west|left|西|左/i.test(text),north=/north|北/i.test(text);
   const bank=west?-1:1;
   const river=/river|河|江/i.test(text);

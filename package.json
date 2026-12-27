@@ -1,6 +1,6 @@
 {
   "name": "v2wpro",
-  "version": "0.9.1",
+  "version": "0.10.0-rc.1",
   "description": "Create, explore and exchange deterministic procedural worlds",
   "scripts": {
     "test": "node --test",
@@ -28,6 +28,12 @@
   "devDependencies": {
     "esbuild": "0.28.2",
     "playwright": "1.66.0"
+  },
+  "exports": {
+    ".": {"types": "./sdk.d.ts", "import": "./sdk.js"},
+    "./stream": {"types": "./stream/index.d.ts", "import": "./stream/index.js"},
+    "./flight": {"types": "./stream/flight.d.ts", "import": "./stream/flight.js"},
+    "./schema/*": "./schema/*"
   },
   "bin": {
     "v2w": "./cli.js"

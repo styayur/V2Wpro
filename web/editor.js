@@ -2,6 +2,8 @@ import {local as t} from './locale.js';
 import {el,box,safe,button,field} from './popover.js';
 import {geometryRules,settings,looks,modes} from '../src/project.js';
 import {limits,limitsGeo,isGeo,basin,watershed,generateTile} from '../stream/index.js';
+import {galleryStudy} from './gallery.js';
+import {semanticEditor} from './semantics.js';
 import {graphEditor} from './spatial.js';
 import {compileScene} from '../src/scene.js';
 import {seedOf} from './library.js';
@@ -29,6 +31,13 @@ export function description({runtime,p}){
   item(t('World','世界'),selected?.id??p.name);item(t('Seed','种子'),p.seed);item(t('Generator','生成器'),p.generator);
   if(selected){
     item(t('Tile / triangle','区块 / 三角面'),selected.key+' / '+selected.face);
+    const doc=p.sources.find(s=>s.kind==='semantic')?.graph;
+    const object=doc?.objects?.find(n=>selected.id.endsWith('.anchor.'+n.id));
+    if(object){
+      item(t('Evidence','证据'),object.id+' · '+t('Heuristic ','启发式评分 ')+object.confidence.toFixed(2));
+      for(const s of object.support??[object])item(doc.sources[s.source].file,s.evidence);
+      item(t('Unknown','未知'),object.unknown.join(' · '));
+    }
     item(t('Rule','规则'),selected.rule+' · '+selected.layout);
     item(t('Local mesh fingerprint','局部网格指纹'),selected.fingerprint.toString(16));
     item(t('Point · m','坐标 · 米'),selected.point.toArray().map(n=>n.toFixed(1)).join(', '));
@@ -38,6 +47,7 @@ export function description({runtime,p}){
 }
 export function editing(state,menu,saveCurrent){
   const {runtime}=state;
+  const gallery=galleryStudy(runtime,menu,edit);
   function edit(p){
     if(state.compare){state.compare=false;runtime.change(state.p)}
     if(JSON.stringify(p.rules)===JSON.stringify(state.p.rules)&&p.seed===state.p.seed&&p.sources===state.p.sources)return;
@@ -57,7 +67,20 @@ export function editing(state,menu,saveCurrent){
         edit({...state.p,rules:settings(p.theme)});editor(true);
       },'defaults'));
     body.append(tools);
-    const scene=p.sources.find(s=>s.kind==='scene'&&s.graph);
+    const semantic=p.sources.find(s=>s?.kind==='semantic');
+    if(!state.compare&&semantic&&p.rules.galleries?.length)body.append(gallery(p,semantic.graph));
+    if(semantic&&isGeo(p.theme))body.append(button(t('Spatial relationships','空间关系'),()=>{
+      const doc=structuredClone(semantic.graph);
+      doc.seed=p.seed;
+      menu.show(t('Spatial relationships','空间关系'),semanticEditor(doc,q=>{
+        if(q.theme!==p.theme)throw Error('Theme mismatch');
+        const {galleries,paths,plan,...rest}=p.rules;
+        edit({...p,sources:q.sources,rules:settings(p.theme,{...rest,...q.sources[0].graph.intent,
+          plan:q.rules.plan,...(q.rules.galleries?{galleries:q.rules.galleries}:{}),...(q.rules.paths?{paths:q.rules.paths}:{})})});
+        editor(true);
+      },runtime.selected?.id.split('.anchor.')[1]));
+    },'edit-semantic'));
+    const scene=p.sources.find(s=>s?.kind==='scene'&&s.graph);
     if(scene&&isGeo(p.theme))body.append(button(t('Scene graph','场景图'),()=>{
       menu.show(t('Scene graph','场景图'),graphEditor(scene.graph,g=>{
         const [dx,dz]=scene.placement??[0,0];
@@ -80,7 +103,7 @@ export function editing(state,menu,saveCurrent){
     body.append(field(t('Seed','种子'),seed),apply);
     const json=el('textarea','',{rows:8,value:JSON.stringify(p.rules,null,2),spellcheck:false,id:'rule-json'});
     for(const [k,value] of Object.entries(p.rules)){
-      if(k==='plan')continue;
+      if(k==='plan'||k==='paths'||k==='galleries')continue;
       body.append(slider('gen-'+k,k==='settlement'&&isGeo(p.theme)?t('Town density','聚落密度'):t(...ruleNames[k]),value,limitsGeo[k]&&isGeo(p.theme)?limitsGeo[k]:limits[k]??looks[k],n=>{
         edit({...state.p,rules:settings(p.theme,{...state.p.rules,[k]:n})});
         json.value=JSON.stringify(state.p.rules,null,2);tools.children[0].disabled=!state.undo.length;tools.children[1].disabled=true;
@@ -92,7 +115,7 @@ export function editing(state,menu,saveCurrent){
     },'apply-json'));
     body.append(advanced,button(t('Save project','保存工程'),()=>saveCurrent(),'save-genesis','primary'));
     if(state.compare)for(const item of body.querySelectorAll('input,textarea,button:not(#compare)'))item.disabled=true;
-    menu.show(t('Genesis · Rules','Genesis · 生成规则'),body,'panel',replace);
+    menu.show(t('Genesis','生成规则'),body,'panel',replace);
   }
   const names=[['Orbit','自由环绕'],['Overview','俯瞰'],['Fly','第一人称'],['Focus here','对象特写'],['Section','剖视'],['Surface','地表'],['Underpass','地下 / 谷底']];
   function cameraMenu(){
@@ -142,7 +165,7 @@ export function editing(state,menu,saveCurrent){
     content.append(choices,stops,field(t('Resolution','分辨率'),quality));menu.show(t('View','观察方式'),content);
   }
   function inspect(){
-    const body=box(),labels=[['Render','渲染几何'],['Collision mesh','碰撞网格'],['Main routes','主航路'],['Tile bounds','区块边界'],['Underground hints','地下通道提示'],['Body radius','机体半径']];
+    const body=box(),labels=[['Relations','关系'],['Render','渲染几何'],['Collision mesh','碰撞网格'],['Main routes','主航路'],['Tile bounds','区块边界'],['Underground hints','地下通道提示'],['Body radius','机体半径']];
     Object.keys(runtime.layers).forEach((key,i)=>{
       const input=el('input','',{type:'checkbox',checked:runtime.layers[key],id:'layer-'+key});
       input.onchange=()=>{runtime.layers[key]=input.checked;runtime.refresh()};

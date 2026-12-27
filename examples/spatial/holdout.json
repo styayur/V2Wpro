@@ -1,0 +1,383 @@
+[
+  {
+    "id": "photo-0",
+    "split": "visual",
+    "input": "examples/spatial/card0.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3APrudhoe_Bay_aerial_FWS.jpg",
+    "rights": "Public domain per Commons source record",
+    "credit": "USFWS",
+    "basis": "Dark bay below a settlement. Horizon above both.",
+    "present": {
+      "hall": true,
+      "channel": false
+    },
+    "accept": null,
+    "sha256": "8beb4b9ee3187dd9234677f42b04a55e385baab8ee4dd58397dd84f8d1e30d37"
+  },
+  {
+    "id": "photo-1",
+    "split": "visual",
+    "input": "examples/spatial/card1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAerial_view_of_mountains_and_braided_river.jpg",
+    "rights": "Public domain per Commons source record",
+    "credit": "US Fish and Wildlife Service",
+    "basis": "Braided river below snow peaks. Multiple branches, oblique.",
+    "present": {
+      "channel": true,
+      "grove": false,
+      "hall": false
+    },
+    "accept": null,
+    "sha256": "9c724fe6edadbc6feb7933df79f14015e5cf80b5a9582a0b9fb4f3af5103486c"
+  },
+  {
+    "id": "photo-2",
+    "split": "visual",
+    "input": "examples/spatial/card2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAerial_view_of_Ford_Island_Pearl_Harbor_2013.JPG",
+    "rights": "Public domain per Commons source record",
+    "credit": "US Navy, Johans Chavarro",
+    "basis": "Island runway, harbor and buildings. Open water surrounds island.",
+    "present": {
+      "hall": true,
+      "channel": false
+    },
+    "accept": null,
+    "sha256": "ffe7f5781215edb749a4985dbd140388c4f28f9fcfed9fcff057eafcc2562887"
+  },
+  {
+    "id": "photo-3",
+    "split": "visual",
+    "input": "examples/spatial/card3.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AMammothCaveNPS.jpg",
+    "rights": "Public domain per Commons source record",
+    "credit": "National Park Service",
+    "basis": "Boat below cave ceiling, people in shadow.",
+    "present": {
+      "hall": false,
+      "grove": false,
+      "rock": true,
+      "channel": true
+    },
+    "accept": null,
+    "sha256": "dc84de2de3ef65f49d6effc0abcf7e4ba680c092490076223ab0f4389d5112e4"
+  },
+  {
+    "id": "photo-4",
+    "split": "visual",
+    "input": "examples/spatial/card4.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAerial_view_Louisiana_flooding_August_2016_USGS.jpg",
+    "rights": "Public domain per Commons source record",
+    "credit": "Jason Burton, USGS / NOAA",
+    "basis": "Roof groups among trees in floodwater.",
+    "present": {
+      "hall": true,
+      "grove": true,
+      "channel": false
+    },
+    "accept": null,
+    "sha256": "adeb010c9150e5ba9e5aae2a0af7ae3b7541d4dc7c1da671981bdef733b2931f"
+  },
+  {
+    "id": "photo-5",
+    "split": "multimodal",
+    "input": "examples/spatial/card5.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AWoodrow_Wilson_sub.jpg",
+    "rights": "Public domain per Commons source record",
+    "credit": "US Navy",
+    "basis": "Submarine in front of suspension bridge on open water.",
+    "present": {
+      "grove": false,
+      "channel": false,
+      "hall": false
+    },
+    "text": "Add a grove without towers.",
+    "expect": {
+      "hall": 0,
+      "grove": 1
+    },
+    "accept": true,
+    "sha256": "e084a88d8baa30ca22558e429862f2d357819877453f1021f7c259ead1d7699a"
+  },
+  {
+    "id": "photo-6",
+    "split": "visual",
+    "input": "examples/spatial/card6.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AMississippi_River_Lock_and_Dam_number_25.jpg",
+    "rights": "Public domain per Commons source record",
+    "credit": "US Army Corps of Engineers",
+    "basis": "Mississippi lock across brown main stem. Forested island behind.",
+    "present": {
+      "channel": true,
+      "grove": true
+    },
+    "accept": null,
+    "sha256": "c0585e8bf8c92ee11d862945fdcee732e9e125ba2efdc4bb3f93b7aedeca5b8d"
+  },
+  {
+    "id": "photo-7",
+    "split": "visual",
+    "input": "examples/spatial/card7.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3ATunnel_No_2_at_the_head_of_Echo_Canyon_Summit_County%2C_Utah_1869_%28Stereoscopic_view%29_%2830493159651%29.jpg",
+    "rights": "Public domain per Commons source record",
+    "credit": "US Geological Survey",
+    "basis": "Two views of the same tunnel portal with rails entering rock.",
+    "present": {
+      "channel": false,
+      "rock": true,
+      "hall": false
+    },
+    "accept": null,
+    "sha256": "2ba7b0b82e685be7f71b81810fe41b1f049e40d90308e1307f13f64b8a7bf1ea"
+  },
+  {
+    "id": "photo-8",
+    "split": "visual",
+    "input": "examples/spatial/card8.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AU.S._Capitol_Rotunda_%2830453239555%29.jpg",
+    "rights": "Public domain per Commons source record",
+    "credit": "Architect of the Capitol",
+    "basis": "Interior rotunda and clerestory around a central fresco.",
+    "present": {
+      "hall": true,
+      "channel": false,
+      "grove": false
+    },
+    "accept": null,
+    "sha256": "57a9d3fec22dd4a803194eb619221bf12bf9434f7cb8fb056f4f625076013ee6"
+  },
+  {
+    "id": "photo-10",
+    "split": "visual",
+    "input": "examples/spatial/card10.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AUSACE_Carters_Lake_and_Dam.jpg",
+    "rights": "Public domain per Commons source record",
+    "credit": "Adrien Lamarre, US Army Corps of Engineers",
+    "basis": "Reservoir, dam, wooded slopes and downstream channel.",
+    "present": {
+      "grove": true,
+      "channel": true,
+      "hall": true
+    },
+    "accept": null,
+    "sha256": "11978ddf9bda7936618ead060a4007c8d9514b3c770521375a32d3c7535da495"
+  },
+  {
+    "id": "photo-13",
+    "split": "visual",
+    "input": "examples/spatial/card13.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3ARiver_delta_swamp_aerial_view.jpg",
+    "rights": "Public domain per Commons source record",
+    "credit": "US Fish and Wildlife Service",
+    "basis": "Delta branches on either side of a foreground wetland.",
+    "present": {
+      "channel": true,
+      "hall": false
+    },
+    "accept": null,
+    "sha256": "5c5ba9a4b2c18deda28e47b52ee398bcaa8b5dfba3918b9991504e47499ee5b1"
+  },
+  {
+    "id": "photo-14",
+    "split": "visual",
+    "input": "examples/spatial/card14.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAmazon_River_Delta_%28MODIS_2025-05-27%29.jpg",
+    "rights": "Public domain per Commons source record",
+    "credit": "MODIS Land Rapid Response Team, NASA GSFC",
+    "basis": "Sediment-laden distributaries meet the ocean under cloud.",
+    "present": {
+      "channel": true
+    },
+    "accept": null,
+    "sha256": "648ec1485cfe7cc2ec8cd1ec6dc04573272ce8bd452a67f679b83670a50ca0af"
+  },
+  {
+    "id": "photo-15",
+    "split": "visual",
+    "input": "examples/spatial/card15.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AISS002-E-5456_2.JPG",
+    "rights": "Public domain per Commons source record",
+    "credit": "NASA",
+    "basis": "Dark meandering river east of coastline.",
+    "present": {
+      "channel": true
+    },
+    "accept": null,
+    "sha256": "c1e078b2c3a3bc3e87ae8b68ebe90b34f141b2974b3874c2ff7596db498c7ef1"
+  },
+  {
+    "id": "photo-16",
+    "split": "visual",
+    "input": "examples/spatial/card16.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AM_3809750_nw_14_060_20210703.tif",
+    "rights": "Public domain per Commons source record",
+    "credit": "NOAA Office for Coastal Management / USDA-FSA Aerial Photography Field Office",
+    "basis": "Orthophoto of Kansas farmland. Narrow north-south tree-lined creek on left.",
+    "present": {
+      "channel": true,
+      "grove": true
+    },
+    "accept": null,
+    "sha256": "624dc0de86abf0d6d56a69078ac5159eba5b1d1caf6b14bec487d38a2360bd52"
+  },
+  {
+    "id": "photo-17",
+    "split": "visual",
+    "input": "examples/spatial/card17.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3ATundra_and_mountains_stretch_to_the_horizon_in_Noatak_National_Preserve_at_the_height_of_their_fall_colors._%28c4ddcb6e-1dd8-b71c-07f6-19a035014569%29.jpg",
+    "rights": "Public domain per Commons source record",
+    "credit": "MK MacNaughton, NPS",
+    "basis": "Autumn tundra, winding stream in valley below ridges.",
+    "present": {
+      "channel": true,
+      "hall": false
+    },
+    "accept": null,
+    "sha256": "22798a43edb64e3e1adda37fa392ebc78a3b9e8646a2cf520418f1f79e265d2a"
+  },
+  {
+    "id": "photo-18",
+    "split": "multimodal",
+    "input": "examples/spatial/card18.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AUS_Navy_011216-N-8421M-036_USS_Dubuque_%28LPD_8%29.jpg",
+    "rights": "Public domain per Commons source record",
+    "credit": "US Navy, David C. Mercil",
+    "basis": "Ship on open sea. Water below the ship.",
+    "present": {
+      "channel": false,
+      "grove": false
+    },
+    "text": "Two towers west of a river with a footpath.",
+    "expect": {
+      "hall": 2,
+      "west": 2,
+      "connects": 1
+    },
+    "accept": true,
+    "sha256": "f19bca2d60e1e7c9187387da29b9ea45b6a9bc2e392d4bdc15770676de6d60b3"
+  },
+  {
+    "id": "photo-19",
+    "split": "multimodal",
+    "input": "examples/spatial/card19.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AGuaranty_Building_%281984%29.jpg",
+    "rights": "Public domain per Commons source record",
+    "credit": "Marilyn E. Kaplan, NPS",
+    "basis": "Multi-storey facade right of spire, trees in foreground.",
+    "present": {
+      "hall": true,
+      "grove": true,
+      "channel": false
+    },
+    "text": "Add two towers. No towers.",
+    "expect": {},
+    "accept": false,
+    "sha256": "d51f9ddbb4c497d6049b1b250cb2378c094583798a3a8b140b5cf92c53023f75"
+  },
+  {
+    "id": "intent-0",
+    "split": "text",
+    "text": "Two halls west of a river with a footpath.",
+    "accept": true,
+    "expect": {
+      "hall": 2,
+      "west": 2,
+      "connects": 1
+    },
+    "sha256": "e3027784f461bbf6e7bb853d963ae4923a9b7c97f19a2a59f29393565ab67169"
+  },
+  {
+    "id": "intent-1",
+    "split": "text",
+    "text": "禁止高塔，河岸有一片树林。",
+    "accept": true,
+    "expect": {
+      "hall": 0,
+      "grove": 1
+    },
+    "sha256": "dfe7459168ddc0e84287ae9d8fc2df04377fafe6addd93bd7abc214c6eeaecac"
+  },
+  {
+    "id": "intent-2",
+    "split": "text",
+    "text": "Three houses east of the river, connect them.",
+    "accept": true,
+    "expect": {
+      "hall": 3,
+      "east": 3,
+      "connects": 2
+    },
+    "sha256": "ecbb15b9b78826b208aac0c81140937ca676fc5691c326ca8fea029961af3709"
+  },
+  {
+    "id": "intent-3",
+    "split": "text",
+    "text": "西岸北方两座塔与河流，双层支洞。",
+    "accept": true,
+    "expect": {
+      "hall": 2,
+      "west": 2,
+      "galleries": 2
+    },
+    "sha256": "9959067be7ecb48db09145f6bcbcf4ead867b1edd259b1451e7b3694bc0cf8b8"
+  },
+  {
+    "id": "intent-4",
+    "split": "text",
+    "text": "Four towers, height limit 9.",
+    "accept": false,
+    "expect": {},
+    "reason": "height",
+    "sha256": "ec5b93b27a8a1ecfd0ce41609bc13f1c86a347198131b4cae922fd0006def38a"
+  },
+  {
+    "id": "intent-5",
+    "split": "text",
+    "text": "A grove, no towers, and two towers.",
+    "accept": false,
+    "expect": {},
+    "reason": "exclude",
+    "sha256": "6ad8b58988c72b7fe0cbfda61a01f0e3a3308c93a29b164236b71c686a20ae1a"
+  },
+  {
+    "id": "intent-6",
+    "split": "text",
+    "text": "Nothing but a luminous idea.",
+    "accept": false,
+    "expect": {},
+    "reason": "Unknown brief",
+    "sha256": "df5e08841ce4d980ca86fdd698f7d343c3bf23d0db16b97cefd03140855339b6"
+  },
+  {
+    "id": "intent-7",
+    "split": "text",
+    "text": "Two towers both west and east of the river.",
+    "accept": false,
+    "expect": {},
+    "reason": "cycle",
+    "sha256": "58d157dcb4e9753422fb61d71e38f369ff6c8e8658e076cb2e4797aa70d45c2a"
+  },
+  {
+    "id": "intent-8",
+    "split": "text",
+    "text": "Without any towers, a cold river through a forest.",
+    "accept": true,
+    "expect": {
+      "hall": 0,
+      "grove": 1
+    },
+    "sha256": "126d8429309a136f0f49b4ac197f09a959932abf68626472bade77146c50301c"
+  },
+  {
+    "id": "intent-9",
+    "split": "text",
+    "text": "雪融峡谷，河东一座塔，有冷杉林。",
+    "accept": true,
+    "expect": {
+      "hall": 1,
+      "east": 1,
+      "grove": 1
+    },
+    "sha256": "9461dd5f6f0da498df300631a9651466e94a4020982f5aec389cc8e513760179"
+  }
+]

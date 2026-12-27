@@ -1,0 +1,19 @@
+{
+  "project": "v2w-project/1",
+  "agent": "v2w-agent/1",
+  "revision": "v2w-revision/1",
+  "spatial": "v2w-semantic/1",
+  "stream": ["v2w-stream/1", "v2w-geography/1"],
+  "flight": {
+    "format": "v2w-flight-region/1",
+    "themes": ["estuary", "snowmelt"],
+    "coordinates": "RH-Y-up-meters",
+    "geometry": "finite-static",
+    "tiles": [-1, 0, 1],
+    "tileMeters": 220,
+    "consumers": ["Skimmer-Scraper/0.18.0 local GLB", "Jielliuq/0.7.0 static world"],
+    "motion": "free flight",
+    "unsupported": ["dynamic geometry", "liquid collision", "whole-world streaming"]
+  },
+  "experimental": ["visual inference", "unregistered multi-view geometry", "automatic motion revisions"]
+}
