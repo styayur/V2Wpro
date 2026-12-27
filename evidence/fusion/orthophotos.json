@@ -1,0 +1,307 @@
+{
+  "app": "a02326b9df0ecdb1451baa4c3f4b0a6ab016729c8183b33f2aacf38cf56f705a",
+  "before": "3c1cfe50b55a30fdd58d7a4e1355a560c3902517",
+  "reaches": [
+    {
+      "name": "deschutes",
+      "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-121.47400,43.87400,-121.45000,43.88600&bboxSR=4326&imageSR=3857&size=640,400&format=jpg&f=image",
+      "file": "examples/fusion/deschutes.jpg",
+      "hash": "c7e4fb675ad35241116ed057eae441428ccfda52566af4f7f253f2df536e153e",
+      "basis": "Approximate water support hand-read at y=20,50,...350 on 640 x 400 image, multiple alternatives per row allowed. No inferred flow labels.",
+      "manual": [
+        [
+          307
+        ],
+        [
+          292
+        ],
+        [
+          275
+        ],
+        [
+          269
+        ],
+        [
+          273,
+          351,
+          407
+        ],
+        [
+          447
+        ],
+        [
+          293,
+          325,
+          446
+        ],
+        [
+          283,
+          396
+        ],
+        [
+          306
+        ],
+        [
+          350
+        ],
+        [
+          326
+        ],
+        [
+          285
+        ]
+      ],
+      "prior": "components/1",
+      "analyzer": "dark-channel/1",
+      "before": [],
+      "samples": [
+        {
+          "x": 62,
+          "y": 4,
+          "w": 4
+        },
+        {
+          "x": 58,
+          "y": 10,
+          "w": 4
+        },
+        {
+          "x": 55,
+          "y": 16,
+          "w": 2
+        },
+        {
+          "x": 53,
+          "y": 22,
+          "w": 2
+        },
+        {
+          "x": 55,
+          "y": 28,
+          "w": 2
+        },
+        {
+          "x": 89,
+          "y": 34,
+          "w": 2
+        },
+        {
+          "x": 90,
+          "y": 40,
+          "w": 4
+        },
+        {
+          "x": 78,
+          "y": 46,
+          "w": 12
+        },
+        {
+          "x": 62,
+          "y": 52,
+          "w": 12
+        },
+        {
+          "x": 66,
+          "y": 64,
+          "w": 8
+        },
+        {
+          "x": 58,
+          "y": 70,
+          "w": 4
+        }
+      ],
+      "deviations": [
+        3,
+        2,
+        0,
+        4,
+        2,
+        2,
+        4,
+        6,
+        4,
+        4,
+        5
+      ],
+      "failures": [],
+      "actual": 13
+    },
+    {
+      "name": "bend",
+      "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-121.33900,44.02690,-121.32100,44.03510&bboxSR=4326&imageSR=3857&size=640,400&format=jpg&f=image",
+      "file": "examples/fusion/bend.jpg",
+      "hash": "d5dc593672fd05ea6d0bafa9d9c7789f2aaba67b4f2284ce4b23d97751b67a73",
+      "basis": "Approximate water support hand-read at y=20,50,...350 on 640 x 400 image, multiple alternatives per row allowed. No inferred flow labels.",
+      "manual": [
+        [
+          347
+        ],
+        [
+          344
+        ],
+        [
+          309
+        ],
+        [
+          272
+        ],
+        [
+          244
+        ],
+        [
+          208
+        ],
+        [
+          160
+        ],
+        [
+          132
+        ],
+        [
+          106
+        ],
+        [
+          83
+        ],
+        [
+          68
+        ],
+        [
+          59
+        ]
+      ],
+      "prior": "opponent-channel/2",
+      "analyzer": "opponent-channel/2",
+      "before": [
+        {
+          "x": 70,
+          "y": 4,
+          "w": 4
+        },
+        {
+          "x": 68,
+          "y": 10,
+          "w": 4
+        },
+        {
+          "x": 63,
+          "y": 16,
+          "w": 6
+        },
+        {
+          "x": 56,
+          "y": 22,
+          "w": 8
+        },
+        {
+          "x": 50,
+          "y": 28,
+          "w": 4
+        },
+        {
+          "x": 42,
+          "y": 34,
+          "w": 4
+        },
+        {
+          "x": 33,
+          "y": 40,
+          "w": 6
+        },
+        {
+          "x": 26,
+          "y": 46,
+          "w": 4
+        },
+        {
+          "x": 22,
+          "y": 52,
+          "w": 4
+        },
+        {
+          "x": 16,
+          "y": 58,
+          "w": 4
+        },
+        {
+          "x": 14,
+          "y": 64,
+          "w": 4
+        }
+      ],
+      "samples": [
+        {
+          "x": 70,
+          "y": 4,
+          "w": 4
+        },
+        {
+          "x": 68,
+          "y": 10,
+          "w": 4
+        },
+        {
+          "x": 63,
+          "y": 16,
+          "w": 6
+        },
+        {
+          "x": 56,
+          "y": 22,
+          "w": 8
+        },
+        {
+          "x": 50,
+          "y": 28,
+          "w": 4
+        },
+        {
+          "x": 42,
+          "y": 34,
+          "w": 4
+        },
+        {
+          "x": 33,
+          "y": 40,
+          "w": 6
+        },
+        {
+          "x": 26,
+          "y": 46,
+          "w": 4
+        },
+        {
+          "x": 22,
+          "y": 52,
+          "w": 4
+        },
+        {
+          "x": 16,
+          "y": 58,
+          "w": 4
+        },
+        {
+          "x": 14,
+          "y": 64,
+          "w": 4
+        }
+      ],
+      "deviations": [
+        3,
+        4,
+        6,
+        8,
+        6,
+        2,
+        5,
+        2,
+        4,
+        3,
+        2
+      ],
+      "failures": [],
+      "actual": 13
+    }
+  ]
+}

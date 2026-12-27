@@ -9,7 +9,7 @@ export const limitsGeo={
 };
 export function geoRules(theme,rules={}){
   if(!isGeo(theme)||!rules||typeof rules!=='object'||Array.isArray(rules)||
-    Object.keys(rules).some(k=>!Object.hasOwn(limitsGeo,k)&&k!=='plan'))throw RangeError('geography');
+    Object.keys(rules).some(k=>!Object.hasOwn(limitsGeo,k)&&k!=='plan'&&k!=='paths'&&k!=='galleries'))throw RangeError('geography');
   const out={};
   for(const [key,[lo,hi,d]] of Object.entries(limitsGeo)){
     const value=Object.hasOwn(rules,key)?rules[key]:key==='settlement'&&theme===geoThemes[1]?.94:d;
@@ -19,18 +19,45 @@ export function geoRules(theme,rules={}){
   const plan=Object.hasOwn(rules,'plan')?rules.plan:[];
   if(!Array.isArray(plan)||plan.length>40)throw RangeError('plan');
   const ids=new Set();
-  out.plan=plan.map(({id,kind,x,z,w,d,h,yaw})=>{
+  out.plan=plan.map(({id,kind,x,z,w,d,h,yaw,lift})=>{
     if(typeof id!=='string'||!/^[a-z][a-z0-9_-]{0,36}$/i.test(id)||ids.has(id)||
        !['bend','hall','grove','beacon','waypoint','plaza','rock'].includes(kind)||
        ![x,z,w,d,h,yaw].every(Number.isFinite)||Math.abs(x)>720||Math.abs(z)>720||
        w<2||d<2||h<1||w>96||d>96||h>140||Math.abs(yaw)>Math.PI)throw RangeError('anchor');
     ids.add(id);
-    return {id,kind,x,z,w,d,h,yaw};
+    if(lift!==undefined&&(!['hall','plaza'].includes(kind)||!Number.isFinite(lift)||lift<=0||lift>180))throw RangeError('lift');
+    return {id,kind,x,z,w,d,h,yaw,...(lift?{lift}:{})};
   });
   const role=out.plan.some(p=>p.kind==='bend')?'bend':'waypoint';
   const bends=out.plan.filter(p=>p.kind===role).sort((a,b)=>a.z-b.z);
   if(bends.some((p,i)=>Math.abs(p.x-110)>145||i&&(p.z-bends[i-1].z<15||
     Math.abs(p.x-bends[i-1].x)>(p.z-bends[i-1].z)*1.4)))throw RangeError('river gradient');
+  if(Object.hasOwn(rules,'paths')){
+    if(!Array.isArray(rules.paths)||rules.paths.length>24)throw RangeError('links');
+    const edges=new Set();
+    let pieces=0;
+    out.paths=rules.paths.map(({from,to,width})=>{
+      if(!ids.has(from)||!ids.has(to)||from===to||!Number.isFinite(width)||width<4||width>22)
+        throw RangeError('connection');
+      const key=[from,to].sort().join('.');
+      const [a,b]=[from,to].map(id=>out.plan.find(p=>p.id===id));
+      const length=Math.hypot(a.x-b.x,a.z-b.z);
+      pieces+=Math.ceil(length/8);
+      if(length<1||edges.has(key)||pieces>512)throw RangeError('duplicate or excessive path');
+      edges.add(key);
+      return {from,to,width};
+    });
+  }
+  if(Object.hasOwn(rules,'galleries')){
+    if(theme!=='snowmelt'||!Array.isArray(rules.galleries)||rules.galleries.length>6)throw RangeError('galleries');
+    out.galleries=rules.galleries.map(({id,x0,x1,z0,z1,layer})=>{
+      if(typeof id!=='string'||!/^[a-z][a-z0-9_-]{0,36}$/i.test(id)||ids.has(id)||
+        ![x0,x1,z0,z1].every(Number.isFinite)||x0< -650||x0> -330||x1< -145||x1> -105||
+        z0< -720||z1>720||z1-z0<50||z1-z0>120||![0,1].includes(layer))throw RangeError('gallery bounds');
+      ids.add(id);
+      return {id,x0,x1,z0,z1,layer};
+    });
+  }
   return out;
 }
 export const sat=x=>Math.min(1,Math.max(0,x));
@@ -121,9 +148,16 @@ export function basin(theme,seed,rules){
     const a=base+upper,b=base+lower;
     const wide=16*cos(z*.018);
     const portal=shaft(z),pit=shaft(z,true);
-    const top=abs(x-a)<70+wide||abs(x-b)<58;
-    const bottom=abs(x-b)<59-wide*.6;
-    return {a,b,top,bottom,
+    // Route only into the western bedrock. Reconstruct occupancy on both
+    // owners from world coordinates so the old cave wall opens at the joint.
+    const branch=r.galleries?.filter(g=>{
+      const fold=sin(x*.048+g.layer)*5+sin(x*.097)*2;
+      const width=(g.z1-g.z0)*.5+cos(x*.067+g.layer)*5;
+      return x>=g.x0&&x<g.x1&&abs(z-(g.z0+g.z1)*.5-fold)<width;
+    });
+    const top=abs(x-a)<70+wide||abs(x-b)<58||!!branch?.some(g=>g.layer===0);
+    const bottom=abs(x-b)<59-wide*.6||!!branch?.some(g=>g.layer===1);
+    return {a,b,top,bottom,...(branch?.length?{branch}:{}),
       skylight:top&&Math.hypot((x-a)*.91,z-portal)<38&&(!town||abs(z-station(z))>50),
       drop:bottom&&top&&Math.hypot(x-b,z-pit)<30};
   }

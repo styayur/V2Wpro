@@ -1,0 +1,62 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createAgent} from '../src/agent.js';
+import {session,replay} from '../src/semantic-session.js';
+import {brief,compileSemantic} from '../src/semantic.js';
+import {verifySemantic} from '../src/semantic-study.js';
+import {spatialQuery} from '../src/spatial-query.js';
+
+const edit={scope:['n1'],edits:[{id:'n1',change:{scale:[22,40,19]}}]};
+test('cancellation before a synchronous preview cannot poison its history',()=>{
+  const s=session(brief('Tower'),2);
+  const original=s.export();
+  assert.throws(()=>s.preview(edit,AbortSignal.abort()),{name:'AbortError'});
+  assert.deepEqual(s.export(),original);
+  assert.deepEqual(replay(s.export()),s.snapshot());
+  assert.throws(()=>s.apply('commit'));
+  assert(s.preview(edit).committable);
+  assert.deepEqual(replay(s.export()),s.snapshot());
+});
+test('an invalid scope spends exactly one logged attempt and revokes a previous plan',()=>{
+  const s=session(brief('Tower'),3);
+  assert(s.preview(edit).committable);
+  assert.throws(()=>s.preview({...edit,scope:['missing']}),/scope/);
+  assert.throws(()=>s.apply('commit'));
+  assert.equal(s.snapshot().remaining,1);
+  assert.deepEqual(replay(s.export()),s.snapshot());
+  assert.throws(()=>s.preview({scope:[],edits:[]}));
+  assert.deepEqual(replay(s.export()),s.snapshot());
+  assert(s.preview(edit).committable);
+  assert.deepEqual(replay(s.export()),s.snapshot());
+});
+test('cancelled Worker cost is separate from replayed preview count',async()=>{
+  const call=createAgent(brief('Tower'),{budget:2,writeIds:['n1']});
+  const request=(method,params={},signal)=>call({version:'v2w-agent/1',revision:0,method,params},{signal});
+  const ctl=new AbortController();
+  const running=request('world.preview',edit,ctl.signal);
+  ctl.abort();
+  assert.equal((await running).error.code,'CANCELLED');
+  const live=await request('world.inspect');
+  const history=await request('revision.replay');
+  assert.equal(live.result.remaining,1);
+  assert.equal(history.result.remaining,live.result.remaining);
+  assert.equal(history.result.historyRemaining,2);
+  assert.deepEqual(history.result.log,[]);
+});
+test('a change to terrain rules invalidates semantic and spatial admission',()=>{
+  const input=JSON.parse(fs.readFileSync('examples/fusion/basin/semantic.json'));
+  input.intent.relief=1.2;
+  const project=compileSemantic(input).project;
+  assert.equal(project.rules.relief,1.2);
+  const query=spatialQuery(project);
+  const oldEpoch=query.epoch;
+  project.rules.relief=.9;
+  assert.throws(()=>verifySemantic(project),/geometry mismatch/);
+  assert.throws(()=>query.replace(project),/geometry mismatch/);
+  assert.equal(query.epoch,oldEpoch);
+  project.rules.relief=1.2;
+  project.rules.mist=.7;
+  project.rules=Object.fromEntries(Object.entries(project.rules).reverse());
+  assert.deepEqual(verifySemantic(project).failures,[]);
+});

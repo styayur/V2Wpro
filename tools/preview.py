@@ -1,64 +1,90 @@
-"""Stage a pinned preview subdirectory without running code from the archive."""
-from pathlib import Path, PurePosixPath
+"""Build a new Pages tree from a verified root and four immutable previews."""
+import argparse
 from hashlib import sha256
-from zipfile import ZipFile
 import json
+from pathlib import Path, PurePosixPath
 import re
-import sys
-from urllib.request import urlopen
-from http.client import IncompleteRead
+import subprocess
+from zipfile import ZipFile
 
-def require(ok):
+# Version, folder, Git revision, offline archive digest, site manifest digest.
+PINS = [
+    ("0.10.0-alpha.2", "toposemantics", "675247ae861ab7319582db4929cadd015a6b6ef1",
+     "1b8b17eb7f4d8e37aee2cfdc03f99801851b2493a6f8f19df35826f7b75906c3",
+     "41ebb2ffa3ce06b522cc18e8826e5211b2b6a212afb7ed5147115a50578512cc"),
+    ("0.10.0-alpha.3", "spatial-cognition", "c88a77a6ba26aec514ef5a8681cc3dd87b96747a",
+     "c79046a56d59068564929b2279f1dad0e51a30ef4e32a0fcf5deeab7e49f1df2",
+     "ca8be79af0eae1622aec10efd4d7c261199ca3f8db0e31d02d50141f669d0dce"),
+    ("0.10.0-beta.1", "convergence", "30860ce0ca5cc7bf66341297130a50ea1e13a57f",
+     "291003fb05d765c336ff887ff2a14c28f292ca48be04af3aab97aa7a0dd59c1d",
+     "f21b1020c0090a6cbb4c6d941fe8300ab81dc119d98b565c681a15624c7b503f"),
+    ("0.10.0-rc.1", "convergence-rc", "77ba47a9f5c0da75d0ed2611c6e33bb92132b39c",
+     "597a7277445eece654f7f4be02a4cfa145786a02030b0e21aa29bf1b73467434",
+     "758aaa6c70f3f46b9eb3623fbd5de9b665f4c65a3c613ff7be7270172ea93841"),
+]
+RECOVERY = ("0.9.1", "", "508e92edd41fd610b826201c77e24b2458c44d18",
+            "cca3a99fa7d94aad5850f80f0229c4ceb5893f860855d7de4bd7930ad67a84df",
+            "b969022d3abcea39b1fc198189c4b6f991763f30ba3dc6b9af1c1c4ba55a19d3")
+
+
+def require(ok, item):
     if not ok:
-        raise ValueError("Preview source, path or stable manifest mismatch")
+        raise ValueError(f"Pages integrity check failed for {item}")
 
-site = Path("dist")
-file, expected, source, *versions = sys.argv[1:]
-require(len(versions) <= 1)
-version = versions[0] if versions else "0.10.0-alpha.1"
-require(version in {"0.10.0-alpha.1", "0.10.0-alpha.2", "0.10.0-alpha.3", "0.10.0-beta.1", "0.10.0-rc.1"})
-require(re.fullmatch(r"[a-f0-9]{64}", expected) and re.fullmatch(r"[a-f0-9]{40}", source))
-require(sha256(Path(file).read_bytes()).hexdigest() == expected)
-stable = (site / "build-manifest.json").read_bytes()
-url = "https://styayur.github.io/V2Wpro/build-manifest.json?v=" + json.loads(stable)["commit"]
-# A workflow-only maintenance commit changes the stamp. Require an exact
-# file map, verify the deployed Stable manifest pin and retain its original
-# bytes. Refuse any change, addition or omission in the root application.
-for attempt in range(3):
-    try:
-        with urlopen(url, timeout=45) as response:
-            live = response.read()
-        break
-    except (OSError, IncompleteRead):
-        if attempt == 2:
-            raise
-if live != stable:
-    require(sha256(live).hexdigest() == "b969022d3abcea39b1fc198189c4b6f991763f30ba3dc6b9af1c1c4ba55a19d3")
-    rebuilt = json.loads(stable)
-    rebuilt["commit"] = json.loads(live)["commit"]
-    require(rebuilt == json.loads(live))
-    (site / "build-manifest.json").write_bytes(live)
-for name, digest in json.loads(live)["files"].items():
-    target = (site / name).resolve()
-    require(target.is_relative_to(site.resolve()) and sha256(target.read_bytes()).hexdigest() == digest)
-slot = {"0.10.0-alpha.3": "spatial-cognition", "0.10.0-beta.1": "convergence", "0.10.0-rc.1": "convergence-rc"}.get(version, "toposemantics")
-out = site / "preview" / slot
-out.mkdir(parents=True, exist_ok=False)
-with ZipFile(file) as z:
-    require(sum(i.file_size for i in z.infolist()) < 256 * 1024 * 1024)
-    require(len(set(z.namelist())) == len(z.namelist()))
-    manifest = z.read("build-manifest.json")
+
+def materialize(dest, manifest, read, version, commit):
     data = json.loads(manifest)
-    require(data["version"] == version and data["commit"] == source)
-    for name, digest in data["files"].items():
-        require(re.fullmatch(r"[a-zA-Z0-9_. /-]+", name) and not name.startswith("/"))
-        require(PurePosixPath(name).as_posix() == name and ".." not in name.split("/"))
-        content = z.read(name)
-        require(sha256(content).hexdigest() == digest)
-        target = out / name
-        require(target.resolve().is_relative_to(out.resolve()))
+    require(data["version"] == version and data["commit"] == commit, version)
+    require({"index.html", "app.js", "terrain-worker.js"} <= data["files"].keys(), version)
+    dest.mkdir(parents=True, exist_ok=False)
+    for name, expected in data["files"].items():
+        require(re.fullmatch(r"[a-zA-Z0-9_. /-]+", name) and not name.startswith("/"), name)
+        require(PurePosixPath(name).as_posix() == name and ".." not in name.split("/"), name)
+        target = dest / name
+        require(target.resolve().is_relative_to(dest.resolve()), name)
+        raw = read(name)
+        require(sha256(raw).hexdigest() == expected, name)
         target.parent.mkdir(parents=True, exist_ok=True)
         with target.open("xb") as stream:
-            stream.write(content)
-    (out / "build-manifest.json").write_bytes(manifest)
-require((out / "index.html").is_file())
+            stream.write(raw)
+    with (dest / "build-manifest.json").open("xb") as stream:
+        stream.write(manifest)
+    print(version, commit, len(data["files"]), sha256(manifest).hexdigest())
+
+
+def restore(dest, pin, cache):
+    version, _, commit, archive_hash, manifest_hash = pin
+    name = f"V2Wpro-v{version}-offline.zip"
+    archive = cache / name
+    if not archive.exists():
+        subprocess.run(["gh", "release", "download", "v" + version, "-p", name, "-D", cache], check=True)
+    require(sha256(archive.read_bytes()).hexdigest() == archive_hash, name)
+    with ZipFile(archive) as z:
+        require(sum(i.file_size for i in z.infolist()) < 256 * 1024 * 1024, name)
+        require(len(set(z.namelist())) == len(z.namelist()), name)
+        manifest = z.read("build-manifest.json")
+        require(sha256(manifest).hexdigest() == manifest_hash, version)
+        materialize(dest, manifest, z.read, version, commit)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("destination", type=Path)
+    parser.add_argument("--cache", type=Path, default=Path(".v2w/archives"))
+    parser.add_argument("--rollback-091", action="store_true")
+    args = parser.parse_args()
+    root = args.destination
+    if args.rollback_091:
+        restore(root, RECOVERY, args.cache)
+    else:
+        site = Path("dist")
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+        version = json.loads(Path("package.json").read_bytes())["version"]
+        materialize(root, (site / "build-manifest.json").read_bytes(),
+                    lambda name: (site / name).read_bytes(), version, commit)
+    for pin in PINS:
+        restore(root / "preview" / pin[1], pin, args.cache)
+
+
+if __name__ == "__main__":
+    main()

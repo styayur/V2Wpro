@@ -1,0 +1,6607 @@
+{
+  "node": "v24.24.0",
+  "version": 2,
+  "groups": {
+    "dev": {
+      "cases": 26,
+      "falseReject": [
+        0,
+        17
+      ],
+      "falseAccept": [
+        0,
+        8
+      ],
+      "decision": [
+        25,
+        25
+      ],
+      "labelAgreement": [
+        32,
+        32
+      ],
+      "precision": [
+        0,
+        0
+      ],
+      "recall": [
+        0,
+        0
+      ],
+      "anchors": [
+        148,
+        148
+      ],
+      "edges": [
+        125,
+        125
+      ],
+      "unknownEdges": 7,
+      "replay": [
+        17,
+        17
+      ],
+      "sourceReferences": [
+        17,
+        17
+      ]
+    },
+    "held": {
+      "cases": 8,
+      "falseReject": [
+        0,
+        5
+      ],
+      "falseAccept": [
+        0,
+        3
+      ],
+      "decision": [
+        8,
+        8
+      ],
+      "labelAgreement": [
+        16,
+        16
+      ],
+      "precision": [
+        0,
+        0
+      ],
+      "recall": [
+        0,
+        0
+      ],
+      "anchors": [
+        26,
+        26
+      ],
+      "edges": [
+        28,
+        28
+      ],
+      "unknownEdges": 0,
+      "replay": [
+        5,
+        5
+      ],
+      "sourceReferences": [
+        5,
+        5
+      ]
+    },
+    "visual": {
+      "cases": 14,
+      "falseReject": [
+        0,
+        0
+      ],
+      "falseAccept": [
+        0,
+        0
+      ],
+      "decision": [
+        0,
+        0
+      ],
+      "labelAgreement": [
+        0,
+        0
+      ],
+      "precision": [
+        6,
+        7
+      ],
+      "recall": [
+        6,
+        20
+      ],
+      "anchors": [
+        71,
+        71
+      ],
+      "edges": [
+        54,
+        54
+      ],
+      "unknownEdges": 0,
+      "replay": [
+        13,
+        13
+      ],
+      "sourceReferences": [
+        13,
+        13
+      ]
+    },
+    "multimodal": {
+      "cases": 3,
+      "falseReject": [
+        0,
+        2
+      ],
+      "falseAccept": [
+        0,
+        1
+      ],
+      "decision": [
+        3,
+        3
+      ],
+      "labelAgreement": [
+        4,
+        5
+      ],
+      "precision": [
+        1,
+        2
+      ],
+      "recall": [
+        1,
+        2
+      ],
+      "anchors": [
+        16,
+        16
+      ],
+      "edges": [
+        13,
+        13
+      ],
+      "unknownEdges": 0,
+      "replay": [
+        2,
+        2
+      ],
+      "sourceReferences": [
+        2,
+        2
+      ]
+    },
+    "text": {
+      "cases": 10,
+      "falseReject": [
+        0,
+        6
+      ],
+      "falseAccept": [
+        0,
+        4
+      ],
+      "decision": [
+        10,
+        10
+      ],
+      "labelAgreement": [
+        16,
+        16
+      ],
+      "precision": [
+        0,
+        0
+      ],
+      "recall": [
+        0,
+        0
+      ],
+      "anchors": [
+        29,
+        29
+      ],
+      "edges": [
+        27,
+        27
+      ],
+      "unknownEdges": 0,
+      "replay": [
+        6,
+        6
+      ],
+      "sourceReferences": [
+        6,
+        6
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "river",
+      "group": "dev",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "channel",
+            "target": true,
+            "value": true,
+            "match": true
+          },
+          {
+            "key": "grove",
+            "target": true,
+            "value": true,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "bound": true
+          },
+          {
+            "id": "n8",
+            "bound": true
+          },
+          {
+            "id": "n9",
+            "bound": true
+          },
+          {
+            "id": "n10",
+            "bound": true
+          },
+          {
+            "id": "n11",
+            "bound": true
+          },
+          {
+            "id": "n12",
+            "bound": true
+          },
+          {
+            "id": "n13",
+            "min": [
+              -100.20331573486328,
+              80.0363998413086,
+              -112.51122283935547
+            ],
+            "max": [
+              -15.96087646484375,
+              113.29743957519531,
+              -20.51513671875
+            ],
+            "bound": true
+          },
+          {
+            "id": "n14",
+            "min": [
+              253.0837516784668,
+              83.19334411621094,
+              39.41996765136719
+            ],
+            "max": [
+              327.7383499145508,
+              119.23571014404297,
+              127.59807586669922
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n7",
+            "to": "n8",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n8",
+            "to": "n9",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n9",
+            "to": "n10",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n10",
+            "to": "n11",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n11",
+            "to": "n12",
+            "relation": "flows",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 564.1801,
+      "maxRSSKiB": 200240
+    },
+    {
+      "id": "wetland",
+      "group": "dev",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "channel",
+            "target": false,
+            "value": false,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              205.11509609222412,
+              114.96701049804688,
+              -120.0275650024414
+            ],
+            "max": [
+              263.40527725219727,
+              162.43673706054688,
+              -102.62440490722656
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              56.484779357910156,
+              107.98049926757812,
+              127.27611541748047
+            ],
+            "max": [
+              85,
+              132.98049926757812,
+              148.72433471679688
+            ],
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "min": [
+              -131.70384979248047,
+              100.2412338256836,
+              -121.84967041015625
+            ],
+            "max": [
+              -93.8546371459961,
+              125.05552673339844,
+              -100.70726013183594
+            ],
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              -9.282980918884277,
+              73.10343933105469,
+              -157.38704299926758
+            ],
+            "max": [
+              52.5,
+              83.10343933105469,
+              -148.6127700805664
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              13.217019081115723,
+              73.61560821533203,
+              -49.38703918457031
+            ],
+            "max": [
+              75,
+              83.61560821533203,
+              -40.61277770996094
+            ],
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "min": [
+              108.2170181274414,
+              87.0447769165039,
+              -107.8493881225586
+            ],
+            "max": [
+              170,
+              102.0447769165039,
+              -96.15036010742188
+            ],
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "min": [
+              -100.05245208740234,
+              92.07688903808594,
+              -73.23855590820312
+            ],
+            "max": [
+              -55.02708435058594,
+              117.20481872558594,
+              -59.31608581542969
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n1",
+            "to": "n6",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n3",
+            "to": "n7",
+            "relation": "west",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 360.8233,
+      "maxRSSKiB": 219112
+    },
+    {
+      "id": "harbor",
+      "group": "dev",
+      "expected": true,
+      "rejections": [
+        [
+          "n5 arterial"
+        ],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "hall",
+            "target": 3,
+            "value": 3,
+            "match": true
+          },
+          {
+            "key": "channel",
+            "target": true,
+            "value": true,
+            "match": true
+          },
+          {
+            "key": "east",
+            "target": 3,
+            "value": 3,
+            "match": true
+          },
+          {
+            "key": "connects",
+            "target": 2,
+            "value": 2,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              331.9100036621094,
+              85.95320129394531,
+              -56.58000183105469
+            ],
+            "max": [
+              358.0899963378906,
+              143.9532012939453,
+              -33.41999816894531
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              331.9100036621094,
+              85.37777709960938,
+              -4.579999923706055
+            ],
+            "max": [
+              358.0899963378906,
+              143.37777709960938,
+              18.579999923706055
+            ],
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "min": [
+              331.9100036621094,
+              84.80188751220703,
+              47.41999816894531
+            ],
+            "max": [
+              358.0899963378906,
+              142.8018798828125,
+              70.58000183105469
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n1",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "connects",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "connects",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 352.30860000000007,
+      "maxRSSKiB": 323048
+    },
+    {
+      "id": "basin",
+      "group": "dev",
+      "expected": true,
+      "rejections": [
+        [
+          "n16 arterial"
+        ],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "hall",
+            "target": 2,
+            "value": 2,
+            "match": true
+          },
+          {
+            "key": "channel",
+            "target": true,
+            "value": true,
+            "match": true
+          },
+          {
+            "key": "west",
+            "target": 2,
+            "value": 2,
+            "match": true
+          },
+          {
+            "key": "galleries",
+            "target": 2,
+            "value": 2,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "bound": true
+          },
+          {
+            "id": "n8",
+            "bound": true
+          },
+          {
+            "id": "n9",
+            "bound": true
+          },
+          {
+            "id": "n10",
+            "bound": true
+          },
+          {
+            "id": "n11",
+            "bound": true
+          },
+          {
+            "id": "n12",
+            "bound": true
+          },
+          {
+            "id": "n13",
+            "min": [
+              -100.20331573486328,
+              89.3585205078125,
+              -112.51122283935547
+            ],
+            "max": [
+              -15.96087646484375,
+              147.73800659179688,
+              -20.51513671875
+            ],
+            "bound": true
+          },
+          {
+            "id": "n14",
+            "min": [
+              253.0837516784668,
+              102.87138366699219,
+              39.41996765136719
+            ],
+            "max": [
+              327.7383499145508,
+              161.9514617919922,
+              127.59807586669922
+            ],
+            "bound": true
+          },
+          {
+            "id": "n15",
+            "min": [
+              -138.08999633789062,
+              85.95320129394531,
+              -56.58000183105469
+            ],
+            "max": [
+              -111.91000366210938,
+              143.9532012939453,
+              -33.41999816894531
+            ],
+            "bound": true
+          },
+          {
+            "id": "n16",
+            "min": [
+              -138.08999633789062,
+              85.37777709960938,
+              -4.579999923706055
+            ],
+            "max": [
+              -111.91000366210938,
+              143.37777709960938,
+              18.579999923706055
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n7",
+            "to": "n8",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n8",
+            "to": "n9",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n9",
+            "to": "n10",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n10",
+            "to": "n11",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n11",
+            "to": "n12",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n7",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n7",
+            "to": "n12",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n15",
+            "to": "n2",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n15",
+            "to": "n16",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n16",
+            "to": "n2",
+            "relation": "west",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 459.70360000000005,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "glb",
+      "group": "dev",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              389.77076721191406,
+              88.05389404296875,
+              -146.9219970703125
+            ],
+            "max": [
+              435.5072326660156,
+              167.42689514160156,
+              -95.75199890136719
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              431.33599853515625,
+              88.60552978515625,
+              -140.16699981689453
+            ],
+            "max": [
+              440.3760070800781,
+              129.74252319335938,
+              -128.0070037841797
+            ],
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "min": [
+              439.12973499298096,
+              88.7482681274414,
+              -150.86849975585938
+            ],
+            "max": [
+              451.7642650604248,
+              99.54826354980469,
+              -135.52749633789062
+            ],
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              385.822998046875,
+              87.49446868896484,
+              -153.3030014038086
+            ],
+            "max": [
+              395.34300231933594,
+              143.80746459960938,
+              -140.7570037841797
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              376.6086120605469,
+              88.1070785522461,
+              -179.85699844360352
+            ],
+            "max": [
+              387.66339111328125,
+              124.64907836914062,
+              -149.14299774169922
+            ],
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "min": [
+              449.2201204299927,
+              88.81852722167969,
+              -158.38899993896484
+            ],
+            "max": [
+              480.80588150024414,
+              99.6185302734375,
+              -146.22899627685547
+            ],
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "min": [
+              389.20811462402344,
+              88.38854217529297,
+              -180.29962921142578
+            ],
+            "max": [
+              400.8498840332031,
+              136.31654357910156,
+              -148.70037078857422
+            ],
+            "bound": true
+          },
+          {
+            "id": "n8",
+            "min": [
+              428.5077362060547,
+              88.7482681274414,
+              -162.04949951171875
+            ],
+            "max": [
+              441.1422576904297,
+              97.7482681274414,
+              -146.70850372314453
+            ],
+            "bound": true
+          },
+          {
+            "id": "n9",
+            "min": [
+              377.822998046875,
+              87.27146911621094,
+              -145.33599853515625
+            ],
+            "max": [
+              387.34300231933594,
+              143.58447265625,
+              -132.79000091552734
+            ],
+            "bound": true
+          },
+          {
+            "id": "n10",
+            "min": [
+              394.71400451660156,
+              88.41459655761719,
+              -188.24300003051758
+            ],
+            "max": [
+              404.23399353027344,
+              144.72760009765625,
+              -175.6969985961914
+            ],
+            "bound": true
+          },
+          {
+            "id": "n11",
+            "min": [
+              417.3267364501953,
+              88.56018829345703,
+              -156.45849990844727
+            ],
+            "max": [
+              429.9612579345703,
+              99.36019134521484,
+              -141.11750030517578
+            ],
+            "bound": true
+          },
+          {
+            "id": "n12",
+            "min": [
+              370.22300720214844,
+              87.1640853881836,
+              -136.9499969482422
+            ],
+            "max": [
+              379.7429962158203,
+              143.47708129882812,
+              -124.40399932861328
+            ],
+            "bound": true
+          },
+          {
+            "id": "n13",
+            "min": [
+              440.9269999861717,
+              88.7482681274414,
+              -158.86800003051758
+            ],
+            "max": [
+              449.9670000076294,
+              129.88526916503906,
+              -146.70800018310547
+            ],
+            "bound": true
+          },
+          {
+            "id": "n14",
+            "min": [
+              402.71400451660156,
+              88.41459655761719,
+              -184.04999923706055
+            ],
+            "max": [
+              412.23399353027344,
+              144.72760009765625,
+              -171.50400161743164
+            ],
+            "bound": true
+          },
+          {
+            "id": "n15",
+            "min": [
+              362.6230010986328,
+              87.1640853881836,
+              -128.56400299072266
+            ],
+            "max": [
+              372.14300537109375,
+              143.47708129882812,
+              -116.01799774169922
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "south",
+            "pass": true
+          },
+          {
+            "from": "n1",
+            "to": "n4",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n3",
+            "to": "n6",
+            "relation": "south",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n7",
+            "relation": "south",
+            "pass": true
+          },
+          {
+            "from": "n3",
+            "to": "n8",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n9",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n7",
+            "to": "n10",
+            "relation": "south",
+            "pass": true
+          },
+          {
+            "from": "n8",
+            "to": "n11",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n9",
+            "to": "n12",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n3",
+            "to": "n13",
+            "relation": "south",
+            "pass": true
+          },
+          {
+            "from": "n10",
+            "to": "n14",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n12",
+            "to": "n15",
+            "relation": "north",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 1078.7519000000002,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "film",
+      "group": "dev",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "cuts",
+            "target": true,
+            "value": true,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "bound": true
+          },
+          {
+            "id": "n8",
+            "bound": true
+          },
+          {
+            "id": "n9",
+            "bound": true
+          },
+          {
+            "id": "n10",
+            "bound": true
+          },
+          {
+            "id": "n11",
+            "bound": true
+          },
+          {
+            "id": "n12",
+            "bound": true
+          },
+          {
+            "id": "n13",
+            "bound": true
+          }
+        ],
+        "edges": []
+      },
+      "replayed": true,
+      "ms": 1350.1081,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "gates",
+      "group": "dev",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              23.384000778198242,
+              57.83784103393555,
+              323.0999984741211
+            ],
+            "max": [
+              75.60399627685547,
+              117.86783599853516,
+              326.9000015258789
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              48.57400131225586,
+              58.7080192565918,
+              243.29500007629395
+            ],
+            "max": [
+              110.41400146484375,
+              118.7380142211914,
+              247.0949993133545
+            ],
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "min": [
+              77.09400177001953,
+              59.58549499511719,
+              163.49099731445312
+            ],
+            "max": [
+              141.8939971923828,
+              119.61549377441406,
+              167.29100036621094
+            ],
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              75.71099853515625,
+              60.467525482177734,
+              83.68599700927734
+            ],
+            "max": [
+              144.21099853515625,
+              120.49752807617188,
+              87.48600006103516
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              78.97000122070312,
+              61.35127258300781,
+              3.88100004196167
+            ],
+            "max": [
+              139.3300018310547,
+              121.38127136230469,
+              7.681000232696533
+            ],
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "min": [
+              77.04900360107422,
+              62.23387908935547,
+              -75.92300415039062
+            ],
+            "max": [
+              139.62899780273438,
+              122.26387786865234,
+              -72.12300109863281
+            ],
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "min": [
+              74.38800048828125,
+              63.112525939941406,
+              -155.72799682617188
+            ],
+            "max": [
+              140.66799926757812,
+              123.14252471923828,
+              -151.9280014038086
+            ],
+            "bound": true
+          },
+          {
+            "id": "n8",
+            "min": [
+              73.05699920654297,
+              63.98442459106445,
+              -235.5330047607422
+            ],
+            "max": [
+              143.77699279785156,
+              124.0144271850586,
+              -231.73300170898438
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "route",
+            "pass": null
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "route",
+            "pass": null
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "relation": "route",
+            "pass": null
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "route",
+            "pass": null
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "route",
+            "pass": null
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "relation": "route",
+            "pass": null
+          },
+          {
+            "from": "n7",
+            "to": "n8",
+            "relation": "route",
+            "pass": null
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 476.7567000000008,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "valley",
+      "group": "dev",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "channel",
+            "target": true,
+            "value": true,
+            "match": true
+          },
+          {
+            "key": "grove",
+            "target": true,
+            "value": true,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              -92.46749114990234,
+              175.93899536132812,
+              137.34027099609375
+            ],
+            "max": [
+              -18.301345825195312,
+              259.97747802734375,
+              224.8315887451172
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 286.60360000000037,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "gallery",
+      "group": "dev",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "galleries",
+            "target": 2,
+            "value": 2,
+            "match": true
+          },
+          {
+            "key": "grove",
+            "target": true,
+            "value": true,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              -92.46749114990234,
+              176.67416381835938,
+              137.34027099609375
+            ],
+            "max": [
+              -18.301345825195312,
+              261.20513916015625,
+              224.8315887451172
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 306.8914999999997,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "veto",
+      "group": "dev",
+      "expected": false,
+      "rejections": [
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ]
+      ],
+      "accepted": false,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 1.438600000000406,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "unknown",
+      "group": "dev",
+      "expected": false,
+      "error": "Unknown brief",
+      "accepted": false,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 0.2055000000000291,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "height",
+      "group": "dev",
+      "expected": false,
+      "rejections": [
+        [
+          "Semantic · height n4 / height n5"
+        ],
+        [
+          "Semantic · height n4 / height n5"
+        ],
+        [
+          "Semantic · height n4 / height n5"
+        ]
+      ],
+      "accepted": false,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 1.14850000000024,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "render",
+      "group": "dev",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              300.7170181274414,
+              84.75569915771484,
+              56.14009094238281
+            ],
+            "max": [
+              362.5,
+              138.7556915283203,
+              105.8609619140625
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              296.66500091552734,
+              84.75569915771484,
+              25.420000076293945
+            ],
+            "max": [
+              363.3350067138672,
+              115.75569915771484,
+              57.58000183105469
+            ],
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "min": [
+              319.6123352050781,
+              84.1568603515625,
+              30.197134017944336
+            ],
+            "max": [
+              348.083984375,
+              108.41265106201172,
+              60.8111686706543
+            ],
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              558.3499984741211,
+              88.20622253417969,
+              58.91999816894531
+            ],
+            "max": [
+              569.6499938964844,
+              107.0062255859375,
+              77.08000183105469
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              557.0444183349609,
+              88.69334411621094,
+              24.713363647460938
+            ],
+            "max": [
+              567.5,
+              108.69334411621094,
+              41.2869873046875
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n2",
+            "to": "n4",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "east",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 578.0933000000005,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "brief",
+      "group": "dev",
+      "expected": true,
+      "rejections": [
+        [],
+        [
+          "n5 floodplain"
+        ],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "hall",
+            "target": 4,
+            "value": 4,
+            "match": true
+          },
+          {
+            "key": "west",
+            "target": 4,
+            "value": 4,
+            "match": true
+          },
+          {
+            "key": "connects",
+            "target": 3,
+            "value": 3,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              -138.08999633789062,
+              87.54872131347656,
+              -201.57999992370605
+            ],
+            "max": [
+              -111.91000366210938,
+              145.54872131347656,
+              -178.4199981689453
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              -138.08999633789062,
+              86.97871398925781,
+              -149.5800018310547
+            ],
+            "max": [
+              -111.91000366210938,
+              144.9787139892578,
+              -126.41999816894531
+            ],
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "min": [
+              -138.08999633789062,
+              86.40606689453125,
+              -97.58000183105469
+            ],
+            "max": [
+              -111.91000366210938,
+              144.40606689453125,
+              -74.41999816894531
+            ],
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "min": [
+              -138.08999633789062,
+              85.83155822753906,
+              -45.58000183105469
+            ],
+            "max": [
+              -111.91000366210938,
+              143.83155822753906,
+              -22.419998168945312
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n1",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n7",
+            "to": "n1",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "connects",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "connects",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "relation": "connects",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 264.1345000000001,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "room",
+      "group": "dev",
+      "expected": false,
+      "error": "No sustained perspective cue for gates · 缺少航门所需的透视证据",
+      "accepted": false,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 506.6779000000006,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "repeat",
+      "group": "dev",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "channel",
+            "target": true,
+            "value": true,
+            "match": true
+          },
+          {
+            "key": "grove",
+            "target": true,
+            "value": true,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "bound": true
+          },
+          {
+            "id": "n8",
+            "bound": true
+          },
+          {
+            "id": "n9",
+            "bound": true
+          },
+          {
+            "id": "n10",
+            "bound": true
+          },
+          {
+            "id": "n11",
+            "bound": true
+          },
+          {
+            "id": "n12",
+            "bound": true
+          },
+          {
+            "id": "n13",
+            "min": [
+              -100.20331573486328,
+              80.0363998413086,
+              -112.51122283935547
+            ],
+            "max": [
+              -15.96087646484375,
+              113.29743957519531,
+              -20.51513671875
+            ],
+            "bound": true
+          },
+          {
+            "id": "n14",
+            "min": [
+              253.0837516784668,
+              83.19334411621094,
+              39.41996765136719
+            ],
+            "max": [
+              327.7383499145508,
+              119.23571014404297,
+              127.59807586669922
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n7",
+            "to": "n8",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n8",
+            "to": "n9",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n9",
+            "to": "n10",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n10",
+            "to": "n11",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n11",
+            "to": "n12",
+            "relation": "flows",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 434.27759999999944,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "composite veto",
+      "group": "dev",
+      "expected": false,
+      "rejections": [
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ]
+      ],
+      "accepted": false,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 63.97440000000006,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "composite height",
+      "group": "dev",
+      "expected": false,
+      "rejections": [
+        [
+          "Semantic · count hall / height n19 / height n20"
+        ],
+        [
+          "Semantic · count hall / height n19 / height n20"
+        ],
+        [
+          "Semantic · count hall / height n19 / height n20"
+        ]
+      ],
+      "accepted": false,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 399.58590000000004,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "levels",
+      "group": "dev",
+      "expected": true,
+      "rejections": [
+        [],
+        [
+          "mesh outside ward n4"
+        ],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "above",
+            "target": 2,
+            "value": 2,
+            "match": true
+          },
+          {
+            "key": "connects",
+            "target": 3,
+            "value": 3,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              333.0500030517578,
+              87.79254913330078,
+              -220.07999999821186
+            ],
+            "max": [
+              366.9499969482422,
+              126.59254455566406,
+              -189.92000007629395
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              446.3550000190735,
+              140.72276306152344,
+              -137.0800018310547
+            ],
+            "max": [
+              483.6450004577637,
+              183.72276306152344,
+              -106.91999816894531
+            ],
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "min": [
+              328.5800018310547,
+              193.96685791015625,
+              -54.470001220703125
+            ],
+            "max": [
+              371.4199981689453,
+              245.96685791015625,
+              -23.529998779296875
+            ],
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "min": [
+              441.79499995708466,
+              86.88800811767578,
+              28.530000686645508
+            ],
+            "max": [
+              488.2050018310547,
+              144.8880157470703,
+              59.470001220703125
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n1",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n7",
+            "to": "n1",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "connects",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "connects",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "relation": "connects",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n4",
+            "relation": "above",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n5",
+            "relation": "above",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 339.48459999999886,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "bridge",
+      "group": "dev",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        [
+          "blocked flyover n15"
+        ]
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "crosses",
+            "target": 1,
+            "value": 1,
+            "match": true
+          },
+          {
+            "key": "galleries",
+            "target": 2,
+            "value": 2,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "bound": true
+          },
+          {
+            "id": "n8",
+            "bound": true
+          },
+          {
+            "id": "n9",
+            "bound": true
+          },
+          {
+            "id": "n10",
+            "bound": true
+          },
+          {
+            "id": "n11",
+            "bound": true
+          },
+          {
+            "id": "n12",
+            "bound": true
+          },
+          {
+            "id": "n13",
+            "min": [
+              -100.20331573486328,
+              89.3585205078125,
+              -112.51122283935547
+            ],
+            "max": [
+              -15.96087646484375,
+              149.84495544433594,
+              -20.51513671875
+            ],
+            "bound": true
+          },
+          {
+            "id": "n14",
+            "min": [
+              253.0837516784668,
+              102.87138366699219,
+              39.41996765136719
+            ],
+            "max": [
+              327.7383499145508,
+              161.9514617919922,
+              127.59807586669922
+            ],
+            "bound": true
+          },
+          {
+            "id": "n15",
+            "min": [
+              -158.0900001525879,
+              86.88045501708984,
+              -111.58000183105469
+            ],
+            "max": [
+              -131.91000366210938,
+              144.88046264648438,
+              -88.41999816894531
+            ],
+            "bound": true
+          },
+          {
+            "id": "n16",
+            "min": [
+              341.9100036621094,
+              83.62444305419922,
+              168.4199981689453
+            ],
+            "max": [
+              368.0899963378906,
+              141.6244354248047,
+              191.5800018310547
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n7",
+            "to": "n8",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n8",
+            "to": "n9",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n9",
+            "to": "n10",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n10",
+            "to": "n11",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n11",
+            "to": "n12",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n7",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n7",
+            "to": "n12",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n15",
+            "to": "n2",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n15",
+            "to": "n16",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n16",
+            "to": "n2",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n15",
+            "to": "n16",
+            "relation": "crosses",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 336.39110000000073,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "slope",
+      "group": "dev",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "grove",
+            "target": true,
+            "value": true,
+            "match": true
+          },
+          {
+            "key": "channel",
+            "target": true,
+            "value": true,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              255.87129592895508,
+              101.6757583618164,
+              137.12985229492188
+            ],
+            "max": [
+              329.84645080566406,
+              160.1344757080078,
+              225.1544952392578
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 262.2978999999996,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "cycle",
+      "group": "dev",
+      "expected": false,
+      "rejections": [
+        [
+          "Semantic · direction cycle #2,5 / n4 west n1 conflict"
+        ],
+        [
+          "Semantic · direction cycle #2,5 / n4 west n1 conflict"
+        ],
+        [
+          "Semantic · direction cycle #2,5 / n4 west n1 conflict"
+        ]
+      ],
+      "accepted": false,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 0.9051999999992404,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "empty",
+      "group": "dev",
+      "expected": false,
+      "error": "Unknown brief",
+      "accepted": false,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 0.03620000000046275,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "village",
+      "group": "dev",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "hall",
+            "target": 2,
+            "value": 2,
+            "match": true
+          },
+          {
+            "key": "grove",
+            "target": true,
+            "value": true,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              331.9100036621094,
+              87.54872131347656,
+              -201.57999992370605
+            ],
+            "max": [
+              358.0899963378906,
+              145.54872131347656,
+              -178.4199981689453
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              331.9100036621094,
+              86.97871398925781,
+              -149.5800018310547
+            ],
+            "max": [
+              358.0899963378906,
+              144.9787139892578,
+              -126.41999816894531
+            ],
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "min": [
+              255.5462417602539,
+              85.43638610839844,
+              -202.79350090026855
+            ],
+            "max": [
+              329.24141693115234,
+              111.57666015625,
+              -114.84709167480469
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "north",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 249.79730000000018,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "mirror",
+      "group": "dev",
+      "expected": true,
+      "rejections": [
+        [
+          "n5 arterial"
+        ],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "hall",
+            "target": 2,
+            "value": 2,
+            "match": true
+          },
+          {
+            "key": "west",
+            "target": 2,
+            "value": 2,
+            "match": true
+          },
+          {
+            "key": "connects",
+            "target": 1,
+            "value": 1,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              -138.08999633789062,
+              85.95320129394531,
+              -56.58000183105469
+            ],
+            "max": [
+              -111.91000366210938,
+              143.9532012939453,
+              -33.41999816894531
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              -138.08999633789062,
+              85.37777709960938,
+              -4.579999923706055
+            ],
+            "max": [
+              -111.91000366210938,
+              143.37777709960938,
+              18.579999923706055
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "connects",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 260.8222999999998,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "cross input",
+      "group": "dev",
+      "expected": null,
+      "error": "Fusion · unregistered images",
+      "accepted": false,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 113.49319999999898,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "blind A",
+      "group": "held",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "channel",
+            "target": true,
+            "value": true,
+            "match": true
+          },
+          {
+            "key": "hall",
+            "target": 1,
+            "value": 1,
+            "match": true
+          },
+          {
+            "key": "grove",
+            "target": true,
+            "value": true,
+            "match": true
+          },
+          {
+            "key": "east",
+            "target": 1,
+            "value": 1,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              331.9100036621094,
+              87.54872131347656,
+              -201.57999992370605
+            ],
+            "max": [
+              358.0899963378906,
+              145.54872131347656,
+              -178.4199981689453
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              255.5462417602539,
+              85.43638610839844,
+              -202.79350090026855
+            ],
+            "max": [
+              329.24141693115234,
+              111.3146743774414,
+              -114.84709167480469
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "relation": "east",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 267.6826000000001,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "blind B",
+      "group": "held",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "hall",
+            "target": 0,
+            "value": 0,
+            "match": true
+          },
+          {
+            "key": "channel",
+            "target": true,
+            "value": true,
+            "match": true
+          },
+          {
+            "key": "grove",
+            "target": true,
+            "value": true,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              255.87129592895508,
+              94.57181549072266,
+              137.12985229492188
+            ],
+            "max": [
+              329.84645080566406,
+              143.3900909423828,
+              225.1544952392578
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 296.59059999999954,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "blind C",
+      "group": "held",
+      "expected": false,
+      "rejections": [
+        [
+          "Semantic · height n4 / height n5 / height n6"
+        ],
+        [
+          "Semantic · height n4 / height n5 / height n6"
+        ],
+        [
+          "Semantic · height n4 / height n5 / height n6"
+        ]
+      ],
+      "accepted": false,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 1.0324999999993452,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "blind D",
+      "group": "held",
+      "expected": true,
+      "rejections": [
+        [],
+        [
+          "n5 floodplain"
+        ],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "galleries",
+            "target": 2,
+            "value": 2,
+            "match": true
+          },
+          {
+            "key": "west",
+            "target": 3,
+            "value": 3,
+            "match": true
+          },
+          {
+            "key": "connects",
+            "target": 2,
+            "value": 2,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              -138.08999633789062,
+              87.54872131347656,
+              -201.57999992370605
+            ],
+            "max": [
+              -111.91000366210938,
+              145.54872131347656,
+              -178.4199981689453
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              -138.08999633789062,
+              86.97871398925781,
+              -149.5800018310547
+            ],
+            "max": [
+              -111.91000366210938,
+              144.9787139892578,
+              -126.41999816894531
+            ],
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "min": [
+              -138.08999633789062,
+              86.40606689453125,
+              -97.58000183105469
+            ],
+            "max": [
+              -111.91000366210938,
+              144.40606689453125,
+              -74.41999816894531
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n1",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "connects",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "connects",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 339.46019999999953,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "blind E",
+      "group": "held",
+      "expected": false,
+      "error": "Unknown brief",
+      "accepted": false,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 0.06189999999878637,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "blind F",
+      "group": "held",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "east",
+            "target": 4,
+            "value": 4,
+            "match": true
+          },
+          {
+            "key": "connects",
+            "target": 3,
+            "value": 3,
+            "match": true
+          },
+          {
+            "key": "hall",
+            "target": 4,
+            "value": 4,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              331.9100036621094,
+              87.54872131347656,
+              -201.57999992370605
+            ],
+            "max": [
+              358.0899963378906,
+              145.54872131347656,
+              -178.4199981689453
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              331.9100036621094,
+              86.97871398925781,
+              -149.5800018310547
+            ],
+            "max": [
+              358.0899963378906,
+              144.9787139892578,
+              -126.41999816894531
+            ],
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "min": [
+              331.9100036621094,
+              86.40606689453125,
+              -97.58000183105469
+            ],
+            "max": [
+              358.0899963378906,
+              144.40606689453125,
+              -74.41999816894531
+            ],
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "min": [
+              331.9100036621094,
+              85.83155822753906,
+              -45.58000183105469
+            ],
+            "max": [
+              358.0899963378906,
+              143.83155822753906,
+              -22.419998168945312
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n1",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n7",
+            "to": "n1",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "connects",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "connects",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "relation": "connects",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 274.71999999999935,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "blind G",
+      "group": "held",
+      "expected": false,
+      "rejections": [
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ]
+      ],
+      "accepted": false,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 0.539600000000064,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "blind H",
+      "group": "held",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "galleries",
+            "target": 2,
+            "value": 2,
+            "match": true
+          },
+          {
+            "key": "grove",
+            "target": true,
+            "value": true,
+            "match": true
+          },
+          {
+            "key": "channel",
+            "target": true,
+            "value": true,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              255.87129592895508,
+              107.71339416503906,
+              137.12985229492188
+            ],
+            "max": [
+              329.84645080566406,
+              166.8360595703125,
+              225.1544952392578
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 318.67329999999856,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "photo-0",
+      "group": "visual",
+      "expected": null,
+      "presence": [
+        {
+          "key": "hall",
+          "truth": true,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "channel",
+          "truth": false,
+          "predicted": false,
+          "heuristic": null
+        }
+      ],
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              60.717018127441406,
+              82.62024688720703,
+              -127.38704681396484
+            ],
+            "max": [
+              122.5,
+              91.62024688720703,
+              -118.6127700805664
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              28.217018127441406,
+              88.33023834228516,
+              -232.3870391845703
+            ],
+            "max": [
+              90,
+              97.33023834228516,
+              -223.61277770996094
+            ],
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "min": [
+              235.26220417022705,
+              97.36276245117188,
+              -30.1624755859375
+            ],
+            "max": [
+              286.13500213623047,
+              135.025146484375,
+              -17.817611694335938
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n1",
+            "to": "n3",
+            "relation": "west",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 325.6949000000004,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "photo-1",
+      "group": "visual",
+      "expected": null,
+      "presence": [
+        {
+          "key": "channel",
+          "truth": true,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "grove",
+          "truth": false,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "hall",
+          "truth": false,
+          "predicted": false,
+          "heuristic": null
+        }
+      ],
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              198.2170181274414,
+              145.46047973632812,
+              -165.74898529052734
+            ],
+            "max": [
+              260,
+              168.46047973632812,
+              -146.25060272216797
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              60.717018127441406,
+              94.89948272705078,
+              -185.28663635253906
+            ],
+            "max": [
+              122.5,
+              114.89948272705078,
+              -168.7130126953125
+            ],
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "min": [
+              -181.30710220336914,
+              275.3858337402344,
+              199.12550354003906
+            ],
+            "max": [
+              -168,
+              288.3858337402344,
+              208.87469482421875
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "east",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 308.1265000000003,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "photo-2",
+      "group": "visual",
+      "expected": null,
+      "presence": [
+        {
+          "key": "hall",
+          "truth": true,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "channel",
+          "truth": false,
+          "predicted": false,
+          "heuristic": null
+        }
+      ],
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              -54.98095703125,
+              119.38092803955078,
+              55.989479064941406
+            ],
+            "max": [
+              3,
+              161.38092041015625,
+              94.01132202148438
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              -128.02029418945312,
+              87.78923034667969,
+              -220.3870430290699
+            ],
+            "max": [
+              -90,
+              98.78923034667969,
+              -211.61277103424072
+            ],
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "min": [
+              -156.71319198608398,
+              131.7699737548828,
+              -82.87449645996094
+            ],
+            "max": [
+              -132,
+              144.7699737548828,
+              -73.12530517578125
+            ],
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              201.23731994628906,
+              82.2120361328125,
+              41.17571258544922
+            ],
+            "max": [
+              225,
+              99.2120361328125,
+              54.82457733154297
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              -114.6636962890625,
+              213.21180725097656,
+              137.1757049560547
+            ],
+            "max": [
+              -89,
+              230.21180725097656,
+              150.8245849609375
+            ],
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "min": [
+              -173.10913467407227,
+              206.24407958984375,
+              7.68826150894165
+            ],
+            "max": [
+              -156,
+              224.24407958984375,
+              22.312047958374023
+            ],
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "min": [
+              143.03933715820312,
+              70.65115356445312,
+              60.71336364746094
+            ],
+            "max": [
+              163,
+              90.65115356445312,
+              77.2869873046875
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n1",
+            "to": "n4",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n1",
+            "to": "n5",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n3",
+            "to": "n6",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n7",
+            "relation": "east",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 291.90750000000116,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "photo-3",
+      "group": "visual",
+      "expected": null,
+      "presence": [
+        {
+          "key": "hall",
+          "truth": false,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "grove",
+          "truth": false,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "rock",
+          "truth": true,
+          "predicted": true,
+          "heuristic": 0.49
+        },
+        {
+          "key": "channel",
+          "truth": true,
+          "predicted": false,
+          "heuristic": null
+        }
+      ],
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              18.217018127441406,
+              89.02117156982422,
+              45.67774200439453
+            ],
+            "max": [
+              80,
+              146.02117919921875,
+              98.32337188720703
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              283.3756446838379,
+              126.35269927978516,
+              6.75304651260376
+            ],
+            "max": [
+              329,
+              191.35269165039062,
+              65.2481918334961
+            ],
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "min": [
+              288.28680419921875,
+              104.27922821044922,
+              132.3012237548828
+            ],
+            "max": [
+              313,
+              131.2792205810547,
+              155.69927978515625
+            ],
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              160.672607421875,
+              127.52862548828125,
+              -175.38704299926758
+            ],
+            "max": [
+              212,
+              139.52862548828125,
+              -166.6127700805664
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              7.227166652679443,
+              73.85785675048828,
+              -226.3870391845703
+            ],
+            "max": [
+              50,
+              82.85785675048828,
+              -217.61277770996094
+            ],
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "min": [
+              123.94036102294922,
+              69.39138793945312,
+              174.71336364746094
+            ],
+            "max": [
+              142,
+              89.39138793945312,
+              191.2869873046875
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n1",
+            "to": "n6",
+            "relation": "west",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 332.1162999999997,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "photo-4",
+      "group": "visual",
+      "expected": null,
+      "presence": [
+        {
+          "key": "hall",
+          "truth": true,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "grove",
+          "truth": true,
+          "predicted": true,
+          "heuristic": 0.49
+        },
+        {
+          "key": "channel",
+          "truth": false,
+          "predicted": false,
+          "heuristic": null
+        }
+      ],
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              345.61803436279297,
+              85.91928100585938,
+              -29.2469539642334
+            ],
+            "max": [
+              405.5,
+              150.91928100585938,
+              29.24818992614746
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              508.0342712402344,
+              88.2120361328125,
+              -11.246953964233398
+            ],
+            "max": [
+              537.5,
+              153.2120361328125,
+              47.248191833496094
+            ],
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "min": [
+              306.1518249511719,
+              79.27776336669922,
+              -102.64013671875
+            ],
+            "max": [
+              370.3909606933594,
+              158.42823791503906,
+              -2.618255615234375
+            ],
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              457.01949310302734,
+              87.44384765625,
+              -179.8207664489746
+            ],
+            "max": [
+              493.23780059814453,
+              123.18922424316406,
+              -134.58545684814453
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              452.37595653533936,
+              84.18228912353516,
+              41.22370529174805
+            ],
+            "max": [
+              489.85412216186523,
+              126.3107681274414,
+              95.18767547607422
+            ],
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "min": [
+              320.53934478759766,
+              84.18942260742188,
+              79.9894790649414
+            ],
+            "max": [
+              340.5,
+              126.18942260742188,
+              118.01132202148438
+            ],
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "min": [
+              410.1802978515625,
+              85.95416259765625,
+              -171.0213623046875
+            ],
+            "max": [
+              443.1900177001953,
+              126.80601501464844,
+              -118.61506652832031
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n1",
+            "to": "n3",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n5",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n1",
+            "to": "n6",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n7",
+            "relation": "east",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 325.09820000000036,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "photo-5",
+      "group": "multimodal",
+      "expected": true,
+      "presence": [
+        {
+          "key": "grove",
+          "truth": false,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "channel",
+          "truth": false,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "hall",
+          "truth": false,
+          "predicted": false,
+          "heuristic": null
+        }
+      ],
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "hall",
+            "target": 0,
+            "value": 0,
+            "match": true
+          },
+          {
+            "key": "grove",
+            "target": 1,
+            "value": 1,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              -86.12942504882812,
+              101.16693115234375,
+              -38.77409362792969
+            ],
+            "max": [
+              -31,
+              122.16693115234375,
+              -21.225540161132812
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              250.92006301879883,
+              117.59844970703125,
+              -20.3619384765625
+            ],
+            "max": [
+              307,
+              131.59844970703125,
+              -9.637832641601562
+            ],
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "min": [
+              -72.52537536621094,
+              109.69055938720703,
+              14.66316032409668
+            ],
+            "max": [
+              -25,
+              125.69055938720703,
+              27.337108612060547
+            ],
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              227.63325548171997,
+              88.77276611328125,
+              25.125507354736328
+            ],
+            "max": [
+              259,
+              101.77276611328125,
+              34.874698638916016
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              250.92006301879883,
+              121.43826293945312,
+              -29.387039184570312
+            ],
+            "max": [
+              307,
+              130.43826293945312,
+              -20.612777709960938
+            ],
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "min": [
+              99.18782043457031,
+              71.7804946899414,
+              -41.28663635253906
+            ],
+            "max": [
+              122,
+              91.7804946899414,
+              -24.7130126953125
+            ],
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "min": [
+              197.3857879638672,
+              85.99689483642578,
+              -13.387039184570312
+            ],
+            "max": [
+              224,
+              95.99689483642578,
+              -4.6127777099609375
+            ],
+            "bound": true
+          },
+          {
+            "id": "n8",
+            "min": [
+              255.87129592895508,
+              94.57681274414062,
+              137.12985229492188
+            ],
+            "max": [
+              329.84645080566406,
+              127.0830078125,
+              225.1544952392578
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n1",
+            "to": "n3",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n6",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n7",
+            "relation": "east",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 583.8271000000004,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "photo-6",
+      "group": "visual",
+      "expected": null,
+      "presence": [
+        {
+          "key": "channel",
+          "truth": true,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "grove",
+          "truth": true,
+          "predicted": true,
+          "heuristic": 0.49
+        }
+      ],
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              137.00303649902344,
+              78.35521697998047,
+              -43.411834716796875
+            ],
+            "max": [
+              203.48178100585938,
+              112.78585052490234,
+              -5.043060302734375
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              -148.51522064208984,
+              194.36289978027344,
+              38.251014709472656
+            ],
+            "max": [
+              -120,
+              217.36289978027344,
+              57.74939727783203
+            ],
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "min": [
+              304.0291976928711,
+              94.32744598388672,
+              199.12550354003906
+            ],
+            "max": [
+              343,
+              107.32744598388672,
+              208.87469482421875
+            ],
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              -137.93512725830078,
+              127.79946899414062,
+              -48.361358642578125
+            ],
+            "max": [
+              -103.67570495605469,
+              158.95289611816406,
+              -30.473907470703125
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              -134.1687774658203,
+              243.88552856445312,
+              208.6129608154297
+            ],
+            "max": [
+              -99,
+              253.88552856445312,
+              217.38722229003906
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n1",
+            "to": "n3",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n5",
+            "relation": "west",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 302.1796000000013,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "photo-7",
+      "group": "visual",
+      "expected": null,
+      "presence": [
+        {
+          "key": "channel",
+          "truth": false,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "rock",
+          "truth": true,
+          "predicted": true,
+          "heuristic": 0.49
+        },
+        {
+          "key": "hall",
+          "truth": false,
+          "predicted": true,
+          "heuristic": 0.49
+        }
+      ],
+      "rejections": [
+        [
+          "n1 arterial",
+          "n2 arterial"
+        ],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              291.9199981689453,
+              85.25956726074219,
+              -31.3699951171875
+            ],
+            "max": [
+              368.0800018310547,
+              137.2595672607422,
+              23.3699951171875
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              482.7949981689453,
+              87.94270324707031,
+              -16.989999771118164
+            ],
+            "max": [
+              529.2050018310547,
+              135.9427032470703,
+              32.9900016784668
+            ],
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "min": [
+              441.97970390319824,
+              86.06632232666016,
+              91.01457977294922
+            ],
+            "max": [
+              480,
+              130.06631469726562,
+              130.98626708984375
+            ],
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              302.9695587158203,
+              85.25956726074219,
+              -40.82429504394531
+            ],
+            "max": [
+              360,
+              102.25956726074219,
+              -27.1754150390625
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              437.79500007629395,
+              89.02265930175781,
+              -149.0800018310547
+            ],
+            "max": [
+              502.2050018310547,
+              102.02265930175781,
+              -134.9199981689453
+            ],
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "min": [
+              447.83629989624023,
+              87.79900360107422,
+              -38.77409362792969
+            ],
+            "max": [
+              473.5,
+              108.79900360107422,
+              -21.225540161132812
+            ],
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "min": [
+              316.68274688720703,
+              85.25956726074219,
+              -22.311737060546875
+            ],
+            "max": [
+              349,
+              103.25956726074219,
+              -7.687957763671875
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n7",
+            "relation": "west",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 604.0751,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "photo-8",
+      "group": "visual",
+      "expected": null,
+      "presence": [
+        {
+          "key": "hall",
+          "truth": true,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "channel",
+          "truth": false,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "grove",
+          "truth": false,
+          "predicted": false,
+          "heuristic": null
+        }
+      ],
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              -11.782980918884277,
+              84.63001251220703,
+              -3.297156572341919
+            ],
+            "max": [
+              50,
+              143.6300048828125,
+              51.29831314086914
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              15.717019081115723,
+              72.3108901977539,
+              -98.06072235107422
+            ],
+            "max": [
+              77.5,
+              110.3108901977539,
+              -63.93855285644531
+            ],
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "min": [
+              116.57361602783203,
+              70.2195053100586,
+              95.3263168334961
+            ],
+            "max": [
+              166,
+              99.2195053100586,
+              120.6742172241211
+            ],
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              249.93021202087402,
+              113.24781036376953,
+              -48.935211181640625
+            ],
+            "max": [
+              287,
+              161.247802734375,
+              -5.0638580322265625
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              -105.47587585449219,
+              216.22874450683594,
+              202.6129608154297
+            ],
+            "max": [
+              -57,
+              228.22874450683594,
+              211.38722229003906
+            ],
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "min": [
+              26.484777450561523,
+              80.33370208740234,
+              7.612957000732422
+            ],
+            "max": [
+              55,
+              91.33370208740234,
+              16.38722801208496
+            ],
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "min": [
+              9.029196739196777,
+              146.30662536621094,
+              211.6129608154297
+            ],
+            "max": [
+              48,
+              155.30662536621094,
+              220.38722229003906
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n1",
+            "to": "n3",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n1",
+            "to": "n5",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n1",
+            "to": "n6",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n7",
+            "relation": "west",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 337.28099999999904,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "photo-10",
+      "group": "visual",
+      "expected": null,
+      "presence": [
+        {
+          "key": "grove",
+          "truth": true,
+          "predicted": true,
+          "heuristic": 0.49
+        },
+        {
+          "key": "channel",
+          "truth": true,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "hall",
+          "truth": true,
+          "predicted": false,
+          "heuristic": null
+        }
+      ],
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              170.71702575683594,
+              84.81922912597656,
+              143.32632446289062
+            ],
+            "max": [
+              232.5,
+              113.81922912597656,
+              168.67420959472656
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              215.71701860427856,
+              168.42999267578125,
+              -184.72388458251953
+            ],
+            "max": [
+              277.5,
+              193.42999267578125,
+              -163.27566528320312
+            ],
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "min": [
+              80.7170181274414,
+              82.22853088378906,
+              -103.79918670654297
+            ],
+            "max": [
+              142.5,
+              101.22853088378906,
+              -88.20048522949219
+            ],
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              -107.24899291992188,
+              94.28981018066406,
+              -194.84922409057617
+            ],
+            "max": [
+              -54.291168212890625,
+              124.03276062011719,
+              -160.32588577270508
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              4.240121364593506,
+              137.92161560058594,
+              172.38479614257812
+            ],
+            "max": [
+              39.64239501953125,
+              163.77972412109375,
+              198.52418518066406
+            ],
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "min": [
+              -135.2169418334961,
+              243.9590606689453,
+              195.5450439453125
+            ],
+            "max": [
+              -108.39237976074219,
+              261.82672119140625,
+              211.89553833007812
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n1",
+            "to": "n5",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "east",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 305.6958000000013,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "photo-13",
+      "group": "visual",
+      "expected": null,
+      "presence": [
+        {
+          "key": "channel",
+          "truth": true,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "hall",
+          "truth": false,
+          "predicted": false,
+          "heuristic": null
+        }
+      ],
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              -1.7131924629211426,
+              100.8388900756836,
+              69.22591400146484
+            ],
+            "max": [
+              23,
+              121.8388900756836,
+              86.77445983886719
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              169.2766571044922,
+              79.04930877685547,
+              88.20081329345703
+            ],
+            "max": [
+              213,
+              98.04930877685547,
+              103.79951477050781
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "west",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 309.1374999999989,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "photo-14",
+      "group": "visual",
+      "expected": null,
+      "presence": [
+        {
+          "key": "channel",
+          "truth": true,
+          "predicted": false,
+          "heuristic": null
+        }
+      ],
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              287.510986328125,
+              142.1370391845703,
+              -97.21788024902344
+            ],
+            "max": [
+              365.81166076660156,
+              256.4116516113281,
+              -1.2164459228515625
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              -162.12654876708984,
+              104.62576293945312,
+              -138.78651428222656
+            ],
+            "max": [
+              -107.806396484375,
+              178.5594940185547,
+              -61.92185974121094
+            ],
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "min": [
+              -154.98494720458984,
+              129.623046875,
+              -81.77804565429688
+            ],
+            "max": [
+              -120.133056640625,
+              166.05792236328125,
+              -49.89476013183594
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "east",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 639.6713,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "photo-15",
+      "group": "visual",
+      "expected": null,
+      "presence": [
+        {
+          "key": "channel",
+          "truth": true,
+          "predicted": true,
+          "heuristic": 0.74
+        }
+      ],
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "bound": true
+          },
+          {
+            "id": "n8",
+            "bound": true
+          },
+          {
+            "id": "n9",
+            "bound": true
+          },
+          {
+            "id": "n10",
+            "bound": true
+          },
+          {
+            "id": "n11",
+            "bound": true
+          },
+          {
+            "id": "n12",
+            "bound": true
+          },
+          {
+            "id": "n13",
+            "min": [
+              -100.20331573486328,
+              85.73977661132812,
+              -112.51122283935547
+            ],
+            "max": [
+              -15.96087646484375,
+              128.4111785888672,
+              -20.51513671875
+            ],
+            "bound": true
+          },
+          {
+            "id": "n14",
+            "min": [
+              253.0837516784668,
+              98.73515319824219,
+              39.41996765136719
+            ],
+            "max": [
+              327.7383499145508,
+              139.52398681640625,
+              127.59807586669922
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n7",
+            "to": "n8",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n8",
+            "to": "n9",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n9",
+            "to": "n10",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n10",
+            "to": "n11",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n11",
+            "to": "n12",
+            "relation": "flows",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 380.83040000000074,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "photo-16",
+      "group": "visual",
+      "expected": null,
+      "error": "Insufficient contours",
+      "presence": [
+        {
+          "key": "channel",
+          "truth": true,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "grove",
+          "truth": true,
+          "predicted": false,
+          "heuristic": null
+        }
+      ],
+      "accepted": false,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 57.279099999999744,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "photo-17",
+      "group": "visual",
+      "expected": null,
+      "presence": [
+        {
+          "key": "channel",
+          "truth": true,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "hall",
+          "truth": false,
+          "predicted": false,
+          "heuristic": null
+        }
+      ],
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              -61.624359130859375,
+              86.45924377441406,
+              -79.38703918457031
+            ],
+            "max": [
+              -16,
+              95.45924377441406,
+              -70.61277770996094
+            ],
+            "bound": true
+          }
+        ],
+        "edges": []
+      },
+      "replayed": true,
+      "ms": 308.16270000000077,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "photo-18",
+      "group": "multimodal",
+      "expected": true,
+      "presence": [
+        {
+          "key": "channel",
+          "truth": false,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "grove",
+          "truth": false,
+          "predicted": false,
+          "heuristic": null
+        }
+      ],
+      "rejections": [
+        [
+          "n8 arterial"
+        ],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "hall",
+            "target": 2,
+            "value": 2,
+            "match": true
+          },
+          {
+            "key": "west",
+            "target": 2,
+            "value": 3,
+            "match": false
+          },
+          {
+            "key": "connects",
+            "target": 1,
+            "value": 1,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "min": [
+              170.71702575683594,
+              84.46261596679688,
+              59.32632064819336
+            ],
+            "max": [
+              232.5,
+              113.46261596679688,
+              84.6742172241211
+            ],
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "min": [
+              -115.72334289550781,
+              142.0490264892578,
+              37.61295700073242
+            ],
+            "max": [
+              -72,
+              153.0490264892578,
+              46.387229919433594
+            ],
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "min": [
+              -86.21826171875,
+              123.800048828125,
+              46.61295700073242
+            ],
+            "max": [
+              -52,
+              133.800048828125,
+              55.387229919433594
+            ],
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "bound": true
+          },
+          {
+            "id": "n7",
+            "min": [
+              -138.08999633789062,
+              85.95320129394531,
+              -56.58000183105469
+            ],
+            "max": [
+              -111.91000366210938,
+              143.9532012939453,
+              -33.41999816894531
+            ],
+            "bound": true
+          },
+          {
+            "id": "n8",
+            "min": [
+              -138.08999633789062,
+              85.37777709960938,
+              -4.579999923706055
+            ],
+            "max": [
+              -111.91000366210938,
+              143.37777709960938,
+              18.579999923706055
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n7",
+            "to": "n4",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n7",
+            "to": "n8",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n8",
+            "to": "n4",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n7",
+            "to": "n8",
+            "relation": "connects",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 317.7026999999998,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "photo-19",
+      "group": "multimodal",
+      "expected": false,
+      "presence": [
+        {
+          "key": "hall",
+          "truth": true,
+          "predicted": false,
+          "heuristic": null
+        },
+        {
+          "key": "grove",
+          "truth": true,
+          "predicted": true,
+          "heuristic": 0.61
+        },
+        {
+          "key": "channel",
+          "truth": false,
+          "predicted": true,
+          "heuristic": 0.74
+        }
+      ],
+      "rejections": [
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ]
+      ],
+      "accepted": false,
+      "reason": null,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 67.75380000000223,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "intent-0",
+      "group": "text",
+      "expected": true,
+      "rejections": [
+        [
+          "n5 arterial"
+        ],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "hall",
+            "target": 2,
+            "value": 2,
+            "match": true
+          },
+          {
+            "key": "west",
+            "target": 2,
+            "value": 2,
+            "match": true
+          },
+          {
+            "key": "connects",
+            "target": 1,
+            "value": 1,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              -138.08999633789062,
+              85.95320129394531,
+              -56.58000183105469
+            ],
+            "max": [
+              -111.91000366210938,
+              143.9532012939453,
+              -33.41999816894531
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              -138.08999633789062,
+              85.37777709960938,
+              -4.579999923706055
+            ],
+            "max": [
+              -111.91000366210938,
+              143.37777709960938,
+              18.579999923706055
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "connects",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 288.3558000000012,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "intent-1",
+      "group": "text",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "hall",
+            "target": 0,
+            "value": 0,
+            "match": true
+          },
+          {
+            "key": "grove",
+            "target": 1,
+            "value": 1,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              255.87129592895508,
+              94.57181549072266,
+              137.12985229492188
+            ],
+            "max": [
+              329.84645080566406,
+              143.3900909423828,
+              225.1544952392578
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 348.27750000000015,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "intent-2",
+      "group": "text",
+      "expected": true,
+      "rejections": [
+        [
+          "n5 arterial"
+        ],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "hall",
+            "target": 3,
+            "value": 3,
+            "match": true
+          },
+          {
+            "key": "east",
+            "target": 3,
+            "value": 3,
+            "match": true
+          },
+          {
+            "key": "connects",
+            "target": 2,
+            "value": 2,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              331.9100036621094,
+              85.95320129394531,
+              -56.58000183105469
+            ],
+            "max": [
+              358.0899963378906,
+              143.9532012939453,
+              -33.41999816894531
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              331.9100036621094,
+              85.37777709960938,
+              -4.579999923706055
+            ],
+            "max": [
+              358.0899963378906,
+              143.37777709960938,
+              18.579999923706055
+            ],
+            "bound": true
+          },
+          {
+            "id": "n6",
+            "min": [
+              331.9100036621094,
+              84.80188751220703,
+              47.41999816894531
+            ],
+            "max": [
+              358.0899963378906,
+              142.8018798828125,
+              70.58000183105469
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n6",
+            "to": "n1",
+            "relation": "east",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "connects",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "relation": "connects",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 288.8686999999991,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "intent-3",
+      "group": "text",
+      "expected": true,
+      "rejections": [
+        [],
+        [
+          "n5 floodplain"
+        ],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "hall",
+            "target": 2,
+            "value": 2,
+            "match": true
+          },
+          {
+            "key": "west",
+            "target": 2,
+            "value": 2,
+            "match": true
+          },
+          {
+            "key": "galleries",
+            "target": 2,
+            "value": 2,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              -138.08999633789062,
+              87.54872131347656,
+              -201.57999992370605
+            ],
+            "max": [
+              -111.91000366210938,
+              145.54872131347656,
+              -178.4199981689453
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              -138.08999633789062,
+              86.97871398925781,
+              -149.5800018310547
+            ],
+            "max": [
+              -111.91000366210938,
+              144.9787139892578,
+              -126.41999816894531
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "relation": "west",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "relation": "north",
+            "pass": true
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "relation": "west",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 394.3837999999996,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "intent-4",
+      "group": "text",
+      "expected": false,
+      "rejections": [
+        [
+          "Semantic · height n1 / height n2 / height n3 / height n4"
+        ],
+        [
+          "Semantic · height n1 / height n2 / height n3 / height n4"
+        ],
+        [
+          "Semantic · height n1 / height n2 / height n3 / height n4"
+        ]
+      ],
+      "accepted": false,
+      "reason": true,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 0.4602000000013504,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "intent-5",
+      "group": "text",
+      "expected": false,
+      "rejections": [
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ],
+        [
+          "Semantic · exclude hall"
+        ]
+      ],
+      "accepted": false,
+      "reason": true,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 0.2232000000003609,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "intent-6",
+      "group": "text",
+      "expected": false,
+      "error": "Unknown brief",
+      "accepted": false,
+      "reason": true,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 0.016700000000128057,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "intent-7",
+      "group": "text",
+      "expected": false,
+      "rejections": [
+        [
+          "Semantic · direction cycle #2,5 / n4 west n1 conflict"
+        ],
+        [
+          "Semantic · direction cycle #2,5 / n4 west n1 conflict"
+        ],
+        [
+          "Semantic · direction cycle #2,5 / n4 west n1 conflict"
+        ]
+      ],
+      "accepted": false,
+      "reason": true,
+      "quality": {
+        "labels": [],
+        "sources": true
+      },
+      "ms": 0.37590000000272994,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "intent-8",
+      "group": "text",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "hall",
+            "target": 0,
+            "value": 0,
+            "match": true
+          },
+          {
+            "key": "grove",
+            "target": 1,
+            "value": 1,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              255.87129592895508,
+              94.57181549072266,
+              137.12985229492188
+            ],
+            "max": [
+              329.84645080566406,
+              143.3900909423828,
+              225.1544952392578
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 312.4874000000018,
+      "maxRSSKiB": 337704
+    },
+    {
+      "id": "intent-9",
+      "group": "text",
+      "expected": true,
+      "rejections": [
+        [],
+        [],
+        []
+      ],
+      "accepted": true,
+      "reason": null,
+      "quality": {
+        "labels": [
+          {
+            "key": "hall",
+            "target": 1,
+            "value": 1,
+            "match": true
+          },
+          {
+            "key": "east",
+            "target": 1,
+            "value": 1,
+            "match": true
+          },
+          {
+            "key": "grove",
+            "target": 1,
+            "value": 1,
+            "match": true
+          }
+        ],
+        "sources": true,
+        "anchors": [
+          {
+            "id": "n1",
+            "bound": true
+          },
+          {
+            "id": "n2",
+            "bound": true
+          },
+          {
+            "id": "n3",
+            "bound": true
+          },
+          {
+            "id": "n4",
+            "min": [
+              331.9100036621094,
+              84.84618377685547,
+              43.41999816894531
+            ],
+            "max": [
+              358.0899963378906,
+              142.84617614746094,
+              66.58000183105469
+            ],
+            "bound": true
+          },
+          {
+            "id": "n5",
+            "min": [
+              255.87129592895508,
+              81.67992401123047,
+              137.12985229492188
+            ],
+            "max": [
+              329.84645080566406,
+              107.53962707519531,
+              225.1544952392578
+            ],
+            "bound": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "relation": "flows",
+            "pass": true
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "relation": "east",
+            "pass": true
+          }
+        ]
+      },
+      "replayed": true,
+      "ms": 354.14800000000105,
+      "maxRSSKiB": 337704
+    }
+  ]
+}
