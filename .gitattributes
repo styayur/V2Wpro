@@ -5,3 +5,4 @@ contracts/*.json text eol=lf
 acceptance/cosmotheque/** -text -whitespace
 examples/toposemantics/*.txt text eol=lf
 examples/fusion/*.txt text eol=lf
+tools/source-commit.js text eol=lf export-subst

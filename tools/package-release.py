@@ -26,6 +26,11 @@ manifest = json.loads((site/"build-manifest.json").read_bytes())
 assert manifest["commit"] == revision and manifest["version"] == version
 files = manifest["files"]
 assert len(files) >= 92 and "terrain-worker.js" in files
+if autogenesis:
+    assert {"APPLICATION-LICENSE.txt", "LICENSING.md", "licensing.json", "LICENSE"} <= files.keys()
+    assert (site/"APPLICATION-LICENSE.txt").read_bytes() == Path("web/LICENSE").read_bytes()
+    assert (site/"LICENSE").read_bytes() == Path("LICENSE").read_bytes()
+    assert revision.encode() in (site/"app.js").read_bytes()
 offline, source, worlds, evidence = [out / (base + "-" + suffix + ".zip")
                                     for suffix in ("offline", "source", "worlds-and-contracts", "evidence")]
 stream = out/("v2w-stream-" + version + ".tgz")
@@ -159,6 +164,8 @@ for file in [source, worlds, offline, evidence]:
         print(file.name, len(archive.namelist()), "entries")
 with ZipFile(source) as archive:
     assert archive.comment.decode() == revision
+    if autogenesis:
+        assert revision.encode() in archive.read(base+"/tools/source-commit.js")
     # Check every member, including binary assets, against a fresh archive
     # of the accepted Git tree. Do not trust a ZIP comment as provenance.
     original = subprocess.check_output(["git", "-c", "core.autocrlf=false", "archive",
