@@ -1,0 +1,33 @@
+{
+  "baseline": "ecaf48fe345df6ff258a4e9492bb9b301c014081",
+  "application": "AGPL-3.0-only",
+  "applicationFiles": [
+    "web/*.js",
+    "web/*.css",
+    "web/index.html"
+  ],
+  "retainedMIT": [
+    "src/**",
+    "sdk.js",
+    "sdk.d.ts",
+    "stream/**",
+    "cli.js",
+    "schema/**",
+    "contracts/**",
+    "examples/**",
+    "web/guide.html",
+    "tools/**"
+  ],
+  "excludedFromDefaults": [
+    "acceptance/**",
+    "evidence/**",
+    "examples/**/assets/**"
+  ],
+  "precedence": [
+    "third-party and explicit grants",
+    "excludedFromDefaults",
+    "retainedMIT",
+    "applicationFiles"
+  ],
+  "unmatched": "review original grant"
+}

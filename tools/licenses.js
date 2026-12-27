@@ -1,6 +1,10 @@
 import { readFileSync } from "node:fs";
 const lock = JSON.parse(readFileSync("package-lock.json", "utf8"));
 for (const [name, p] of Object.entries(lock.packages)) {
+  if (!name) {
+    if (p.license !== "AGPL-3.0-only AND MIT") throw Error("Review application licensing");
+    continue;
+  }
   if (
     ![
       "MIT",

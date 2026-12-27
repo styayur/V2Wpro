@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { build } from "esbuild";
 import pkg from "../package.json" with { type: "json" };
 import {
@@ -31,6 +32,8 @@ export async function buildSite(out = "dist", custom) {
   cpSync(path.join(root, "examples"), path.join(out, "examples"), {
     recursive: true,
   });
+  cpSync(path.join(root,"web/LICENSE"),path.join(out,"APPLICATION-LICENSE.txt"));
+  for (const item of ["LICENSING.md","licensing.json"]) cpSync(path.join(root,item),path.join(out,item));
   cpSync(path.join(root, "LICENSE"), path.join(out, "LICENSE"));
   for (const folder of ["schema","contracts"])
     cpSync(path.join(root,folder),path.join(out,folder),{recursive:true});
@@ -71,6 +74,7 @@ export async function buildSite(out = "dist", custom) {
   writeFileSync(path.join(out, "worlds.json"), JSON.stringify(worlds));
   await build({
     entryPoints: [path.join(root, "web/app.js")],
+    define: {__V2W_SOURCE__: JSON.stringify(execFileSync("git", ["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}).trim())},
     bundle: true,
     minify: true,
     legalComments: "eof",

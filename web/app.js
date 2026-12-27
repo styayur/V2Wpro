@@ -45,7 +45,7 @@ function help(){
     for(const [i,b] of [...$('pilot').children].entries())b.setAttribute('aria-label',pilotLabels()[i][2]);
     track(urlFor({world:state.p.theme,...(state.id?{project:state.id}:{seed:state.p.seed})}));
   },'language'));
-  for(const [label,url] of [['GitHub','https://github.com/styayur/V2Wpro'],['Pearlite727','https://github.com/styayur/pearlite727'],[t('Flight guide','飞行研究教程'),'./guide.html'+(chinese?'#zh':'#en')],['MIT','./LICENSE']])
+  for(const [label,url] of [['GitHub','https://github.com/styayur/V2Wpro'],['Pearlite727','https://github.com/styayur/pearlite727'],[t('Flight guide','飞行研究教程'),'./guide.html'+(chinese?'#zh':'#en')],['SDK · MIT','./LICENSE'],['AGPL-3.0-only','./APPLICATION-LICENSE.txt'],[t('Source','源码'),'https://github.com/styayur/V2Wpro/archive/'+__V2W_SOURCE__+'.zip']])
     bar.append(el('a',label,{href:url,target:'_blank',rel:'noopener noreferrer'}));
   body.append(bar);menu.show(t('Field manual','世界手册'),body,'manual');
 }
