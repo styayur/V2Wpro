@@ -65,7 +65,7 @@ export function readProject(data) {
   if(!ir&&isStreamTheme(theme)&&[recipe+'@0.8.0',recipe+'@0.8.1'].includes(data.generator))p.generator=data.generator;
   if(!ir&&['0.9.0','0.9.1'].some(v=>data.generator===(isGeo(theme)?geoVersion:recipe)+'@'+v))p.generator=data.generator;
   const prefix=(isGeo(theme)?geoVersion:recipe)+'@';
-  const priorFusion=['0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1'].some(v=>data.generator===prefix+v);
+  const priorFusion=['0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1','0.10.0-rc.1'].some(v=>data.generator===prefix+v);
   if(!ir&&(priorFusion||data.generator===prefix+'0.10.0-alpha.1'))p.generator=data.generator;
   if(!ir&&!priorFusion&&!p.generator.endsWith('@0.10.0-alpha.1')&&p.generator!==(isGeo(theme)?geoVersion:recipe)+'@'+pkg.version)
     check(!Object.hasOwn(rules,'galleries')&&!Object.hasOwn(rules,'paths')&&!sources.some(s=>s?.kind==='semantic'),'historical capabilities');

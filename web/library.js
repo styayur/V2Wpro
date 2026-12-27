@@ -1,3 +1,4 @@
+import {createTerrainWorker} from './worker-url.js';
 import {local as t,chinese} from './locale.js';
 import {el,box,alertUser,safe,button,field,save} from './popover.js';
 import {makeProject,readProject,libraryKey,loadLibrary,writeLibrary} from '../src/project.js';
@@ -199,7 +200,7 @@ export function setupLibrary(state,menu,openWorld){
         if(!longRoute.checked)return state.runtime.glb();
         if(exporting)throw Error(t('Export already running','已在导出'));
         const p=active();
-        const worker=new Worker(window.v2wFiles?.worker??new URL('./terrain-worker.js',document.baseURI));
+        const worker=createTerrainWorker();
         exporting=true;
         try{
           let timer;

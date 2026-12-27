@@ -7,6 +7,41 @@ import {loadLibrary,writeLibrary,libraryKey,previousLibraryKey} from '../src/pro
 import {consumeRegion,movingRegion} from '../src/moving-region.js';
 import schema from '../schema/project-1.json' with {type:'json'};
 const sample=()=>makeProject('estuary',8131);
+test('Stable imports RC edits and keeps the 0.9.1 and preview shelves isolated',()=>{
+  assert.equal(previousLibraryKey,'v2w.library.1');
+  assert.equal(libraryKey,'v2w.library.toposemantics.stable.1');
+  const p=compileSemantic(brief('tower')).project;
+  const old={...p,generator:'v2w-geography/1@0.10.0-rc.1'};
+  assert.deepEqual(readProject(old),old);
+  const imported=flightRegion(old),current=flightRegion(p);
+  assert.deepEqual(imported.colliders,current.colliders);
+  const inspect=bytes=>{
+    const end=20+new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength).getUint32(12,true);
+    return {gltf:JSON.parse(new TextDecoder().decode(bytes.subarray(20,end))),bin:bytes.subarray(end)};
+  };
+  const prior=inspect(imported.bytes),next=inspect(current.bytes);
+  assert.equal(prior.gltf.asset.generator,old.generator);
+  assert.equal(next.gltf.asset.generator,p.generator);
+  prior.gltf.asset.generator=next.gltf.asset.generator;
+  assert.deepEqual(prior,next);
+  const rc=JSON.parse(readFileSync('contracts/rigid-region-rc.1.json'));
+  assert.equal(rc.producer,'v2w-stream/1@0.10.0-rc.1');
+  assert.deepEqual(consumeRegion(rc).region,rc);
+  assert.deepEqual({...movingRegion().region,producer:rc.producer},rc);
+  const beta=JSON.stringify([{id:'preview',project:old}]);
+  const legacy={...sample(),generator:'v2w-geography/1@0.9.1'};
+  const init=JSON.stringify([{id:'earlier',project:legacy}]);
+  const key='v2w.library.toposemantics.rc.1';
+  const data=new Map([[key,beta],[previousLibraryKey,init]]);
+  const store={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+  const {entries}=loadLibrary(store);
+  assert.deepEqual(entries.map(x=>x.id),['earlier']);
+  writeLibrary(store,[...entries,{id:'imported',project:old}],null);
+  assert.deepEqual(loadLibrary(store).entries.map(x=>x.project),[legacy,old]);
+  assert.deepEqual(flightRegion(loadLibrary(store).entries[1].project).bytes,imported.bytes);
+  assert.equal(data.get(key),beta);
+  assert.equal(data.get(previousLibraryKey),init);
+});
 test('Beta identity and camera survive an isolated library migration',()=>{
   const valid=new Ajv().compile(schema);
   const p=compileSemantic(brief('tower')).project;

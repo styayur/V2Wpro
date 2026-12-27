@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.0 — Convergence / 收敛
+
+[Stable](docs/release-0.10.0.md) accepts RC projects and preserves the earlier library. 正式版可导入 RC 工程，首次读取 0.9.1 世界库，保存时另存。
+
 ## v0.10.0-rc.1 — Convergence / 收敛
 
 Edit and export a static flight region, check the returned report and revise the same project. The mobile workspace follows the available viewport. 工程库写入前检查冲突，移动端默认铺满视口，河口与融雪支持飞行区导出和反馈复核。

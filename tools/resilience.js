@@ -1,4 +1,5 @@
 import {chromium} from 'playwright';
+import pkg from '../package.json' with {type:'json'};
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -19,10 +20,16 @@ const hash=()=>page.evaluate(async()=>Array.from(new Uint8Array(await crypto.sub
   .map(x=>x.toString(16).padStart(2,'0')).join(''));
 try{
   let offline=true;
-  await page.route('**/terrain-worker.js',r=>offline?r.abort('failed'):r.continue());
+  const urls=new Set();
+  page.on('request',r=>urls.add(r.url()));
+  await page.route(url=>url.pathname.endsWith('/terrain-worker.js'),r=>offline?r.abort('failed'):r.continue());
   await page.goto(site.url+'/?world=luminous-subterra&seed=16838&lang=en');
   await page.waitForFunction(()=>window.v2w?.stats.lastFailure==='worker');
   assert.equal(await page.evaluate(()=>v2w.stats.workerRestarts),2);
+  for(const file of ['app.js','style.css','terrain-worker.js']){
+    assert(urls.has(new URL(file+'?v='+pkg.version,site.url).href),file);
+  }
+  check('app, CSS and worker share the release cache key',pkg.version);
   await page.click('#actions');await page.click('#inspector');
   await shot('interrupted');
   offline=false;await page.click('#retry-terrain');await ready();await esc();await esc();

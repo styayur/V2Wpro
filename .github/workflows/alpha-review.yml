@@ -3,7 +3,7 @@ on:
   push:
     branches: [codex/toposemantics-alpha, codex/convergence]
   pull_request:
-    branches: [codex/toposemantics-alpha]
+    branches: [codex/toposemantics-alpha, main]
 permissions:
   contents: read
 jobs:

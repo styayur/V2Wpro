@@ -33,11 +33,11 @@ window.v2wFiles.worker=moduleFile('%s');
 await import(moduleFile('%s'));
 </script>""" % (base64.b64encode(json.dumps(data).encode()).decode(),encode('terrain-worker.js'),encode('app.js'))
 entry = (site / 'index.html').read_text('utf-8')
-tag = '<script type="module" src="./app.js"></script>'
+tag = f'<script type="module" src="./app.js?v={manifest["version"]}"></script>'
 if entry.count(tag) != 1:
     raise ValueError('Unexpected entry point')
 files = {name:(site / name).read_bytes() for name in [*manifest['files'],'build-manifest.json']}
-files['Open.html'] = entry.replace(tag,bootstrap).encode()
+files['Open.html'] = entry.replace(tag,bootstrap).replace('style.css?v='+manifest['version'],'style.css').encode()
 files['README.txt'] = ('Extract the entire ZIP and open Open.html in a WebGL2 browser. '
                        'Export projects to files before moving the folder.\n'
                        '完整解压后，用支持 WebGL2 的浏览器打开 Open.html。移动目录前请先导出工程。\n'

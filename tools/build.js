@@ -1,4 +1,5 @@
 import { build } from "esbuild";
+import pkg from "../package.json" with { type: "json" };
 import {
   cpSync,
   mkdirSync,
@@ -22,6 +23,11 @@ export async function buildSite(out = "dist", custom) {
     recursive: true,
     filter: (f) => !f.endsWith(".js"),
   });
+  // A fresh index must not pick up unversioned 0.9.1 assets from the browser cache.
+  const entry=path.join(out,"index.html");
+  const html=readFileSync(entry,"utf8").replaceAll(/"\.\/(style\.css|app\.js)"/g,
+    (_,file)=>'"./'+file+'?v='+pkg.version+'"');
+  writeFileSync(entry,html);
   cpSync(path.join(root, "examples"), path.join(out, "examples"), {
     recursive: true,
   });

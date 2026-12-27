@@ -1,3 +1,4 @@
+import {createTerrainWorker} from './worker-url.js';
 import {dirtyTiles,tileDigest} from '../src/incremental.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -205,7 +206,7 @@ export function streamView(canvas,events) {
     if(!stats.pending){pendingHome=false;redraw()}
   }
   function launchWorker(){
-    const worker=new Worker(window.v2wFiles?.worker??new URL('./terrain-worker.js',document.baseURI));
+    const worker=createTerrainWorker();
     const slot={worker};workers.push(slot);
     worker.onerror=e=>{e.preventDefault();slot.fail(e.message)};
     worker.onmessageerror=()=>slot.fail('Terrain message error');
