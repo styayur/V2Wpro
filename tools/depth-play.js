@@ -28,6 +28,8 @@ try{
   const stats=await page.evaluate(()=>({tiles:v2w.stats.tiles,restarts:v2w.stats.workerRestarts,failure:v2w.stats.lastFailure}));
   assert.ok(!stats.failure);
   const report={browser:browser.version(),objects:doc.objects.length,metric:m.metric,valid:m.valid,backend:m.backend,stats,errors};
+  const extra=doc.measurements.filter(x=>x.kind==='depth-reprojection');
+  if(extra.length)report.additionalViews=extra.map(v=>({status:v.status,links:v.links.length}));
   fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n');
   console.log(report);
   assert.deepEqual(errors,[]);

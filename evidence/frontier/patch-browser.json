@@ -1,0 +1,27 @@
+{
+  "browser": "160.0.8195.19",
+  "objects": 12,
+  "metric": "UNKNOWN",
+  "valid": 153600,
+  "backend": "analytic test",
+  "stats": {
+    "tiles": 81,
+    "restarts": 0,
+    "failure": null
+  },
+  "errors": [],
+  "additionalViews": [
+    {
+      "status": "INFERRED",
+      "links": 10
+    },
+    {
+      "status": "INFERRED",
+      "links": 8
+    },
+    {
+      "status": "UNKNOWN",
+      "links": 0
+    }
+  ]
+}

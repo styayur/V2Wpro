@@ -12,4 +12,5 @@ export {default as capabilities} from './contracts/capabilities.json' with {type
 export {pointMap,inferGeometry,locateView,registerScene} from './src/perception.js';
 export {studyTidalFlight} from './src/tidal-study.js';
 export {planWorld,createWorkshop,restoreWorkshop} from './src/autogenesis.js';
+export {depthViews} from './src/depth-views.js';
 export {depthScene} from './src/depth-scene.js';

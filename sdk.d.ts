@@ -47,7 +47,8 @@ interface SweepAdapter {
 }
 export function studyTidalFlight(trace:unknown,adapter:new()=>SweepAdapter,options?:{revise?:boolean}):{
   format:'v2w-tidal-study/1';theme:GeoTheme;seed:number;world:'v2w-tidal/1';scope:'recorded chords';
-  startCell:number;endCell:number;trials:({opening:number;status:'NO_CONTACT';ticks:number}|{opening:number;status:'HIT';tick:number;fraction:number;surface:string})[];
+  startCell:number;endCell:number;trials:({opening:number;status:'NO_CONTACT';ticks:number}|{opening:number;status:'HIT';tick:number;fraction:number;surface:string;chord:'recorded'|'attempted'}|{opening:number;status:'UNKNOWN';tick:number;reason:'unreproduced impact'})[];
+  impactAudit:{reported:number;reproduced:number;unresolved:number[]};
   revision:{theme:import('./stream/tidal.js').TidalKey;seed:number}|null;
   recommendation:0|8|16|24|null;interior:'UNKNOWN';coverageOutsideCorridor:'UNKNOWN'
 };
@@ -56,4 +57,6 @@ export type WorkshopEvent={kind:'flight';target:string;trace:{from:number[];to:n
 export interface WorkshopState {doc:Semantic;revision:number;undo:number;redo:number}
 export function createWorkshop(input:Semantic,options?:{writeIds?:string[]}):{dispatch(event:WorkshopEvent,expectedRevision:number):WorkshopState&{decision:object;project:Project};snapshot():WorkshopState;export():object};
 export function restoreWorkshop(record:object,options?:{writeIds?:string[]}):ReturnType<typeof createWorkshop>;
+export interface DepthView {packet:DepthFrame & {origin:'inferred';backend:string;depth:number[]};info:{file:string;sha256:string}}
+export function depthViews(reference:DepthView,others:(DepthView & {registration:{reference:string;current:string;status:'INFERRED'|'UNKNOWN';pairs:Landmark[]}})[],seed?:number):Semantic;
 export function depthScene(input:DepthFrame & {origin:'inferred';backend:string},info:{file:string;sha256:string},seed?:number):Semantic;

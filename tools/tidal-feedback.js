@@ -13,6 +13,7 @@ if(data.byteLength>1500000)throw Error('Flight size');
 const trace=JSON.parse(data);
 const stress=variant==='--stress';
 if(stress){
+  if(trace.impacts?.length)throw Error('Stress perturbation requires an impact-free source');
   // Deliberate test perturbation, never a claim about player behaviour.
   trace.positions=trace.positions.map((p,i)=>({...p,x:p.x+45*Math.min(1,i/166),y:p.y+10*i/220}));
 }

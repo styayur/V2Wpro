@@ -1,0 +1,70 @@
+import {Matrix4,Vector3} from 'three';
+import {locateView} from './perception.js';
+import {extractPatches} from './depth-scene.js';
+import {validateSemantic} from './semantic.js';
+
+// A vote requires both label support and optical depth agreement. Denominators
+// include missing, occluded and out-of-frame pixels so a sliver cannot win.
+function votes(from,to,transform){
+  const {width,height,fx,fy,cx,cy}=to.calibration;
+  const counts=from.doc.objects.map(()=>new Uint32Array(to.doc.objects.length));
+  const p=new Vector3();
+  for(let i=0;i<from.labels.length;i++){
+    const a=from.labels[i]-1;
+    if(a<0)continue;
+    p.fromArray(from.points,i*3).applyMatrix4(transform);
+    const z=-p.z;
+    if(!(z>0))continue;
+    const x=Math.round(cx+fx*p.x/z),y=Math.round(cy-fy*p.y/z);
+    if(x<0||y<0||x>=width||y>=height)continue;
+    const k=y*width+x,b=to.labels[k]-1;
+    if(b>=0&&Math.abs(to.depth[k]-z)<=.03*Math.min(z,to.depth[k]))counts[a][b]++;
+  }
+  return counts.map((row,i)=>{
+    const count=from.doc.measurements[0].patches[i].count;
+    const best=Math.max(...row);
+    return best>=12&&best>.6*count?{index:row.indexOf(best),coverage:best/count}:null;
+  });
+}
+
+const check=(ok,why)=>{if(!ok)throw Error('Depth views · '+why)};
+const digest=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
+
+// Keep the first camera's design coordinates and IDs. Other views may support
+// a reference patch. They cannot rewrite shape, certify scale, or fill a hole.
+export function depthViews(reference,others,seed=8131){
+  check(Array.isArray(others)&&others.length>0&&others.length<=7,'views');
+  check(digest(reference.info.sha256),'identity');
+  const base=extractPatches(reference.packet,reference.info,seed),{doc}=base;
+  const used=new Set([reference.info.sha256]);
+  for(const o of doc.objects)o.support=[{source:0,evidence:o.evidence,origin:'inferred',confidence:o.confidence}];
+  for(const {info,packet,registration:r} of others){
+    check(digest(info.sha256)&&r.reference===reference.info.sha256&&r.current===info.sha256,'wrong depth pair');
+    check(!used.has(info.sha256),'duplicate view');
+    used.add(info.sha256);
+    check(packet.origin==='inferred'&&['INFERRED','UNKNOWN'].includes(r.status),'provenance');
+    const source=doc.sources.length;
+    doc.sources.push({file:info.file,sha256:info.sha256,kind:'model',analyzer:'depth-reprojection/1'});
+    const report={kind:'depth-reprojection',source,metric:'UNKNOWN',status:'UNKNOWN',links:[]};
+    doc.measurements.push(report);
+    if(r.status==='UNKNOWN'){report.reason='no rigid estimate';continue}
+    const pose=locateView(r.pairs);
+    if(pose.status!=='INFERRED'||pose.inliers.length<6){
+      report.reason='insufficient rigid support';continue;
+    }
+    const current=extractPatches(packet,info,seed);
+    const mat=new Matrix4().fromArray(pose.matrix);
+    const forward=votes(current,base,mat),reverse=votes(base,current,mat.clone().invert());
+    for(const [index,m] of forward.entries()){
+      if(!m||reverse[m.index]?.index!==index)continue;
+      const target=doc.objects[m.index],other=current.doc.objects[index];
+      const coverage=Math.min(m.coverage,reverse[m.index].coverage);
+      target.support.push({source,origin:'inferred',confidence:Math.min(target.confidence,other.confidence,coverage),
+        evidence:'mutual projection · '+other.id+' · '+Math.round(100*coverage)+'%'});
+      report.links.push({from:other.id,to:target.id,coverage});
+    }
+    if(report.links.length)Object.assign(report,{status:'INFERRED',pose});
+    else report.reason='no mutual depth support';
+  }
+  return validateSemantic(doc);
+}

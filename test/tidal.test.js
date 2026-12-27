@@ -21,6 +21,33 @@ test('revision affects only the arch column and round trips through the shared k
   for(const key of ['v2w013-estuary-o08','v2w013-estuary-o8\n','v2w013-delta',null,'v2w013-snowmelt-o9'])
     assert.equal(readTidalKey(key),null);
 });
+test('shield recovery does not erase pre-contact motion or certify a missing attempt',()=>{
+  const spawn=tidalSpawn('estuary',8131).position;
+  const base={format:'v2w-tidal-flight/1',world:tidalVersion,hz:120,
+    generator:'v2w-stream/0.13.0-dev.1',engine:'jielliuq/0.10.0-dev.1',theme:'estuary',
+    seed:8131,positions:[spawn,spawn],impacts:[1]};
+  class Witness {
+    addChunk({id}){if(id==='0,0')this.fixed=true}
+    sweepSphere(a,b,r){
+      return this.fixed&&b.y<a.y&&r>3.25?{fraction:.75,surfaceId:'deck'}:null;
+    }
+    dispose(){}
+  }
+  const run=patch=>studyTidalFlight({...base,...patch},Witness,{revise:true});
+  const attempted={tick:1,target:{...spawn,y:spawn.y-1},envelope:'shield'};
+  assert.deepEqual(run({}).impactAudit.unresolved,[1]);
+  assert.equal(run({}).trials[0].status,'UNKNOWN');
+  assert.equal(run({}).recommendation,null);
+  const replay=run({attempts:[attempted]});
+  assert.equal(replay.trials[0].chord,'attempted');
+  assert.equal(replay.impactAudit.reproduced,1);
+  assert.equal(replay.trials[0].status,'HIT');
+  assert.equal(run({attempts:[{...attempted,envelope:'hull'}]}).trials[0].status,'UNKNOWN');
+  for(const patch of [{impacts:[0]},{impacts:[1,1]},{impacts:[2]},{impacts:null},
+     {attempts:[{...attempted,target:{...spawn,y:0}}]},{attempts:[{...attempted,tick:2}]},
+     {attempts:[{...attempted,envelope:'world'}]}])assert.throws(()=>run(patch),/Invalid impact/);
+});
+
 test('reject unknown motion, altered spawn, non-canonical width and uncovered paths before creating any BVH',()=>{
   const spawn=tidalSpawn('estuary',8131).position;
   const valid={format:'v2w-tidal-flight/1',world:tidalVersion,hz:120,

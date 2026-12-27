@@ -6,15 +6,23 @@
 
 |路线及来源|代码与权重|数据、输出及采用边界|
 |---|---|---|
-|[MoGe](https://github.com/microsoft/MoGe) · 7ff472d|主体 MIT，DINOv2 部分遵循上游条款。[MoGe-2 ViT-S](https://huggingface.co/microsoft/moge-2-vits-normal) 权重 CC BY-NC-SA 4.0，版本 3e105a1|本地非商业研究。训练数据条款未逐项验证。未获得推断几何的通用再分发许可。可选深度文件桥接，发行包不含模型。|
+|[MoGe](https://github.com/microsoft/MoGe) · 7ff472d|主体 MIT，DINOv2 部分为 Apache 2.0。[MoGe-2 ViT-S](https://huggingface.co/microsoft/moge-2-vits-normal) 权重 CC BY-NC-SA 4.0，版本 3e105a1|本地非商业研究。训练数据条款未逐项验证。未获得推断几何的通用再分发许可。可选深度文件桥接，发行包不含模型。|
 |[VGGT](https://github.com/facebookresearch/vggt/blob/main/LICENSE.txt) · a288dd0|VGGT 自定许可含军事用途限制。[原版 VGGT-1B](https://huggingface.co/facebook/VGGT-1B) 权重 CC BY-NC 4.0。商用检查点是单独的下载。|训练集、模型输出及商用权分别待核。仅评估受控解析视角。5,026,367,224 字节的文件已超过离线轻量核心的部署预算。|
-|[SAM 3D Objects](https://github.com/facebookresearch/sam-3d-objects/blob/main/doc/setup.md)|[模型卡](https://huggingface.co/facebook/sam-3d-objects)及上游自定义许可需独立核实。权重需获准访问。|本机无符合要求的 NVIDIA 32 GB 显存设备。数据、输出权利与实际推断均 NOT_VERIFIED，不捆绑。|
+|[SAM 3D Objects](https://github.com/facebookresearch/sam-3d-objects/blob/main/doc/setup.md)|[模型卡](https://huggingface.co/facebook/sam-3d-objects)及[SAM 许可](https://github.com/facebookresearch/sam-3d-objects/blob/main/LICENSE)覆盖软件、模型和权重，含再分发条件及贸易限制。需获准访问。|本机无符合要求的 NVIDIA 32 GB 显存设备。数据、输出权利与实际推断均 NOT_VERIFIED，不捆绑。|
 |[ConceptGraphs](https://github.com/concept-graphs/concept-graphs) · 93277a0|MIT。依赖的分割、描述与语言模型各有条款。|只运行源码的批量关联规则，手工给出相似度。未导入第三方训练集、权重、对象库。完整识别与输出再利用 NOT_VERIFIED。|
 |[OpenScene](https://github.com/pengsongyou/openscene) · 0f369bc|Apache 2.0。OpenSeg、CLIP 和各数据集的条件独立。|只运行 NumPy 点图映射。无预训练语义特征或数据集。整套识别与语义输出授权 NOT_VERIFIED。|
+
+[MoGe-2 的模型卡](https://huggingface.co/microsoft/moge-2-vits-normal)列出 Waymo Open Dataset、Argoverse 2、ARKitScenes、Taskonomy、Structured3D、3D Ken Burns、Mid-Air、SYNTHIA、ScanNet++ 和 Synscapes。Waymo LLC 的[非商业数据许可](https://waymo.com/open/terms/)对使用和模型传播另有约束。其余九项的数据授权及输出复用范围待逐项核实。未取用训练集或分发模型。
 
 `experiments/metric-room.py` 生成带遮挡、地面和三个盒体的解析 RGB-D。已知真值中位深度构造的常量基线 AbsRel 0.2373。MoGe 自估视角 0.0734，提供视角 0.0536。这是单个解析房间的尺度实验。旧照片任务精确率 6/7、召回率 6/20 没有得到可证实的提升。[数值](../evidence/frontier/depth-room.json)与[浏览器导入](../evidence/frontier/depth-import.json)分开记录。
 
 `experiments/register-room.py` 输出六组刚性对应，`experiments/register-room.mjs` 用 SDK 对照真值。加检查点参数后改用模型估计深度。解析输入 5/6 获得位姿，最大平移误差 8.49 毫米。估计输入仅 1/6。双向遮挡核对与严格共识会牺牲召回。保留拒绝结果，避免跨视角错误融合。[解析输入](../evidence/frontier/registration.json) · [估计输入](../evidence/frontier/registration-estimated.json)
+
+补充实验 `experiments/bearing.py` 只用图像与内参。通过双目本质矩阵得到方向，还需正深度、充分视差和非平面支持。六次移动有两次得到方向，平移方向误差 0.60°、0.27°，旋转误差 0.12°、0.20°。平面、静止、纯旋转与无纹理均拒绝。精确平面曾触发 OpenCV 多项式求解失败，现保留未知状态。方向不能生成世界地标。[方向对照](../evidence/frontier/bearing.json)
+
+`experiments/patch-room.py DIR` 生成参考帧、左右两个视角与纹理不匹配的反例。按[指南](autogenesis.md)运行三次配准，用 `tools/depth-views.js` 依次合并 right、left、weak 到 DIR/room.json。运行 `node experiments/patch-eval.mjs DIR`，最后才读取真实相机位置和解析面参数。相机空间误差门限为深度的 3%，两个方向都要求严格超过面片总像素的 60% 且至少 12 个支持点。没有观测的像素计入分母。
+
+原始分割把垂直面与缺失法向混淆，导致[18 个关联中 6 个无法判定](../evidence/frontier/patch-quality-before.json)。初步分离法向后保留 14 个。交线过渡像素仍会产生假条带，改从有三个方向近似一致邻点的内部像素开始生长。使用真实面占比超过 90% 作为独立评估的可分类标准，两组分别保留 10、8 条，均在同一解析面，反例没有合并。[面级对照](../evidence/frontier/patch-quality.json) · [浏览器重新生成](../evidence/frontier/patch-browser.json)。同一张 MoGe 照片的[可编辑估计表面](../evidence/frontier/patch-meanders.json)由 12 变为 4，保留 174,592 个有效深度样本。面片数量不衡量真实物体识别率。
 
 `experiments/openscene.py`、`experiments/concepts.py` 接受对应的本地源码目录，先核对源文件 SHA-256，再单独加载被测函数。双视角横移 ±0.48 米时，投影深度相差超过 10 厘米的样本在默认 25% 阈值下分别为 827、841，调至 3% 后为 0、5。[投影实验](../evidence/frontier/openscene.json)。同帧等分检测会同时落入同一身份，因而本系统遇到多对一时保留歧义。[关联实验](../evidence/frontier/concepts.json)
 

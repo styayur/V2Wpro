@@ -16,9 +16,21 @@ function validate(t){
     !Array.isArray(t.positions)||t.positions.length<2||t.positions.length>7201||
     !point(t.positions[0])||distance(t.positions[0],tidalSpawn(t.theme,t.seed).position)>.01)
     throw Error('Trace identity or spawn');
-  for(const [i,p] of t.positions.entries())if(!point(p)||Math.abs(p.y)>1500||
-    p.x<0||p.x>220||p.z>220||p.z< -2640||i&&distance(p,t.positions[i-1])>5)
-    throw Error('Outside supported corridor at '+i);
+  const allowed=(p,i)=>point(p)&&Math.abs(p.y)<=1500&&p.x>=0&&p.x<=220&&p.z<=220&&p.z>=-2640&&
+    (!i||distance(p,t.positions[i-1])<=5);
+  for(const [i,p] of t.positions.entries())if(!allowed(p,i))throw Error('Outside supported corridor at '+i);
+  const {impacts=[],attempts=[]}=t;
+  if(!Array.isArray(impacts)||impacts.length>=t.positions.length||
+    impacts.some((i,k)=>!Number.isInteger(i)||i<1||i>=t.positions.length||k>0&&i<=impacts[k-1])||
+    !Array.isArray(attempts)||attempts.length>256||attempts.length>impacts.length)
+    throw Error('Invalid impact record');
+  const index=new Map();
+  for(const [j,row] of attempts.entries()){
+    if(!row||row.tick!==impacts[j]||!['shield','hull'].includes(row.envelope)||!allowed(row.target,row.tick))
+      throw Error('Invalid impact attempt');
+    index.set(row.tick,row);
+  }
+  return {impacts,index};
 }
 function add(adapter,id,positions,x=0,z=0){
   const geometry=new BufferGeometry();
@@ -30,7 +42,8 @@ function add(adapter,id,positions,x=0,z=0){
 }
 
 export function studyTidalFlight(trace,Adapter,{revise=false}={}){
-  validate(trace);
+  const {impacts,index}=validate(trace);
+  const impactAudit={reported:impacts.length,reproduced:0,unresolved:[]};
   const {theme,seed,positions,opening:original=0}=trace;
   const fixed=new Adapter(),moving=[],resources=[],trials=[];
   const first=Math.floor(Math.min(...positions.map(p=>p.z))/size)-1;
@@ -42,17 +55,36 @@ export function studyTidalFlight(trace,Adapter,{revise=false}={}){
       resources.push(add(fixed,x+','+z,tile.positions,x,z));
     }
   }
+  function sweep(i,b,r){
+    const a=positions[i-1];
+    let hit=fixed.sweepSphere(a,b,r);
+    // Poses are translations, linearly interpolated within each tick.
+    for(const {adapter,pose} of moving){
+      const candidate=adapter.sweepSphere(local(a,pose(i-1)),local(b,pose(i)),r);
+      if(candidate&&(!hit||candidate.fraction<hit.fraction))hit=candidate;
+    }
+    return hit;
+  }
   function test(opening){
     column(0,opening);
-    for(let i=1;i<positions.length;i++){
-      const a=positions[i-1],b=positions[i];
-      let hit=fixed.sweepSphere(a,b,radius);
-      // Poses are translations, linearly interpolated within each tick.
-      for(const {adapter,pose} of moving){
-        const candidate=adapter.sweepSphere(local(a,pose(i-1)),local(b,pose(i)),radius);
-        if(candidate&&(!hit||candidate.fraction<hit.fraction))hit=candidate;
+    // Shield recovery replaces the endpoint. Audit the proposed chord on the
+    // original geometry before replaying it against any proposed revision.
+    const proposed=new Map();
+    for(const tick of impacts){
+      const row=index.get(tick);
+      const hit=row&&sweep(tick,row.target,row.envelope==='shield'?radius+.06:radius);
+      if(hit)proposed.set(tick,hit);
+      if(opening===original){
+        if(hit)impactAudit.reproduced++;
+        else impactAudit.unresolved.push(tick);
       }
-      if(hit)return {opening,status:'HIT',tick:i,fraction:hit.fraction,surface:hit.surfaceId};
+    }
+    if(impactAudit.unresolved.length)return {opening,status:'UNKNOWN',tick:impactAudit.unresolved[0],
+      reason:'unreproduced impact'};
+    for(let i=1;i<positions.length;i++){
+      const hit=proposed.get(i)??sweep(i,positions[i],radius);
+      if(hit)return {opening,status:'HIT',tick:i,fraction:hit.fraction,surface:hit.surfaceId,
+        chord:proposed.has(i)?'attempted':'recorded'};
     }
     return {opening,status:'NO_CONTACT',ticks:positions.length-1};
   }
@@ -70,7 +102,7 @@ export function studyTidalFlight(trace,Adapter,{revise=false}={}){
     }
     const selected=trials.find(t=>t.status==='NO_CONTACT');
     return {format:'v2w-tidal-study/1',theme,seed,world:tidalVersion,scope:'recorded chords',
-      startCell:first,endCell:last,trials,recommendation:selected?.opening??null,
+      startCell:first,endCell:last,trials,impactAudit,recommendation:selected?.opening??null,
       revision:selected?{theme:tidalKey(theme,selected.opening),seed}:null,
       interior:'UNKNOWN',coverageOutsideCorridor:'UNKNOWN'};
   }finally{

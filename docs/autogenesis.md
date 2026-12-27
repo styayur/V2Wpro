@@ -15,10 +15,13 @@
 ```sh
 python tools/moge-depth.py CHECKPOINT photo.jpg photo.depth.json
 python tools/register-rgbd.py a.jpg a.depth.json b.jpg b.depth.json > pairs.json
-node tools/depth-play.js dist photo.depth.json import-report.json
+node tools/depth-views.js a.depth.json b.depth.json pairs.json > room.json
+node tools/depth-play.js dist room.json import-report.json
 ```
 
 配准工具可独立使用 NumPy、Pillow 和 OpenCV。使用双向特征比值检验、深度边界筛除、刚性最小二乘与重投影深度复查。固定随机种子。两视图需要相容的相机模型和统一的名义尺度。只有得到 INFERRED 时才将最多 24 对局部地标交给 `locateView`。返回的矩阵是 Three.js 列主序，世界坐标系由参考帧定义。可用 `registerScene` 关联多视图检测，输入的检测中心、类别和尺度由调用者提供。同帧多对一、近似并列、类别冲突会生成问题记录。单帧代理编号不保证跨帧稳定。
+
+`depthViews` 保留第一帧的设计坐标和面片身份。命令行可以在参考文件后连续给出最多七组深度和地标文件。程序核对深度包的字节摘要，重新计算刚性位姿，并双向检查像素投影。深度包携带原图摘要时，配准命令也会核对图像。摘要只确认输入对应关系。导入输出的 room.json，选择「空间关系」，可以查看匹配视角的数量和各个面的证据。补充视角不修改参考形状，也不会把画面外的物体补成可通行空间。只有方向或没有得到位姿时，仍可编辑参考帧。
 
 ## SDK
 
@@ -47,7 +50,7 @@ node tools/tidal-feedback.js JIELLIUQ_THREE_ENTRY flight.json
 node tools/tidal-feedback.js JIELLIUQ_THREE_ENTRY flight.json --stress
 ```
 
-第一条验证记录的相邻采样点之间的球体扫掠，第二条人为加入横向偏差用于反例。动态平台在两端变换至平台局部参考系。只在中央列接触后试更大的开口，保留相邻列。响应中的 revision 给出可分享主题与种子，null 表示没有候选通过。NO_CONTACT 仅适用于被检查的弦段。内部、未加载区域与记录之外的轨迹都属于未知范围。越出走廊、错版、错误出生点、异常位移会拒绝分析。诊断记录不能当作输入回放或实测安全认证。
+第一条验证记录的相邻采样点之间的球体扫掠，第二条只对无碰撞记录人为加入横向偏差用于反例。游戏的 impacts 按时间递增。attempts 是最多 256 个接触前目标和包络的同序前缀。每项包括 tick、target 和 envelope，取值 hull（3.20 米）或 shield（3.26 米）。先在原版复查碰撞前的运动，再检查修正后的轨迹。任一事件缺失或无法复现，结果为 UNKNOWN，revision 为空。动态平台在两端变换至平台局部参考系。只在中央列接触后试更大的开口，保留相邻列。响应中的 revision 给出可分享主题与种子，null 表示没有候选通过。NO_CONTACT 仅适用于被检查的弦段。内部、未加载区域与记录之外的轨迹都属于未知范围。越出走廊、错版、错误出生点、异常位移会拒绝分析。诊断记录不能当作输入回放或实测安全认证。
 
 ## English quick start
 

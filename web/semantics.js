@@ -124,7 +124,8 @@ export function semanticEditor(source,start,selected){
     for(const s of node.support??[node]){
       const line=el('small',[d.sources[s.source].file,term(s.origin??'unknown'),t('Heuristic ','启发式评分 ')+s.confidence.toFixed(2)].join(' · '));
       const row=/^row (\d+) · x ([\d.]+) · width (\d+)$/.exec(s.evidence);
-      const value=row?t(s.evidence,'第 '+row[1]+' 行 · X '+row[2]+' · 宽 '+row[3]+' px'):term(s.evidence);
+      const match=/^mutual projection · (patch\d+) · (\d+%)$/.exec(s.evidence);
+      const value=match?t(s.evidence,'双向投影 · '+match[1]+' · '+match[2]):row?t(s.evidence,'第 '+row[1]+' 行 · X '+row[2]+' · 宽 '+row[3]+' px'):term(s.evidence);
       facts.append(line,el('div',value));
     }
     if(node.unknown.length)facts.append(el('small',t('Unknown · ','未知 · ')+node.unknown.map(term).join(' / ')));
@@ -272,8 +273,11 @@ export function semanticAction(files,text,result,status,start){
       if(notes)parts.push(brief(notes,parts[0]?.seed));
       if(!parts.length)throw Error(t('Choose a file or describe the place first.','请先选择素材或描述想要的空间。'));
       const doc=fuse(parts);
+      const views=doc.measurements.filter(m=>m.kind==='depth-reprojection');
+      const supported=views.filter(m=>m.status==='INFERRED').length;
+      const count=views.length?supported+' / '+views.length+t(' extra views matched. ',' 个补充视角已匹配。'):'';
       status.textContent=doc.measurements.some(m=>m.kind==='point-map')?
-        t('Estimated patches. Check scale and category before generating.','推断表面。生成前请核对比例与类别。'):'';
+        count+t('Estimated patches. Check scale and category before generating.','推断表面。生成前请核对比例与类别。'):'';
       result.append(semanticEditor(doc,start));result.scrollIntoView({block:'nearest'});
     }catch(e){status.textContent=e.message}
     finally{controller=null;run.disabled=false;cancel.remove()}
