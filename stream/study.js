@@ -9,8 +9,12 @@ const local=(p,o)=>({x:p.x-o.x,y:p.y-o.y,z:p.z-o.z});
 const distance=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z);
 const point=p=>p&&[p.x,p.y,p.z].every(Number.isFinite);
 function validate(t){
-  if(t?.format!=='v2w-tidal-flight/1'||t.world!==tidalVersion||t.hz!==120||
-    !['v2w-stream/0.13.0-dev.1','v2w-stream/0.13.0-dev.2'].includes(t.generator)||t.engine!=='jielliuq/0.10.0-dev.1'||
+  // Recipe identity includes the host and the sweep ABI. Accept only tested
+  // producer/consumer pairs, including the two earlier research archives.
+  const compatible=(t?.engine==='jielliuq/0.10.0-dev.1'&&
+    ['v2w-stream/0.13.0-dev.1','v2w-stream/0.13.0-dev.2'].includes(t.generator))||
+    (t?.engine==='jielliuq/0.10.0-dev.2'&&t.generator==='v2w-stream/0.13.0-dev.3');
+  if(!compatible||t?.format!=='v2w-tidal-flight/1'||t.world!==tidalVersion||t.hz!==120||
     (t.opening!==undefined&&![0,8,16,24].includes(t.opening))||
     t.seed!==(t.seed>>>0)||!['estuary','snowmelt'].includes(t.theme)||
     !Array.isArray(t.positions)||t.positions.length<2||t.positions.length>7201||
