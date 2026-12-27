@@ -1,3 +1,4 @@
+import {depthScene} from './depth-scene.js';
 import {fuse} from './fusion.js';
 import {statSync} from 'node:fs';
 export function analyzeFiles(files,seed=8131,{signal}={}){
@@ -16,6 +17,11 @@ const kinds=new Map(Object.entries({'.jpg':'jpeg_pipe','.jpeg':'jpeg_pipe','.png
   '.mp4':'mov','.mov':'mov','.webm':'matroska'}));
 export function analyzeFile(file,seed=8131,semantic=false){
   const ext=extname(file).toLowerCase();
+  if(semantic&&/\.depth\.json$/i.test(file)){
+    const bytes=boundedRead(file,24000000);
+    return depthScene(JSON.parse(bytes.toString('utf8')),{file:basename(file),
+      sha256:createHash('sha256').update(bytes).digest('hex')},seed);
+  }
   if(ext==='.json')return semantic?migrate(read(file)):readScene(read(file));
   const bytes=boundedRead(file,64000000);
   const info={file:basename(file),sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length};

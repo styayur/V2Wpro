@@ -1,0 +1,115 @@
+{
+  "scope": "PointCloudToImageMapper only, pixel centre depth disagreement",
+  "commit": "0f369bc73d0724ae24b5e46bbada193f8ee9d193",
+  "points": 153600,
+  "rows": [
+    {
+      "translation": 0.0,
+      "threshold": null,
+      "seconds": 0.01692419999744743,
+      "kept": 153600,
+      "disagreeOver10cm": 0,
+      "medianDeltaM": 0.0,
+      "bytes": 3686400
+    },
+    {
+      "translation": 0.0,
+      "threshold": 0.25,
+      "seconds": 0.016922199982218444,
+      "kept": 153600,
+      "disagreeOver10cm": 0,
+      "medianDeltaM": 0.0,
+      "bytes": 3686400
+    },
+    {
+      "translation": 0.0,
+      "threshold": 0.03,
+      "seconds": 0.016310099977999926,
+      "kept": 153600,
+      "disagreeOver10cm": 0,
+      "medianDeltaM": 0.0,
+      "bytes": 3686400
+    },
+    {
+      "translation": 0.0,
+      "threshold": 0.01,
+      "seconds": 0.01626800000667572,
+      "kept": 153600,
+      "disagreeOver10cm": 0,
+      "medianDeltaM": 0.0,
+      "bytes": 3686400
+    },
+    {
+      "translation": 0.48,
+      "threshold": null,
+      "seconds": 0.010511500004213303,
+      "kept": 142120,
+      "disagreeOver10cm": 3869,
+      "medianDeltaM": 0.0,
+      "bytes": 3686400
+    },
+    {
+      "translation": 0.48,
+      "threshold": 0.25,
+      "seconds": 0.018160799983888865,
+      "kept": 139078,
+      "disagreeOver10cm": 827,
+      "medianDeltaM": 0.0,
+      "bytes": 3686400
+    },
+    {
+      "translation": 0.48,
+      "threshold": 0.03,
+      "seconds": 0.016456999990623444,
+      "kept": 138251,
+      "disagreeOver10cm": 0,
+      "medianDeltaM": 0.0,
+      "bytes": 3686400
+    },
+    {
+      "translation": 0.48,
+      "threshold": 0.01,
+      "seconds": 0.015437900030519813,
+      "kept": 138108,
+      "disagreeOver10cm": 0,
+      "medianDeltaM": 0.0,
+      "bytes": 3686400
+    },
+    {
+      "translation": -0.48,
+      "threshold": null,
+      "seconds": 0.010155099967960268,
+      "kept": 142120,
+      "disagreeOver10cm": 4593,
+      "medianDeltaM": 0.0,
+      "bytes": 3686400
+    },
+    {
+      "translation": -0.48,
+      "threshold": 0.25,
+      "seconds": 0.015950600034557283,
+      "kept": 138368,
+      "disagreeOver10cm": 841,
+      "medianDeltaM": 0.0,
+      "bytes": 3686400
+    },
+    {
+      "translation": -0.48,
+      "threshold": 0.03,
+      "seconds": 0.019682300044223666,
+      "kept": 137532,
+      "disagreeOver10cm": 5,
+      "medianDeltaM": 0.0,
+      "bytes": 3686400
+    },
+    {
+      "translation": -0.48,
+      "threshold": 0.01,
+      "seconds": 0.0162516999989748,
+      "kept": 137274,
+      "disagreeOver10cm": 0,
+      "medianDeltaM": 0.0,
+      "bytes": 3686400
+    }
+  ]
+}

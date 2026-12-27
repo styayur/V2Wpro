@@ -13,6 +13,42 @@ export function revise(doc,id,changes){
 }
 
 export function verifySemantic(project){
+  return verify(project);
+}
+
+// Own the buffers privately. Callers cannot inject meshes or mutate them
+// through the returned reports. Bound both typed storage and metadata.
+export function createVerifier({bytes=32*1024*1024}={}){
+  if(!Number.isSafeInteger(bytes)||bytes<0||bytes>256*1024*1024)throw RangeError('cache bytes');
+  const entries=new Map();
+  let resident=0,hits=0,builds=0;
+  function packet(key,build){
+    let item=entries.get(key);
+    if(item){
+      hits++;
+      entries.delete(key);entries.set(key,item);
+      return item.p;
+    }
+    builds++;
+    const p=build();
+    const cost=Object.values(p).reduce((size,v)=>size+(ArrayBuffer.isView(v)?v.byteLength:0),key.length*2);
+    if(cost>bytes)return p;
+    while(entries.size>=96||resident+cost>bytes){
+      const first=entries.keys().next().value;
+      resident-=entries.get(first).cost;
+      entries.delete(first);
+    }
+    entries.set(key,{p,cost});resident+=cost;
+    return p;
+  }
+  return Object.freeze({
+    verify:project=>verify(project,packet),
+    stats:()=>({resident,entries:entries.size,hits,builds}),
+    clear(){entries.clear();resident=hits=builds=0}
+  });
+}
+
+function verify(project,cache){
   const doc=validateSemantic(project.sources.find(s=>s.kind==='semantic').graph);
   // A project may have been imported or edited at the rule level.
   // Never certify a stale plan against newer evidence.
@@ -22,7 +58,7 @@ export function verifySemantic(project){
     Object.keys(actual).length!==Object.keys(expected).length||Object.keys(expected).some(
       k=>!Object.hasOwn(actual,k)||JSON.stringify(expected[k])!==JSON.stringify(actual[k])))
     throw Error('Semantic geometry mismatch');
-  const {report:base,geometry}=inspectScene({...project,sources:[{kind:'scene',graph:{edges:doc.relations}}]});
+  const {report:base,geometry}=inspectScene({...project,sources:[{kind:'scene',graph:{edges:doc.relations}}]},cache);
   const {tile,model,path,distance}=geometry;
   const bindings=[],links=[],failures=[...base.failures],warnings=[];
   for(const n of project.rules.plan){

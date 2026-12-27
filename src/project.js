@@ -3,7 +3,9 @@ import {validateSemantic} from './semantic.js';
 import {boundDocument} from './morph.js';
 import {validate} from './validate.js';
 import {recipe,parameters,isStreamTheme,isGeo,geoRules,geoVersion} from '../stream/index.js';
-import pkg from '../stream/package.json' with {type:'json'};
+// Project storage and historical recipes follow the authoring application.
+// Optional stream packages carry their own identities (e.g. v2w-tidal/1).
+import pkg from '../package.json' with {type:'json'};
 
 export const generator = recipe+'@'+pkg.version;
 export const format = 'v2w-project/1';

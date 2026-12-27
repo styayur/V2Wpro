@@ -1,0 +1,29 @@
+# 空间感知与局部编译实验
+
+本页记录开发实验。模型权重、第三方数据、输入图像及模型生成的几何不会随包分发。只保存自建解析场景的数值统计和应用验证结果。来源许可与证据范围分开记录，训练数据逐项授权和输出再发行权尚未全部查清。
+
+## 感知路线
+
+|路线及来源|代码与权重|数据、输出及采用边界|
+|---|---|---|
+|[MoGe](https://github.com/microsoft/MoGe) · 7ff472d|主体 MIT，DINOv2 部分遵循上游条款。[MoGe-2 ViT-S](https://huggingface.co/microsoft/moge-2-vits-normal) 权重 CC BY-NC-SA 4.0，版本 3e105a1|本地非商业研究。训练数据条款未逐项验证。未获得推断几何的通用再分发许可。可选深度文件桥接，发行包不含模型。|
+|[VGGT](https://github.com/facebookresearch/vggt/blob/main/LICENSE.txt) · a288dd0|VGGT 自定许可含军事用途限制。[原版 VGGT-1B](https://huggingface.co/facebook/VGGT-1B) 权重 CC BY-NC 4.0。商用检查点是单独的下载。|训练集、模型输出及商用权分别待核。仅评估受控解析视角。5,026,367,224 字节的文件已超过离线轻量核心的部署预算。|
+|[SAM 3D Objects](https://github.com/facebookresearch/sam-3d-objects/blob/main/doc/setup.md)|[模型卡](https://huggingface.co/facebook/sam-3d-objects)及上游自定义许可需独立核实。权重需获准访问。|本机无符合要求的 NVIDIA 32 GB 显存设备。数据、输出权利与实际推断均 NOT_VERIFIED，不捆绑。|
+|[ConceptGraphs](https://github.com/concept-graphs/concept-graphs) · 93277a0|MIT。依赖的分割、描述与语言模型各有条款。|只运行源码的批量关联规则，手工给出相似度。未导入第三方训练集、权重、对象库。完整识别与输出再利用 NOT_VERIFIED。|
+|[OpenScene](https://github.com/pengsongyou/openscene) · 0f369bc|Apache 2.0。OpenSeg、CLIP 和各数据集的条件独立。|只运行 NumPy 点图映射。无预训练语义特征或数据集。整套识别与语义输出授权 NOT_VERIFIED。|
+
+`experiments/metric-room.py` 生成带遮挡、地面和三个盒体的解析 RGB-D。已知真值中位深度构造的常量基线 AbsRel 0.2373。MoGe 自估视角 0.0734，提供视角 0.0536。这是单个解析房间的尺度实验。旧照片任务精确率 6/7、召回率 6/20 没有得到可证实的提升。[数值](../evidence/frontier/depth-room.json)与[浏览器导入](../evidence/frontier/depth-import.json)分开记录。
+
+`experiments/register-room.py` 输出六组刚性对应，`experiments/register-room.mjs` 用 SDK 对照真值。加检查点参数后改用模型估计深度。解析输入 5/6 获得位姿，最大平移误差 8.49 毫米。估计输入仅 1/6。双向遮挡核对与严格共识会牺牲召回。保留拒绝结果，避免跨视角错误融合。[解析输入](../evidence/frontier/registration.json) · [估计输入](../evidence/frontier/registration-estimated.json)
+
+`experiments/openscene.py`、`experiments/concepts.py` 接受对应的本地源码目录，先核对源文件 SHA-256，再单独加载被测函数。双视角横移 ±0.48 米时，投影深度相差超过 10 厘米的样本在默认 25% 阈值下分别为 827、841，调至 3% 后为 0、5。[投影实验](../evidence/frontier/openscene.json)。同帧等分检测会同时落入同一身份，因而本系统遇到多对一时保留歧义。[关联实验](../evidence/frontier/concepts.json)
+
+## 编译与世界
+
+[Infinigen](https://github.com/princeton-vl/infinigen) 的组合规则和 [Voxel Tools](https://github.com/Zylann/godot_voxel) 的分块思想适用于局部算子。[Salsa](https://salsa-rs.github.io/salsa/overview.html) 的依赖跟踪启发了显式依赖键。[OpenUSD](https://openusd.org/release/intro.html) 与 [3D Tiles](https://github.com/CesiumGS/3d-tiles) 分别提供组合、分层和流送的参考。保持已有语义、区块与几何交换格式，没有新增这些运行时或声称格式兼容。
+
+验证器每实例最多 96 个包和 32 MiB 键及缓冲区预算，JS 对象开销额外计算。区域足迹、全球道路水系、所在块细节等串行化为私有键。保持三角形与扫掠精度。没有依赖的高度或朝向变化允许复用邻块网格。遇到变化仍运行全部查询。反复宽度修改和未出现过的高度修改都与冷启动结果逐项比较。[Node 对照](../evidence/frontier/verify-cost.json)
+
+真实 Chromium 以旧、新、新、旧顺序启动，每次对同一场景编辑 12 次，每次与强制全重建指纹核对。24 对样本的编辑中位值 360.55 → 179.00 ms，p95 395.10 → 353.60 ms。验证中位值 223 → 47.35 ms，回收后 JS 堆中位值 8,619,322 → 8,755,266 字节。并发负载下的开发机短测，未涵盖任意世界或长时寿命。[汇总](../evidence/frontier/editor.json)由 `node tools/editor-summary.js` 生成。原始观测位于同目录的 editor-*.json。
+
+使用游戏实际导出的[融雪](../evidence/frontier/snowmelt.json)和[河口](../evidence/frontier/estuary.json)轨迹进行再编译与逐弦扫掠。[偏航反例](../evidence/frontier/deviation.json)明确标记了人为位移。修订适用范围见[指南](autogenesis.md)。

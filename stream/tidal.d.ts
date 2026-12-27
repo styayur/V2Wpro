@@ -1,0 +1,10 @@
+import type {GeoTheme,GeoTile,streamSpawn} from './index.js';
+export type TidalKey=`v2w013-${'snowmelt'|'estuary'}${''|'-o8'|'-o16'|'-o24'}`;
+export function tidalKey(theme:'snowmelt'|'estuary',opening?:0|8|16|24):TidalKey;
+export function readTidalKey(key:unknown):{theme:'snowmelt'|'estuary';opening:0|8|16|24}|null;
+export const tidalVersion:'v2w-tidal/1';
+export function tidalTile(theme:GeoTheme,seed:number,x:number,z:number,far?:boolean,opening?:0|8|16|24):GeoTile;
+export function tidalSpawn(theme:GeoTheme,seed:number):ReturnType<typeof streamSpawn>;
+type Point={x:number;y:number;z:number};
+export function tidalFleet(theme:GeoTheme,seed:number):{id:string;positions:Float32Array;colors:Float32Array;pose(tick:number):Point}[];
+export function tidalRoute(theme:GeoTheme,seed:number):{id:string;position:Point;radius:number}[];

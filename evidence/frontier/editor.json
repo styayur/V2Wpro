@@ -1,0 +1,58 @@
+{
+  "design": "ABBA, two browser sessions per version, 12 local edits each, forced cold fingerprint comparison after each edit",
+  "baseline": "ecaf48fe345df6ff258a4e9492bb9b301c014081",
+  "prior": {
+    "totalMs": {
+      "n": 24,
+      "median": 360.5499999821186,
+      "p95": 395.10000002384186
+    },
+    "verifyMs": {
+      "n": 24,
+      "median": 223,
+      "p95": 260.69999998807907
+    },
+    "dispatchToIdleMs": {
+      "n": 24,
+      "median": 108.30000001192093,
+      "p95": 125.5
+    },
+    "postGc": {
+      "n": 24,
+      "median": 8619322,
+      "p95": 8879816
+    },
+    "peakBytes": {
+      "n": 24,
+      "median": 12254796,
+      "p95": 12254796
+    }
+  },
+  "new": {
+    "totalMs": {
+      "n": 24,
+      "median": 179,
+      "p95": 353.5999999642372
+    },
+    "verifyMs": {
+      "n": 24,
+      "median": 47.34999996423721,
+      "p95": 210.19999998807907
+    },
+    "dispatchToIdleMs": {
+      "n": 24,
+      "median": 102.2999999821186,
+      "p95": 114.29999995231628
+    },
+    "postGc": {
+      "n": 24,
+      "median": 8755266,
+      "p95": 9008888
+    },
+    "peakBytes": {
+      "n": 24,
+      "median": 12254796,
+      "p95": 12254796
+    }
+  }
+}

@@ -31,3 +31,29 @@ export function readDiagnostic(input:unknown,expectedDigest:string,bytes?:number
 export interface Observation {origin?:string,confidence:number,candidates?:string[],unknown:string[]}
 export function evidenceState(node:Observation,edge?:{confidence:number,supportConfidence?:number},other?:Observation):{object:'unknown'|'specified'|'inferred',relation:'unknown'|'inferred'|null,unknown:string[]};
 export const capabilities:{project:string,agent:string,revision:string,spatial:string,stream:string[],flight:{format:string,themes:GeoTheme[],coordinates:string,geometry:string,tiles:number[],tileMeters:number,consumers:string[],motion:string,unsupported:string[]},experimental:string[]};
+export function createVerifier(options?:{bytes?:number}):{verify:typeof verifySemantic;stats():{resident:number;entries:number;hits:number;builds:number};clear():void};
+export interface DepthFrame {width:number;height:number;fx:number;fy:number;cx:number;cy:number;depth:ArrayLike<number>;confidence?:ArrayLike<number>}
+export function pointMap(input:DepthFrame & {backend:string}):{width:number;height:number;depth:Float32Array;normals:Float32Array;points:Float32Array;confidence:Float32Array;backend:string;origin:'inferred';metric:'UNKNOWN'};
+export function inferGeometry<T extends {width:number;height:number}>(backend:{id:string;infer(input:T,options:{signal?:AbortSignal}):Promise<DepthFrame>},input:T,options?:{signal?:AbortSignal}):Promise<ReturnType<typeof pointMap>>;
+type Landmark={local:number[];world:number[]};
+export function locateView(pairs:Landmark[],tolerance?:number):{status:'UNKNOWN';reason:string}|{status:'INFERRED';matrix:number[];inliers:number[];rms:number};
+export interface EvidenceView {source:{kind:'image'|'video'|'glb'|'text';file:string};pairs:Landmark[];detections:{center:number[];scale:number[];kind:string;confidence:number}[]}
+export function registerScene(views:EvidenceView[],options?:{seed?:number;theme?:GeoTheme;gate?:number}):{status:'INFERRED'|'UNKNOWN';poses:ReturnType<typeof locateView>[];issues:object[];doc:Semantic|null};
+type FlightPoint={x:number;y:number;z:number};
+interface SweepAdapter {
+  addChunk(chunk:{id:string;origin:FlightPoint;chunkX:number;chunkZ:number;geometry:object;bounds:object}):void;
+  sweepSphere(a:FlightPoint,b:FlightPoint,radius:number):{fraction:number;surfaceId:string}|null;
+  dispose():void;
+}
+export function studyTidalFlight(trace:unknown,adapter:new()=>SweepAdapter,options?:{revise?:boolean}):{
+  format:'v2w-tidal-study/1';theme:GeoTheme;seed:number;world:'v2w-tidal/1';scope:'recorded chords';
+  startCell:number;endCell:number;trials:({opening:number;status:'NO_CONTACT';ticks:number}|{opening:number;status:'HIT';tick:number;fraction:number;surface:string})[];
+  revision:{theme:import('./stream/tidal.js').TidalKey;seed:number}|null;
+  recommendation:0|8|16|24|null;interior:'UNKNOWN';coverageOutsideCorridor:'UNKNOWN'
+};
+export function planWorld(intent:string|Semantic,options?:{seed?:number;budget?:number}):{format:'v2w-plan/1';intent:Semantic;candidates:object[];selected:number|null;project:Project|null};
+export type WorkshopEvent={kind:'flight';target:string;trace:{from:number[];to:number[];hit:number[];impacts:number};budget?:number}|{kind:'edit';scope:string[];edits:object[]}|{kind:'undo'|'redo'};
+export interface WorkshopState {doc:Semantic;revision:number;undo:number;redo:number}
+export function createWorkshop(input:Semantic,options?:{writeIds?:string[]}):{dispatch(event:WorkshopEvent,expectedRevision:number):WorkshopState&{decision:object;project:Project};snapshot():WorkshopState;export():object};
+export function restoreWorkshop(record:object,options?:{writeIds?:string[]}):ReturnType<typeof createWorkshop>;
+export function depthScene(input:DepthFrame & {origin:'inferred';backend:string},info:{file:string;sha256:string},seed?:number):Semantic;

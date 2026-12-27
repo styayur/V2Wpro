@@ -1,13 +1,15 @@
 import {local as t} from './locale.js';
 import {el,box,button,field,save} from './popover.js';
 import {brief,migrate,validateSemantic,solve,compileSemantic} from '../src/semantic.js';
-import {verifySemantic} from '../src/semantic-study.js';
+import {createVerifier} from '../src/semantic-study.js';
+const {verify:verifySemantic}=createVerifier();
+import {depthScene} from '../src/depth-scene.js';
 import {inspectFrame,structure,photograph,film} from '../src/observations.js';
 import {evidenceState} from '../src/evidence-state.js';
 import {fuse} from '../src/fusion.js';
 import {input} from './spatial.js';
 
-const terms={hall:'建筑',plaza:'平台',bend:'河曲',grove:'林地',rock:'岩体',waypoint:'航点',beacon:'标记',
+const terms={'depth patch':'估计表面','metric scale':'实际比例','category':'类别',hall:'建筑',plaza:'平台',bend:'河曲',grove:'林地',rock:'岩体',waypoint:'航点',beacon:'标记',
   west:'在西侧',east:'在东侧',north:'在北侧',south:'在南侧',contains:'包含',separate:'分离',overlaps:'相交',
   adjacent:'邻接',above:'位于上方',below:'位于下方',crosses:'跨越河流',connects:'桥面连接',route:'航路',
   flows:'流向',bank:'河岸',distance:'距离',disconnected:'桥面不连通',inferred:'推断',procedural:'程序补全',
@@ -194,7 +196,10 @@ export function semanticAction(files,text,result,status,start){
         const bytes=await f.arrayBuffer();
         const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
         const info={file:f.name,sha256,bytes:f.size};
-        if(/\.json$/i.test(f.name)){
+        if(/\.depth\.json$/i.test(f.name)){
+          if(f.size>24000000)throw Error('24 MB');
+          doc=depthScene(JSON.parse(new TextDecoder().decode(bytes)),info);
+        }else if(/\.json$/i.test(f.name)){
           if(f.size>250000)throw Error('250 kB');
           doc=migrate(JSON.parse(await f.text()));
         }else if(/\.glb$/i.test(f.name))doc=structure(new Uint8Array(bytes),info,8131);
@@ -209,7 +214,8 @@ export function semanticAction(files,text,result,status,start){
       if(notes)parts.push(brief(notes,parts[0]?.seed));
       if(!parts.length)throw Error(t('Choose a file or describe the place first.','请先选择素材或描述想要的空间。'));
       const doc=fuse(parts);
-      status.textContent='';
+      status.textContent=doc.measurements.some(m=>m.kind==='point-map')?
+        t('Estimated patches. Check scale and category before generating.','推断表面。生成前请核对比例与类别。'):'';
       result.append(semanticEditor(doc,start));result.scrollIntoView({block:'nearest'});
     }catch(e){status.textContent=e.message}
     finally{controller=null;run.disabled=false;cancel.remove()}

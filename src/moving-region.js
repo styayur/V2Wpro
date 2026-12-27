@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {generateTile,themes,streamSpawn} from '../stream/index.js';
-import pkg from '../stream/package.json' with {type:'json'};
+// This frozen exchange is produced by the application, not a Tidal tile.
+import pkg from '../package.json' with {type:'json'};
 
 export const movement='v2w-rigid-region/1-experimental';
 const xyz=(x,y,z)=>({x,y,z});

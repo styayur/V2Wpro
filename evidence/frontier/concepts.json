@@ -1,0 +1,81 @@
+{
+  "scope": "compute_match_batch only, synthetic spatial and visual scores",
+  "commit": "93277a02bd89171f8121e84203121cf7af9ebb5d",
+  "config": {
+    "match_method": "sim_sum",
+    "sim_threshold": 1.2,
+    "phys_bias": 0.0
+  },
+  "rows": [
+    {
+      "case": "separate",
+      "assign": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "multiple": false
+    },
+    {
+      "case": "crossing",
+      "assign": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "multiple": false
+    },
+    {
+      "case": "same observation twice",
+      "assign": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "multiple": true
+    },
+    {
+      "case": "ambiguous",
+      "assign": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "multiple": true
+    },
+    {
+      "case": "unseen",
+      "assign": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "multiple": false
+    }
+  ]
+}
