@@ -1,11 +1,43 @@
 {
   "name": "v2w-stream",
-  "version": "0.13.0-dev.1",
+  "version": "0.13.0-dev.2",
   "description": "Deterministic, camera-independent Morphogenesis mesh tiles in local metres",
   "type": "module",
   "license": "MIT",
-  "exports": { ".": { "types": "./index.d.ts", "import": "./index.js" }, "./flight": { "types": "./flight.d.ts", "import": "./flight.js" }, "./tidal": { "types": "./tidal.d.ts", "import": "./tidal.js" } },
-  "files": ["*.js", "index.d.ts", "flight.d.ts", "tidal.d.ts", "LICENSE", "README.md"],
-  "repository": "github:styayur/V2Wpro"
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./flight": {
+      "types": "./flight.d.ts",
+      "import": "./flight.js"
+    },
+    "./tidal": {
+      "types": "./tidal.d.ts",
+      "import": "./tidal.js"
+    },
+    "./study": {
+      "types": "./study.d.ts",
+      "import": "./study.js"
+    }
+  },
+  "files": [
+    "*.js",
+    "index.d.ts",
+    "flight.d.ts",
+    "tidal.d.ts",
+    "study.d.ts",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": "github:styayur/V2Wpro",
+  "peerDependencies": {
+    "three": "0.187.0"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    }
+  }
 }
-

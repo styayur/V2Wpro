@@ -10,7 +10,7 @@ export {evidenceState} from './src/evidence-state.js';
 export {fuse} from './src/fusion.js';
 export {default as capabilities} from './contracts/capabilities.json' with {type:'json'};
 export {pointMap,inferGeometry,locateView,registerScene} from './src/perception.js';
-export {studyTidalFlight} from './src/tidal-study.js';
+export {studyTidalFlight} from './stream/study.js';
 export {planWorld,createWorkshop,restoreWorkshop} from './src/autogenesis.js';
 export {depthViews} from './src/depth-views.js';
 export {depthScene} from './src/depth-scene.js';

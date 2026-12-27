@@ -39,19 +39,7 @@ type Landmark={local:number[];world:number[]};
 export function locateView(pairs:Landmark[],tolerance?:number):{status:'UNKNOWN';reason:string}|{status:'INFERRED';matrix:number[];inliers:number[];rms:number};
 export interface EvidenceView {source:{kind:'image'|'video'|'glb'|'text';file:string};pairs:Landmark[];detections:{center:number[];scale:number[];kind:string;confidence:number}[]}
 export function registerScene(views:EvidenceView[],options?:{seed?:number;theme?:GeoTheme;gate?:number}):{status:'INFERRED'|'UNKNOWN';poses:ReturnType<typeof locateView>[];issues:object[];doc:Semantic|null};
-type FlightPoint={x:number;y:number;z:number};
-interface SweepAdapter {
-  addChunk(chunk:{id:string;origin:FlightPoint;chunkX:number;chunkZ:number;geometry:object;bounds:object}):void;
-  sweepSphere(a:FlightPoint,b:FlightPoint,radius:number):{fraction:number;surfaceId:string;point?:FlightPoint}|null;
-  dispose():void;
-}
-export function studyTidalFlight(trace:unknown,adapter:new()=>SweepAdapter,options?:{revise?:boolean}):{
-  format:'v2w-tidal-study/1';theme:GeoTheme;seed:number;world:'v2w-tidal/1';scope:'recorded chords';
-  startCell:number;endCell:number;trials:({opening:number;status:'NO_CONTACT';ticks:number}|{opening:number;status:'HIT';tick:number;fraction:number;surface:string;chord:'recorded'|'attempted';feature:string|null;editable:boolean}|{opening:number;status:'UNKNOWN';tick:number;reason:'unreproduced impact'})[];
-  impactAudit:{reported:number;reproduced:number;unresolved:number[]};
-  revision:{theme:import('./stream/tidal.js').TidalKey;seed:number}|null;
-  recommendation:0|8|16|24|null;interior:'UNKNOWN';coverageOutsideCorridor:'UNKNOWN'
-};
+export {studyTidalFlight} from './stream/study.js';
 export function planWorld(intent:string|Semantic,options?:{seed?:number;budget?:number}):{format:'v2w-plan/1';intent:Semantic;candidates:object[];selected:number|null;project:Project|null};
 export type WorkshopEvent={kind:'flight';target:string;trace:{from:number[];to:number[];hit:number[];impacts:number};budget?:number}|{kind:'edit';scope:string[];edits:object[]}|{kind:'undo'|'redo'};
 export interface WorkshopState {doc:Semantic;revision:number;undo:number;redo:number}

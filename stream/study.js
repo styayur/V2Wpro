@@ -1,6 +1,6 @@
 import {BufferAttribute,BufferGeometry,Triangle,Vector3} from 'three';
-import {tidalTile,tidalFleet,tidalSpawn,tidalVersion,tidalKey} from '../stream/tidal.js';
-import {size} from '../stream/index.js';
+import {tidalTile,tidalFleet,tidalSpawn,tidalVersion,tidalKey} from './tidal.js';
+import {size} from './index.js';
 
 // The motion adapter is supplied by the host. This module never loads code
 // named by a trace and accepts only the versioned, bounded flight corridor.
@@ -10,7 +10,7 @@ const distance=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z);
 const point=p=>p&&[p.x,p.y,p.z].every(Number.isFinite);
 function validate(t){
   if(t?.format!=='v2w-tidal-flight/1'||t.world!==tidalVersion||t.hz!==120||
-    t.generator!=='v2w-stream/0.13.0-dev.1'||t.engine!=='jielliuq/0.10.0-dev.1'||
+    !['v2w-stream/0.13.0-dev.1','v2w-stream/0.13.0-dev.2'].includes(t.generator)||t.engine!=='jielliuq/0.10.0-dev.1'||
     (t.opening!==undefined&&![0,8,16,24].includes(t.opening))||
     t.seed!==(t.seed>>>0)||!['estuary','snowmelt'].includes(t.theme)||
     !Array.isArray(t.positions)||t.positions.length<2||t.positions.length>7201||
