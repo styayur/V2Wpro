@@ -1,8 +1,10 @@
-# Convergence 0.10.0-rc.1
+# Changelog
+
+## v0.10.0-rc.1 — Convergence / 收敛
+
+Edit and export a static flight region, check the returned report and revise the same project. The mobile workspace follows the available viewport. 工程库写入前检查冲突，移动端默认铺满视口，河口与融雪支持飞行区导出和反馈复核。
 
 [Release scope](docs/release-0.10.0-rc.1.md) · [SDK and migration](docs/sdk.md) · [Preview](https://styayur.github.io/V2Wpro/preview/convergence-rc/)
-
-# Changelog
 
 ## v0.10.0-beta.1 — Convergence / 收敛 · candidate
 

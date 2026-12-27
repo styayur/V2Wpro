@@ -2,11 +2,11 @@
 
 [Try Convergence](https://styayur.github.io/V2Wpro/preview/convergence-rc/) · [Offline build](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0-rc.1) · [Release notes](docs/release-0.10.0-rc.1.md) · [Contracts and limits](docs/convergence.md)
 
-T
-
 [Migration and SDK](docs/sdk.md) · [Beta.1 archive](https://styayur.github.io/V2Wpro/preview/convergence/)
 
-On mobile the world fills the available viewport. Tap the layers icon for the library, sliders for tools and i for language and help. For Copper Quays or Snowmelt Reach use **Save & export → Skimmer GLB** to fly a static region in Skimmer 0.18.0.his prerelease uses a separate preview. [Stable](https://styayur.github.io/V2Wpro/) remains on 0.9.1. Export your original project before editing.
+On mobile the world fills the available viewport. Tap the layers icon for the library, sliders for tools and i for language and help. For Copper Quays or Snowmelt Reach use **Save & export → Skimmer GLB** to fly a static region in Skimmer 0.18.0.
+
+This prerelease uses a separate preview. [Stable](https://styayur.github.io/V2Wpro/) remains on 0.9.1. Export your original project before editing.
 
 Import Confluence Basin. Press E, choose Genesis and check gallery clearance. Select the upper gallery and hold W until contact. Release W, reopen the check and compare the extensions. Export the review or apply the proposal. Fly west again for 50 m and release W. Reopen the check to see the result. Look back toward the entrance or undo the edit in Genesis.
 
@@ -14,7 +14,7 @@ Import [Parallax Gorge](examples/spatial/falls/project.json) or [Twin Crossings]
 
 [Earlier Alpha.3 preview](https://styayur.github.io/V2Wpro/preview/spatial-cognition/) · [Offline downloads](https://github.com/styayur/V2Wpro/releases) · [Field manual](docs/manual.md) · [Alpha.3 notes](docs/release-0.10.0-alpha.3.md)
 
-Use **B → From references** to select [the aerial](examples/meanders.jpg) and [the basin brief](examples/fusion/basin.txt) together. Choose Spatial relationships. Inspect the linked observations and any conflicts. Import [Confluence Basin](examples/fusion/basin/project.json) or [Stratified Citadel](examples/fusion/citadel/project.json) directly from the library. Keep your originals. On this site, Beta shares the project library with the Alpha.2 and Alpha.3 previews. Stable uses a separate library. Export a backup before switching versions. [Protocol and measurements](docs/fusion.md) · [Stable site](https://styayur.github.io/V2Wpro/)
+Use **B → From references** to select [the aerial](examples/meanders.jpg) and [the basin brief](examples/fusion/basin.txt) together. Choose Spatial relationships. Inspect the linked observations and any conflicts. Import [Confluence Basin](examples/fusion/basin/project.json) or [Stratified Citadel](examples/fusion/citadel/project.json) directly from the library. Keep your originals. RC reads the old preview library on first use. Subsequent saves go to a separate library. Export a backup before switching versions. [Protocol and measurements](docs/fusion.md) · [Stable site](https://styayur.github.io/V2Wpro/)
 
 ![Twin Crossings](evidence/spatial/quays.jpg)
 
@@ -81,4 +81,4 @@ Three.js is the shipped renderer. Streamed views keep a moving window of nine ph
 
 [Vertical Core](docs/urbanogenesis.md) · [Continuum District](docs/continuum.md) · [Flight qualification](docs/contact-study.md) · [Verdant Abyss](docs/verdant-abyss.md)
 
-This checkout targets 0.10.0-beta.1. See [published releases](https://github.com/styayur/V2Wpro/releases) for packaged versions.
+This checkout targets 0.10.0-rc.1. See [published releases](https://github.com/styayur/V2Wpro/releases) for packaged versions.
