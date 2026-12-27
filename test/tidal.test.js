@@ -48,6 +48,31 @@ test('shield recovery does not erase pre-contact motion or certify a missing att
      {attempts:[{...attempted,envelope:'world'}]}])assert.throws(()=>run(patch),/Invalid impact/);
 });
 
+test('identify the surface inside a mixed cell before editing its opening',()=>{
+  const theme='snowmelt',seed=8131,spawn=tidalSpawn(theme,seed).position;
+  const record={format:'v2w-tidal-flight/1',world:tidalVersion,hz:120,theme,seed,
+    generator:'v2w-stream/0.13.0-dev.1',engine:'jielliuq/0.10.0-dev.1',positions:[spawn,spawn]};
+  const tile=tidalTile(theme,seed,0,0);
+  function hit(kind){
+    const span=tile.spans.find(s=>s.id.includes(kind));
+    const i=3*span.first,p=tile.positions;
+    const [x,y,z]=[0,1,2].map(k=>(p[i+k]+p[i+k+3]+p[i+k+6])/3);
+    class Witness {
+      revisions=0;
+      addChunk({id}){if(id==='0,0')this.revisions++}
+      sweepSphere(){return this.revisions===1?{point:{x,y,z},fraction:.5,surfaceId:'0,0'}:null}
+      dispose(){}
+    }
+    return studyTidalFlight(record,Witness,{revise:true});
+  }
+  const road=hit('.crossing.');
+  assert.equal(road.trials[0].feature,'snowmelt.8131.crossing.0');
+  assert.equal(road.trials[0].editable,false);
+  assert.equal(road.revision,null);
+  assert.equal(road.trials.length,1);
+  assert.equal(hit('.tidal.').recommendation,8);
+});
+
 test('reject unknown motion, altered spawn, non-canonical width and uncovered paths before creating any BVH',()=>{
   const spawn=tidalSpawn('estuary',8131).position;
   const valid={format:'v2w-tidal-flight/1',world:tidalVersion,hz:120,

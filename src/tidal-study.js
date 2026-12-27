@@ -1,4 +1,4 @@
-import {BufferAttribute,BufferGeometry} from 'three';
+import {BufferAttribute,BufferGeometry,Triangle,Vector3} from 'three';
 import {tidalTile,tidalFleet,tidalSpawn,tidalVersion,tidalKey} from '../stream/tidal.js';
 import {size} from '../stream/index.js';
 
@@ -32,6 +32,26 @@ function validate(t){
   }
   return {impacts,index};
 }
+// A cell contains terrain, a deck, piers and arches. Only a unique hit on
+// an arch can be addressed by the opening parameter. Resolve the original
+// triangle soup at the witness point, independent of BVH triangle ordering.
+function identify(tile,hit){
+  if(!tile||!point(hit.point))return {feature:null,editable:false};
+  const probe=new Vector3().copy(hit.point).sub(tile.origin);
+  const p=new Vector3(),tri=new Triangle(),features=new Set();
+  for(const {id,first,end} of tile.spans){
+    for(let i=3*first;i<3*end;i+=9){
+      tri.a.fromArray(tile.positions,i);
+      tri.b.fromArray(tile.positions,i+3);
+      tri.c.fromArray(tile.positions,i+6);
+      tri.closestPointToPoint(probe,p);
+      if(p.distanceToSquared(probe)<=1e-12){features.add(id);break}
+    }
+  }
+  const feature=features.size===1?[...features][0]:null;
+  return {feature,editable:!!feature&&tile.origin.x===0&&feature.includes('.tidal.')};
+}
+
 function add(adapter,id,positions,x=0,z=0){
   const geometry=new BufferGeometry();
   geometry.setAttribute('position',new BufferAttribute(positions,3));
@@ -46,13 +66,16 @@ export function studyTidalFlight(trace,Adapter,{revise=false}={}){
   const impactAudit={reported:impacts.length,reproduced:0,unresolved:[]};
   const {theme,seed,positions,opening:original=0}=trace;
   const fixed=new Adapter(),moving=[],resources=[],trials=[];
+  const tiles=new Map();
   const first=Math.floor(Math.min(...positions.map(p=>p.z))/size)-1;
   const last=Math.floor(Math.max(...positions.map(p=>p.z))/size)+1;
   // Retain the neighbouring cells and regenerate only the editable column.
   function column(x,opening){
     for(let z=first;z<=last;z++){
       const tile=tidalTile(theme,seed,x,z,false,opening);
-      resources.push(add(fixed,x+','+z,tile.positions,x,z));
+      const key=x+','+z;
+      tiles.set(key,{positions:tile.positions,spans:tile.spans,origin:{x:x*size,y:0,z:z*size}});
+      resources.push(add(fixed,key,tile.positions,x,z));
     }
   }
   function sweep(i,b,r){
@@ -84,7 +107,7 @@ export function studyTidalFlight(trace,Adapter,{revise=false}={}){
     for(let i=1;i<positions.length;i++){
       const hit=proposed.get(i)??sweep(i,positions[i],radius);
       if(hit)return {opening,status:'HIT',tick:i,fraction:hit.fraction,surface:hit.surfaceId,
-        chord:proposed.has(i)?'attempted':'recorded'};
+        chord:proposed.has(i)?'attempted':'recorded',...identify(tiles.get(hit.surfaceId),hit)};
     }
     return {opening,status:'NO_CONTACT',ticks:positions.length-1};
   }
@@ -98,7 +121,7 @@ export function studyTidalFlight(trace,Adapter,{revise=false}={}){
     for(const opening of revise?[0,8,16,24].filter(x=>x>=original):[original]){
       const outcome=test(opening);
       trials.push(outcome);
-      if(outcome.status==='NO_CONTACT'||!outcome.surface?.startsWith('0,'))break;
+      if(!outcome.editable)break;
     }
     const selected=trials.find(t=>t.status==='NO_CONTACT');
     return {format:'v2w-tidal-study/1',theme,seed,world:tidalVersion,scope:'recorded chords',

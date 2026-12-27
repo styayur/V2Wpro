@@ -1,0 +1,589 @@
+{
+  "scope": "retrospective presence on existing labeled pairs only, no localization",
+  "source": "Xenova/clip-vit-base-patch32@6b7c523703ae26e39be4b03774966f8571c7f523",
+  "ort": "1.32.0",
+  "images": 17,
+  "modelBytes": 155846147,
+  "loadSeconds": 1.6592597999842837,
+  "textSeconds": 0.1699936999939382,
+  "visionAndDecodeSeconds": 1.9389652000390925,
+  "bySplit": {
+    "multimodal": {
+      "prior": {
+        "n": 8,
+        "precision": [
+          1,
+          2
+        ],
+        "recall": [
+          1,
+          2
+        ]
+      },
+      "argmax": {
+        "n": 8,
+        "precision": [
+          2,
+          5
+        ],
+        "recall": [
+          2,
+          2
+        ]
+      },
+      "margin01": {
+        "n": 8,
+        "precision": [
+          1,
+          1
+        ],
+        "recall": [
+          1,
+          2
+        ]
+      }
+    },
+    "visual": {
+      "prior": {
+        "n": 33,
+        "precision": [
+          6,
+          7
+        ],
+        "recall": [
+          6,
+          20
+        ]
+      },
+      "argmax": {
+        "n": 33,
+        "precision": [
+          5,
+          8
+        ],
+        "recall": [
+          5,
+          20
+        ]
+      },
+      "margin01": {
+        "n": 33,
+        "precision": [
+          2,
+          4
+        ],
+        "recall": [
+          2,
+          20
+        ]
+      }
+    }
+  },
+  "all": {
+    "prior": {
+      "n": 41,
+      "precision": [
+        7,
+        9
+      ],
+      "recall": [
+        7,
+        22
+      ]
+    },
+    "argmax": {
+      "n": 41,
+      "precision": [
+        7,
+        13
+      ],
+      "recall": [
+        7,
+        22
+      ]
+    },
+    "margin01": {
+      "n": 41,
+      "precision": [
+        3,
+        5
+      ],
+      "recall": [
+        3,
+        22
+      ]
+    }
+  },
+  "byKey": {
+    "hall": {
+      "prior": {
+        "n": 12,
+        "precision": [
+          0,
+          1
+        ],
+        "recall": [
+          0,
+          6
+        ]
+      },
+      "argmax": {
+        "n": 12,
+        "precision": [
+          1,
+          1
+        ],
+        "recall": [
+          1,
+          6
+        ]
+      },
+      "margin01": {
+        "n": 12,
+        "precision": [
+          1,
+          1
+        ],
+        "recall": [
+          1,
+          6
+        ]
+      }
+    },
+    "channel": {
+      "prior": {
+        "n": 17,
+        "precision": [
+          1,
+          2
+        ],
+        "recall": [
+          1,
+          9
+        ]
+      },
+      "argmax": {
+        "n": 17,
+        "precision": [
+          3,
+          6
+        ],
+        "recall": [
+          3,
+          9
+        ]
+      },
+      "margin01": {
+        "n": 17,
+        "precision": [
+          1,
+          2
+        ],
+        "recall": [
+          1,
+          9
+        ]
+      }
+    },
+    "grove": {
+      "prior": {
+        "n": 10,
+        "precision": [
+          4,
+          4
+        ],
+        "recall": [
+          4,
+          5
+        ]
+      },
+      "argmax": {
+        "n": 10,
+        "precision": [
+          1,
+          4
+        ],
+        "recall": [
+          1,
+          5
+        ]
+      },
+      "margin01": {
+        "n": 10,
+        "precision": [
+          0,
+          1
+        ],
+        "recall": [
+          0,
+          5
+        ]
+      }
+    },
+    "rock": {
+      "prior": {
+        "n": 2,
+        "precision": [
+          2,
+          2
+        ],
+        "recall": [
+          2,
+          2
+        ]
+      },
+      "argmax": {
+        "n": 2,
+        "precision": [
+          2,
+          2
+        ],
+        "recall": [
+          2,
+          2
+        ]
+      },
+      "margin01": {
+        "n": 2,
+        "precision": [
+          1,
+          1
+        ],
+        "recall": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "photo-0",
+      "split": "visual",
+      "key": "hall",
+      "truth": true,
+      "prior": false,
+      "margin": -0.029952242970466614
+    },
+    {
+      "id": "photo-0",
+      "split": "visual",
+      "key": "channel",
+      "truth": false,
+      "prior": false,
+      "margin": -0.017157793045043945
+    },
+    {
+      "id": "photo-1",
+      "split": "visual",
+      "key": "channel",
+      "truth": true,
+      "prior": false,
+      "margin": -0.02111029624938965
+    },
+    {
+      "id": "photo-1",
+      "split": "visual",
+      "key": "grove",
+      "truth": false,
+      "prior": false,
+      "margin": -0.023163005709648132
+    },
+    {
+      "id": "photo-1",
+      "split": "visual",
+      "key": "hall",
+      "truth": false,
+      "prior": false,
+      "margin": -0.05847342312335968
+    },
+    {
+      "id": "photo-2",
+      "split": "visual",
+      "key": "hall",
+      "truth": true,
+      "prior": false,
+      "margin": -0.023824259638786316
+    },
+    {
+      "id": "photo-2",
+      "split": "visual",
+      "key": "channel",
+      "truth": false,
+      "prior": false,
+      "margin": -0.015698254108428955
+    },
+    {
+      "id": "photo-3",
+      "split": "visual",
+      "key": "hall",
+      "truth": false,
+      "prior": false,
+      "margin": -0.04844292998313904
+    },
+    {
+      "id": "photo-3",
+      "split": "visual",
+      "key": "grove",
+      "truth": false,
+      "prior": false,
+      "margin": 0.01741333305835724
+    },
+    {
+      "id": "photo-3",
+      "split": "visual",
+      "key": "rock",
+      "truth": true,
+      "prior": true,
+      "margin": 0.013602957129478455
+    },
+    {
+      "id": "photo-3",
+      "split": "visual",
+      "key": "channel",
+      "truth": true,
+      "prior": false,
+      "margin": -0.029047951102256775
+    },
+    {
+      "id": "photo-4",
+      "split": "visual",
+      "key": "hall",
+      "truth": true,
+      "prior": false,
+      "margin": -0.006071999669075012
+    },
+    {
+      "id": "photo-4",
+      "split": "visual",
+      "key": "grove",
+      "truth": true,
+      "prior": true,
+      "margin": -0.01981028914451599
+    },
+    {
+      "id": "photo-4",
+      "split": "visual",
+      "key": "channel",
+      "truth": false,
+      "prior": false,
+      "margin": 0.006643131375312805
+    },
+    {
+      "id": "photo-5",
+      "split": "multimodal",
+      "key": "grove",
+      "truth": false,
+      "prior": false,
+      "margin": 0.0018592923879623413
+    },
+    {
+      "id": "photo-5",
+      "split": "multimodal",
+      "key": "channel",
+      "truth": false,
+      "prior": false,
+      "margin": -0.00030991435050964355
+    },
+    {
+      "id": "photo-5",
+      "split": "multimodal",
+      "key": "hall",
+      "truth": false,
+      "prior": false,
+      "margin": -0.038792967796325684
+    },
+    {
+      "id": "photo-6",
+      "split": "visual",
+      "key": "channel",
+      "truth": true,
+      "prior": false,
+      "margin": 0.003901273012161255
+    },
+    {
+      "id": "photo-6",
+      "split": "visual",
+      "key": "grove",
+      "truth": true,
+      "prior": true,
+      "margin": -0.016687318682670593
+    },
+    {
+      "id": "photo-7",
+      "split": "visual",
+      "key": "channel",
+      "truth": false,
+      "prior": false,
+      "margin": 0.01033814251422882
+    },
+    {
+      "id": "photo-7",
+      "split": "visual",
+      "key": "rock",
+      "truth": true,
+      "prior": true,
+      "margin": 0.0023546963930130005
+    },
+    {
+      "id": "photo-7",
+      "split": "visual",
+      "key": "hall",
+      "truth": false,
+      "prior": true,
+      "margin": -0.043228939175605774
+    },
+    {
+      "id": "photo-8",
+      "split": "visual",
+      "key": "hall",
+      "truth": true,
+      "prior": false,
+      "margin": -0.009167313575744629
+    },
+    {
+      "id": "photo-8",
+      "split": "visual",
+      "key": "channel",
+      "truth": false,
+      "prior": false,
+      "margin": -0.0030676275491714478
+    },
+    {
+      "id": "photo-8",
+      "split": "visual",
+      "key": "grove",
+      "truth": false,
+      "prior": false,
+      "margin": -0.0095461905002594
+    },
+    {
+      "id": "photo-10",
+      "split": "visual",
+      "key": "grove",
+      "truth": true,
+      "prior": true,
+      "margin": -0.0045454055070877075
+    },
+    {
+      "id": "photo-10",
+      "split": "visual",
+      "key": "channel",
+      "truth": true,
+      "prior": false,
+      "margin": -0.013324916362762451
+    },
+    {
+      "id": "photo-10",
+      "split": "visual",
+      "key": "hall",
+      "truth": true,
+      "prior": false,
+      "margin": -0.03072601556777954
+    },
+    {
+      "id": "photo-13",
+      "split": "visual",
+      "key": "channel",
+      "truth": true,
+      "prior": false,
+      "margin": -0.0062028467655181885
+    },
+    {
+      "id": "photo-13",
+      "split": "visual",
+      "key": "hall",
+      "truth": false,
+      "prior": false,
+      "margin": -0.07964561879634857
+    },
+    {
+      "id": "photo-14",
+      "split": "visual",
+      "key": "channel",
+      "truth": true,
+      "prior": false,
+      "margin": -0.019735634326934814
+    },
+    {
+      "id": "photo-15",
+      "split": "visual",
+      "key": "channel",
+      "truth": true,
+      "prior": true,
+      "margin": -0.008085787296295166
+    },
+    {
+      "id": "photo-16",
+      "split": "visual",
+      "key": "channel",
+      "truth": true,
+      "prior": false,
+      "margin": 0.006245553493499756
+    },
+    {
+      "id": "photo-16",
+      "split": "visual",
+      "key": "grove",
+      "truth": true,
+      "prior": false,
+      "margin": -0.019239306449890137
+    },
+    {
+      "id": "photo-17",
+      "split": "visual",
+      "key": "channel",
+      "truth": true,
+      "prior": false,
+      "margin": 0.010898232460021973
+    },
+    {
+      "id": "photo-17",
+      "split": "visual",
+      "key": "hall",
+      "truth": false,
+      "prior": false,
+      "margin": -0.05357721447944641
+    },
+    {
+      "id": "photo-18",
+      "split": "multimodal",
+      "key": "channel",
+      "truth": false,
+      "prior": false,
+      "margin": -0.012428700923919678
+    },
+    {
+      "id": "photo-18",
+      "split": "multimodal",
+      "key": "grove",
+      "truth": false,
+      "prior": false,
+      "margin": 0.004646182060241699
+    },
+    {
+      "id": "photo-19",
+      "split": "multimodal",
+      "key": "hall",
+      "truth": true,
+      "prior": false,
+      "margin": 0.024102404713630676
+    },
+    {
+      "id": "photo-19",
+      "split": "multimodal",
+      "key": "grove",
+      "truth": true,
+      "prior": true,
+      "margin": 0.001676902174949646
+    },
+    {
+      "id": "photo-19",
+      "split": "multimodal",
+      "key": "channel",
+      "truth": false,
+      "prior": true,
+      "margin": 0.0034030377864837646
+    }
+  ]
+}

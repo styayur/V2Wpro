@@ -1,0 +1,50 @@
+{
+  "input": "4acf2ad2e4955fe8d2571d40a82d5b86be1d4a7d4293b6117d44245312d274e3",
+  "variant": "synthetic lateral deviation",
+  "format": "v2w-tidal-study/1",
+  "theme": "snowmelt",
+  "seed": 8131,
+  "world": "v2w-tidal/1",
+  "scope": "recorded chords",
+  "startCell": -1,
+  "endCell": 1,
+  "trials": [
+    {
+      "opening": 0,
+      "status": "HIT",
+      "tick": 168,
+      "fraction": 0.8519576920959394,
+      "surface": "0,0",
+      "chord": "recorded",
+      "feature": "snowmelt.8131.tidal.0.1.1",
+      "editable": true
+    },
+    {
+      "opening": 8,
+      "status": "HIT",
+      "tick": 191,
+      "fraction": 0.6426578314140863,
+      "surface": "0,0",
+      "chord": "recorded",
+      "feature": "snowmelt.8131.tidal.0.1.0",
+      "editable": true
+    },
+    {
+      "opening": 16,
+      "status": "NO_CONTACT",
+      "ticks": 239
+    }
+  ],
+  "impactAudit": {
+    "reported": 0,
+    "reproduced": 0,
+    "unresolved": []
+  },
+  "recommendation": 16,
+  "revision": {
+    "theme": "v2w013-snowmelt-o16",
+    "seed": 8131
+  },
+  "interior": "UNKNOWN",
+  "coverageOutsideCorridor": "UNKNOWN"
+}

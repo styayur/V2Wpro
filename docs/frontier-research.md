@@ -18,6 +18,8 @@
 
 `experiments/register-room.py` 输出六组刚性对应，`experiments/register-room.mjs` 用 SDK 对照真值。加检查点参数后改用模型估计深度。解析输入 5/6 获得位姿，最大平移误差 8.49 毫米。估计输入仅 1/6。双向遮挡核对与严格共识会牺牲召回。保留拒绝结果，避免跨视角错误融合。[解析输入](../evidence/frontier/registration.json) · [估计输入](../evidence/frontier/registration-estimated.json)
 
+`experiments/vggt-room.py` 检查权重 SHA-256 后在 CPU 上运行原版 [VGGT-1B 860abec](https://huggingface.co/facebook/VGGT-1B/tree/860abec7937da0a4c03c41d3c269c366e82abdf9)。每组两张 336 × 224 的图像，不提供内参。两组 ±0.48 米横移的旋转误差为 0.49°、0.47°，平移方向误差为 4.23°、4.68°。两帧共用真值中位深度对齐后，深度 AbsRel 为 0.0169、0.0252，估计位移仍仅 0.311、0.345 米。静止对照仍有 0.0012 米伪位移。文件映射花费 37.6 秒，首次前向含机械盘缺页和其他任务的 I/O 竞争，耗时 1375.8 秒。其余两次为 18.3、20.8 秒。此结果与单图、已知视角及其他分辨率的实验不可直接排名。未进入浏览器依赖或实时路径。[位姿与对齐统计](../evidence/frontier/vggt.json)
+
 补充实验 `experiments/bearing.py` 只用图像与内参。通过双目本质矩阵得到方向，还需正深度、充分视差和非平面支持。六次移动有两次得到方向，平移方向误差 0.60°、0.27°，旋转误差 0.12°、0.20°。平面、静止、纯旋转与无纹理均拒绝。精确平面曾触发 OpenCV 多项式求解失败，现保留未知状态。方向不能生成世界地标。[方向对照](../evidence/frontier/bearing.json)
 
 `experiments/patch-room.py DIR` 生成参考帧、左右两个视角与纹理不匹配的反例。按[指南](autogenesis.md)运行三次配准，用 `tools/depth-views.js` 依次合并 right、left、weak 到 DIR/room.json。运行 `node experiments/patch-eval.mjs DIR`，最后才读取真实相机位置和解析面参数。相机空间误差门限为深度的 3%，两个方向都要求严格超过面片总像素的 60% 且至少 12 个支持点。没有观测的像素计入分母。
@@ -25,6 +27,14 @@
 原始分割把垂直面与缺失法向混淆，导致[18 个关联中 6 个无法判定](../evidence/frontier/patch-quality-before.json)。初步分离法向后保留 14 个。交线过渡像素仍会产生假条带，改从有三个方向近似一致邻点的内部像素开始生长。使用真实面占比超过 90% 作为独立评估的可分类标准，两组分别保留 10、8 条，均在同一解析面，反例没有合并。[面级对照](../evidence/frontier/patch-quality.json) · [浏览器重新生成](../evidence/frontier/patch-browser.json)。同一张 MoGe 照片的[可编辑估计表面](../evidence/frontier/patch-meanders.json)由 12 变为 4，保留 174,592 个有效深度样本。面片数量不衡量真实物体识别率。
 
 `experiments/openscene.py`、`experiments/concepts.py` 接受对应的本地源码目录，先核对源文件 SHA-256，再单独加载被测函数。双视角横移 ±0.48 米时，投影深度相差超过 10 厘米的样本在默认 25% 阈值下分别为 827、841，调至 3% 后为 0、5。[投影实验](../evidence/frontier/openscene.json)。同帧等分检测会同时落入同一身份，因而本系统遇到多对一时保留歧义。[关联实验](../evidence/frontier/concepts.json)
+
+### 图像级类别对照
+
+[OpenAI CLIP](https://github.com/openai/CLIP/blob/main/LICENSE) 的代码采用 MIT，所用的 [Xenova ONNX 转换版本](https://huggingface.co/Xenova/clip-vit-base-patch32/tree/6b7c523703ae26e39be4b03774966f8571c7f523) 标注 MIT。[上游模型卡](https://github.com/openai/CLIP/blob/main/model-card.md)将部署排除在预期用途之外。训练素材为公开网络图文对，未取得训练集或通用输出再许可证明。只做本机研究。
+
+`python experiments/clip-cards.py DIRECTORY evidence/spatial/cognition.json` 检查目录内的 tokenizer.json、preprocessor_config.json 和两个量化编码器的 SHA-256，再用 CPU 执行。依赖 Pillow、NumPy、tokenizers 和 onnxruntime。共 155,846,147 字节。整图居中裁剪，三种前缀的正负提示词分别归一化并取均值，按两个余弦相似度之差判定。提示词与 0、0.01 两个判定点在对照前固定。两次运行 41 个标注对的分差完全一致。第二次加载 1.66 秒，编码文字 0.17 秒，17 张图解码与视觉推断合计 1.94 秒。
+
+[分组结果](../evidence/frontier/clip-cards.json)中原有 14 张照片的精确率与召回率为 6/7、6/20。零阈值时降至 5/8、5/20，提高至 0.01 时为 2/4、2/20。另三张多模态样本在只看图片时从 1/2、1/2 变为 2/5、2/2。样本过少，且已有历史对照，不能用来声明泛化能力。整图存在性不能放置三维对象，不接入默认识别。
 
 ## 编译与世界
 
@@ -35,5 +45,7 @@
 真实 Chromium 以旧、新、新、旧顺序启动，每次对同一场景编辑 12 次，每次与强制全重建指纹核对。24 对样本的编辑中位值 360.55 → 179.00 ms，p95 395.10 → 353.60 ms。验证中位值 223 → 47.35 ms，回收后 JS 堆中位值 8,619,322 → 8,755,266 字节。并发负载下的开发机短测，未涵盖任意世界或长时寿命。[汇总](../evidence/frontier/editor.json)由 `node tools/editor-summary.js` 生成。原始观测位于同目录的 editor-*.json。
 
 使用游戏实际导出的[融雪](../evidence/frontier/snowmelt.json)和[河口](../evidence/frontier/estuary.json)轨迹进行再编译与逐弦扫掠。[偏航反例](../evidence/frontier/deviation.json)明确标记了人为位移。修订适用范围见[指南](autogenesis.md)。[中心线扫描](../evidence/frontier/corridors.json)在两种地貌、五个种子和 66、132 米每秒下运行，共检查 70,160 条弦。所有案例的默认开口均无接触。这一检查使用解析中心线，不代表驾驶成功率。
+
+更长的无操舵对照发现护盾已修改轨迹终点，原先仅检查修正后的位置会漏掉接触。保留旧反例。游戏版本 [e94e6cb](https://github.com/styayur/Skimmer-Scraper/commit/e94e6cb1fc9f632b52432b902aaa49887c8e5420) 同时记录目标与修正位置。用 3.26 米护盾包络在第 [1847](../evidence/frontier/snowmelt-contact.json) 和 [1232](../evidence/frontier/estuary-contact.json) 步复现桥面接触。四种拱门开口都无法解决。现在只对唯一命中拱肋的记录试改，两个反例各由四次降为一次验证。[偏航反例再测](../evidence/frontier/arch-witness.json)仍在第 168、191 步命中两根不同拱肋，单侧多 16 米后通过该段扫掠。
 
 [布局编辑器](../evidence/frontier/layouts2.png)的[浏览器记录](../evidence/frontier/layouts2.json)涵盖停止、预览、撤销与生成。每轮上限三种方案，相同布局去重，干道重叠的方案保留原因并禁止选择。

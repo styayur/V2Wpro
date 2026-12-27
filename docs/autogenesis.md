@@ -50,7 +50,7 @@ node tools/tidal-feedback.js JIELLIUQ_THREE_ENTRY flight.json
 node tools/tidal-feedback.js JIELLIUQ_THREE_ENTRY flight.json --stress
 ```
 
-第一条验证记录的相邻采样点之间的球体扫掠，第二条只对无碰撞记录人为加入横向偏差用于反例。游戏的 impacts 按时间递增。attempts 是最多 256 个接触前目标和包络的同序前缀。每项包括 tick、target 和 envelope，取值 hull（3.20 米）或 shield（3.26 米）。先在原版复查碰撞前的运动，再检查修正后的轨迹。任一事件缺失或无法复现，结果为 UNKNOWN，revision 为空。动态平台在两端变换至平台局部参考系。只在中央列接触后试更大的开口，保留相邻列。响应中的 revision 给出可分享主题与种子，null 表示没有候选通过。NO_CONTACT 仅适用于被检查的弦段。内部、未加载区域与记录之外的轨迹都属于未知范围。越出走廊、错版、错误出生点、异常位移会拒绝分析。诊断记录不能当作输入回放或实测安全认证。
+第一条验证记录的相邻采样点之间的球体扫掠，第二条只对无碰撞记录人为加入横向偏差用于反例。游戏的 impacts 按时间递增。attempts 是最多 256 个接触前目标和包络的同序前缀。每项包括 tick、target 和 envelope，取值 hull（3.20 米）或 shield（3.26 米）。先在原版复查碰撞前的运动，再检查修正后的轨迹。任一事件缺失或无法复现，结果为 UNKNOWN，revision 为空。动态平台在两端变换至平台局部参考系。用接触点在原始三角形上定位所属表面。只在唯一命中中央拱肋时试更大的开口，保留相邻列。桥面、运动平台、表面交线或缺少接触点时不试改拱门。响应中的 revision 给出可分享主题与种子，null 表示没有候选通过。NO_CONTACT 仅适用于被检查的弦段。内部、未加载区域与记录之外的轨迹都属于未知范围。越出走廊、错版、错误出生点、异常位移会拒绝分析。诊断记录不能当作输入回放或实测安全认证。
 
 ## English quick start
 
