@@ -26,4 +26,6 @@
 
 真实 Chromium 以旧、新、新、旧顺序启动，每次对同一场景编辑 12 次，每次与强制全重建指纹核对。24 对样本的编辑中位值 360.55 → 179.00 ms，p95 395.10 → 353.60 ms。验证中位值 223 → 47.35 ms，回收后 JS 堆中位值 8,619,322 → 8,755,266 字节。并发负载下的开发机短测，未涵盖任意世界或长时寿命。[汇总](../evidence/frontier/editor.json)由 `node tools/editor-summary.js` 生成。原始观测位于同目录的 editor-*.json。
 
-使用游戏实际导出的[融雪](../evidence/frontier/snowmelt.json)和[河口](../evidence/frontier/estuary.json)轨迹进行再编译与逐弦扫掠。[偏航反例](../evidence/frontier/deviation.json)明确标记了人为位移。修订适用范围见[指南](autogenesis.md)。
+使用游戏实际导出的[融雪](../evidence/frontier/snowmelt.json)和[河口](../evidence/frontier/estuary.json)轨迹进行再编译与逐弦扫掠。[偏航反例](../evidence/frontier/deviation.json)明确标记了人为位移。修订适用范围见[指南](autogenesis.md)。[中心线扫描](../evidence/frontier/corridors.json)在两种地貌、五个种子和 66、132 米每秒下运行，共检查 70,160 条弦。所有案例的默认开口均无接触。这一检查使用解析中心线，不代表驾驶成功率。
+
+[布局编辑器](../evidence/frontier/layouts2.png)的[浏览器记录](../evidence/frontier/layouts2.json)涵盖停止、预览、撤销与生成。每轮上限三种方案，相同布局去重，干道重叠的方案保留原因并禁止选择。

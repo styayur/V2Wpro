@@ -1,7 +1,7 @@
 import {local as t} from './locale.js';
 import {el,box,button,field,save} from './popover.js';
 import {brief,migrate,validateSemantic,solve,compileSemantic} from '../src/semantic.js';
-import {createVerifier} from '../src/semantic-study.js';
+import {createVerifier,semanticCandidates} from '../src/semantic-study.js';
 const {verify:verifySemantic}=createVerifier();
 import {depthScene} from '../src/depth-scene.js';
 import {inspectFrame,structure,photograph,film} from '../src/observations.js';
@@ -31,7 +31,64 @@ export function semanticEditor(source,start,selected){
   const details=el('details');
   details.append(el('summary',t('Edit constraints and evidence','修订约束与证据')),raw,
     button(t('Read changes','读取修改'),()=>{d=structuredClone(validateSemantic(JSON.parse(raw.value)));refresh()},'semantic-read'));
-  const mark=()=>{raw.value=JSON.stringify(d,null,2)};
+  const study=el('details','',{id:'semantic-options'});
+  const choices=box('semantic-choices');
+  const progress=el('p','',{role:'status'});
+  let token=0;
+  const invalidate=()=>{
+    token++;compare.dataset.busy='false';choices.replaceChildren();progress.textContent='';
+    compare.textContent=t('Evaluate layouts','比较布局');
+  };
+  const mark=()=>{invalidate();raw.value=JSON.stringify(d,null,2)};
+  const compare=button(t('Evaluate layouts','比较布局'),async()=>{
+    const running=compare.dataset.busy==='true';
+    invalidate();
+    compare.dataset.busy='false';
+    if(running)return;
+    const ticket=token,original=structuredClone(d);
+    const candidates=semanticCandidates(original,3,{joint:true});
+    const seen=new Set(),rows=[];
+    compare.dataset.busy='true';
+    compare.textContent=t('Stop','停止');
+    try{
+      for(let i=0;i<3;i++){
+        progress.textContent=t('Checking mesh ','检查网格 ')+(i+1)+' / 3';
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        if(!panel.isConnected||ticket!==token)return;
+        const row=candidates.next().value;
+        const identity=JSON.stringify(row.doc);
+        if(!seen.has(identity)){rows.push(row);seen.add(identity)}
+      }
+      const valid=rows.filter(x=>!x.failures.length).sort((a,b)=>b.score-a.score);
+      progress.textContent=valid.length+' / '+rows.length+t(' distinct layouts passed',' 个不同布局通过验证');
+      for(const row of rows){
+        const label=t('Layout ','方案 ')+(row.index+1);
+        if(row.failures.length){
+          const reason=String(row.failures[0]).replace(/ arterial$/,t(' overlaps a main road',' 与干道重叠'));
+          choices.append(el('p',label+' · '+reason));
+          continue;
+        }
+        const score=row.score.toFixed(2);
+        const heading=t('Preview ','预览')+label+' · '+score;
+        const preview=button(heading,()=>{
+          if(ticket!==token)return;
+          restore=structuredClone(d);undo.disabled=false;
+          undo.textContent=t('Undo preview','撤销预览');
+          d=structuredClone(row.doc);
+          refresh();study.open=false;
+          status.textContent=label+t(' preview · Generate to apply',' 预览 · 验证并生成后应用');
+          map.scrollIntoView({block:'nearest'});
+        },'semantic-choice-'+row.index);
+        choices.append(preview);
+      }
+    }finally{
+      if(ticket===token){compare.dataset.busy='false';compare.textContent=t('Evaluate layouts','比较布局')}
+    }
+  },'semantic-compare');
+  study.append(el('summary',t('Compare possible layouts','候选布局')),
+    el('p',t('Three trials. Locked objects stay fixed. Check a preview before generating.',
+      '尝试三种布局，保留锁定对象。先预览，再决定是否生成。')),compare,progress,choices);
+  study.ontoggle=()=>{if(!study.open){invalidate();compare.dataset.busy='false'}};
   const draw=()=>{
     const node=d.objects[objects.selectedIndex],edge=d.relations[edges.selectedIndex];
     const index=new Map(d.objects.map(o=>[o.id,o]));
@@ -146,11 +203,12 @@ export function semanticEditor(source,start,selected){
       const checked=verifySemantic(compileSemantic(doc).project);
       if(checked.failures.length)throw Error(checked.failures.join(' · '));
       restore=d;undo.disabled=false;d=doc;refresh();
+      undo.textContent=t('Undo optimization','撤销优化');
       status.textContent=t('Preview · cost ','预览 · 代价 ')+initial.penalty+' → '+best.penalty+
         t(' · Generate to apply',' · 验证并生成后应用');
     }catch(error){status.textContent=error.message}
   },'semantic-optimize');
-  panel.append(map,field(t('Relation lines','显示关系线'),overlay),field(t('Object','对象'),objects),facts,field(t('Relations','空间关系'),edges),form,status,optimize,undo,details,
+  panel.append(map,field(t('Relation lines','显示关系线'),overlay),field(t('Object','对象'),objects),facts,field(t('Relations','空间关系'),edges),form,status,optimize,undo,study,details,
     button(t('Check and generate','验证并生成'),async()=>{
       const confirmed=performance.now();
       status.textContent=t('Checking triangles…','正在检查三角网格…');

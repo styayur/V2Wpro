@@ -4,7 +4,7 @@
 
 ## 创作
 
-用 Node 24 运行 `npm ci`、`npm run build`。在本地站点打开「浏览」中的素材入口，选图、视频、文本、GLB 或 .depth.json，进入「空间关系」。检查对象证据、未知字段和约束，调整尺寸、位置或类别后生成。可在对象编辑器导出语义图。生成后从操作菜单回到语义编辑器。
+用 Node 24 运行 `npm ci`、`npm run build`。在本地站点打开「浏览」中的素材入口，选图、视频、文本、GLB 或 .depth.json，进入「空间关系」。检查对象证据、未知字段和约束，调整尺寸、位置或类别后生成。展开「候选布局」可比较三个几何方案，锁定对象不会移动。检查重叠原因，在可用方案中点选预览，撤销后可重新生成。可在对象编辑器导出语义图。生成后从操作菜单回到语义编辑器。
 
 单图深度是相机空间估计。没有标定锚点时，世界比例保持 UNKNOWN。正光轴深度 z 对应右手相机空间 ((u−cx)z/fx, (cy−v)z/fy, −z)。零深度、零置信度和异常值代表缺失。处理深度边沿时暂停跨边求法线。切平面残差用于切割连通面片，编辑器将大面片投影成最多 12 个平台或岩体代理。代理的类别、尺度、支撑与遮挡都需要核对。倒伏、镜面和无纹理物体容易发生误合并。
 
@@ -51,4 +51,4 @@ node tools/tidal-feedback.js JIELLIUQ_THREE_ENTRY flight.json --stress
 
 ## English quick start
 
-Build with Node 24 using `npm ci` and `npm run build`. In the reference panel, select a local .depth.json file and choose Spatial relationships. Review inferred scale and category before generating. The optional offline Python commands above require a trusted local environment. No model weights ship in the browser. Use the SDK example to compare verified candidates and restore a scoped editing session. In the experimental game press K to save a flight. Run the first feedback command against an installed Jielliuq Three entry. The returned revision names a seed and versioned route. Only recorded chords were examined. See [research notes and measured limits](frontier-research.md).
+Build with Node 24 using `npm ci` and `npm run build`. In the reference panel, select a local .depth.json file and choose Spatial relationships. Review inferred scale and category before generating. Expand Compare possible layouts to evaluate, preview and undo a verified candidate. The optional offline Python commands above require a trusted local environment. No model weights ship in the browser. Use the SDK example to compare verified candidates and restore a scoped editing session. In the experimental game press K to save a flight. Run the first feedback command against an installed Jielliuq Three entry. The returned revision names a seed and versioned route. Only recorded chords were examined. See [research notes and measured limits](frontier-research.md).

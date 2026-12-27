@@ -1,0 +1,51 @@
+import {chromium} from 'playwright';
+import {serve} from '../src/server.js';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const host=await serve('dist');
+const browser=await chromium.launch({channel:'chromium',args:['--use-angle=d3d11','--ignore-gpu-blocklist']});
+const page=await browser.newPage({viewport:{width:1200,height:820},locale:'zh-CN'});
+const errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+page.setDefaultTimeout(60000);
+const click=id=>page.locator('#'+id).click();
+const doc=async()=>JSON.parse(await page.inputValue('#semantic-json'));
+try{
+  await page.goto(host.url);
+  await page.waitForFunction(()=>window.v2w?.stats.tiles===81&&!v2w.stats.pending);
+  await click('browse');await click('references');
+  await page.fill('#brief','河流东岸园区内三座塔，连接道路');
+  await click('semantic-analyze');await page.waitForSelector('#semantic-plan');
+  const before=await doc();
+  const open=()=>page.locator('#semantic-options summary').click();
+  await open();
+  await page.evaluate(()=>{
+    const b=document.querySelector('#semantic-compare');
+    b.click();b.click();
+  });
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  assert.equal(await page.locator('.semantic-choices button').count(),0);
+  await click('semantic-compare');
+  await page.waitForSelector('.semantic-choices button');
+  const options=await page.locator('.semantic-choices button').allTextContents();
+  assert.ok(options.length>=2);
+  await page.locator('.semantic-choices button').last().scrollIntoViewIfNeeded();
+  await page.screenshot({path:process.argv[2]});
+  await page.locator('.semantic-choices button').last().click();
+  const after=await doc();
+  assert.notDeepEqual(before,after);
+  await click('semantic-revert');
+  assert.deepEqual(await doc(),before);
+  await open();await click('semantic-compare');
+  await page.waitForSelector('.semantic-choices button');
+  await page.locator('.semantic-choices button').last().click();
+  await click('semantic-compile');
+  await page.waitForFunction(()=>v2w.project.sources.some(s=>s.kind==='semantic')&&!v2w.stats.pending);
+  assert.deepEqual(errors,[]);
+  const report={browser:browser.version(),options,cancelled:true,undoExact:true,generated:true,errors};
+  console.log(report);
+  fs.writeFileSync(process.argv[3],JSON.stringify(report,null,2)+'\n');
+}catch(e){
+  console.error(e.message,(await page.locator('#menu').innerText()).slice(-400),errors);
+  throw e;
+}finally{await browser.close();host.close()}

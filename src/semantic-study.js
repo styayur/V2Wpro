@@ -173,10 +173,8 @@ function verify(project,cache){
 
 // Repair only unlocked design coordinates after a failed candidate. Keep
 // all other rules fixed, including the seed and constraints.
-export function searchSemantic(input,budget=4,{joint=false}={}){
+export function* semanticCandidates(input,budget=4,{joint=false}={}){
   if(!Number.isInteger(budget)||budget<1||budget>8)throw Error('Budget must be 1..8');
-  const history=[];
-  let best=null;
   for(let i=0;i<budget;i++){
     const doc=structuredClone(input);
     const row={index:i,doc,failures:[]};
@@ -201,9 +199,14 @@ export function searchSemantic(input,budget=4,{joint=false}={}){
       const metrics=verifySemantic(project);
       row.metrics=metrics;row.failures=metrics.failures;
       row.score=metrics.score-2*warnings.length-Math.abs(dz)*.01-(joint?solve(doc).softPenalty:0);
-      if(!row.failures.length&&(!best||row.score>best.score))best=row;
     }catch(e){row.failures.push(e.message)}
-    history.push(row);
+    yield row;
   }
+}
+
+export function searchSemantic(input,budget=4,options={}){
+  const history=Array.from(semanticCandidates(input,budget,options));
+  let best=null;
+  for(const row of history)if(!row.failures.length&&(!best||row.score>best.score))best=row;
   return {version:'v2w-study/1',budget,history,best};
 }
