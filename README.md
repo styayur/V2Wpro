@@ -77,7 +77,7 @@ For a new video, ingest local files and run `node cli.js analyze` to produce a t
 
 Run `npm test` with FFmpeg on PATH (or set FFMPEG to its executable), then `npx playwright install chromium`. `npm run evaluate` plays the legacy studies; `node tools/morph-evaluate.js` exercises the spatial worlds. The release contains screenshots, recordings, draw statistics, return-trip and memory observations. Install the agent workflow by copying skills/v2wpro into the target project's .agents/skills/ directory.
 
-Three.js is the shipped renderer. Streamed views keep a moving window of nine physical tiles and 72 visual proxies. The WorldIR interpreters render finite scenes. The source and original assets are MIT licensed. Preview and redistribution of third-party media follow the source-specific credits. [Credits](examples/CREDITS.md) · [MIT License](LICENSE) · [Historical WorldIR 1.0 specification](docs/worldir.md)
+Three.js is the shipped renderer. Streamed views keep a moving window of nine physical tiles and 72 visual proxies. The WorldIR interpreters render finite scenes. The [web application](web/LICENSE) ships under AGPL-3.0-only. The [SDK and original assets](LICENSING.md) remain MIT. Preview and redistribution of third-party media follow the source-specific credits. [Credits](examples/CREDITS.md) · [MIT License](LICENSE) · [Historical WorldIR 1.0 specification](docs/worldir.md)
 
 ## Flight studies
 

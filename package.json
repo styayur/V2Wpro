@@ -15,7 +15,7 @@
     "type": "git",
     "url": "git+https://github.com/styayur/V2Wpro.git"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only AND MIT",
   "type": "module",
   "bugs": {
     "url": "https://github.com/styayur/V2Wpro/issues"
