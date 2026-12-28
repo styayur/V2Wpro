@@ -20,6 +20,21 @@ function visit(relative) {
   }
 }
 visit("");
+// The Pages action changes the entry point. Seal it with the exact same
+// receipt used for the public source link, before any previews are added.
+if (process.env.REQUIRE_SITE_SOURCE === "true" || files["source-info.json"] || files["source-info.html"]) {
+  const read = name => readFileSync(path.join(dir, name), "utf8");
+  const receipt = JSON.parse(read("source-info.json"));
+  const repo = "styayur/V2Wpro";
+  const source = "https://github.com/" + repo + "/tree/" + commit;
+  const info = read("source-info.html");
+  if (receipt.repository !== repo || receipt.commit !== commit || receipt.source !== source ||
+      !files["index.html"] || receipt.indexSha256 !== files["index.html"] ||
+      !read("index.html").includes('href="./source-info.html"') ||
+      ![source, source + "/LICENSE", source + "/LICENSING.md", source + "/licensing.json"]
+        .every(url => info.includes('href="' + url + '"')))
+    throw Error("Invalid source disclosure for this site");
+}
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 writeFileSync(
   path.join(dir, "build-manifest.json"),
