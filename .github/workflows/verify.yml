@@ -99,7 +99,7 @@ jobs:
             python tools/preview.py pages
           fi
       - name: Link the staged site to this source revision
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.expected_sha == github.sha
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.expected_sha == github.sha && !inputs.rollback_091
         uses: styayur/portfolio-governance/actions/pages@7ee9c3edb9829c1c8d81e135580f819583f7d179
         with:
           directory: pages
