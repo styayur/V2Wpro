@@ -1,0 +1,81 @@
+name: Verify published Autogenesis
+on:
+  push:
+    branches: [codex/frontier-pages-qa]
+permissions:
+  contents: read
+jobs:
+  production:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      SITE: https://styayur.github.io/V2Wpro/
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: source
+          ref: 6c593d00b5788447f831f81a0a5c383c83be2118
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+      - name: Install locked browser tools
+        working-directory: source
+        run: |
+          npm ci
+          if ($LASTEXITCODE) { throw 'npm ci' }
+          npx playwright install chromium
+      - name: Validate every deployed file against the accepted manifest
+        id: installed
+        working-directory: source
+        run: |
+          node tools/verify-deployment.js $env:SITE dist
+          if ($LASTEXITCODE) { throw 'Public site verification' }
+          if ((Get-FileHash dist/build-manifest.json).Hash -ne '2f933ce33c25c3ccea7b0bea68293739b75bd21ab33d98fa250ce62b38834340') { throw 'Unexpected site' }
+          New-Item -ItemType Directory -Path ../online | Out-Null
+          Copy-Item -LiteralPath dist/build-manifest.json -Destination ../online
+      - name: Desktop and touch in both languages
+        working-directory: source
+        run: node tools/sandbox-evaluate.js $env:SITE ../online/live
+      - name: Open every world from the public site
+        if: ${{ !cancelled() && steps.installed.outcome == 'success' }}
+        working-directory: source
+        run: node tools/check-worlds.js $env:SITE ../online/all-online
+      - name: Semantic editor
+        if: ${{ !cancelled() && steps.installed.outcome == 'success' }}
+        working-directory: source
+        run: node tools/semantic-play.js $env:SITE ../online/semantic
+      - name: Mixed media and project migration
+        if: ${{ !cancelled() && steps.installed.outcome == 'success' }}
+        working-directory: source
+        run: node tools/fusion-play.js $env:SITE ../online/fusion
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: ${{ !cancelled() && steps.installed.outcome == 'success' }}
+        id: legacy
+        with:
+          repository: styayur/Skimmer-Scraper
+          ref: 2de63391af87535e1068ff553feb0f05a7b8a67e
+          path: game
+          persist-credentials: false
+      - name: Build Skimmer 0.18 from its exact commit
+        if: ${{ !cancelled() && steps.legacy.outcome == 'success' }}
+        id: game
+        working-directory: game
+        run: |
+          npm ci
+          if ($LASTEXITCODE) { throw 'Skimmer dependencies' }
+          npm run build
+      - name: Export and fly both static regions
+        if: ${{ !cancelled() && steps.game.outcome == 'success' }}
+        working-directory: source
+        run: node tools/region-play.js $env:SITE ../game ../online/region
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: ${{ !cancelled() && steps.installed.outcome == 'success' }}
+        with:
+          name: published-site
+          if-no-files-found: error
+          path: online
