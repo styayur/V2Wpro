@@ -94,6 +94,12 @@ jobs:
       - run: node tools/stamp-site.js
         env:
           REQUIRE_SITE_SOURCE: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.expected_sha == github.sha && !inputs.rollback_091 }}
+      - uses: styayur/portfolio-governance/actions/build-receipt@78607e42d125af76dce2f88b5925d9794cb28e0a
+        with:
+          directory: dist
+          inputs: |
+            package-lock.json
+            LICENSE
       - name: Assemble the reviewed site and pinned previews
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.expected_sha == github.sha
         env:
