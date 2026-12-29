@@ -1,26 +1,24 @@
 # V2Wpro · Autogenesis · 0.13.0
 
+[Open the world editor](https://styayur.github.io/V2Wpro/) · [Download an offline build](https://github.com/styayur/V2Wpro/releases/latest) · [Field manual](docs/manual.md) · [简体中文](README.zh-CN.md)
+
+V2Wpro generates 3D worlds from editable rules. Start above a floating archipelago. Select a terrace, follow a winding route or cut through a cavern. Use **B** for the library, **E** for actions and **i** for the field manual. Change a rule in Genesis, compare the result and export a project or a static GLB of the nine physical tiles. The local reference tool suggests rules from sampled video, images, GLB metadata and a brief. Review every suggestion before treating it as a design decision.
+
+Export a JSON backup before editing. On first use, 0.13.0 can read libraries from 0.10.0 or earlier. It saves projects in a separate library. Keep the original library and source files.
+
 [Autogenesis guide](docs/autogenesis.md) covers local depth packets, incremental verification, bounded world edits and flight-based revisions. See the [release notes](docs/release-0.13.0.md) and [published builds](https://github.com/styayur/V2Wpro/releases).
-
-[Web editor](https://styayur.github.io/V2Wpro/) · [0.10 offline build](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0) · [0.10 notes](docs/release-0.10.0.md) · [Contracts and limits](docs/convergence.md)
-
-[Migration and SDK](docs/sdk.md) · [Beta.1 archive](https://styayur.github.io/V2Wpro/preview/convergence/)
 
 On mobile the world fills the available viewport. Tap the layers icon for the library, sliders for tools and i for language and help. For Copper Quays or Snowmelt Reach use **Save & export → Skimmer GLB** to fly a static region in Skimmer 0.18.0.
 
-Export your original JSON before editing. Import files from the [RC preview](https://styayur.github.io/V2Wpro/preview/convergence-rc/) through the library.
+## Try a route edit
 
 Import Confluence Basin. Press E, choose Genesis and check gallery clearance. Select the upper gallery and hold W until contact. Release W, reopen the check and compare the extensions. Export the review or apply the proposal. Fly west again for 50 m and release W. Reopen the check to see the result. Look back toward the entrance or undo the edit in Genesis.
 
 Import [Parallax Gorge](examples/spatial/falls/project.json) or [Twin Crossings](examples/spatial/quays/project.json) from the library. Choose **E → Genesis → Spatial relationships** to preview a layout before generating it. [Research and limits](docs/spatial.md)
 
-[Earlier Alpha.3 preview](https://styayur.github.io/V2Wpro/preview/spatial-cognition/) · [Offline downloads](https://github.com/styayur/V2Wpro/releases) · [Field manual](docs/manual.md) · [Alpha.3 notes](docs/release-0.10.0-alpha.3.md)
-
-Use **B → From references** to select [the aerial](examples/meanders.jpg) and [the basin brief](examples/fusion/basin.txt) together. Choose Spatial relationships. Inspect the linked observations and any conflicts. Import [Confluence Basin](examples/fusion/basin/project.json) or [Stratified Citadel](examples/fusion/citadel/project.json) directly from the library. Keep your originals. Stable reads the 0.9.1 library on first use. Subsequent saves go to a separate library. Export a backup before switching versions. [Protocol and measurements](docs/fusion.md) · [Stable site](https://styayur.github.io/V2Wpro/)
+Use **B → From references** to select [the aerial](examples/meanders.jpg) and [the basin brief](examples/fusion/basin.txt) together. Choose Spatial relationships. Inspect the linked observations and any conflicts. Import [Confluence Basin](examples/fusion/basin/project.json) or [Stratified Citadel](examples/fusion/citadel/project.json) directly from the library. Keep your originals. [Protocol and measurements](docs/fusion.md) · [Stable site](https://styayur.github.io/V2Wpro/)
 
 ![Twin Crossings](evidence/spatial/quays.jpg)
-
-Start above a floating archipelago. Select a terrace, follow a winding route or cut through a cavern. Use **B** for the library, **E** for actions and **i** for the field manual. Change a rule in Genesis, compare the result and export a project or a static GLB of the nine physical tiles. The local reference tool suggests rules from sampled video, images, GLB metadata and a brief. Review every suggestion before treating it as a design decision.
 
 [Snowmelt Reach](https://styayur.github.io/V2Wpro/?world=snowmelt&seed=66107) and [Copper Quays](https://styayur.github.io/V2Wpro/?world=estuary&seed=8131) share a watershed, ecology and two connected underground galleries. Follow a valley into a market, across a bridge or down a shaft. Inspect an object with E. B → From references → Extract spatial plan makes an editable graph from a single input. The original colour study remains available.
 
@@ -83,4 +81,8 @@ Three.js is the shipped renderer. Streamed views keep a moving window of nine ph
 
 [Vertical Core](docs/urbanogenesis.md) · [Continuum District](docs/continuum.md) · [Flight qualification](docs/contact-study.md) · [Verdant Abyss](docs/verdant-abyss.md)
 
-This checkout targets 0.10.0. See [published releases](https://github.com/styayur/V2Wpro/releases) for packaged versions.
+## Earlier builds and previews
+
+[0.10 offline build](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0) · [0.10 notes](docs/release-0.10.0.md) · [Contracts and limits](docs/convergence.md) · [Migration and SDK](docs/sdk.md) · [Beta.1 archive](https://styayur.github.io/V2Wpro/preview/convergence/) · [Earlier Alpha.3 preview](https://styayur.github.io/V2Wpro/preview/spatial-cognition/) · [Alpha.3 notes](docs/release-0.10.0-alpha.3.md)
+
+Export your original JSON before editing. Import files from the [RC preview](https://styayur.github.io/V2Wpro/preview/convergence-rc/) through the library.

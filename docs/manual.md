@@ -1,5 +1,7 @@
 # Convergence · 0.10.0 · Field manual
 
+This manual preserves the 0.10.0 controls and preview links. For 0.13.0, start with the [Autogenesis guide](autogenesis.md) and back up your project JSON before editing.
+
 ## Convergence controls
 
 Layers opens the library, sliders opens tools and i opens language and help. The viewport follows browser resizing. Request native fullscreen explicitly in tools and exit there or using browser controls. Use the [SDK and migration guide](sdk.md) for storage recovery and the edit, export, fly and revise workflow.
