@@ -1,26 +1,24 @@
 # V2Wpro · 自生世界 · 0.13.0
 
+[打开世界编辑器](https://styayur.github.io/V2Wpro/) · [下载离线版](https://github.com/styayur/V2Wpro/releases/latest) · [中文手册](docs/manual.zh-CN.md) · [English](README.md)
+
+V2Wpro 用规则生成可探索的三维世界。从天穹群岛出发，选中台地，沿曲面漫游，或切开地形查看洞厅。按 **B** 打开世界库，**E** 操作当前世界，**i** 查看手册。在 Genesis 里修改规则、对比结果，保存工程或把九块近景导出为静态 GLB。可用本地视频抽帧、图片、文字和 GLB 统计生成规则建议，逐项复核后再用于创作。
+
+修改前先导出工程 JSON。0.13.0 首次打开时可读取 0.10.0 或更早的世界库，新工程保存在独立库中。保留旧库和原始素材。
+
 [自生世界指南](docs/autogenesis.md)介绍本机深度图导入、增量验证、有限范围编辑与航迹驱动修订。详见[本版说明](docs/release-0.13.0.md)及[已发行版本](https://github.com/styayur/V2Wpro/releases)。
-
-[打开正式版](https://styayur.github.io/V2Wpro/) · [0.10 离线包](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0) · [0.10 说明](docs/release-0.10.0.md) · [契约和已知限制](docs/convergence.md)
-
-[工程迁移与 SDK](docs/sdk.md) · [历史 Beta.1](https://styayur.github.io/V2Wpro/preview/convergence/)
 
 手机默认铺满可用视口。轻触图层图标打开世界库，滑杆图标打开工具，i 查看说明和切换语言。在河口或融雪工程中选择「保存与导出 → Skimmer 飞行区」，导出可在 Skimmer 0.18.0 本地飞行的静态区域。
 
-编辑前请先导出原始 JSON。可从世界库导入 [RC 预览](https://styayur.github.io/V2Wpro/preview/convergence-rc/)导出的文件。
+## 试改一条航线
 
 导入汇流盆地工程，按 E 打开生成规则，选择检查洞廊净空。进入上层洞廊后按 W 向西直飞，触碰后松开，重新检查净空。比较延伸距离，导出复核记录或应用方案。沿同一方向复飞约 50 米后松开，复查触碰情况。可回望入口并撤销修改。
 
 从世界库导入[视差峡谷](examples/spatial/falls/project.json)或[双桥台城](examples/spatial/quays/project.json)。按 **E → 生成规则 → 空间关系**，先预览优化，再决定是否生成。[研究与限制](docs/spatial.md)
 
-[查看历史 Alpha.3](https://styayur.github.io/V2Wpro/preview/spatial-cognition/) · [下载离线版](https://github.com/styayur/V2Wpro/releases) · [中文手册](docs/manual.zh-CN.md) · [Alpha.3 说明](docs/release-0.10.0-alpha.3.md)
-
-按 **B → 从素材生成**，同时选择 [河曲航拍](examples/meanders.jpg) 与 [盆地描述](examples/fusion/basin.txt)，再点「空间关系」。检查联结后的来源和冲突。也可从世界库直接导入 [汇流盆地](examples/fusion/basin/project.json) 或 [层城](examples/fusion/citadel/project.json)。正式版首次读取 0.9.1 世界库，保存时写入独立世界库。切换版本前请先导出备份。[协议与实测](docs/fusion.md) · [稳定站点](https://styayur.github.io/V2Wpro/)
+按 **B → 从素材生成**，同时选择 [河曲航拍](examples/meanders.jpg) 与 [盆地描述](examples/fusion/basin.txt)，再点「空间关系」。检查联结后的来源和冲突。也可从世界库直接导入 [汇流盆地](examples/fusion/basin/project.json) 或 [层城](examples/fusion/citadel/project.json)。[协议与实测](docs/fusion.md) · [稳定站点](https://styayur.github.io/V2Wpro/)
 
 ![双桥台城](evidence/spatial/quays.jpg)
-
-从天穹群岛出发，选中台地，沿曲面漫游，或切开地形查看洞厅。按 **B** 打开世界库，**E** 操作当前世界，**i** 查看手册。在 Genesis 里修改规则、对比结果，保存工程或把九块近景导出为静态 GLB。可用本地视频抽帧、图片、文字和 GLB 统计生成规则建议，逐项复核后再用于创作。
 
 [雪融长谷](https://styayur.github.io/V2Wpro/?world=snowmelt&seed=66107)和[铜岸港](https://styayur.github.io/V2Wpro/?world=estuary&seed=8131)共享流域、生态和双层地下通道。沿河走到市集，穿过桥隧或进入暗河。B → 从素材生成 → 提取空间布局可编辑场景图。旧版配色研究保留。
 
@@ -72,4 +70,10 @@ node cli.js preview .v2w/reading-rooms.json
 
 [垂直核心城区](docs/urbanogenesis.md) · [连续体城区](docs/continuum.md) · [飞行验证](docs/contact-study.md) · [翠渊](docs/verdant-abyss.md)
 
-当前源码为 0.10.0。[网页应用](web/LICENSE) 采用 AGPL-3.0-only，[SDK 和原创素材](LICENSING.md) 保留 MIT，第三方素材按[来源说明](examples/CREDITS.md)使用。
+[网页应用](web/LICENSE) 采用 AGPL-3.0-only，[SDK 和原创素材](LICENSING.md) 保留 MIT，第三方素材按[来源说明](examples/CREDITS.md)使用。
+
+## 旧版下载与预览
+
+[0.10 离线包](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0) · [0.10 说明](docs/release-0.10.0.md) · [契约和已知限制](docs/convergence.md) · [工程迁移与 SDK](docs/sdk.md) · [历史 Beta.1](https://styayur.github.io/V2Wpro/preview/convergence/) · [查看历史 Alpha.3](https://styayur.github.io/V2Wpro/preview/spatial-cognition/) · [Alpha.3 说明](docs/release-0.10.0-alpha.3.md)
+
+编辑前请先导出原始 JSON。可从世界库导入 [RC 预览](https://styayur.github.io/V2Wpro/preview/convergence-rc/)导出的文件。
