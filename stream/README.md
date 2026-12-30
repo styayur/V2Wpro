@@ -1,6 +1,24 @@
-# V2W Stream 0.14.0 · Cosmogenesis
+# V2W Stream 0.15.0 · Mnemosyne
 
-Use `v2w-stream/cosmos` for new coasts. This subpath has no runtime dependencies. Keep the seed, theme, package version and full rules with the recording. The compact `v2w014-` keys only identify worlds with default rules.
+## Persistent coasts / 持久海岸
+
+The dependency-free `/memory` entry accepts 220 m signed cells. Store the complete JSON. `atlasIdentity` serializes the exact generator, theme, seed, rules and brushes for cache comparison. Tick, visits, traffic and flight results stay outside geometry identity. `v2w015-` keys identify a theme only. The Atlas uses deterministic fields. Imported 0.14 projects continue to use `/cosmos`.
+
+```js
+import {makeAtlas, reviseAtlas, atlasTile, atmosphereAt, readAtlas} from 'v2w-stream/memory'
+const a = makeAtlas('highport', 8131)
+const b = reviseAtlas(a, {kind: 'style', x: -1, z: 0, radius: 3, age: .7, verticality: 1.35})
+const restored = readAtlas(JSON.parse(JSON.stringify(b)))
+console.log(atlasTile(restored, -1, 0).positions, atmosphereAt(restored, -110, 110))
+```
+
+Apply each edit outside active movement. Publish only after refreshing affected collision owners. Keep `revision` for scheduling, and compare `atlasIdentity` before reusing keys across undo branches. An atlas contains up to 96 district edits, 48 style centres, 32 reversible local changes, 256 recently visited cells and 72 flight records. Read [memory.d.ts](memory.d.ts) for the event fields. `proposeAtlas` returns a separate candidate. Test it before applying. For compatible Tidal 0.13 logs, use `/repair` with Three.js 0.187.0 and the Jielliuq 0.10.0 adapter. Only a REPAIRED result supports a world-only retry. Load the returned edits with `/repair-tile` and keep the original terrain for undo.
+
+独立的 `/memory` 接口采用 220 米有符号区块，`atmosphereAt` 接收绝对米制坐标。请保存完整 JSON。短键仅确定主题，`atlasIdentity` 给出几何配置的规范序列。时钟、交通、到访与航迹统计不改变地形。容量上限为 96 处街区、48 处风格、32 步可撤销局部修改、256 个最近访问区块及 72 条飞行记录。建议在飞行间隙应用新地形并刷新碰撞体。候选风格与当前世界分开，需重新试飞。潮汐 0.13 原始航迹可用原 Jielliuq 0.10.0 适配器和 `/repair` 求解，仅 REPAIRED 可用 `/repair-tile` 直接修改世界后复飞。保留原配方以撤销。
+
+## Cosmogenesis coast contract
+
+Use `v2w-stream/cosmos` for the 0.14 coast recipe. This subpath has no runtime dependencies. Keep the seed, theme, package version and full rules with the recording. The compact `v2w014-` keys only identify worlds with default rules.
 
 ```js
 import {cosmosTile, cosmosSpawn, cosmosPath, cosmosRules, cosmosEnvelope} from 'v2w-stream/cosmos'

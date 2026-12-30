@@ -99,9 +99,10 @@ export function cosmosRoute(theme,seed,input){
 // A fault belt gives the cliffs their large-scale direction. A tributary is
 // addressed by its absolute catchment and side. Its width and cut grow toward
 // the sea. Fan material is placed at the mouth only. No tile-local flood fill.
-function landscape({r,f}){
+function landscape({r,f,climate}){
   const {noise,unit}=f;
   return (x,z)=>{
+    const weather=climate?.(x,z);
     const u=x-110,d=Math.abs(u),side=Math.sign(u);
     const fault=d+125*Math.sin(z/370+side)+90*(noise(x,z,370,84)-.5);
     const fold=.5+.5*Math.cos(fault/85);
@@ -114,9 +115,9 @@ function landscape({r,f}){
     const yieldAtMouth=r.rain*(.4+.6*unit(side,catchment,88));
     const runoff=yieldAtMouth*Math.exp(-along/830)*clamp(1-Math.abs(z-axis)/(31+35*yieldAtMouth));
     const sediment=yieldAtMouth*Math.max(0,1-Math.hypot((d-shore)/67,(z-axis)/80));
-    const islands=r.fractures*(.31+.84*noise(x,z,182,28));
+    const islands=(weather?.fractures??r.fractures)*(.31+.84*noise(x,z,182,28));
     const bed=(-18+23*ease(clamp((d-65)/49)))+
-      inland*r.uplift*(45+121*fold+76*(noise(x,z,85,21)-.5)-islands*136);
+      inland*(weather?.uplift??r.uplift)*(45+121*fold+76*(noise(x,z,85,21)-.5)-islands*136);
     const terrain=bed-inland*runoff*70+sediment*15;
     // Grade the quay at the shared coast profile. Fan deposition can rise
     // through the dock or obstruct a freight vessel if clipped by cell only.
@@ -127,18 +128,24 @@ function landscape({r,f}){
     const moisture=clamp(r.rain*(.55+noise(x,z,163,122)*.6)+.45*runoff-.0007*height);
     const temperature=clamp(.84-.0022*height+.17*(noise(x,z,800,51)-.5));
     const access=Math.max(0,1-Math.abs(d-shore)/345)*Math.exp(-Math.max(0,height-9)/120);
-    const density=r.districts.find(t=>t.x===Math.floor(x/size)&&t.z===Math.floor(z/size))?.intensity??r.industry;
+    const density=r.districts.find(t=>t.x===Math.floor(x/size)&&t.z===Math.floor(z/size))?.intensity??weather?.industry??r.industry;
     const pressure=clamp(density*(.28+access+.38*sediment)*(.62+.65*noise(x,z,415,46)));
     return {height,runoff,sediment,moisture,temperature,access,pressure};
   };
 }
 export function coastSurvey(theme,seed,x,z,input){
+  return buildSurvey(theme,seed,x,z,input);
+}
+export function buildSurvey(theme,seed,x,z,input,climate){
   check([x,z].every(v=>Number.isFinite(v)&&Math.abs(v)<=1.1e10),'survey');
-  return landscape(coast(theme,seed,input))(x,z);
+  return landscape({...coast(theme,seed,input),climate})(x,z);
 }
 export function cosmosTile(theme,seed,x,z,far=false,input){
+  return buildCoast(theme,seed,x,z,far,input);
+}
+export function buildCoast(theme,seed,x,z,far,input,climate,form){
   check(cell(x)&&cell(z)&&typeof far==='boolean','cell');
-  const c=coast(theme,seed,input),m=mesh(theme,seed,x,z,far),sample=landscape(c);
+  const c=coast(theme,seed,input),m=mesh(theme,seed,x,z,far),sample=landscape({...c,climate});
   const X=x*size,Z=z*size,lots=[],trace=[],biomes={};
   const details={trees:0,waterCells:0,openings:0,subterranean:0};
   const patch=(kind,i,draw)=>m.patch([kind,x,z,i].join('.'),draw);
@@ -175,7 +182,7 @@ export function cosmosTile(theme,seed,x,z,far=false,input){
       border.forEach((v,k)=>face(center,v,border[(k+1)%border.length]));
     }
   });
-  coastalStructures({...c,seed,x,z,X,Z,m,theme,far,sample,patch,lots,trace,details});
+  coastalStructures({...c,form,seed,x,z,X,Z,m,theme,far,sample,patch,lots,trace,details});
   const liquid=new Float32Array([0,0,0,0,0,size,size,0,0,size,0,0,0,0,size,size,0,size]);
   return {...m.finish(cosmosVersion),x,z,far,liquid,lots,trace,details,biomes};
 }

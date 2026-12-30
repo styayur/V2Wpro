@@ -5,6 +5,7 @@ import {tint} from './mesh.js';
 // and the host's contact queries. The sea skin is the only visual-only layer.
 export function coastalStructures(ctx){
   const {m,r,f,x,z,X,Z,theme,far,path,envelope,sample,lots,trace,patch,details}=ctx;
+  const {verticality=1,age=0}=ctx.form??{};
   const industrial=theme==='shipyard',alpine=theme==='highport';
   const unit=(i,k)=>f.unit(x,z,i,k);
   const slate=0x284557,jade=0x518f94,foam=0xe7e4ce,brass=0xf7b35f;
@@ -22,7 +23,21 @@ export function coastalStructures(ctx){
     m.loft([section(a,radius),section(b,end)],[color]);
   }
   function tower(u,y,v,w,h,d,i){
-    const walls=tint(slate,jade,unit(i,134)),roof=unit(i,91)>.5?brass:foam;
+    const walls=tint(tint(slate,jade,unit(i,134)),0xba8462,age*.8);
+    const roof=tint(unit(i,91)>.5?brass:foam,0x844e41,age);
+    // Increasing age replaces selected mid-rise blocks with paired gables.
+    // Use a stable lot rank instead of making the entire district switch era
+    // on one threshold. Keep the roof inside the original lot footprint.
+    if(age>unit(i,710)){
+      const eave=h*(.84-.19*age);
+      block(u,y,v,w,eave,d,walls);
+      for(const sign of [-1,1]){
+        const a=u+sign*w*.25;
+        m.loft([ring(a,y+eave,v,w*.25,d*.5),ring(a,y+h,v,w*.025,d*.5)],[roof,brass]);
+        if(!far)block(a,y+eave*.12,v+d*.47,w*.24,eave*.6,d*.08,slate);
+      }
+      m.stats.buildings++;return;
+    }
     if(industrial&&h<36&&unit(i,50)<.55){
       // Sawtooth skylights, with a high face toward the loading apron.
       block(u,y,v,w,.7*h,d,walls);
@@ -132,7 +147,7 @@ export function coastalStructures(ctx){
             const v=20+(i+.5)*r.baySpacing;
             if(crossing&&Math.abs(v-95)<21)continue;
             if(industrial&&(i+z+side)%3===0)crane(u,6.7,v,-side);
-            else tower(u,6.7,v,19,10+unit(i+side*200,4)*local*(alpine?103:24),r.baySpacing*.67,i);
+            else tower(u,6.7,v,19,(10+unit(i+side*200,4)*local*(alpine?103:24))*verticality,r.baySpacing*.67,i);
           }
         });
       }else if(unit(side,901)<.77)patch('wind',side,()=>turbine(u,0,154,side));
@@ -178,7 +193,7 @@ export function coastalStructures(ctx){
     const chance=a.pressure/(1+slope*.55);
     if(y>1&&unit(k,21)<chance){
       const base=Math.max(y,...grades)+1,w=pitch*(.48+unit(k,54)*.27),d=pitch*.68;
-      const h=(.23+unit(k,87)**2)*(alpine?141:industrial?67:34)*(.6+a.pressure*.54);
+      const h=(.23+unit(k,87)**2)*(alpine?141:industrial?67:34)*(.6+a.pressure*.54)*verticality;
       const zone=industrial&&a.access>.54?'foundry':alpine?'terrace':'village';
       patch(zone,k,()=>{
         const root=Math.min(y,...grades)-9;
