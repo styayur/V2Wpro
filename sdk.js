@@ -1,5 +1,7 @@
+export {repairTidalFlights,parseTidalRepair,repairedTidalTile} from './stream/repair.js';
+export * from './stream/memory.js';
 export {createAgent} from './src/agent.js';
-export {readProject,makeProject} from './src/project.js';
+export {readProject,makeProject,makeAtlasProject} from './src/project.js';
 export {compileSemantic,brief,validateSemantic} from './src/semantic.js';
 export {verifySemantic,createVerifier} from './src/semantic-study.js';
 export {spatialQuery} from './src/spatial-query.js';
@@ -16,3 +18,4 @@ export {depthViews} from './src/depth-views.js';
 export {depthScene} from './src/depth-scene.js';
 export {surveyCoast} from './src/survey.js';
 export {inferCoast} from './src/coast-inverse.js';
+export {planPassage,crossingForecast,flyCourse,runCourse} from './src/course.js';

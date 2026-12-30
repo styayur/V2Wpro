@@ -1,3 +1,4 @@
+import {atlasTile} from '../stream/memory.js';
 import {isCosmos,cosmosSpawn,cosmosTile} from '../stream/cosmos.js';
 import {geometryRules,readProject} from './project.js';
 import {geography,geoEntry,isGeo,size} from '../stream/index.js';
@@ -12,7 +13,7 @@ export function flightRegion(input){
   const {theme,seed}=project,rules=geometryRules(project.rules);
   const tiles=[];
   for(let x=-1;x<=1;x++)for(let z=-1;z<=1;z++){
-    const {positions,colors}=isCosmos(theme)?cosmosTile(theme,seed,x,z,false,rules):geography(theme,seed,x,z,rules,false);
+    const {positions,colors}=project.atlas?atlasTile(project.atlas,x,z):isCosmos(theme)?cosmosTile(theme,seed,x,z,false,rules):geography(theme,seed,x,z,rules,false);
     // Both consumers must receive the same non-degenerate triangles.
     // Classify after Float32 translation, as in the static collision adapter.
     const world=positions.map((n,i)=>n+(i%3===0?x*size:i%3===2?z*size:0));

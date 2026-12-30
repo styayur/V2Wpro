@@ -1,3 +1,4 @@
+import {atlasTile} from '../stream/memory.js';
 import {isCosmos,cosmosTile,cosmosPath,cosmosEnvelope} from '../stream/cosmos.js';
 import {Triangle,Vector3} from 'three';
 import {basin,geography,stage,watershed,network,size,geoPose} from '../stream/index.js';
@@ -12,7 +13,7 @@ const coord=x=>Math.floor(x/size);
 // for plots, vegetation and grading. Links also read endpoint lifts.
 // Preserve ordering and the complete river, road and gallery inputs.
 export function packetKey(project,rules,x,z){
-  if(isCosmos(project.theme))return JSON.stringify([project.generator,project.theme,project.seed,x,z,rules]);
+  if(isCosmos(project.theme))return JSON.stringify([project.generator,project.theme,project.seed,x,z,rules,project.atlas?.styles]);
   const {plan,paths=[],...global}=rules;
   const dependencies=plan.map(n=>{
     if(n.kind==='bend'||n.kind==='waypoint'||coord(n.x)===x&&coord(n.z)===z)return n;
@@ -33,7 +34,7 @@ export function inspector(project,cache){
     if(!tiles.has(key)){
       if(tiles.size>=99)throw RangeError('99 tile budget');
       const build=()=>{
-        const p=isCosmos(theme)?cosmosTile(theme,seed,x,z,false,rules):geography(theme,seed,x,z,rules);
+        const p=project.atlas?atlasTile(project.atlas,x,z):isCosmos(theme)?cosmosTile(theme,seed,x,z,false,rules):geography(theme,seed,x,z,rules);
         return Object.assign(p,tileBounds(p.positions));
       };
       const p=cache?cache(packetKey(project,rules,x,z),build):build();

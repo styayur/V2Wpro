@@ -87,6 +87,8 @@ export async function buildSite(out = "dist", custom) {
   });
   const notices = [
     "three",
+    "three-mesh-bvh",
+    "jielliuq",
     "ajv",
     "fast-deep-equal",
     "fast-uri",

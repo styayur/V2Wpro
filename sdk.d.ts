@@ -1,3 +1,7 @@
+import type {Atlas} from './stream/memory.js';
+export {repairTidalFlights,parseTidalRepair,repairedTidalTile} from './stream/repair.js';
+export * from './stream/memory.js';
+export function makeAtlasProject(input:Atlas,name?:string):Project & {atlas:Atlas};
 import type {CosmosTheme,CosmosRules} from './stream/cosmos.js';
 import type {Theme,GeoTheme,Rules,GeoRules} from './stream/index.js';
 export * from './src/agent.js';
@@ -5,7 +9,7 @@ export type Point=[number,number,number];
 export type View={mode:'orbit'|'overview'|'flight'|'detail'|'section'|'surface'|'lower',position:Point,target:Point,cut:number};
 export type Settings=(Rules|GeoRules|CosmosRules)&Partial<Record<'water'|'sunlight'|'mist'|'warmth'|'speed'|'radius',number>>;
 interface Envelope {format:'v2w-project/1',name:string,generator:string,seed:number,sources:object[],view:View|null}
-export interface Project extends Envelope {theme:Theme|GeoTheme|CosmosTheme,rules:Settings}
+export interface Project extends Envelope {theme:Theme|GeoTheme|CosmosTheme,rules:Settings,atlas?:Atlas}
 export interface LegacyProject extends Envelope {theme:'local',ir:object}
 export interface Semantic {version:'v2w-semantic/1',seed:number,theme:GeoTheme,sources:object[],objects:object[],relations:object[],intent:object,regions:object[],constraints:object[],measurements:object[],shots:object[]}
 export function readProject(input:unknown):Project|LegacyProject;
@@ -65,3 +69,15 @@ export function inferCoast(input:{cloud?:PointCloud;glb?:Uint8Array;doc?:Semanti
   project:Project;evidence:{components:number;metric:'UNKNOWN'|'declared';override:boolean;repetition:
     {status:'UNKNOWN';reason:string}|{status:'INFERRED';pitch:number;axis:[number,number];holes:number;rms:number;members:number[]}}
 };
+import type {Flight} from './stream/memory.js';
+export type Forecast={id:string;origin:Point;velocity:Point;radius:number;drift?:number;through:number};
+export type Passage={fraction:number;delay:number;axial:number;arrival:number;
+  tightest:null|{id:string;at:number;margin:number};status:'CLEAR'|'BLOCKED'|'UNKNOWN'};
+export function planPassage(atlas:Atlas,obstacles:Forecast[],options?:{fractions?:number[];delays?:number[]}):{
+  status:Passage['status'];choice:Passage|null;trials:Passage[];staticMargin:number;outside:'UNKNOWN'};
+export function crossingForecast(atlas:Atlas):Forecast[];
+export type Trial={status:'FINISHED'|'IMPACT'|'UNKNOWN';flight:Flight;points:Point[];
+  witness:{from:Point;intended:Point;point:Point}|null;controls:{lead:number;speed:number;wing:number}};
+export function flyCourse(atlas:Atlas,strategy:Flight['strategy']):Trial;
+export function runCourse(atlas:Atlas,rounds?:number):{
+  format:'v2w-course/1';atlas:Atlas;trials:Array<Trial & {atlas:Atlas;reason:string}>};
