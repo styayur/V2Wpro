@@ -1,9 +1,12 @@
+import {geometryRules} from './project.js';
+import {isCosmos,cosmosTile,cosmosSpawn} from '../stream/cosmos.js';
 import {generateTile,generateOutlook,tideway,size,themes,streamSpawn,geoEntry,geography,isGeo} from '../stream/index.js';
 import {createGlbWriter} from './glb-writer.js';
 
 // The stream consumer owns this 8x8 triangulation. Like Skimmer, use the
 // (0,1)–(1,0) diagonal and preserve every sample on distant boundaries.
 export function packet({theme,seed,rules,x,z,far,generator}) {
+  if(isCosmos(theme))return cosmosTile(theme,seed,x,z,far,rules);
   if(isGeo(theme))return geography(theme,seed,x,z,rules,far);
   const replay=generator==='v2w-stream/1@0.8.0'?'0.8.0':undefined;
   const tile=far?generateOutlook(theme,seed,x,z,rules):generateTile(theme,seed,x,z,rules,replay);
@@ -41,7 +44,7 @@ export function exportTiles(tiles,project,flightEntry) {
   if(flightEntry)extras.flightEntry=flightEntry;
   else if(tiles.some(t=>!t.far&&t.x===0&&t.z===0)){
     const {theme,seed}=project;
-    const {x,y,z}=isGeo(theme)?xyz(geoEntry(theme)):streamSpawn(theme,seed).position;
+    const {x,y,z}=isCosmos(theme)?cosmosSpawn(theme,seed,geometryRules(project.rules)).position:isGeo(theme)?xyz(geoEntry(theme)):streamSpawn(theme,seed).position;
     extras.flightEntry={version:1,position:[x,y,z],toward:[x,y,z-60]};
   }
   const writer=createGlbWriter(gltf);

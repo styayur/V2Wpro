@@ -9,7 +9,7 @@ import schema from '../schema/project-1.json' with {type:'json'};
 const sample=()=>makeProject('estuary',8131);
 test('Stable imports RC edits and keeps the 0.9.1 and preview shelves isolated',()=>{
   assert.equal(previousLibraryKey,'v2w.library.toposemantics.stable.1');
-  assert.equal(libraryKey,'v2w.library.toposemantics.autogenesis.1');
+  assert.equal(libraryKey,'v2w.library.toposemantics.cosmogenesis.1');
   const p=compileSemantic(brief('tower')).project;
   const old={...p,generator:'v2w-geography/1@0.10.0-rc.1'};
   assert.deepEqual(readProject(old),old);
@@ -111,9 +111,9 @@ test('a denied relation field cannot change committed state or replay',async()=>
   assert.deepEqual(replay(s.export()).doc,d);
 });
 
-test('0.13 reads 0.10 without rewriting its generator, recovery copy or previews',()=>{
+test('0.14 reads 0.10 without rewriting its generator, recovery copy or previews',()=>{
   const p=compileSemantic(brief('tower')).project;
-  assert.equal(p.generator,'v2w-geography/1@0.13.0');
+  assert.equal(p.generator,'v2w-geography/1@0.14.0');
   const prior={...p,generator:'v2w-geography/1@0.10.0'};
   assert.deepEqual(readProject(prior),prior);
   assert.deepEqual(flightRegion(prior).colliders,flightRegion(p).colliders);

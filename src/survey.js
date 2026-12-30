@@ -1,6 +1,7 @@
+import {isCosmos,cosmosTile,cosmosPath,cosmosEnvelope} from '../stream/cosmos.js';
 import {Triangle,Vector3} from 'three';
 import {basin,geography,stage,watershed,network,size,geoPose} from '../stream/index.js';
-import {geometryRules} from './project.js';
+import {geometryRules,readProject} from './project.js';
 import {compileScene} from './scene.js';
 import {tileBounds,outside,coordinatesPerGroup} from './tile-index.js';
 const round=x=>Math.round(x*1000)/1000;
@@ -11,6 +12,7 @@ const coord=x=>Math.floor(x/size);
 // for plots, vegetation and grading. Links also read endpoint lifts.
 // Preserve ordering and the complete river, road and gallery inputs.
 export function packetKey(project,rules,x,z){
+  if(isCosmos(project.theme))return JSON.stringify([project.generator,project.theme,project.seed,x,z,rules]);
   const {plan,paths=[],...global}=rules;
   const dependencies=plan.map(n=>{
     if(n.kind==='bend'||n.kind==='waypoint'||coord(n.x)===x&&coord(n.z)===z)return n;
@@ -25,13 +27,13 @@ export function packetKey(project,rules,x,z){
 
 export function inspector(project,cache){
   const {theme,seed}=project,rules=geometryRules(project.rules);
-  const model=basin(theme,seed,rules),tiles=new Map();
+  const model=isCosmos(theme)?null:basin(theme,seed,rules),tiles=new Map();
   function tile(x,z){
     const key=x+','+z;
     if(!tiles.has(key)){
       if(tiles.size>=99)throw RangeError('99 tile budget');
       const build=()=>{
-        const p=geography(theme,seed,x,z,rules);
+        const p=isCosmos(theme)?cosmosTile(theme,seed,x,z,false,rules):geography(theme,seed,x,z,rules);
         return Object.assign(p,tileBounds(p.positions));
       };
       const p=cache?cache(packetKey(project,rules,x,z),build):build();
@@ -163,4 +165,17 @@ export function iterate(g,budget=4){
     }catch(error){history.push({k,failures:[error.message]})}
   }
   return {best,history};
+}
+
+// The design curve is sampled at the same longitudinal stations as the deck.
+// Every point of each chord is within the midpoint sphere. Add the standard
+// M Δz² / 8 interpolation remainder for the continuous route between stations.
+export function surveyCoast(input){
+  const p=readProject(input),{theme,seed}=p;
+  if(!isCosmos(theme))throw RangeError('Cosmos world required');
+  const r=geometryRules(p.rules),envelope=cosmosEnvelope(theme,seed,r);
+  const path=cosmosPath(theme,seed,r),geometry=inspector(p);
+  const stations=Array.from({length:265},(_,i)=>path(180-10*i));
+  const route=geometry.path(stations,r.hull+envelope.curvature*100/8,1.5);
+  return {envelope,route,scope:'static design curve',outside:'UNKNOWN'};
 }

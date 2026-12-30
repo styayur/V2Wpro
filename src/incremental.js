@@ -1,3 +1,4 @@
+import {isCosmos} from '../stream/cosmos.js';
 import {geometryRules} from './project.js';
 import {basinWidth} from '../stream/basin.js';
 import {isGeo,size} from '../stream/index.js';
@@ -10,7 +11,17 @@ const key=(x,z)=>x+','+z;
 // A changed watercourse affects downstream terrain and tributary mouths.
 export function dirtyTiles(before,after){
   if(!before||before.generator!==after.generator||before.seed!==after.seed||
-    before.theme!==after.theme||!isGeo(after.theme))return null;
+    before.theme!==after.theme)return null;
+  if(isCosmos(after.theme)){
+    const {districts:a,...old}=geometryRules(before.rules),{districts:b,...next}=geometryRules(after.rules);
+    if(!same(old,next))return null;
+    // Density changes are confined to one cell. Roads, grade and shorelines
+    // are functions of the shared rules and absolute coordinates only.
+    const lookup=rows=>new Map(rows.map(d=>[key(d.x,d.z),d.intensity]));
+    const left=lookup(a),right=lookup(b);
+    return new Set([...left.keys(),...right.keys()].filter(k=>left.get(k)!==right.get(k)));
+  }
+  if(!isGeo(after.theme))return null;
   const {plan:a,paths:p=[],...old}=geometryRules(before.rules);
   const {plan:b,paths:q=[],...next}=geometryRules(after.rules);
   if(!same(old,next))return null;
