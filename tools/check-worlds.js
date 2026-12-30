@@ -1,15 +1,16 @@
+import {cosmosThemes} from '../stream/cosmos.js';
 import { chromium } from 'playwright'
 import { serve } from '../src/server.js'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { themes as legacy, geoThemes } from '../stream/index.js'
-const themes=[...legacy,...geoThemes];
+const themes=[...legacy,...geoThemes,...cosmosThemes];
 const remote = process.argv[2]
 const source = remote ? {url:remote,close(){}} : await serve('dist')
 const output = process.argv[3] ?? (remote ? '.v2w/all-online' : '.v2w/all-local')
 fs.mkdirSync(output,{recursive:true})
 const base=source.url.replace(/\/$/,'')+'/'
-const browser=await chromium.launch({channel:'chromium',args:['--use-angle=d3d11','--enable-webgl','--ignore-gpu-blocklist']})
+const browser=await chromium.launch({channel:'chromium',args:process.platform==='win32'?['--use-angle=d3d11','--enable-webgl','--ignore-gpu-blocklist']:['--enable-unsafe-swiftshader']})
 const page=await browser.newPage({viewport:{width:1240,height:780},locale:'zh-CN'})
 const errors=[],results=[]
 page.on('pageerror',e=>errors.push(e.message))

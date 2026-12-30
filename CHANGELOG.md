@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.0 — Cosmogenesis / 海陆创生
+
+[Shipwright Bay, Glass Strait and Amber Heights](docs/release-0.14.0.md) add motion-aware routes, reversible local density, inverse spacing rules and reciprocal depth registration. 新增三种海岸世界、飞行约束、可撤销的局部分区、节距反演与双向深度配准。
+
 ## v0.10.0 — Convergence / 收敛
 
 [Stable](docs/release-0.10.0.md) accepts RC projects and preserves the earlier library. 正式版可导入 RC 工程，首次读取 0.9.1 世界库，保存时另存。

@@ -1,5 +1,7 @@
 # Convergence · 0.10.0 · Field manual
 
+For 0.14, open B → Shipwright Bay or use From references → Infer coast rules. [Flight controls, local editing and recovery](sea-lanes.md).
+
 This manual preserves the 0.10.0 controls and preview links. For 0.13.0, start with the [Autogenesis guide](autogenesis.md) and back up your project JSON before editing.
 
 ## Convergence controls

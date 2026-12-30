@@ -1,3 +1,4 @@
+import {isCosmos,cosmosThemes} from '../stream/cosmos.js';
 import {createTerrainWorker} from './worker-url.js';
 import {local as t,chinese} from './locale.js';
 import {el,box,alertUser,safe,button,field,save} from './popover.js';
@@ -6,8 +7,10 @@ import {themes as original,geoThemes} from '../stream/index.js';
 import {flightRegion} from '../src/flight-region.js';
 import {readDiagnostic} from '../src/flight-diagnostic.js';
 
-const themes=[...original,...geoThemes];
+const themes=[...original,...geoThemes,...cosmosThemes];
 const catalog={
+  shipyard:['Shipwright Bay','造船湾',8131],strait:['Glass Strait','琉璃海峡',56791],
+  highport:['Amber Heights','琥珀山港',66107],
   'celestial-archipelago':['Celestial Isles','天穹群岛',16838],
   'silk-expanse':['Silk Expanse','流光织野',507816],
   'luminous-subterra':['Luminous Subterra','琥珀天井',16838],
@@ -183,7 +186,7 @@ export function setupLibrary(state,menu,openWorld){
       const longRoute=el('input','',{type:'checkbox',id:'use-transect'});
       const feedback=el('p','',{role:'status'});
       const region=el('input','',{type:'checkbox',id:'use-region'});
-      const supported=['estuary','snowmelt'].includes(state.p.theme);
+      const supported=isCosmos(state.p.theme)||['estuary','snowmelt'].includes(state.p.theme);
       if(supported){
         body.append(button(t('Skimmer GLB','Skimmer 飞行区'),()=>{
           if(state.runtime.stats.pending||state.runtime.stats.lastFailure)throw Error(t('Check terrain coverage','请检查地形覆盖'));
@@ -193,7 +196,7 @@ export function setupLibrary(state,menu,openWorld){
         },'export-region','primary'));
         content.append(el('p',t('Import the static 660 m square in Skimmer’s local library with its original entry. Return the flight report here.','在 Skimmer 本地世界库载入 660 米见方的静态飞行区，保留原入口。将飞行报告带回此处。')),
           field(t('Match report to Skimmer GLB','按 Skimmer 飞行区核对报告'),region));
-      }else content.append(el('small',t('Skimmer flight regions require Estuary or Snowmelt.','Skimmer 飞行区仅支持河口或融雪地貌。')));
+      }else content.append(el('small',t('Use a coastal or watershed world to export a Skimmer region.','海岸及流域世界支持导出 Skimmer 飞行区。')));
       let exporting=false;
       async function flightFile(){
         if(region.checked)return flightRegion(active()).bytes;
