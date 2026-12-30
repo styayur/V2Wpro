@@ -1,39 +1,85 @@
+import {Triangle,Vector3} from 'three';
+import {size} from '../stream/field.js';
 import {repairedTidalTile} from '../stream/repair-tile.js';
 import {tidalTile} from '../stream/tidal.js';
 import {local as t} from './locale.js';
 import {el,box,button,field,save} from './popover.js';
 import {experiment} from './experiment.js';
 
-// Compare the actual projected triangles of the named owner. Avoid drawing
-// a fitted opening from the solver's offsets, which would hide a bad patch.
+// Slice through both endpoints and the closest point of the original rib.
+// Projecting a whole bent loft onto XY can obscure a real opening at depth.
+// The clearance readout uses all triangles in 3D, independent of this cut.
 function projection(plan,contact){
   const {theme,seed,opening}=plan;
   const cell=Number(contact.feature.split('.')[3]);
   const before=tidalTile(theme,seed,0,cell,false,opening);
   const after=repairedTidalTile(theme,seed,0,cell,false,plan);
   const canvas=el('canvas','',{width:568,height:320,id:'rib-profile'});
-  const ctx=canvas.getContext('2d'),{intended,actual}=contact;
-  function draw(tile,label){
-    ctx.setTransform(1,0,0,1,0,0);
-    ctx.fillStyle='#101e2a';ctx.fillRect(0,0,568,320);
-    ctx.fillStyle='#fbf7e4';ctx.font='bold 24px system-ui';ctx.fillText(label,14,32);
-    ctx.translate(284,160);ctx.scale(13,-13);ctx.translate(-intended.x,-intended.y);
-    ctx.lineWidth=.08;ctx.strokeStyle='#abc9d6';ctx.fillStyle='#4e717f';
-    const span=tile.spans.find(row=>row.id===contact.feature),p=tile.positions;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  const {intended,actual}=contact;
+  const origin=new Vector3(intended.x,intended.y,intended.z-cell*size);
+  const shift=new Vector3().copy(actual).sub(intended);
+  const zero=new Vector3();
+  function profile(tile){
+    const span=tile.spans.find(row=>row.id===contact.feature);
+    const closest=new Vector3(),point=new Vector3(),triangles=[];
+    let distance=Infinity;
     for(let k=span.first*3;k<span.end*3;k+=9){
-      ctx.beginPath();ctx.moveTo(p[k],p[k+1]);ctx.lineTo(p[k+3],p[k+4]);ctx.lineTo(p[k+6],p[k+7]);
-      ctx.closePath();ctx.fill();ctx.stroke();
+      const vertices=[0,3,6].map(d=>new Vector3().fromArray(tile.positions,k+d).sub(origin));
+      triangles.push(vertices);
+      new Triangle(...vertices).closestPointToPoint(zero,point);
+      if(point.length()<distance){distance=point.length();closest.copy(point)}
     }
-    for(const [point,r,tint] of [[actual,3.2,'#6bffe1'],[intended,contact.envelope==='shield'?3.26:3.2,'#ffad5a']]){
-      ctx.strokeStyle=tint;
-      ctx.lineWidth=.2;ctx.beginPath();ctx.arc(point.x,point.y,r,0,Math.PI*2);ctx.stroke();
-      ctx.fillStyle=tint;ctx.beginPath();ctx.arc(point.x,point.y,.17,0,Math.PI*2);ctx.fill();
+    return {triangles,closest,distance};
+  }
+  const left=profile(before),right=profile(after);
+  const u=left.distance>1e-8?left.closest.normalize():new Vector3(1,0,0);
+  const v=shift.clone().addScaledVector(u,-shift.dot(u));
+  if(v.lengthSq()<1e-12){
+    if(Math.abs(u.y)<.9)v.set(0,1,0);else v.set(0,0,1);
+    v.addScaledVector(u,-v.dot(u));
+  }
+  v.normalize();
+  const n=new Vector3().crossVectors(u,v);
+  const project=p=>[p.dot(u),p.dot(v)];
+  const bodyRadius=contact.envelope==='shield'?3.26:3.2;
+  function frame({triangles,distance},label){
+    ctx.resetTransform();ctx.setLineDash([]);
+    ctx.fillStyle='#0c2030';ctx.fillRect(0,0,568,320);
+    ctx.fillStyle='#fbf7e4';ctx.font='bold 24px system-ui';ctx.fillText(label,15,32);
+    ctx.fillStyle='#9dbccd';ctx.font='20px system-ui';ctx.fillText('1 m',48,303);
+    ctx.translate(224,160);ctx.scale(24,-24);
+    ctx.fillRect(-8.6,-5.75,1,.09);
+    const line=(a,b)=>{ctx.beginPath();ctx.moveTo(...project(a));ctx.lineTo(...project(b));ctx.stroke()};
+    ctx.strokeStyle='#d5e6ec';ctx.lineWidth=.15;
+    for(const triangle of triangles){
+      const cut=[];
+      for(let i=0;i<3;i++){
+        const a=triangle[i],b=triangle[(i+1)%3],s=a.dot(n),t=b.dot(n);
+        if(Math.abs(s)<1e-9)cut.push(a);
+        if(s*t<0)cut.push(a.clone().lerp(b,s/(s-t)));
+      }
+      for(let i=1;i<cut.length;i++)line(cut[i-1],cut[i]);
+      if(cut.length===3)line(cut[2],cut[0]);
     }
+    for(const [center,r,color,dash] of [[zero,bodyRadius,'#ffb562',[]],[shift,3.2,'#66ead5',[.33,.16]]]){
+      ctx.strokeStyle=color;ctx.fillStyle=color;ctx.setLineDash(dash);
+      ctx.lineWidth=.13;ctx.beginPath();ctx.arc(...project(center),r,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.arc(...project(center),.14,0,Math.PI*2);ctx.fill();
+    }
+    const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);
+    return {pixels,distance};
   }
   const original=t('Original','原始'),candidate=t('Candidate','候选');
-  draw(after,candidate);
-  return box('content',canvas,box('bar',
-    button(original,()=>draw(before,original),'original-rib'),button(candidate,()=>draw(after,candidate),'candidate-rib')));
+  const prior=frame(left,original),next=frame(right,candidate);
+  const text=el('output','',{id:'rib-distance'});
+  function draw({pixels,distance}){
+    ctx.putImageData(pixels,0,0);
+    text.textContent=t('Intent to rib','意图终点至拱肋')+' · '+distance.toFixed(3)+' m / r '+bodyRadius.toFixed(2)+' m';
+  }
+  draw(next);
+  return box('content',canvas,text,box('bar',
+    button(original,()=>draw(prior),'original-rib'),button(candidate,()=>draw(next),'candidate-rib')));
 }
 
 export function repairPanel(menu){
@@ -74,7 +120,7 @@ export function repairPanel(menu){
       }
       list.onchange=refresh;refresh();
       panel.append(field(t('Recorded impact','碰撞记录'),list),display,
-        el('small',t('XY projection · orange intent, green outcome. The depth axis is omitted.','XY 投影 · 橙色为意图，绿色为实测结果。图中省略深度轴。')));
+        el('small',t('Section through the intended and measured endpoints. Orange is intent, dashed green is outcome. The distance is measured in 3D.','沿预期和实测终点剖切。橙色为意图，绿色虚线为实测结果。距离按三维网格计算。')));
     }
     for(const e of plan.edits){
       const tag=e.side===1?t('Right','右侧'):t('Left','左侧');
@@ -88,6 +134,7 @@ export function repairPanel(menu){
   menu.show(t('Tidal replay','潮汐重放'),box('content',
     el('small',t('Choose 1–6 complete Tidal 0.13 logs with the same seed, theme and opening. Replay is local. The open project stays unchanged.',
       '选择 1 至 6 条主题、种子和开口一致的潮汐 0.13 完整航迹。本地执行重放，保留当前工程。')),
+    el('a',t('Download the Snowmelt example','下载雪融航迹示例'),{href:'./examples/tidal/snowmelt-original-flight.json',download:'snowmelt-original-flight.json'}),
     files,field(t('Extra clearance · m','附加余量 · 米'),margin),
     field(t('Allowed track offset · m','允许航迹偏移 · 米'),steer),
     el('small',t('Leave at zero for a world-only retry. Choose the original recipe in Skimmer to undo. Test again after importing.',

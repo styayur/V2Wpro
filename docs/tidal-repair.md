@@ -1,8 +1,8 @@
 # Local arch revisions · 拱肋局部修订
 
-Open **E → Tidal replay** on a streamed world. Choose the [recorded Snowmelt flight](../examples/tidal/snowmelt-original-flight.json) and click **Solve & replay**. Leave the permitted track offset at zero for a world-only correction. The figure is an XY projection of the actual owner triangles. Compare **Original** and **Candidate**. Orange shows the requested endpoint and green shows its measured outcome. Depth is omitted, so rely on the 3D replay for contact. Save the analysis and, only when available, the local repair JSON. The solver leaves the open project untouched. To undo in a host, return to the original opening and remove the revision.
+Open **E → Tidal replay** on a streamed world. Choose the [recorded Snowmelt flight](../examples/tidal/snowmelt-original-flight.json) and click **Solve & replay**. Leave the permitted track offset at zero for a world-only correction. The cut contains both recorded endpoints and the nearest point on the original rib. Compare **Original** and **Candidate**. Orange shows the requested endpoint and dashed green shows its measured outcome. The distance uses the full 3D rib. The replay checks motion over the entire chord. Save the analysis and, only when available, the local repair JSON. The solver leaves the open project untouched. To undo in a host, return to the original opening and remove the revision.
 
-在流式世界中按 **E → 潮汐重放**，选择[雪融原始记录](../examples/tidal/snowmelt-original-flight.json)并「求解并重放」。偏移量为零时只修改世界。对比「原始」与「候选」，图中投影的是该拱肋的实际三角网格。橙色表示预期终点，绿色表示实测结果。二维投影未显示深度，接触以三维重放为准。可保存分析结果，满足条件时另存局部修订 JSON。求解不会覆盖当前工程。宿主端恢复原开口、取消该修订即可撤销。
+在流式世界中按 **E → 潮汐重放**，选择[雪融原始记录](../examples/tidal/snowmelt-original-flight.json)并「求解并重放」。偏移量为零时只修改世界。对比「原始」与「候选」，剖面通过两个终点及原拱肋的最近点。橙色表示预期终点，绿色虚线表示实测结果。距离按完整三维网格计算，整段接触以重放为准。可保存分析结果，满足条件时另存局部修订 JSON。求解不会覆盖当前工程。宿主端恢复原开口、取消该修订即可撤销。
 
 Use `repairTidalFlights([log], ChunkedWorldAdapter)` from the stream package's
 `/repair` entry and the original Jielliuq 0.10 adapter. One to six complete

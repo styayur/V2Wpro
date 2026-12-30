@@ -2,6 +2,7 @@
 // or a deployed release. Original contact at tick 589 is from v0.13.0.
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {serve} from '../src/server.js';
 import {readAtlas,readProject,atlasIdentity,flightRegion,parseTidalRepair} from '../sdk.js';
@@ -65,9 +66,13 @@ try{
   assert.equal(study.status,'REPAIRED');assert.equal(study.contacts[0].tick,589);
   row.contact=study.contacts[0];row.checked=study.checked;
   assert.notDeepEqual(row.contact.intended,row.contact.actual);
-  const pixel=()=>page.locator('#rib-profile').evaluate(c=>c.toDataURL());
+  const pixel=async()=>createHash('sha256').update(await page.locator('#rib-profile').evaluate(c=>c.toDataURL())).digest('hex');
+  row.clearance=await page.locator('#rib-distance').innerText();
   const image=await pixel();await click('original-rib');assert.notEqual(await pixel(),image);
+  row.prior=await page.locator('#rib-distance').innerText();
+  assert.notEqual(row.clearance,row.prior);
   await click('candidate-rib');assert.equal(await pixel(),image);
+  assert.equal(await page.locator('#rib-distance').innerText(),row.clearance);
   await page.screenshot({path:out+'/repair.jpg',quality:89});
   const plan=JSON.parse(await download('save-repair'));
   row.repair=parseTidalRepair(plan,'snowmelt',8131);

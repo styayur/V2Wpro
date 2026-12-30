@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {makeProject,readProject,makeAtlasProject,flightRegion,planPassage,crossingForecast,runCourse,flyCourse} from 'v2wpro';
 import {makeAtlas,readAtlas,reviseAtlas,atlasIdentity,atmosphereAt,atlasTile,atlasKey,readAtlasKey,
@@ -154,4 +155,22 @@ test('a close left subinterval does not conceal a proven hit on the other half',
   assert.equal(failed.status,'IMPACT');
   const {point}=failed.witness;
   assert(inspector(makeAtlasProject(failed.atlas)).distance(...point)<=failed.atlas.rules.hull);
+});
+
+// Computed with the untouched 0.14.0 tarball, independently of this module.
+// Cover both full-detail and proxy cells. Project identity alone is not
+// enough to detect a changed shape in an old replay.
+test('0.14 snapshots retain the original positions, colours and water',()=>{
+  for(const [theme,seed,expected] of [
+    ['shipyard',8131,'d108ed82a79997b92271a38d52782aca905561750810ac3d0da4a583ff9f100b'],
+    ['strait',56791,'43fe1b24443a592325458976876fb54ca6741e601cd89ca31aec086a52102997'],
+    ['highport',66107,'4717c21ef1a9b020b35ff065e75ce6d8e29ac46d7b749be225d1a98c7cf467f1']
+  ]){
+    const digest=createHash('sha256');
+    for(const [x,z,far] of [[0,0,false],[-1,-1,false],[1,0,true]]){
+      const tile=cosmosTile(theme,seed,x,z,far);
+      for(const buffer of [tile.positions,tile.colors,tile.liquid])digest.update(buffer);
+    }
+    assert.equal(digest.digest('hex'),expected);
+  }
 });
