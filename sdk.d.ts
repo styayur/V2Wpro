@@ -72,6 +72,7 @@ export function inferCoast(input:{cloud?:PointCloud;glb?:Uint8Array;doc?:Semanti
 import type {Flight} from './stream/memory.js';
 export type Forecast={id:string;origin:Point;velocity:Point;radius:number;drift?:number;through:number};
 export type Passage={fraction:number;delay:number;axial:number;arrival:number;
+  blockedBy:null|{id:string;at:number;upperMargin:number};
   tightest:null|{id:string;at:number;margin:number};status:'CLEAR'|'BLOCKED'|'UNKNOWN'};
 export function planPassage(atlas:Atlas,obstacles:Forecast[],options?:{fractions?:number[];delays?:number[]}):{
   status:Passage['status'];choice:Passage|null;trials:Passage[];staticMargin:number;outside:'UNKNOWN'};

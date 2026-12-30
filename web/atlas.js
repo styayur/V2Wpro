@@ -22,9 +22,12 @@ function trials(state,accept){
     const {choice,status,trials}=answer;
     const initial=trials[0];
     result.append(el('output',t('First attempt','首次尝试')+' · '+initial.status+' → '+status,{id:'passage-result'}));
+    const hit=initial.blockedBy;
+    if(hit)result.append(el('small',hit.id+' · ≈ '+hit.at.toFixed(3)+' s · '+
+      t('clearance ≤ ','净空 ≤ ')+(Math.ceil(hit.upperMargin*1000)/1000).toFixed(3)+' m',{id:'passage-witness'}));
     if(choice)result.append(el('p',t('Enter after ','推迟 ')+choice.delay.toFixed(1)+' s · '+t('axial speed ','纵向速度 ')+
       choice.axial.toFixed(1)+' m/s · '+t('arrival ','到达 ')+choice.arrival.toFixed(1)+' s'));
-    result.append(button(t('Save candidate bounds','保存候选界限'),()=>save('passage.json',JSON.stringify(answer))));
+    result.append(button(t('Save candidate bounds','保存候选界限'),()=>save('passage.json',JSON.stringify(answer)),'save-passage'));
   },'plan-passage');
   const course=button(t('Explore three courses','试飞三轮'),async()=>{
     const a=state.p.atlas;

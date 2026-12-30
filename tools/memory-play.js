@@ -50,6 +50,11 @@ try{
   await click('flight-lab > summary');await click('plan-passage');
   row.passage=await page.locator('#passage-result').innerText();
   assert.match(row.passage,/BLOCKED.*CLEAR/);
+  assert.match(await page.locator('#passage-witness').innerText(),/crossing.*≤ -/);
+  const passage=JSON.parse(await download('save-passage'));
+  row.hit=passage.trials[0].blockedBy;
+  assert.equal(row.hit.id,'crossing');assert(row.hit.upperMargin<0);
+  assert.equal(passage.choice.blockedBy,null);assert(passage.choice.tightest.margin>0);
   await click('run-course');await page.locator('#take-trial-1').waitFor();
   const course=JSON.parse(await download('save-course'));
   row.flights=course.trials.map(t=>({status:t.status,strategy:t.flight.strategy,passed:t.flight.passed}));
@@ -70,7 +75,8 @@ try{
   row.clearance=await page.locator('#rib-distance').innerText();
   const image=await pixel();await click('original-rib');assert.notEqual(await pixel(),image);
   row.prior=await page.locator('#rib-distance').innerText();
-  assert.notEqual(row.clearance,row.prior);
+  const distance=label=>Number(/· ([\d.]+) m \/ r 3\.26 m$/.exec(label)?.[1]);
+  assert(distance(row.prior)<3.26&&distance(row.clearance)>3.26);
   await click('candidate-rib');assert.equal(await pixel(),image);
   assert.equal(await page.locator('#rib-distance').innerText(),row.clearance);
   await page.screenshot({path:out+'/repair.jpg',quality:89});

@@ -131,6 +131,17 @@ test('a forecast hit between samples forces a later passage and incomplete predi
   const cross={...o,origin:atlasPath(a)(-265),velocity:[0,0,0],radius:.2};
   assert.equal(planPassage(a,[cross]).status,'BLOCKED');
   assert.equal(planPassage(a,[{...o,through:1}]).status,'UNKNOWN');
+  const prefix={...cross,origin:atlasPath(a)(172),through:.065};
+  const first=planPassage(a,[prefix],{fractions:[1],delays:[0]}).trials[0];
+  assert.equal(first.status,'BLOCKED');
+  assert(first.blockedBy.at<=prefix.through&&first.blockedBy.upperMargin<0);
+  const short=planPassage(a,[{...prefix,through:.025}],{fractions:[1],delays:[0]}).trials[0];
+  assert.equal(short.status,'UNKNOWN');assert.equal(short.blockedBy,null);
+  assert(short.tightest.at<=.025&&short.tightest.margin>0);
+  const uncertain={...prefix,id:'uncertain',drift:100,origin:atlasPath(a)(173)};
+  const both=planPassage(a,[uncertain,prefix],{fractions:[1],delays:[0]}).trials[0];
+  assert.equal(both.status,'BLOCKED');
+  assert.equal(both.tightest.id,uncertain.id);assert.equal(both.blockedBy.id,prefix.id);
   assert.throws(()=>planPassage(a,[{...o,velocity:[1,NaN,0]}]));
   assert.throws(()=>planPassage(a,[o,o]));assert.throws(()=>planPassage(a,[],{delays:[-1]}));
 });

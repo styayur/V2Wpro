@@ -23,6 +23,10 @@ Open **Genesis → Flight studies**. **Plan a crossing** tests a moving sphere d
 
 打开 **生成规则 → 飞行实验 → 规划交会**。默认交会球按最快直飞时刻横穿航路。修改预测 JSON 可测试其他交通。各球设置独立标识、零时刻球心、速度、半径、可选的速度误差与预测终点，单位为米和秒，Y 向上。生成器按机体、转弯、法向加速度、姿态角速度、反应时间和贴面距离生成[航路与桥梁](sea-lanes.md)。规划器在给定航路上搜索有限速度和进入时刻。推迟进入指在新时刻以预定速度通过起点，起点前的飞行另行检查。
 
+**Save candidate bounds** includes two separate records. `tightest.margin` is the smallest lower bound among observed intervals. A negative lower bound alone leaves the result undecided. `blockedBy` identifies an obstacle, an observed time and a negative upper bound that proves overlap. This witness can occur before a short prediction ends. The planner clips the last observed chord at `through`. Any unobserved suffix remains unknown.
+
+「保存候选界限」保留两类记录。`tightest.margin` 是已观察区间的最小净空下界，负值不足以单独判定碰撞。`blockedBy` 则记录间距上界已为负的障碍、采样时刻和上界。即使预测提前结束，截止前已证实的碰撞仍有效。末段弦截到 `through`，此后仍为未知。
+
 ```js
 import {
   makeAtlas, reviseAtlas, makeAtlasProject, flightRegion,

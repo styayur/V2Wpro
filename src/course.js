@@ -43,26 +43,31 @@ export function planPassage(input,obstacles,{fractions=[1,.85,.65],delays=[0,1,3
   const trials=[];
   for(const fraction of fractions)for(const delay of delays){
     const axial=a.rules.designSpeed*fraction/rate,dt=stride/axial,arrival=delay+stations*dt;
-    let tightest=null,blocked=false,unknown=!route.clear||route.margin<=.0005;
+    let tightest=null,blockedBy=null,unknown=!route.clear||route.margin<=.0005;
     for(const obstacle of obstacles){
-      if(obstacle.through<arrival){unknown=true;continue}
-      const {velocity,origin,id,radius,drift=0}=obstacle;
+      const {velocity,origin,id,radius,drift=0,through}=obstacle;
+      if(through<arrival)unknown=true;
       for(let i=0;i<stations;i++){
         const start=delay+i*dt;
+        // A forecast that ends halfway through a chord can still prove a
+        // hit in its known prefix. Never extrapolate a collision beyond it.
+        if(start>through)break;
+        const observed=Math.min(1,(through-start)/dt);
         const p=diff(points[i],lerp(origin,velocity,start));
         const d=diff(diff(points[i+1],points[i]),velocity.map(v=>v*dt));
-        const lambda=dot(d,d)>0?clamp(-dot(p,d)/dot(d,d)):0;
-        const at=start+dt*lambda,nominal=norm(lerp(p,d,lambda))-a.rules.hull-radius;
+        const lambda=dot(d,d)>0?Math.min(observed,clamp(-dot(p,d)/dot(d,d))):0;
+        const at=Math.min(through,start+dt*lambda),nominal=norm(lerp(p,d,lambda))-a.rules.hull-radius;
         // Outward allowance includes both the interpolation residual and a
         // floating point guard larger than one ULP over the input domain.
-        const error=interpolation+drift*(start+dt)+1e-6;
+        const error=interpolation+drift*Math.min(through,start+dt)+1e-6;
         const margin=nominal-error;
         if(!tightest||margin<tightest.margin)tightest={id,at,margin};
-        if(nominal+error<0)blocked=true;
+        const upperMargin=nominal+error;
+        if(upperMargin<0&&(!blockedBy||at<blockedBy.at))blockedBy={id,at,upperMargin};
         if(margin<=0)unknown=true;
       }
     }
-    trials.push({fraction,delay,axial,arrival,tightest,status:blocked?'BLOCKED':unknown?'UNKNOWN':'CLEAR'});
+    trials.push({fraction,delay,axial,arrival,tightest,blockedBy,status:blockedBy?'BLOCKED':unknown?'UNKNOWN':'CLEAR'});
   }
   const choice=trials.filter(t=>t.status==='CLEAR').sort((u,v)=>u.arrival-v.arrival)[0]??null;
   const status=choice?'CLEAR':trials.every(t=>t.status==='BLOCKED')?'BLOCKED':'UNKNOWN';

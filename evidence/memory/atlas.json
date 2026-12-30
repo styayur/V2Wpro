@@ -53,6 +53,11 @@
             "at": 3.834750905499754,
             "margin": -11.252225394124576
           },
+          "blockedBy": {
+            "id": "crossing",
+            "at": 3.7475974758293047,
+            "upperMargin": -1.0316313394994727
+          },
           "status": "BLOCKED"
         },
         "choice": {
@@ -65,6 +70,7 @@
             "at": 4.808699763316545,
             "margin": 8.508656399552068
           },
+          "blockedBy": null,
           "status": "CLEAR"
         },
         "incomplete": "UNKNOWN"
@@ -283,6 +289,11 @@
             "at": 3.834750905499754,
             "margin": -11.252225394124576
           },
+          "blockedBy": {
+            "id": "crossing",
+            "at": 3.7475974758293047,
+            "upperMargin": -1.0400104346286694
+          },
           "status": "BLOCKED"
         },
         "choice": {
@@ -295,6 +306,7 @@
             "at": 4.809675418673412,
             "margin": 8.526006302368794
           },
+          "blockedBy": null,
           "status": "CLEAR"
         },
         "incomplete": "UNKNOWN"
@@ -513,6 +525,11 @@
             "at": 3.834750905499754,
             "margin": -11.252225394124576
           },
+          "blockedBy": {
+            "id": "crossing",
+            "at": 3.7475974758293047,
+            "upperMargin": -1.0395625864632956
+          },
           "status": "BLOCKED"
         },
         "choice": {
@@ -525,6 +542,7 @@
             "at": 4.809614087930838,
             "margin": 8.524940203666455
           },
+          "blockedBy": null,
           "status": "CLEAR"
         },
         "incomplete": "UNKNOWN"
