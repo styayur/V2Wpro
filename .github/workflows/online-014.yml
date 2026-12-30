@@ -65,6 +65,9 @@ jobs:
       - name: Check shipping routes, exports and edits in every new coastal world
         if: matrix.suite == 'coast'
         run: |
+          mkdir -p dist
+          curl -fsSL --retry 3 "${SITE}worlds.json?rev=${REVISION}" -o dist/worlds.json
+          echo "$(jq -r '.files["worlds.json"]' manifest.json)  dist/worlds.json" | sha256sum --check
           node tools/coast-play.js "$SITE" proof/coast
           node tools/check-worlds.js "$SITE" proof/all-online
       - name: Record both driving attempts through exported terrain
