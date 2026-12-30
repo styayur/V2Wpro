@@ -1,3 +1,4 @@
+import {repairPanel} from './repair.js';
 import {isCosmos} from '../stream/cosmos.js';
 import {streamView} from './stream-view.js';
 import {legacy} from './legacy.js';
@@ -35,9 +36,10 @@ function help(){
     [t('4. Survey','4. 地貌与素材'),t('In B choose Snowmelt Reach or Copper Quays. View offers field stops. Inspector reports local drainage and the camera margin. From references accepts a spatial layout. Edit anchors in Genesis, then compare and save. The river is visual and the bed is solid.',
       'B 中打开雪融长谷或铜岸港。观察方式可选地貌站点，检查器显示局部汇水与相机净空。从素材生成时可提取空间布局。进入生成规则修订锚点、对照并保存。河面仅显示，河床参与碰撞。')],
     [t('5. Fly the coast','5. 海岸飞行'),t('Open Shipwright Bay, Glass Strait or Amber Heights from B. Click a district and choose Genesis to zone it locally. Survey a route, set flight limits, then use Save & export for a Skimmer GLB. The west lane carries ships in the game.','从 B 进入造船湾、琉璃海峡或琥珀山港。点击街区后在生成规则中调整局部密度。设置飞行限制，检查航路后在保存与导出中生成 Skimmer 飞行区。西侧航道供游戏船只通行。')],
+    [t('6. Remember','6. 世界记忆'),t('In Genesis, paint a district with World memory & style. Move a slider and apply the brush. Save locally or export an atlas for Skimmer. In Flight studies, compare an immediate crossing with a later start, or explore three courses. Tidal replay accepts the original Skimmer 0.13 flights.','在生成规则中的世界记忆与风格面板，调整属性并应用笔刷。可本地保存或导出世界记忆给 Skimmer。飞行实验可比较不同出发时间或探索三轮新航路。潮汐重放接受原版 Skimmer 0.13 航迹。')],
     [t('Evidence','证据'),t('Overview frames a region of the open world. Distant forms are visual proxies. A generated scene is an interpretation of the evidence. Test an exported GLB in Skimmer before using it for flight.','俯瞰展示开放世界的局部区域。远景是显示代理。参考生成只表达素材的近似解释。正式飞行前请在 Skimmer 中测试导出的 GLB。')]
   ])body.append(el('h3',heading),el('p',paragraph));
-  body.append(el('h3','V2Wpro '+pkg.version+' · Cosmogenesis'),el('p',t('A procedural world workshop by styayur. Interaction informed by Pearlite727. Three.js · MIT.','styayur 的程序化世界创作沙盒。交互参考珠熹727。Three.js · MIT。')));
+  body.append(el('h3','V2Wpro '+pkg.version+' · Mnemosyne'),el('p',t('A procedural world workshop by styayur. Interaction informed by Pearlite727. Three.js · MIT.','styayur 的程序化世界创作沙盒。交互参考珠熹727。Three.js · MIT。')));
   const bar=box('bar',button(chinese?'English':'简体中文',()=>{
     if(!state.runtime){query.set('lang',chinese?'en':'zh');location.assign('?'+query);return}
     const useLocalizedName=!state.id&&state.p.name===builtin(state.p.theme).name;
@@ -57,6 +59,7 @@ function actions(x=innerWidth/2,y=innerHeight/2){
   const content=box('choices',button(t('Save & export','保存与导出'),exchange,'exchange'));
   if(runtime){
     const {editor,cameraMenu,inspect}=editing(state,menu,saveCurrent);
+    content.append(button(t('Tidal replay','潮汐重放'),()=>repairPanel(menu),'tidal-replay'));
     content.append(button(t('Genesis','生成规则'),()=>editor(),'genesis'),button(t('View','观察方式'),cameraMenu,'views'),
       button(t('Inspector','检查器'),inspect,'inspector'),button(t('Reset view','重置视角'),()=>{runtime.pose('orbit');menu.close()}));
   }else content.append(button(t('Research','研究面板'),()=>{
@@ -83,7 +86,7 @@ function quick(){
     const b=$(id);b.setAttribute('aria-label',label);b.title=label;b.onclick=safe(fn);
   }
   canvas.setAttribute('aria-label',t('3D world. B library, E actions, I manual.','三维世界。B 世界库，E 操作，I 手册。'));
-  document.title='V2Wpro · '+t('Cosmogenesis','海陆创生');
+  document.title='V2Wpro · '+t('Mnemosyne','世界记忆');
 }
 function pilotLabels(){
   return [['KeyW','↑',t('Forward','前进')],['KeyS','↓',t('Back','后退')],['KeyA','←',t('Left','左移')],
@@ -201,6 +204,7 @@ async function start(){
     const seed=query.has('seed')?seedOf(query.get('seed')):undefined;
     setCurrent(row?.project??builtin(theme,seed),row?.id);
     state.runtime=streamView(canvas,{
+      observe(p){if(!state.compare)state.p=p},
       progress(count,total,rebuilding){$('progress').textContent=count&&rebuilding?t('Generating ','生成中 ')+Math.max(0,total-count)+' / '+total:''},
       mode(value){$('pilot').hidden=!matchMedia('(pointer:coarse)').matches||!['flight','lower','surface'].includes(value)},error
     });

@@ -1,8 +1,19 @@
+import {ChunkedWorldAdapter} from 'jielliuq/three';
+import {repairTidalFlights} from '../stream/repair.js';
+import {planPassage,runCourse} from '../src/course.js';
 import {transect} from '../src/transect.js';
 import {packet} from '../src/landscape.js';
 import {tileBounds} from '../src/tile-index.js';
 self.onmessage=({data})=>{
   try{
+    if(data.experiment){
+      const {kind,traces,options,atlas,obstacles}=data.experiment;
+      if(kind==='tidal')self.postMessage({result:repairTidalFlights(traces,ChunkedWorldAdapter,options)});
+      else if(kind==='course')self.postMessage({result:runCourse(atlas)});
+      else if(kind==='passage')self.postMessage({result:planPassage(atlas,obstacles)});
+      else throw Error('Unknown study');
+      return;
+    }
     if(data.transect){
       const bytes=transect(data.transect,(done,total)=>self.postMessage({done,total}));
       self.postMessage({bytes},[bytes.buffer]);

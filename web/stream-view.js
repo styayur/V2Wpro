@@ -1,3 +1,4 @@
+import {atmosphereAt,reviseAtlas} from '../stream/memory.js';
 import {isCosmos,cosmosThemes,cosmosSpawn,cosmosPath} from '../stream/cosmos.js';
 import {createTerrainWorker} from './worker-url.js';
 import {dirtyTiles,tileDigest} from '../src/incremental.js';
@@ -77,13 +78,24 @@ function atmosphere(scene) {
     const {low,high}=sky.material.uniforms;
     low.value.setHex(depth).lerp(new T.Color(horizon),distance?1:inside);
     high.value.setHex(zenith); sky.position.copy(camera.position);
+    const air=world.atlas?atmosphereAt(world.atlas,focus.x,focus.z):null;
+    if(air){
+      const shade=new T.Color(air.warmth<0?0x6894cc:0xff9840);
+      low.value.lerp(shade,Math.abs(air.warmth)*.64).lerp(new T.Color(0x7991ad),air.storm*.55);
+      high.value.lerp(new T.Color(0x3e5579),air.storm*.6);
+    }
     scene.fog.color.copy(low.value);
-    scene.fog.density=(geo?(distance?.00078:.0034-.00225*inside):distance?.0011:i===2?.0038-.0018*inside:.00186)*r.mist;
+    scene.fog.density=(geo?(distance?.00078:.0034-.00225*inside):distance?.0011:i===2?.0038-.0018*inside:.00186)*r.mist*(air?.mist??1);
     water.visible=!geo&&!coast;
     water.position.set(camera.position.x,coast?0:geo?stage(camera.position.z):(i===2?-17:i===0?-460:-558)+r.water,camera.position.z);
     water.material.color.setHex(i===1?0x8a82df:0x269ca0);
     light.intensity=(geo?2.46-.93*inside:i===2?2.3:1.24)*r.sunlight;
     sun.color.setHex(warm);sun.intensity=2.04*r.sunlight;
+    if(air){
+      light.intensity*=1-.18*air.storm;
+      sun.color.lerp(new T.Color(air.warmth<0?0x90cfff:0xff9d5d),Math.abs(air.warmth));
+      sun.intensity*=1-.55*air.storm;
+    }
   };
 }
 
@@ -196,7 +208,7 @@ export function streamView(canvas,events) {
       const job=queue.shift();slot.job=job;
       // A stalled decoder or terminated worker may never emit an error.
       slot.deadline=setTimeout(()=>slot.fail('Terrain timeout'),15000);
-      slot.worker.postMessage({...job,generator:project.generator,seed:project.seed,theme:project.theme,rules:geometryRules(project.rules)});
+      slot.worker.postMessage({...job,atlas:project.atlas,generator:project.generator,seed:project.seed,theme:project.theme,rules:geometryRules(project.rules)});
     }
     if(!queue.length&&!workers.some(w=>w.job)&&refreshIds.size&&!stats.lastFailure){
       // Swap edited display and collider buffers in the same browser task.
@@ -272,6 +284,7 @@ export function streamView(canvas,events) {
 
   function change(next,reset=false){
     const rebuild=!project||project.generator!==next.generator||project.theme!==next.theme||project.seed!==next.seed||
+      JSON.stringify(project.atlas?.styles)!==JSON.stringify(next.atlas?.styles)||
       JSON.stringify(geometryRules(project.rules))!==JSON.stringify(geometryRules(next.rules));
     const changed=rebuild?dirtyTiles(project,next):undefined;
     project=next;
@@ -284,6 +297,7 @@ export function streamView(canvas,events) {
       stats.rebuild={epoch:generation,local:!!changed,tiles:changed?[...refreshIds]:[...tiles.keys()]};
       if(!changed)for(const id of tiles.keys())clearTile(id);
     }
+    if(reset)accumulated=0;
     if(reset)pose(project.view?.mode??'orbit',project.view);
     else {stream();redraw();lastOverlay=true}
   }
@@ -496,6 +510,19 @@ export function streamView(canvas,events) {
     }
     lastOverlay=false;
   }
+  let accumulated=0;
+  function recordTravel(dt){
+    const a=project.atlas;
+    const x=coord(camera.position.x),z=coord(camera.position.z);
+    accumulated+=dt*120;
+    const visit=a.visits[0]?.x!==x||a.visits[0]?.z!==z;
+    if(!visit&&accumulated<120)return;
+    const tick=Math.min(Number.MAX_SAFE_INTEGER,a.tick+Math.floor(accumulated));
+    const updated=reviseAtlas(a,{kind:'clock',tick,traffic:a.traffic});
+    accumulated%=1;
+    project={...project,atlas:visit?reviseAtlas(updated,{kind:'visit',x,z,tick}):updated};
+    events.observe?.(project);
+  }
   function animate(now){
     frame=undefined;
     if(lost||disposed)return;
@@ -511,7 +538,10 @@ export function streamView(canvas,events) {
       const d=(a,b)=>Number(keys.has(a))-Number(keys.has(b));
       steer(camera,d('ArrowLeft','ArrowRight')*dt*1.4,d('KeyR','KeyF')*dt);
       const offset=direction(camera,d('KeyW','KeyS'),d('KeyD','KeyA'),d('ArrowUp','ArrowDown'));
-      if(offset.lengthSq())travel(offset.multiplyScalar(dt*project.rules.speed*(keys.has('Space')?2:1)));
+      if(offset.lengthSq()){
+        travel(offset.multiplyScalar(dt*project.rules.speed*(keys.has('Space')?2:1)));
+        if(project.atlas)recordTravel(dt);
+      }
       stream();redraw();
     }
     // A stationary camera consumes no GPU frames. Coalesce arriving worker

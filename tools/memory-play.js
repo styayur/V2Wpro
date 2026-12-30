@@ -1,0 +1,79 @@
+// Exercise the same worker, edits and downloads as a user on the local build
+// or a deployed release. Original contact at tick 589 is from v0.13.0.
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {serve} from '../src/server.js';
+import {readAtlas,readProject,atlasIdentity,flightRegion,parseTidalRepair} from '../sdk.js';
+
+const [site='dist',out='playtest/memory']=process.argv.slice(2);
+const live=site.startsWith('https://'),server=live?null:await serve(site),base=live?site:server.url;
+const browser=await chromium.launch({channel:'chromium',args:process.env.D3D?['--use-angle=d3d11','--ignore-gpu-blocklist']:['--enable-unsafe-swiftshader']});
+mkdirSync(out,{recursive:true});
+const row={base:live?site:'local',browser:browser.version(),errors:[]};
+const page=await browser.newPage({viewport:{width:824,height:510}});
+try{
+  page.setDefaultTimeout(180000);
+  page.on('pageerror',e=>{console.error(e.message);row.errors.push(e.message)});
+  page.on('console',m=>{if(m.type()==='error'){console.error(m.text());row.errors.push(m.text())}});
+  const ready=()=>page.waitForFunction(()=>window.v2w?.stats.tiles===81&&v2w.stats.near===9&&!v2w.stats.pending&&v2w.stats.frames>2&&!v2w.stats.lastFailure);
+  const click=id=>{console.log(id);return page.locator('#'+id).click()};
+  const hashes=()=>page.evaluate(()=>v2w.fingerprints());
+  const atlas=async()=>readAtlas(await page.evaluate(()=>v2w.project.atlas));
+  const download=async id=>{
+    const [file]=await Promise.all([page.waitForEvent('download'),click(id)]);
+    return readFileSync(await file.path());
+  };
+  const move=async(id,value)=>page.locator('#'+id).evaluate((input,n)=>{
+    input.value=n;input.dispatchEvent(new Event('input'));input.dispatchEvent(new Event('change'));
+  },String(value));
+  await page.goto(base+'?world=shipyard&lang=zh');await ready();
+  const first=await hashes();
+  row.software=await page.evaluate(()=>v2w.stats.software);row.generator=(await atlas()).generator;
+  await click('actions');await click('genesis');await click('world-memory > summary');
+  await move('brush-uplift',1.88);await move('brush-warmth',-.36);await move('brush-canopy',.91);
+  await click('paint-style');await ready();
+  const changed=await hashes();
+  row.changed=Object.keys(changed).filter(id=>changed[id]!==first[id]);
+  assert(row.changed.length>0&&row.changed.length<81);
+  await click('remember-here');await move('traffic',.79);
+  await click('save-genesis');await page.reload();await ready();
+  assert.deepEqual(await hashes(),changed);
+  await click('actions');await click('genesis');await click('world-memory > summary');
+  const saved=readAtlas(JSON.parse(await download('save-atlas')));
+  row.traffic=saved.traffic;row.visits=saved.visits.length;
+  assert.equal(row.traffic,.79);assert.equal(row.visits,1);
+  await click('undo-local');await ready();assert.deepEqual(await hashes(),first);
+  await click('redo-local');await ready();assert.deepEqual(await hashes(),changed);
+  assert.equal(atlasIdentity(saved),atlasIdentity(await atlas()));row.localUndo=true;
+  await click('flight-lab > summary');await click('plan-passage');
+  row.passage=await page.locator('#passage-result').innerText();
+  assert.match(row.passage,/BLOCKED.*CLEAR/);
+  await click('run-course');await page.locator('#take-trial-1').waitFor();
+  const course=JSON.parse(await download('save-course'));
+  row.flights=course.trials.map(t=>({status:t.status,strategy:t.flight.strategy,passed:t.flight.passed}));
+  assert.equal(course.trials.length,3);assert.deepEqual(row.flights.map(f=>f.strategy),['manual','guide','glide']);
+  await click('take-trial-1');await ready();row.archive=(await atlas()).archive.length;
+  assert(row.archive>=2);await click('back');await click('exchange');
+  const project=readProject(JSON.parse(await download('export')));
+  const bytes=await download('export-region');
+  assert(bytes.equals(flightRegion(project).bytes));row.exportBytes=bytes.length;
+  await click('back');await click('tidal-replay');
+  await page.locator('#repair-files').setInputFiles('examples/tidal/snowmelt-original-flight.json');
+  await click('solve-repair');await page.locator('#save-repair').waitFor();
+  const study=JSON.parse(await download('save-repair-study'));
+  assert.equal(study.status,'REPAIRED');assert.equal(study.contacts[0].tick,589);
+  row.contact=study.contacts[0];row.checked=study.checked;
+  assert.notDeepEqual(row.contact.intended,row.contact.actual);
+  const pixel=()=>page.locator('#rib-profile').evaluate(c=>c.toDataURL());
+  const image=await pixel();await click('original-rib');assert.notEqual(await pixel(),image);
+  await click('candidate-rib');assert.equal(await pixel(),image);
+  await page.screenshot({path:out+'/repair.jpg',quality:89});
+  const plan=JSON.parse(await download('save-repair'));
+  row.repair=parseTidalRepair(plan,'snowmelt',8131);
+  assert.deepEqual(row.repair,study.repair);assert.deepEqual(row.errors,[]);
+  writeFileSync(out+'/browser.json',JSON.stringify(row,null,2)+'\n');
+}catch(e){
+  console.error(await page.locator('#notice').textContent(),await page.locator('#menu').innerText());
+  await page.screenshot({path:out+'/failure.jpg'}).catch(()=>{});throw e;
+}finally{await browser.close();server?.close()}

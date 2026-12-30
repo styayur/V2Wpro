@@ -1,8 +1,9 @@
+import {makeAtlas} from '../stream/memory.js';
 import {isCosmos,cosmosThemes} from '../stream/cosmos.js';
 import {createTerrainWorker} from './worker-url.js';
 import {local as t,chinese} from './locale.js';
 import {el,box,alertUser,safe,button,field,save} from './popover.js';
-import {makeProject,readProject,libraryKey,loadLibrary,writeLibrary} from '../src/project.js';
+import {makeProject,makeAtlasProject,readProject,libraryKey,loadLibrary,writeLibrary} from '../src/project.js';
 import {themes as original,geoThemes} from '../stream/index.js';
 import {flightRegion} from '../src/flight-region.js';
 import {readDiagnostic} from '../src/flight-diagnostic.js';
@@ -22,7 +23,8 @@ const catalog={
   arcade:['Architectural Flight','建筑飞行'],island:['Floating Islands','浮空岛'],gate:['Motion Playground','运动场']
 };
 const nameOf=id=>catalog[id]?.[Number(chinese)]??id;
-export const builtin=(theme,seed=catalog[theme][2])=>makeProject(theme,seed,nameOf(theme));
+const fresh=(theme,seed,name)=>isCosmos(theme)?makeAtlasProject(makeAtlas(theme,seed),name):makeProject(theme,seed,name);
+export const builtin=(theme,seed=catalog[theme][2])=>fresh(theme,seed,nameOf(theme));
 export const urlFor=params=>'?'+new URLSearchParams({...params,lang:chinese?'zh':'en'});
 export function track(search){
   if(location.protocol==='file:')history.replaceState(null,'','#'+search);
@@ -87,7 +89,7 @@ export function setupLibrary(state,menu,openWorld){
     const name=el('input','',{maxLength:100,placeholder:t('Optional','选填')});
     menu.show(t('Create a world','创建世界'),box('content',field(t('Landscape','地貌'),theme),
       field(t('Seed','种子'),seed),field(t('Name','名称'),name),
-      button(t('Generate','生成'),()=>start(makeProject(theme.value,seedOf(seed.value),name.value.trim()||nameOf(theme.value))),'generate','primary')));
+      button(t('Generate','生成'),()=>start(fresh(theme.value,seedOf(seed.value),name.value.trim()||nameOf(theme.value))),'generate','primary')));
   }
   function importFile(){
     const input=el('input','',{type:'file',accept:'.json,application/json'});
@@ -96,7 +98,8 @@ export function setupLibrary(state,menu,openWorld){
       if(file.size>3000000)throw Error(t('Project exceeds 3 MB','工程超过 3 MB'));
       const text=await file.text();
       if(!input.isConnected||input.files[0]!==file)return;
-      start(readProject(JSON.parse(text)));
+      const inputData=JSON.parse(text);
+      start(inputData?.format==='v2w-atlas/1'?makeAtlasProject(inputData,nameOf(inputData.theme)):readProject(inputData));
     });
     menu.show(t('Import','导入'),box('content',field(t('V2W project or WorldIR 1.0 / 2.0','V2W 工程或 WorldIR 1.0 / 2.0'),input),
       el('p',t('For a WorldIR with custom GLB files use the CLI preview.','含自定义 GLB 的 WorldIR 请用 CLI 预览。'))));
