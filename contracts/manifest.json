@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "contracts/capabilities.json",
-      "bytes": 740,
-      "sha256": "9e499a9d6cc723e4886f7a446c5465192f6211a44649397a64a7d456f15906be"
+      "bytes": 1106,
+      "sha256": "73e823f3cb4436b8591cb294c7b84442af04a1a4108fec0a0619d4d7dfb74911"
     },
     {
       "path": "contracts/rigid-region-beta.1.json",

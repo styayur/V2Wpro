@@ -88,6 +88,8 @@ jobs:
         with:
           directory: dist
       - run: node tools/geo-play.js dist playtest/geography touch
+      - run: node tools/coast-play.js dist playtest/coast
+      - run: node tools/memory-play.js dist playtest/memory
       - run: node tools/viewport.js dist playtest/viewport
       - run: node tools/semantic-compare.js playtest/cuts.json
       - run: node tools/toposemantics.js examples/toposemantics/harbor.txt playtest/harbor 3 8131 dist

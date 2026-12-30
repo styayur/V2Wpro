@@ -4,6 +4,18 @@
   "revision": "v2w-revision/1",
   "spatial": "v2w-semantic/1",
   "stream": ["v2w-stream/1", "v2w-geography/1", "v2w-cosmos/1"],
+  "atlas": {
+    "format": "v2w-atlas/1",
+    "themes": ["shipyard", "strait", "highport"],
+    "tileMeters": 220,
+    "cellLimit": 50000000,
+    "districts": 96,
+    "styles": 48,
+    "localHistory": 32,
+    "recentVisits": 256,
+    "flightCells": 72
+  },
+  "repair": {"format": "v2w-tidal-repair/1", "generator": "v2w-stream/0.13.0", "engine": "jielliuq/0.10.0"},
   "flight": {
     "format": "v2w-flight-region/1",
     "themes": ["estuary", "snowmelt", "shipyard", "strait", "highport"],

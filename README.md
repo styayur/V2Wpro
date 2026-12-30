@@ -1,12 +1,14 @@
-# V2Wpro · Cosmogenesis · 0.14.0
+# V2Wpro · Mnemosyne · 0.15.0
 
 [Open the world editor](https://styayur.github.io/V2Wpro/) · [Download an offline build](https://github.com/styayur/V2Wpro/releases/latest) · [Field manual](docs/manual.md) · [简体中文](README.zh-CN.md)
 
-**From a 0.14 build**, open **B → Shipwright Bay**, Glass Strait or Amber Heights. Choose **E → Genesis** to set aircraft limits, check a 2.64 km flight path or change one district. Try **B → From references → Infer coast rules** with “shipyard pitch 28”. [Coast controls, SDK and experiments](docs/sea-lanes.md) · [0.14 release scope](docs/release-0.14.0.md)
+In **0.15**, open **B → Shipwright Bay**. Choose **E → Genesis → World memory & style**. Change tower height and local rooflines, apply the brush, then save. Under **Flight studies** try a moving crossing or three scripted pilots. Open **E → Tidal replay** with the [original snowmelt flight](examples/tidal/snowmelt-original-flight.json) to compare the responsible rib and export a revision. [Memory guide](docs/memory.md) · [0.15 release scope](docs/release-0.15.0.md)
+
+For the coast workflow, open **B → Shipwright Bay**, Glass Strait or Amber Heights. Choose **E → Genesis** to set aircraft limits, check a 2.64 km flight path or change one district. Try **B → From references → Infer coast rules** with “shipyard pitch 28”. [Coast controls, SDK and experiments](docs/sea-lanes.md) · [0.14 release scope](docs/release-0.14.0.md)
 
 V2Wpro generates 3D worlds from editable rules. Start above a floating archipelago. Select a terrace, follow a winding route or cut through a cavern. Use **B** for the library, **E** for actions and **i** for the field manual. Change a rule in Genesis, compare the result and export a project or a static GLB of the nine physical tiles. The local reference tool suggests rules from sampled video, images, GLB metadata and a brief. Review every suggestion before treating it as a design decision.
 
-Export a JSON backup before editing. On first use, 0.14.0 can read libraries from 0.13.0, 0.10.0 or earlier. It saves projects in a separate library. Keep the original library and source files.
+Export a JSON backup before editing. On first use, 0.15.0 can read libraries from 0.14.0, 0.13.0, 0.10.0 or earlier. It saves projects in a separate library. Keep the original library and source files.
 
 [Autogenesis guide](docs/autogenesis.md) covers local depth packets, incremental verification, bounded world edits and flight-based revisions. See the [release notes](docs/release-0.13.0.md) and [published builds](https://github.com/styayur/V2Wpro/releases).
 

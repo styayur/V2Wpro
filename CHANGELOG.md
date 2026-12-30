@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.15.0 — Mnemosyne / 世界记忆
+
+[Memory and flight studies](docs/release-0.15.0.md) add persistent local history, continuous terrain and architectural brushes, moving crossings, a replayable flight curriculum and joint Tidal revisions. 新增可持久化的局部历史、连续地貌与建筑笔刷、动态交会、试飞课程和潮汐航迹联合修订。
+
 ## v0.14.0 — Cosmogenesis / 海陆创生
 
 [Shipwright Bay, Glass Strait and Amber Heights](docs/release-0.14.0.md) add motion-aware routes, reversible local density, inverse spacing rules and reciprocal depth registration. 新增三种海岸世界、飞行约束、可撤销的局部分区、节距反演与双向深度配准。
