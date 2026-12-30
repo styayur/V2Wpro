@@ -18,7 +18,9 @@ version = json.loads(Path("package.json").read_bytes())["version"]
 candidate = version == "0.10.0-rc.1"
 stable = version == "0.10.0"
 autogenesis = version == "0.13.0"
-convergence = candidate or stable or autogenesis
+cosmogenesis = version == "0.14.0"
+current = autogenesis or cosmogenesis
+convergence = candidate or stable or current
 tag = "v" + version
 base = "V2Wpro-" + tag
 revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
@@ -26,7 +28,7 @@ manifest = json.loads((site/"build-manifest.json").read_bytes())
 assert manifest["commit"] == revision and manifest["version"] == version
 files = manifest["files"]
 assert len(files) >= 92 and "terrain-worker.js" in files
-if autogenesis:
+if current:
     assert {"APPLICATION-LICENSE.txt", "LICENSING.md", "licensing.json", "LICENSE"} <= files.keys()
     assert (site/"APPLICATION-LICENSE.txt").read_bytes() == Path("web/LICENSE").read_bytes()
     assert (site/"LICENSE").read_bytes() == Path("LICENSE").read_bytes()
@@ -72,7 +74,7 @@ def verify_soak(archive):
     legs = [s for s in samples if s["type"] == "flight"]
     assert len(legs) == soak["intervals"] and all(0 < s["elapsed"] <= s["interval"] and s["distance"] > 0 for s in legs)
     assert sum(min(s["elapsed"],15) for s in legs) >= 28800
-    if autogenesis:
+    if current:
         assert soak["manifest"] == manifest and not any(row["type"] == "impact" for row in samples)
         assert sum(row["type"] == "edit-undo-redo-export-reload-navigation" for row in samples) == soak["edits"]
         for row in samples:
@@ -129,14 +131,14 @@ if action == "build":
             add(archive, Path("docs/fusion.md"))
     with ZipFile(evidence, "w") as archive:
         tree(archive, Path("evidence")/series, "evidence/"+series)
-        guide = "autogenesis.md" if autogenesis else series+".md"
+        guide = "sea-lanes.md" if cosmogenesis else "autogenesis.md" if autogenesis else series+".md"
         for name in ("manual.md", "manual.zh-CN.md", "release-"+version+".md", guide):
             add(archive, Path("docs")/name)
         add(archive, Path("LICENSE"))
         add(archive, site/"build-manifest.json", "build-manifest.json")
         if convergence:
             add(archive, Path('docs/sdk.md'))
-        if autogenesis:
+        if current:
             add(archive, Path('docs/frontier-research.md'))
         tree(archive, proof, "verification")
     header = json.loads((proof/"combination.json").read_bytes())
@@ -164,7 +166,7 @@ for file in [source, worlds, offline, evidence]:
         print(file.name, len(archive.namelist()), "entries")
 with ZipFile(source) as archive:
     assert archive.comment.decode() == revision
-    if autogenesis:
+    if current:
         assert revision.encode() in archive.read(base+"/tools/source-commit.js")
     # Check every member, including binary assets, against a fresh archive
     # of the accepted Git tree. Do not trust a ZIP comment as provenance.
@@ -223,9 +225,18 @@ with ZipFile(evidence) as archive:
                 def proof(name):
                     return json.loads(archive.read("verification/"+name))
                 assert info["physicalMobile"] == "NOT_VERIFIED"
-                if autogenesis:
+                if current:
                     assert info["endurance"]["commit"] == revision and "inheritedFrom" not in info["endurance"]
                     verify_soak(archive)
+                    if cosmogenesis:
+                        coast = proof("coast/browser.json")
+                        assert coast["base"] == preview and not coast["errors"]
+                        assert {r["theme"] for r in coast["rows"]} == {"shipyard","strait","highport"}
+                        for r in coast["rows"]:
+                            assert r["generator"] == "v2w-cosmos/1@" + version
+                            assert r["near"] == 9 and r["tiles"] == 81 and r["editUndoReturn"] and r["exportBytes"] > 0
+                    # The historical Tidal contact witnesses still use their
+                    # original adapters and generator, even on a newer site.
                     actual = proof("tidal/repair.json")
                     assert actual["pane"] is True and len(actual["rows"]) == 2
                     assert {(r["name"], r["seed"]) for r in actual["rows"]} == {("snowmelt",8131),("estuary",8207)}
@@ -266,6 +277,8 @@ with ZipFile(evidence) as archive:
         required = set(json.loads((site/"worlds.json").read_bytes()))
         required.update(("celestial-archipelago", "silk-expanse", "luminous-subterra",
                          "snowmelt", "estuary"))
+        if cosmogenesis:
+            required.update(("shipyard","strait","highport"))
         assert required <= {row["id"] for row in links["results"]} and not links["errors"]
 print(checks.read_text())
 print("Seven verified assets for", revision)

@@ -1,6 +1,24 @@
-# V2W Stream 0.13.0 · Autogenesis
+# V2W Stream 0.14.0 · Cosmogenesis
 
-The existing three-entry themes array and v2w-stream/1 entry points remain stable. For catchments and towns import the separate geography contract. The core runs offline without dependencies. The optional flight study uses Three.js 0.187.0. Pair Tidal recordings from this build with Jielliuq 0.10.0.
+Use `v2w-stream/cosmos` for new coasts. This subpath has no runtime dependencies. Keep the seed, theme, package version and full rules with the recording. The compact `v2w014-` keys only identify worlds with default rules.
+
+```js
+import {cosmosTile, cosmosSpawn, cosmosPath, cosmosRules, cosmosEnvelope} from 'v2w-stream/cosmos'
+const theme = 'shipyard' // or 'strait', 'highport'
+const rules = cosmosRules(theme, {designSpeed: 116, hull: 3.2, reaction: .45})
+const tile = cosmosTile(theme, 8131, 0, -1, false, rules)
+const spawn = cosmosSpawn(theme, 8131, rules)
+const path = cosmosPath(theme, 8131, rules)
+console.log(tile.spans, spawn, path(-60), cosmosEnvelope(theme, 8131, rules))
+```
+
+Use signed cells of 220 metres, Y up, and a separate sea skin at Y = 0. Add the cell origin to mesh positions. Route coordinates, trace and lots are absolute. Default flight starts at Z = 180 and heads toward decreasing Z. The second shipping lane occupies X = 48 to 64, Y = 0 to 12. Keep host traffic separate from geometric checks. Only resident near packets can supply solid triangles. Curvature and reaction limits size the route and bridge opening. They do not certify arbitrary pilot inputs. For a conservative static inspection use the application SDK's `surveyCoast` with a full project.
+
+海岸生成器独立导出，默认主题有造船湾、琉璃海峡和琥珀山港。记录须保存包版本、主题、种子和完整规则。带自定义规则的世界不能仅凭短键重建。每个区块边长 220 米，位置缓冲相对区块原点，航路与地块为绝对坐标。海面只显示，未加载区域为未知。驾驶和动态船只需宿主另行验证。
+
+## Existing worlds and Tidal
+
+The existing three-entry themes array and v2w-stream/1 entry points remain stable. For catchments and towns import the separate geography contract. The core runs offline without dependencies. The optional flight study uses Three.js 0.187.0. Replay 0.13.0 Tidal recordings with their original Jielliuq 0.10.0 and stream package.
 
 ```js
 import {geography, geoRules, network, watershed} from 'v2w-stream'

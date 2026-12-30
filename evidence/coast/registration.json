@@ -1,0 +1,509 @@
+{
+  "scope": "synthetic fixture, known intrinsics, true relative pose withheld during registration",
+  "rows": [
+    {
+      "dx": 0.12,
+      "scale": 1,
+      "align": false,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "reciprocal": 778,
+      "supported": 778,
+      "inliers": 756,
+      "rms": 0.010269984173271981,
+      "anchors": 24,
+      "positionError": 0.00419157039500611,
+      "angleErrorDeg": 0.03584733532431773
+    },
+    {
+      "dx": 0.12,
+      "scale": 1,
+      "align": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "reciprocal": 778,
+      "supported": 778,
+      "inliers": 756,
+      "rms": 0.010269984173271981,
+      "anchors": 24,
+      "positionError": 0.00419157039500611,
+      "angleErrorDeg": 0.03584733532431773
+    },
+    {
+      "dx": 0.12,
+      "scale": 0.91,
+      "align": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.12,
+      "scale": 0.91,
+      "align": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "reciprocal-pnp/1",
+      "depthScale": 1.0987774231291156,
+      "heldOut": 195,
+      "verified": 188,
+      "rotationClosure": 0.000012061696121485735,
+      "translationClosure": 0.000007231445098850275,
+      "reciprocal": 778,
+      "supported": 778,
+      "inliers": 756,
+      "rms": 0.010270335726264646,
+      "anchors": 24,
+      "positionError": 0.007920761782583278,
+      "angleErrorDeg": 0.09297887312251815
+    },
+    {
+      "dx": 0.12,
+      "scale": 1.09,
+      "align": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.12,
+      "scale": 1.09,
+      "align": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "reciprocal-pnp/1",
+      "depthScale": 0.9173279404105461,
+      "heldOut": 195,
+      "verified": 188,
+      "rotationClosure": 0.000012038533681070506,
+      "translationClosure": 0.000007234995436556694,
+      "reciprocal": 778,
+      "supported": 778,
+      "inliers": 756,
+      "rms": 0.010270335726264635,
+      "anchors": 24,
+      "positionError": 0.00792076178258137,
+      "angleErrorDeg": 0.09297887313035788
+    },
+    {
+      "dx": 0.12,
+      "scale": "conflict",
+      "align": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.12,
+      "scale": "conflict",
+      "align": true,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.48,
+      "scale": 1,
+      "align": false,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "reciprocal": 506,
+      "supported": 506,
+      "inliers": 473,
+      "rms": 0.011959697766398556,
+      "anchors": 24,
+      "positionError": 0.00273978141066668,
+      "angleErrorDeg": 0.03492877069305098
+    },
+    {
+      "dx": 0.48,
+      "scale": 1,
+      "align": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "reciprocal": 506,
+      "supported": 506,
+      "inliers": 473,
+      "rms": 0.011959697766398556,
+      "anchors": 24,
+      "positionError": 0.00273978141066668,
+      "angleErrorDeg": 0.03492877069305098
+    },
+    {
+      "dx": 0.48,
+      "scale": 0.91,
+      "align": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose",
+      "bearing": {
+        "status": "DIRECTION_ONLY",
+        "metric": "UNKNOWN",
+        "inliers": 481,
+        "axis": [
+          0.982322518110857,
+          -0.09848074115367825,
+          0.15919803401476845
+        ],
+        "rotation": [
+          [
+            0.9999968508817438,
+            0.0019232382882112958,
+            -0.001612259620054346
+          ],
+          [
+            -0.001930110241520025,
+            0.9999890137920653,
+            -0.004271647179750395
+          ],
+          [
+            0.0016040265120251251,
+            0.004274745566633216,
+            0.9999895767703229
+          ]
+        ]
+      }
+    },
+    {
+      "dx": 0.48,
+      "scale": 0.91,
+      "align": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "reciprocal-pnp/1",
+      "depthScale": 1.0987583757013477,
+      "heldOut": 127,
+      "verified": 119,
+      "rotationClosure": 0.00007870640438377647,
+      "translationClosure": 0.000043662970432836346,
+      "reciprocal": 506,
+      "supported": 506,
+      "inliers": 473,
+      "rms": 0.011957958158373706,
+      "anchors": 24,
+      "positionError": 0.0037323375536682185,
+      "angleErrorDeg": 0.03906470535735664
+    },
+    {
+      "dx": 0.48,
+      "scale": 1.09,
+      "align": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose",
+      "bearing": {
+        "status": "DIRECTION_ONLY",
+        "metric": "UNKNOWN",
+        "inliers": 481,
+        "axis": [
+          0.982322518110857,
+          -0.09848074115367825,
+          0.15919803401476845
+        ],
+        "rotation": [
+          [
+            0.9999968508817438,
+            0.0019232382882112958,
+            -0.001612259620054346
+          ],
+          [
+            -0.001930110241520025,
+            0.9999890137920653,
+            -0.004271647179750395
+          ],
+          [
+            0.0016040265120251251,
+            0.004274745566633216,
+            0.9999895767703229
+          ]
+        ]
+      }
+    },
+    {
+      "dx": 0.48,
+      "scale": 1.09,
+      "align": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "reciprocal-pnp/1",
+      "depthScale": 0.9173120646522315,
+      "heldOut": 127,
+      "verified": 119,
+      "rotationClosure": 0.00007873968158130797,
+      "translationClosure": 0.00004371161113056452,
+      "reciprocal": 506,
+      "supported": 506,
+      "inliers": 473,
+      "rms": 0.011957957376843258,
+      "anchors": 24,
+      "positionError": 0.0037322801884444767,
+      "angleErrorDeg": 0.03906470535735664
+    },
+    {
+      "dx": 0.48,
+      "scale": "conflict",
+      "align": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose",
+      "bearing": {
+        "status": "DIRECTION_ONLY",
+        "metric": "UNKNOWN",
+        "inliers": 481,
+        "axis": [
+          0.982322518110857,
+          -0.09848074115367825,
+          0.15919803401476845
+        ],
+        "rotation": [
+          [
+            0.9999968508817438,
+            0.0019232382882112958,
+            -0.001612259620054346
+          ],
+          [
+            -0.001930110241520025,
+            0.9999890137920653,
+            -0.004271647179750395
+          ],
+          [
+            0.0016040265120251251,
+            0.004274745566633216,
+            0.9999895767703229
+          ]
+        ]
+      }
+    },
+    {
+      "dx": 0.48,
+      "scale": "conflict",
+      "align": true,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose",
+      "bearing": {
+        "status": "DIRECTION_ONLY",
+        "metric": "UNKNOWN",
+        "inliers": 481,
+        "axis": [
+          0.982322518110857,
+          -0.09848074115367825,
+          0.15919803401476845
+        ],
+        "rotation": [
+          [
+            0.9999968508817438,
+            0.0019232382882112958,
+            -0.001612259620054346
+          ],
+          [
+            -0.001930110241520025,
+            0.9999890137920653,
+            -0.004271647179750395
+          ],
+          [
+            0.0016040265120251251,
+            0.004274745566633216,
+            0.9999895767703229
+          ]
+        ]
+      }
+    },
+    {
+      "dx": -0.48,
+      "scale": 1,
+      "align": false,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "reciprocal": 522,
+      "supported": 522,
+      "inliers": 494,
+      "rms": 0.011688371974559878,
+      "anchors": 24,
+      "positionError": 0.014214209526989605,
+      "angleErrorDeg": 0.12228969795637668
+    },
+    {
+      "dx": -0.48,
+      "scale": 1,
+      "align": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "reciprocal": 522,
+      "supported": 522,
+      "inliers": 494,
+      "rms": 0.011688371974559878,
+      "anchors": 24,
+      "positionError": 0.014214209526989605,
+      "angleErrorDeg": 0.12228969795637668
+    },
+    {
+      "dx": -0.48,
+      "scale": 0.91,
+      "align": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose",
+      "bearing": {
+        "status": "DIRECTION_ONLY",
+        "metric": "UNKNOWN",
+        "inliers": 512,
+        "axis": [
+          -0.9993030845211929,
+          0.017194387125369765,
+          -0.03313153056851719
+        ],
+        "rotation": [
+          [
+            0.9999898369088424,
+            -0.0008491299965143959,
+            0.004427759848483245
+          ],
+          [
+            0.0008455412993681535,
+            0.999999312607204,
+            0.0008123084577289329
+          ],
+          [
+            -0.0044284465603509,
+            -0.0008085563483487366,
+            0.9999898674975131
+          ]
+        ]
+      }
+    },
+    {
+      "dx": -0.48,
+      "scale": 0.91,
+      "align": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "reciprocal-pnp/1",
+      "depthScale": 1.0985279270438522,
+      "heldOut": 131,
+      "verified": 123,
+      "rotationClosure": 0.00008655563920202535,
+      "translationClosure": 0.00006924645448955949,
+      "reciprocal": 522,
+      "supported": 522,
+      "inliers": 494,
+      "rms": 0.011710860662758399,
+      "anchors": 24,
+      "positionError": 0.005154900715732772,
+      "angleErrorDeg": 0.053039883527021096
+    },
+    {
+      "dx": -0.48,
+      "scale": 1.09,
+      "align": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose",
+      "bearing": {
+        "status": "DIRECTION_ONLY",
+        "metric": "UNKNOWN",
+        "inliers": 512,
+        "axis": [
+          -0.9993030845211929,
+          0.017194387125369765,
+          -0.03313153056851719
+        ],
+        "rotation": [
+          [
+            0.9999898369088424,
+            -0.0008491299965143959,
+            0.004427759848483245
+          ],
+          [
+            0.0008455412993681535,
+            0.999999312607204,
+            0.0008123084577289329
+          ],
+          [
+            -0.0044284465603509,
+            -0.0008085563483487366,
+            0.9999898674975131
+          ]
+        ]
+      }
+    },
+    {
+      "dx": -0.48,
+      "scale": 1.09,
+      "align": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "reciprocal-pnp/1",
+      "depthScale": 0.917119683202228,
+      "heldOut": 131,
+      "verified": 123,
+      "rotationClosure": 0.0000865344905243558,
+      "translationClosure": 0.00006927308859436203,
+      "reciprocal": 522,
+      "supported": 522,
+      "inliers": 494,
+      "rms": 0.011710853325921986,
+      "anchors": 24,
+      "positionError": 0.005154819924215328,
+      "angleErrorDeg": 0.053039883527021096
+    },
+    {
+      "dx": -0.48,
+      "scale": "conflict",
+      "align": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose",
+      "bearing": {
+        "status": "DIRECTION_ONLY",
+        "metric": "UNKNOWN",
+        "inliers": 512,
+        "axis": [
+          -0.9993030845211929,
+          0.017194387125369765,
+          -0.03313153056851719
+        ],
+        "rotation": [
+          [
+            0.9999898369088424,
+            -0.0008491299965143959,
+            0.004427759848483245
+          ],
+          [
+            0.0008455412993681535,
+            0.999999312607204,
+            0.0008123084577289329
+          ],
+          [
+            -0.0044284465603509,
+            -0.0008085563483487366,
+            0.9999898674975131
+          ]
+        ]
+      }
+    },
+    {
+      "dx": -0.48,
+      "scale": "conflict",
+      "align": true,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose",
+      "bearing": {
+        "status": "DIRECTION_ONLY",
+        "metric": "UNKNOWN",
+        "inliers": 512,
+        "axis": [
+          -0.9993030845211929,
+          0.017194387125369765,
+          -0.03313153056851719
+        ],
+        "rotation": [
+          [
+            0.9999898369088424,
+            -0.0008491299965143959,
+            0.004427759848483245
+          ],
+          [
+            0.0008455412993681535,
+            0.999999312607204,
+            0.0008123084577289329
+          ],
+          [
+            -0.0044284465603509,
+            -0.0008085563483487366,
+            0.9999898674975131
+          ]
+        ]
+      }
+    }
+  ]
+}

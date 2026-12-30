@@ -1,3 +1,4 @@
+import {depthViews} from '../src/depth-views.js';
 import {local as t} from './locale.js';
 import {el,box,button,field,save} from './popover.js';
 import {brief,migrate,validateSemantic,solve,compileSemantic} from '../src/semantic.js';
@@ -246,7 +247,7 @@ export function semanticAction(files,text,result,status,start){
     run.after(cancel);
     result.replaceChildren();status.textContent=t('Reading local evidence…','正在读取本机素材…');
     try{
-      const batch=Array.from(files.files),notes=text.value.trim(),parts=[];
+      const batch=Array.from(files.files),notes=text.value.trim(),parts=[],depth=[],pairs=[];
       if(batch.length+Number(!!notes)>6||batch.reduce((n,f)=>n+f.size,0)>96000000)throw Error('6 · 96 MB');
       for(const f of batch){
         signal.throwIfAborted();
@@ -257,7 +258,10 @@ export function semanticAction(files,text,result,status,start){
         const info={file:f.name,sha256,bytes:f.size};
         if(/\.depth\.json$/i.test(f.name)){
           if(f.size>24000000)throw Error('24 MB');
-          doc=depthScene(JSON.parse(new TextDecoder().decode(bytes)),info);
+          depth.push({packet:JSON.parse(new TextDecoder().decode(bytes)),info});continue;
+        }else if(/\.pairs\.json$/i.test(f.name)){
+          if(f.size>64000)throw Error('64 kB');
+          pairs.push(JSON.parse(new TextDecoder().decode(bytes)));continue;
         }else if(/\.json$/i.test(f.name)){
           if(f.size>250000)throw Error('250 kB');
           doc=migrate(JSON.parse(await f.text()));
@@ -270,6 +274,16 @@ export function semanticAction(files,text,result,status,start){
         parts.push(doc);
       }
       signal.throwIfAborted();
+      if(depth.length||pairs.length){
+        if(depth.length===1&&!pairs.length)parts.push(depthScene(depth[0].packet,depth[0].info));
+        else{
+          const ref=depth.find(d=>d.info.sha256===pairs[0]?.reference);
+          const others=pairs.map(registration=>({...depth.find(d=>d.info.sha256===registration.current),registration}));
+          if(!ref||depth.length!==others.length+1||others.some(o=>!o.packet))
+            throw Error(t('Each extra depth file needs a matching .pairs.json.','每份补充深度文件都需要对应的 .pairs.json 配准结果。'));
+          parts.push(depthViews(ref,others));
+        }
+      }
       if(notes)parts.push(brief(notes,parts[0]?.seed));
       if(!parts.length)throw Error(t('Choose a file or describe the place first.','请先选择素材或描述想要的空间。'));
       const doc=fuse(parts);

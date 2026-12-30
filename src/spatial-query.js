@@ -1,3 +1,4 @@
+import {isCosmos} from '../stream/cosmos.js';
 import {residentField} from './resident-field.js';
 import {inspector} from './survey.js';
 import {readProject} from './project.js';
@@ -12,7 +13,7 @@ const delta=(a,b)=>a.map((x,i)=>x-b[i]);
 export function spatialQuery(input){
   let epoch=0,geometry,nav,source,obstacles=[];
   function replace(project){
-    const p=readProject(structuredClone(project)),m=verifySemantic(p);
+    const p=readProject(structuredClone(project)),m=isCosmos(p.theme)?{failures:[],navigation:{underground:[]}}:verifySemantic(p);
     if(m.failures.length)throw Error(m.failures.join(' / '));
     geometry=inspector(p);source=p;nav=m.navigation;obstacles=[];return ++epoch;
   }

@@ -3,10 +3,10 @@
   "agent": "v2w-agent/1",
   "revision": "v2w-revision/1",
   "spatial": "v2w-semantic/1",
-  "stream": ["v2w-stream/1", "v2w-geography/1"],
+  "stream": ["v2w-stream/1", "v2w-geography/1", "v2w-cosmos/1"],
   "flight": {
     "format": "v2w-flight-region/1",
-    "themes": ["estuary", "snowmelt"],
+    "themes": ["estuary", "snowmelt", "shipyard", "strait", "highport"],
     "coordinates": "RH-Y-up-meters",
     "geometry": "finite-static",
     "tiles": [-1, 0, 1],

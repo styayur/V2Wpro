@@ -52,7 +52,17 @@ export function depthViews(reference,others,seed=8131){
     if(pose.status!=='INFERRED'||pose.inliers.length<6){
       report.reason='insufficient rigid support';continue;
     }
-    const current=extractPatches(packet,info,seed);
+    let aligned=packet;
+    if(Object.hasOwn(r,'depthScale')){
+      check(r.method==='reciprocal-pnp/1'&&Number.isFinite(r.depthScale)&&r.depthScale>=.85&&r.depthScale<=1.15&&
+        Number.isSafeInteger(r.heldOut)&&r.heldOut>=8&&Number.isSafeInteger(r.verified)&&r.verified<=r.heldOut&&
+        r.verified>=.7*r.heldOut&&[r.translationClosure,r.rotationClosure].every(n=>Number.isFinite(n)&&n>=0)&&
+        r.translationClosure<=.005&&r.rotationClosure<=.35*Math.PI/180,'relative depth evidence');
+      check(Array.isArray(packet.depth)&&packet.depth.length<=1048576,'depth size');
+      aligned={...packet,depth:packet.depth.map(d=>Number.isFinite(d)?d*r.depthScale:0)};
+      Object.assign(report,{method:r.method,depthScale:r.depthScale,heldOut:r.heldOut,verified:r.verified});
+    }
+    const current=extractPatches(aligned,info,seed);
     const mat=new Matrix4().fromArray(pose.matrix);
     const forward=votes(current,base,mat),reverse=votes(base,current,mat.clone().invert());
     for(const [index,m] of forward.entries()){

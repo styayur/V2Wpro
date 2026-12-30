@@ -1,3 +1,4 @@
+import {isCosmos,cosmosThemes,cosmosSpawn,cosmosPath} from '../stream/cosmos.js';
 import {createTerrainWorker} from './worker-url.js';
 import {dirtyTiles,tileDigest} from '../src/incremental.js';
 import * as T from 'three';
@@ -14,7 +15,10 @@ const palette=[
   [0xffdbdf,0x715db6,0x43344f,0xffdab6],
   [0xffe3b8,0x529eb6,0x244559,0xffeabe],
   [0xffedcf,0x467fa6,0x273843,0xffe3bb],
-  [0xffe2bb,0x377d95,0x263448,0xffddb3]
+  [0xffe2bb,0x377d95,0x263448,0xffddb3],
+  [0xffd5b8,0x548db1,0x243c48,0xffd5ae],
+  [0xefe9d8,0x2c89b8,0x165468,0xffe8c4],
+  [0xffc6a0,0x586d99,0x483d54,0xffbe8e]
 ];
 const key=(x,z)=>x+','+z;
 const coord=n=>Math.floor(n/size);
@@ -61,7 +65,7 @@ function atmosphere(scene) {
   scene.fog=new T.FogExp2(0xffebd8,.0018);
   scene.add(light,sun,target,sky,water);
   return (world,camera,mode,focus,refresh)=>{
-    const geo=isGeo(world.theme),i=geo?3+geoThemes.indexOf(world.theme):themes.indexOf(world.theme),r=world.rules;
+    const geo=isGeo(world.theme),coast=isCosmos(world.theme),i=coast?5+cosmosThemes.indexOf(world.theme):geo?3+geoThemes.indexOf(world.theme):themes.indexOf(world.theme),r=world.rules;
     const [horizon,zenith,depth,warm]=palette[i];
     const inside=geo?T.MathUtils.smoothstep(camera.position.y,20,76):i===2?T.MathUtils.smoothstep(camera.position.y,194,338):1;
     if(refresh){
@@ -75,8 +79,8 @@ function atmosphere(scene) {
     high.value.setHex(zenith); sky.position.copy(camera.position);
     scene.fog.color.copy(low.value);
     scene.fog.density=(geo?(distance?.00078:.0034-.00225*inside):distance?.0011:i===2?.0038-.0018*inside:.00186)*r.mist;
-    water.visible=!geo;
-    water.position.set(camera.position.x,geo?stage(camera.position.z):(i===2?-17:i===0?-460:-558)+r.water,camera.position.z);
+    water.visible=!geo&&!coast;
+    water.position.set(camera.position.x,coast?0:geo?stage(camera.position.z):(i===2?-17:i===0?-460:-558)+r.water,camera.position.z);
     water.material.color.setHex(i===1?0x8a82df:0x269ca0);
     light.intensity=(geo?2.46-.93*inside:i===2?2.3:1.24)*r.sunlight;
     sun.color.setHex(warm);sun.intensity=2.04*r.sunlight;
@@ -286,13 +290,23 @@ export function streamView(canvas,events) {
   function pose(next,saved){
     const {theme,seed}=project,cave=theme===themes[2];
     const geo=isGeo(theme);
-    const {x,y,z}=geo?{x:110,y:360,z:185}:streamSpawn(theme,seed).position;
+    const coast=isCosmos(theme),rules=geometryRules(project.rules);
+    const {x,y,z}=coast?cosmosSpawn(theme,seed,rules).position:geo?{x:110,y:360,z:185}:streamSpawn(theme,seed).position;
     const look=v(110,cave?159:y-5,80);
     shadowDirty=true;mode=next;orbit.enabled=!flight();clearKeys();
     if(saved){
       camera.position.fromArray(saved.position);look.fromArray(saved.target);clip.constant=saved.cut;
     }else if(next==='detail'&&selected){
       look.copy(selected.point);camera.position.copy(look).add(v(26,18,26));
+    }else if(coast){
+      const path=cosmosPath(theme,seed,rules);
+      look.set(110,26,28);
+      if(next==='flight'){camera.position.set(x,y,z);look.set(x,y,z-60)}
+      else if(next==='lower'){camera.position.set(56,6,180);look.set(56,7,15)}
+      else if(next==='surface'){camera.position.set(...path(-270));look.set(...path(-360))}
+      else if(next==='overview')camera.position.set(124,782,206);
+      else if(next==='section'){camera.position.set(326,167,140);clip.constant=43}
+      else camera.position.set(223,123,267);
     }else if(geo){
       const p=geoPose(theme,seed,geometryRules(project.rules),next);
       camera.position.fromArray(p.position);look.fromArray(p.target);clip.constant=p.cut;

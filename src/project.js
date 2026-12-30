@@ -1,3 +1,4 @@
+import {isCosmos,cosmosRules,cosmosVersion} from '../stream/cosmos.js';
 import {readScene} from './scene.js';
 import {validateSemantic} from './semantic.js';
 import {boundDocument} from './morph.js';
@@ -19,9 +20,9 @@ export function settings(theme,input={}) {
   check(input && typeof input==='object' && !Array.isArray(input),'rules');
   const geom=Object.create(null), result={};
   for(const [k,v] of Object.entries(input)) if(!Object.hasOwn(looks,k)) geom[k]=v;
-  Object.assign(result,isGeo(theme)?geoRules(theme,geom):parameters(theme,geom));
+  Object.assign(result,isCosmos(theme)?cosmosRules(theme,geom):isGeo(theme)?geoRules(theme,geom):parameters(theme,geom));
   for(const [k,[min,max,initial]] of Object.entries(looks)) {
-    if(isGeo(theme)&&k==='water'){check(!Object.hasOwn(input,k),'river stage');continue}
+    if((isGeo(theme)||isCosmos(theme))&&k==='water'){check(!Object.hasOwn(input,k),'river stage');continue}
     const value=Object.hasOwn(input,k)?input[k]:initial;
     check(Number.isFinite(value) && value>=min && value<=max,k);
     result[k]=value;
@@ -32,8 +33,8 @@ export function geometryRules(rules) {
   return Object.fromEntries(Object.entries(rules).filter(([k])=>!Object.hasOwn(looks,k)));
 }
 export function makeProject(theme,seed,name=theme,rules={},sources=[]) {
-  check((isGeo(theme)||isStreamTheme(theme)) && seed===(seed>>>0),'theme / seed');
-  return {format,generator:isGeo(theme)?geoVersion+'@'+pkg.version:generator,theme,name,seed,rules:settings(theme,rules),sources,view:null};
+  check((isGeo(theme)||isStreamTheme(theme)||isCosmos(theme)) && seed===(seed>>>0),'theme / seed');
+  return {format,generator:isCosmos(theme)?cosmosVersion+'@'+pkg.version:isGeo(theme)?geoVersion+'@'+pkg.version:generator,theme,name,seed,rules:settings(theme,rules),sources,view:null};
 }
 function irProject(data) {
   validate(data);
@@ -64,15 +65,17 @@ export function readProject(data) {
   const p=ir?irProject(ir):makeProject(theme,seed,name,rules,sources);
   check(ir?!rules:!Object.hasOwn(data,'ir'),'interpreter');
   // Preserve historical producing identities for GLB-bound diagnostics.
-  if(!ir&&isStreamTheme(theme)&&[recipe+'@0.8.0',recipe+'@0.8.1'].includes(data.generator))p.generator=data.generator;
-  if(!ir&&['0.9.0','0.9.1'].some(v=>data.generator===(isGeo(theme)?geoVersion:recipe)+'@'+v))p.generator=data.generator;
-  const prefix=(isGeo(theme)?geoVersion:recipe)+'@';
-  const priorFusion=['0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1','0.10.0-rc.1','0.10.0'].some(v=>data.generator===prefix+v);
-  if(!ir&&(priorFusion||data.generator===prefix+'0.10.0-alpha.1'))p.generator=data.generator;
-  if(!ir&&!priorFusion&&!p.generator.endsWith('@0.10.0-alpha.1')&&p.generator!==(isGeo(theme)?geoVersion:recipe)+'@'+pkg.version)
-    check(!Object.hasOwn(rules,'galleries')&&!Object.hasOwn(rules,'paths')&&!sources.some(s=>s?.kind==='semantic'),'historical capabilities');
-  if(!ir&&!priorFusion&&p.generator!==generator&&p.generator!==geoVersion+'@'+pkg.version)
-    check(!rules.plan?.some(n=>n.lift!==undefined),'historical lift');
+  if(!ir&&!isCosmos(theme)){
+    if(isStreamTheme(theme)&&[recipe+'@0.8.0',recipe+'@0.8.1'].includes(data.generator))p.generator=data.generator;
+    if(['0.9.0','0.9.1'].some(v=>data.generator===(isGeo(theme)?geoVersion:recipe)+'@'+v))p.generator=data.generator;
+    const prefix=(isGeo(theme)?geoVersion:recipe)+'@';
+    const priorFusion=['0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1','0.10.0-rc.1','0.10.0','0.13.0'].some(v=>data.generator===prefix+v);
+    if((priorFusion||data.generator===prefix+'0.10.0-alpha.1'))p.generator=data.generator;
+    if(!priorFusion&&!p.generator.endsWith('@0.10.0-alpha.1')&&p.generator!==(isGeo(theme)?geoVersion:recipe)+'@'+pkg.version)
+      check(!Object.hasOwn(rules,'galleries')&&!Object.hasOwn(rules,'paths')&&!sources.some(s=>s?.kind==='semantic'),'historical capabilities');
+    if(!priorFusion&&p.generator!==generator&&p.generator!==geoVersion+'@'+pkg.version)
+      check(!rules.plan?.some(n=>n.lift!==undefined),'historical lift');
+  }
   check(data.generator===p.generator&&theme===p.theme&&seed===p.seed,'generator / seed');
   if(!ir)check(rules&&Object.keys(rules).length===Object.keys(p.rules).length,'rule set');
   if(view!==null){
@@ -84,9 +87,9 @@ export function readProject(data) {
 }
 
 // Never write into a library still used by an older live site.
-export const libraryKey='v2w.library.toposemantics.autogenesis.1';
+export const libraryKey='v2w.library.toposemantics.cosmogenesis.1';
 export const previousLibraryKey='v2w.library.toposemantics.stable.1';
-const historicalLibraries=[previousLibraryKey,'v2w.library.1'];
+const historicalLibraries=['v2w.library.toposemantics.autogenesis.1',previousLibraryKey,'v2w.library.1'];
 function decode(text) {
   const entries=JSON.parse(text);
   check(Array.isArray(entries)&&entries.length<=100,'library');

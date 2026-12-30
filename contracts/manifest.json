@@ -1,12 +1,12 @@
 {
   "format": "v2w-contract-manifest-1",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "base": "../",
   "files": [
     {
       "path": "contracts/capabilities.json",
-      "bytes": 690,
-      "sha256": "f856e52781d270612c4799db12be455bf0640a69576fd275d406fba4dc3f1e46"
+      "bytes": 740,
+      "sha256": "9e499a9d6cc723e4886f7a446c5465192f6211a44649397a64a7d456f15906be"
     },
     {
       "path": "contracts/rigid-region-beta.1.json",
@@ -75,8 +75,8 @@
     },
     {
       "path": "schema/project-1.json",
-      "bytes": 1552,
-      "sha256": "cc808c1d6ac96704ee52082c1b161cfc4925d9af96835dd2d4959d9e3c6796ad"
+      "bytes": 1590,
+      "sha256": "9a472db2a4d4c58f6b1b489b172d23d1e4dcdd74cecd8d72f8e6eca3d8b8a106"
     },
     {
       "path": "schema/scene-graph-1.json",
@@ -164,9 +164,14 @@
       "sha256": "a1f816a821f562ba59b0c454d6afe05b47492c2a55f4690a8f407558d2ac4380"
     },
     {
-      "path": "contracts/rigid-region-experimental.json",
+      "path": "contracts/rigid-region-0.13.0.json",
       "bytes": 1323,
       "sha256": "823b929dde8ad7a8e405fe65d3b3027483ab95371e2b0d58d8c7a440d009f07a"
+    },
+    {
+      "path": "contracts/rigid-region-experimental.json",
+      "bytes": 1323,
+      "sha256": "dac96b8f5404b81788a97c3d2461d2a4140069599019dc31e211d32afcac7ca3"
     },
     {
       "path": "examples/meanders.jpg",

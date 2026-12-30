@@ -14,3 +14,5 @@ export {studyTidalFlight} from './stream/study.js';
 export {planWorld,createWorkshop,restoreWorkshop} from './src/autogenesis.js';
 export {depthViews} from './src/depth-views.js';
 export {depthScene} from './src/depth-scene.js';
+export {surveyCoast} from './src/survey.js';
+export {inferCoast} from './src/coast-inverse.js';

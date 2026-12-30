@@ -1,3 +1,4 @@
+import {isCosmos} from '../stream/cosmos.js';
 import {streamView} from './stream-view.js';
 import {legacy} from './legacy.js';
 import {local as t,chinese,localizeControls,switchLocale} from './locale.js';
@@ -33,9 +34,10 @@ function help(){
     [t('3. Create','3. 创作'),t('Use B to start from a seed, WorldIR or local reference. Under Genesis change one rule and compare Before and After. Save locally or export a project. Changing seed or geometry regenerates tiles. Water is visual, collision uses the solid bed. Under View choose Auto, Full or Economy. Use Inspector to retry failed terrain.','按 B 从种子、WorldIR 或本地素材开始。打开 Genesis 修改规则并比较前后效果。可本地保存或导出工程。种子和几何修改会重建区块。水面只做渲染，水底参与碰撞。观察方式里可切换自动、全分辨率和节能画质。地形失败时请在检查器里重试。')],
     [t('4. Survey','4. 地貌与素材'),t('In B choose Snowmelt Reach or Copper Quays. View offers field stops. Inspector reports local drainage and the camera margin. From references accepts a spatial layout. Edit anchors in Genesis, then compare and save. The river is visual and the bed is solid.',
       'B 中打开雪融长谷或铜岸港。观察方式可选地貌站点，检查器显示局部汇水与相机净空。从素材生成时可提取空间布局。进入生成规则修订锚点、对照并保存。河面仅显示，河床参与碰撞。')],
+    [t('5. Fly the coast','5. 海岸飞行'),t('Open Shipwright Bay, Glass Strait or Amber Heights from B. Click a district and choose Genesis to zone it locally. Survey a route, set flight limits, then use Save & export for a Skimmer GLB. The west lane carries ships in the game.','从 B 进入造船湾、琉璃海峡或琥珀山港。点击街区后在生成规则中调整局部密度。设置飞行限制，检查航路后在保存与导出中生成 Skimmer 飞行区。西侧航道供游戏船只通行。')],
     [t('Evidence','证据'),t('Overview frames a region of the open world. Distant forms are visual proxies. A generated scene is an interpretation of the evidence. Test an exported GLB in Skimmer before using it for flight.','俯瞰展示开放世界的局部区域。远景是显示代理。参考生成只表达素材的近似解释。正式飞行前请在 Skimmer 中测试导出的 GLB。')]
   ])body.append(el('h3',heading),el('p',paragraph));
-  body.append(el('h3','V2Wpro '+pkg.version+' · Geogenesis'),el('p',t('A procedural world workshop by styayur. Interaction informed by Pearlite727. Three.js · MIT.','styayur 的程序化世界创作沙盒。交互参考珠熹727。Three.js · MIT。')));
+  body.append(el('h3','V2Wpro '+pkg.version+' · Cosmogenesis'),el('p',t('A procedural world workshop by styayur. Interaction informed by Pearlite727. Three.js · MIT.','styayur 的程序化世界创作沙盒。交互参考珠熹727。Three.js · MIT。')));
   const bar=box('bar',button(chinese?'English':'简体中文',()=>{
     if(!state.runtime){query.set('lang',chinese?'en':'zh');location.assign('?'+query);return}
     const useLocalizedName=!state.id&&state.p.name===builtin(state.p.theme).name;
@@ -81,7 +83,7 @@ function quick(){
     const b=$(id);b.setAttribute('aria-label',label);b.title=label;b.onclick=safe(fn);
   }
   canvas.setAttribute('aria-label',t('3D world. B library, E actions, I manual.','三维世界。B 世界库，E 操作，I 手册。'));
-  document.title='V2Wpro · '+t('Convergence','收敛');
+  document.title='V2Wpro · '+t('Cosmogenesis','海陆创生');
 }
 function pilotLabels(){
   return [['KeyW','↑',t('Forward','前进')],['KeyS','↓',t('Back','后退')],['KeyA','←',t('Left','左移')],
@@ -191,7 +193,7 @@ async function start(){
   const theme=query.get('world')??themes[0],row=find(query.get('project'));
   if(query.has('project')&&!row)throw Error(t('Local project unavailable. Check Trash or import a backup.','本地工程不可用，请检查回收站或导入备份。'));
   if(row&&theme!==row.project.theme)throw Error(t('Library identity mismatch','工程身份不一致'));
-  if(!isStreamTheme(theme)&&!isGeo(theme)){
+  if(!isStreamTheme(theme)&&!isGeo(theme)&&!isCosmos(theme)){
     await legacy(row?.project.ir);
     const w=window.v2w.world;
     setCurrent(row?.project??{name:w.name,theme,seed:w.seed,generator:'WorldIR/'+w.version},row?.id);

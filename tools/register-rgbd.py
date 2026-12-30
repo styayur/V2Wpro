@@ -76,7 +76,55 @@ def _bearing(source,target,Ks,Kt):
                 axis=(axes@t[:,0]).tolist(),rotation=(axes@R@axes).tolist())
 
 
-def landmarks(reference,current,*,direction_only=False,research_scale=False):
+def reciprocal_scale(a,b,ka,kb):
+    """Fit pose before scale. Each PnP sees depth from just one camera.
+    Compare optical depths on a held-out partition and reject inconsistent
+    baselines. The result is relative to the reference, never metric.
+    """
+    if len(a)<30:return None
+    held=np.arange(len(a))%4==0
+
+    def pose(x,y,K):
+        # Reject a flat calibration target before fitting the pose.
+        singular=np.linalg.svd(x[~held]-x[~held].mean(0),compute_uv=False)
+        if singular[2]<.035*singular[0]:return None
+        pixels=y[:,:2]/y[:,2:]*K[:2]+K[2:]
+        intrinsics=np.array([[K[0],0,K[2]],[0,K[1],K[3]],[0,0,1]],dtype=float)
+        cv2.setRNGSeed(8131)
+        ok,r,t,inliers=cv2.solvePnPRansac(x[~held],pixels[~held],intrinsics,None,
+            iterationsCount=300,reprojectionError=1.25,confidence=.999,flags=cv2.SOLVEPNP_EPNP)
+        if not ok or inliers is None or len(inliers)<max(14,.6*(~held).sum()):return None
+        R=cv2.Rodrigues(r)[0].T
+        projected=x@R+t.ravel()
+        if not np.isfinite(projected).all() or np.any(projected[:,2]<=0):return None
+        error=np.linalg.norm(projected[:,:2]/projected[:,2:]*K[:2]+K[2:]-pixels,axis=1)
+        if (error[held]<1.25).mean()<.7:return None
+        return R,t.ravel(),projected[:,2]/y[:,2],error
+
+    try:
+        forward,reverse=pose(a,b,kb),pose(b,a,ka)
+    except (cv2.error,np.linalg.LinAlgError):
+        return None
+    if forward is None or reverse is None:return None
+    R,t,ratio,err=forward
+    Q,u,inverse,back=reverse
+    agreed=(err<=1.25)&(back<=1.25)
+    if (agreed&~held).sum()<14:return None
+    scale=np.median(np.r_[ratio[agreed&~held],1/inverse[agreed&~held]])
+    if not .85<=scale<=1.15:return None
+    valid=agreed&(np.abs(ratio/scale-1)<.03)&(np.abs(inverse*scale-1)<.03)
+    if valid[held].mean()<.7:return None
+    ref_depth=np.median(a[:,2])
+    closure=np.linalg.norm(t@Q+scale*u)
+    angle=np.arccos(np.clip((np.trace(R@Q)-1)/2,-1,1))
+    if np.linalg.norm(t)<.01*ref_depth or closure>.005*ref_depth or angle>np.radians(.35):
+        return None
+    return float(scale),dict(method="reciprocal-pnp/1",depthScale=float(scale),
+        heldOut=int(held.sum()),verified=int(valid[held].sum()),rotationClosure=float(angle),
+        translationClosure=float(closure/ref_depth))
+
+
+def landmarks(reference,current,*,direction_only=False,research_scale=False,align_depth=True):
     cv2.setNumThreads(1)
     unknown=lambda why:dict(status="UNKNOWN",reason=why,pairs=[])
     sift=cv2.SIFT_create(nfeatures=1200,contrastThreshold=.015)
@@ -120,6 +168,15 @@ def landmarks(reference,current,*,direction_only=False,research_scale=False):
     b,sb=lift(ids[:,1],1,current)
     a,b=a[sa&sb],b[sa&sb]
     if len(a)<6:return unknown("depth edges")
+    extra={}
+    if align_depth and not research_scale:
+        estimate=reciprocal_scale(a,b,reference[2],current[2])
+        if estimate is not None and abs(estimate[0]-1.)>=.01:
+            scale,extra=estimate
+            # Keep pairs and the full depth check in a single design frame.
+            # Do not touch the user's packet or the reference camera.
+            current=(current[0],current[1]*scale,current[2])
+            b=b*scale
     def fit(ids):
         x,y=b[ids],a[ids]
         u,s,vt=np.linalg.svd((x-x.mean(0)).T@(y-y.mean(0)))
@@ -169,7 +226,7 @@ def landmarks(reference,current,*,direction_only=False,research_scale=False):
         kept.append(ids[np.argmax(d)])
     if len(kept)<6:return unknown("insufficient spread")
     rh=np.array([1.,-1.,-1.])
-    return dict(status="INFERRED",metric="UNKNOWN",**(dict(relativeDepth=model[2]) if research_scale else {}),reciprocal=len(matches),supported=len(a),
+    return dict(status="INFERRED",metric="UNKNOWN",**extra,**(dict(relativeDepth=model[2]) if research_scale else {}),reciprocal=len(matches),supported=len(a),
                 inliers=len(ids),rms=float(np.sqrt(np.mean(res[ids]**2))),
                 pairs=[dict(local=(b[i]*model[2]*rh).tolist(),world=(a[i]*rh).tolist()) for i in kept])
 

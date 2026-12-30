@@ -1,3 +1,5 @@
+import {surveyCoast} from '../src/survey.js';
+import {isCosmos,cosmosLimits,cosmosPath,coastSurvey} from '../stream/cosmos.js';
 import {local as t} from './locale.js';
 import {el,box,safe,button,field} from './popover.js';
 import {geometryRules,settings,looks,modes} from '../src/project.js';
@@ -8,6 +10,12 @@ import {graphEditor} from './spatial.js';
 import {compileScene} from '../src/scene.js';
 import {seedOf} from './library.js';
 const ruleNames={
+  uplift:['Fault uplift','断层抬升'],fractures:['Coast breakup','海岸破碎度'],industry:['Industrial density','工业密度'],
+  canopy:['Tree cover','林冠覆盖'],baySpacing:['Bay spacing · m','开间节距 · 米'],
+  designSpeed:['Design speed · m/s','设计速度 · 米/秒'],hull:['Hull radius · m','机体半径 · 米'],
+  turnRadius:['Min. turn radius · m','最小转弯半径 · 米'],acceleration:['Max. normal acceleration · m/s²','法向加速度上限 · 米/秒²'],
+  reaction:['Reaction time · s','反应时间 · 秒'],maneuver:['Max. turn rate · rad/s','转向角速度上限 · 弧度/秒'],
+  followHeight:['Deck separation · m','贴面高度 · 米'],
   erosion:['Incision','侵蚀近似'],discharge:['Flow width','河道流量尺度'],meander:['Meander','河曲弯度'],
   rain:['Rainfall','降水'],temperature:['Temperature','气温'],
   scale:['Terrain scale','地貌尺度'],relief:['Relief','地形起伏'],valley:['Valley width','河谷宽度'],
@@ -47,6 +55,9 @@ export function description({runtime,p}){
 }
 export function editing(state,menu,saveCurrent){
   const {runtime}=state;
+  // A regeneration clears selection. Keep the selected owner through preview,
+  // undo and density adjustments until this menu is closed.
+  const selectedCell=runtime.selected?.key.split(',').map(Number)??[0,0];
   const gallery=galleryStudy(runtime,menu,edit);
   function edit(p){
     if(state.compare){state.compare=false;runtime.change(state.p)}
@@ -90,7 +101,32 @@ export function editing(state,menu,saveCurrent){
         editor(true);
       },t('Apply layout','应用布局')));
     },'edit-scene'));
-    if(isGeo(p.theme))body.append(el('small',t('The river cuts the terrain. Water has no collision.','水系切开河床，水面仅用于显示。')),
+    const coast=isCosmos(p.theme),performancePanel=el('details'),result=el('output','',{role:'status',id:'coast-result'});
+    if(coast){
+      const [x,z]=selectedCell;
+      const district=p.rules.districts.find(d=>d.x===x&&d.z===z);
+      const local=slider('district-density',t('District','街区')+' '+x+', '+z,district?.intensity??p.rules.industry,[0,1],intensity=>{
+        const districts=state.p.rules.districts.filter(d=>d.x!==x||d.z!==z);
+        districts.push({x,z,intensity});
+        edit({...state.p,rules:settings(p.theme,{...state.p.rules,districts})});editor(true);
+      });
+      body.append(el('small',t('Select a surface to rezone its cell. The main bridge and shipping lane stay in place.',
+        '点击地表可调整所在街区。保留主桥和水上航道。')),local);
+      if(district)body.append(button(t('Restore local density','还原局部密度'),()=>{
+        const districts=state.p.rules.districts.filter(d=>d.x!==x||d.z!==z);
+        edit({...state.p,rules:{...state.p.rules,districts}});editor(true);
+      },'clear-district'));
+      performancePanel.append(el('summary',t('Aircraft & turn limits','飞行器与转弯限制')),
+        el('small',t('The route bends to fit the flight limits. Camera speed and body radius are separate preview controls.',
+          '飞行约束改变航路形状。漫游速度及相机半径仅用于预览。')));
+      body.append(performancePanel,button(t('Check flight path','检查飞行航路'),()=>{
+        const {route,envelope}=surveyCoast(state.p);
+        result.textContent=(route.clear?t('Static route clear','静态航路净空充足'):t('Clearance unconfirmed','净空未确认'))+
+          ' · '+route.metres.toFixed(0)+' m · '+t('margin ≥ ','余量 ≥ ')+(Math.floor((route.margin-.0005)*100)/100).toFixed(2)+' m · '+
+          t('normal acceleration ≤ ','法向加速度 ≤ ')+(Math.ceil(envelope.acceleration*100)/100).toFixed(2)+' m/s². '+
+          t('Piloting and moving objects are outside this check.','不含实际驾驶与动态物体。');
+      },'check-coast','primary'),result);
+    }else if(isGeo(p.theme))body.append(el('small',t('The river cuts the terrain. Water has no collision.','水系切开河床，水面仅用于显示。')),
       button(t('River','查看河谷'),()=>runtime.pose('surface')),button(t('Cavern','进入洞厅'),()=>runtime.pose('lower')));
     else if(p.theme!=='luminous-subterra')body.append(
       el('small',t('Scale, relief and width shape the lower valleys.','尺度、起伏与河谷宽度作用于下方的沟谷。')),
@@ -103,8 +139,12 @@ export function editing(state,menu,saveCurrent){
     body.append(field(t('Seed','种子'),seed),apply);
     const json=el('textarea','',{rows:8,value:JSON.stringify(p.rules,null,2),spellcheck:false,id:'rule-json'});
     for(const [k,value] of Object.entries(p.rules)){
-      if(k==='plan'||k==='paths'||k==='galleries')continue;
-      body.append(slider('gen-'+k,k==='settlement'&&isGeo(p.theme)?t('Town density','聚落密度'):t(...ruleNames[k]),value,limitsGeo[k]&&isGeo(p.theme)?limitsGeo[k]:limits[k]??looks[k],n=>{
+      if(k==='plan'||k==='paths'||k==='galleries'||k==='districts')continue;
+      const panel=coast&&['designSpeed','hull','turnRadius','acceleration','reaction','maneuver','followHeight'].includes(k)?performancePanel:body;
+      const range=coast?cosmosLimits[k]??looks[k]:limitsGeo[k]&&isGeo(p.theme)?limitsGeo[k]:limits[k]??looks[k];
+      const label=coast&&k==='radius'?t('Camera radius · m','相机半径 · 米'):k==='settlement'&&isGeo(p.theme)?t('Town density','聚落密度'):t(...ruleNames[k]);
+      panel.append(slider('gen-'+k,label,value,range,n=>{
+        result.textContent='';
         edit({...state.p,rules:settings(p.theme,{...state.p.rules,[k]:n})});
         json.value=JSON.stringify(state.p.rules,null,2);tools.children[0].disabled=!state.undo.length;tools.children[1].disabled=true;
       },['speed','water'].includes(k)?1:.01));
@@ -140,7 +180,12 @@ export function editing(state,menu,saveCurrent){
         runtime.pose(mode,{mode,position,target,cut:42});menu.close();
       },'stop-'+id));
     }
-    if(isGeo(p.theme)){
+    if(isCosmos(p.theme)){
+      const path=cosmosPath(p.theme,p.seed,r);
+      stop('channel',t('West lane','西侧航道'),[56,7,174],[56,6,70],'lower');
+      stop('tram',t('Harbour tram','山海高架'),[-46,147,88],[-110,58,-145]);
+      stop('reach',t('Outer reach','外海航段'),path(-2110),path(-2190),'flight');
+    }else if(isGeo(p.theme)){
       const b=basin(p.theme,p.seed,r),x=b.bank(110,-380),z=b.town?550:110;
       stop('lake',t('Lake','湖盆'),[x+84,278,-140],[x,79,-386]);
       stop('mouth',t('Confluence','支流汇口'),[290,296,586],[110,75,423]);
@@ -189,6 +234,14 @@ export function editing(state,menu,saveCurrent){
       ])stats.append(el('dt',name),el('dd',String(n)));
     }
     refresh();
+    if(isCosmos(state.p.theme)){
+      const point=runtime.selected?.point.toArray()??runtime.view().target;
+      const a=coastSurvey(state.p.theme,state.p.seed,point[0],point[2],geometryRules(state.p.rules));
+      body.append(el('strong',t('Coastal survey','海岸勘测')),
+        el('p',t('Runoff / sediment','径流 / 沉积')+' '+a.runoff.toFixed(2)+' / '+a.sediment.toFixed(2)),
+        el('p',t('Port access / settlement pressure','靠港便利度 / 聚落压力')+' '+a.access.toFixed(2)+' / '+a.pressure.toFixed(2)),
+        el('small',t('Trees / buildings / wet faces','树木 / 房屋 / 水下三角面')+' '+runtime.ecosystem.join(' / ')));
+    }
     if(isGeo(state.p.theme)){
       const p=runtime.selected?.point??Object.fromEntries(['x','y','z'].map((k,i)=>[k,runtime.view().target[i]]));
       const b=basin(state.p.theme,state.p.seed,geometryRules(state.p.rules)),a=b.sample(p.x,p.z);
