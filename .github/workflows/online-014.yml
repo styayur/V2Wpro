@@ -1,0 +1,85 @@
+name: Check the Cosmogenesis release site
+on:
+  push:
+    branches: [codex/demiurge-online-014]
+permissions:
+  contents: read
+env:
+  SITE: https://styayur.github.io/V2Wpro/
+  REVISION: aa98bd37a0ef642953277437382f01c00a86656f
+jobs:
+  published:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        suite: [public, editor, coast, region, contracts]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: aa98bd37a0ef642953277437382f01c00a86656f
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - run: npm ci
+      - if: matrix.suite != 'contracts'
+        run: npx playwright install --with-deps chromium
+      - name: Load the pinned static-project consumer
+        if: matrix.suite == 'region'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: styayur/Skimmer-Scraper
+          ref: 2de63391af87535e1068ff553feb0f05a7b8a67e
+          path: game
+          persist-credentials: false
+      - name: Build the historical driveable region consumer
+        if: matrix.suite == 'region'
+        working-directory: game
+        run: |
+          npm ci
+          npm run build
+      - name: Check the production revision without authentication
+        run: |
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          mkdir -p proof
+          curl -fsSL --retry 4 "${SITE}build-manifest.json?commit=${REVISION}" > manifest.json
+          jq -e --arg sha "$REVISION" '.version == "0.14.0" and .commit == $sha' manifest.json
+      - name: Compare every site byte, mobile input and shelf operations
+        if: matrix.suite == 'public'
+        run: |
+          node tools/verify-deployment.js "$SITE" live
+          cmp manifest.json live/build-manifest.json
+          cp manifest.json proof/
+          node tools/viewport.js "$SITE" proof/viewport
+          node tools/sandbox-evaluate.js "$SITE" proof/live
+      - name: Use the editor to recover and change a layout
+        if: matrix.suite == 'editor'
+        run: |
+          node tools/semantic-play.js "$SITE" proof/semantic
+          sed "s/--use-angle=d3d11/--use-angle=swiftshader/g;s/--ignore-gpu-blocklist/--enable-unsafe-swiftshader/g" tools/fusion-play.js > tools/fusion-linux.js
+          node tools/fusion-linux.js "$SITE" proof/fusion
+      - name: Check shipping routes, exports and edits in every new coastal world
+        if: matrix.suite == 'coast'
+        run: |
+          node tools/coast-play.js "$SITE" proof/coast
+          node tools/check-worlds.js "$SITE" proof/all-online
+      - name: Record both driving attempts through exported terrain
+        if: matrix.suite == 'region'
+        run: |
+          sed "s/--use-angle=d3d11/--use-angle=swiftshader/g;s/--ignore-gpu-blocklist/--enable-unsafe-swiftshader/g" tools/region-play.js > tools/region-linux.js
+          node tools/region-linux.js "$SITE" "$PWD/game" proof/region
+      - name: Repeat cognition and historical fusion fixtures
+        if: matrix.suite == 'contracts'
+        run: |
+          node tools/cognition.js proof/cognition.json
+          node tools/fusion-benchmark.js proof/legacy.json all
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: online-014-${{ matrix.suite }}-${{ github.run_attempt }}
+          path: proof
+          if-no-files-found: error
