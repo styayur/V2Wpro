@@ -1,14 +1,15 @@
+import type {CosmosTheme,CosmosRules} from './stream/cosmos.js';
 import type {Theme,GeoTheme,Rules,GeoRules} from './stream/index.js';
 export * from './src/agent.js';
 export type Point=[number,number,number];
 export type View={mode:'orbit'|'overview'|'flight'|'detail'|'section'|'surface'|'lower',position:Point,target:Point,cut:number};
-export type Settings=(Rules|GeoRules)&Partial<Record<'water'|'sunlight'|'mist'|'warmth'|'speed'|'radius',number>>;
+export type Settings=(Rules|GeoRules|CosmosRules)&Partial<Record<'water'|'sunlight'|'mist'|'warmth'|'speed'|'radius',number>>;
 interface Envelope {format:'v2w-project/1',name:string,generator:string,seed:number,sources:object[],view:View|null}
-export interface Project extends Envelope {theme:Theme|GeoTheme,rules:Settings}
+export interface Project extends Envelope {theme:Theme|GeoTheme|CosmosTheme,rules:Settings}
 export interface LegacyProject extends Envelope {theme:'local',ir:object}
 export interface Semantic {version:'v2w-semantic/1',seed:number,theme:GeoTheme,sources:object[],objects:object[],relations:object[],intent:object,regions:object[],constraints:object[],measurements:object[],shots:object[]}
 export function readProject(input:unknown):Project|LegacyProject;
-export function makeProject(theme:Theme|GeoTheme,seed:number,name?:string,rules?:Settings,sources?:object[]):Project;
+export function makeProject(theme:Theme|GeoTheme|CosmosTheme,seed:number,name?:string,rules?:Settings,sources?:object[]):Project;
 export function brief(text:string,seed?:number):Semantic;
 export function validateSemantic(input:unknown):Semantic;
 export function fuse(inputs:object[]):Semantic;
@@ -36,7 +37,7 @@ export function flightRegion(input:unknown):{
 export function readDiagnostic(input:unknown,expectedDigest:string,bytes?:number):{outcome:string,sha256:string,impacts:number,longestContinuousMeters:number};
 export interface Observation {origin?:string,confidence:number,candidates?:string[],unknown:string[]}
 export function evidenceState(node:Observation,edge?:{confidence:number,supportConfidence?:number},other?:Observation):{object:'unknown'|'specified'|'inferred',relation:'unknown'|'inferred'|null,unknown:string[]};
-export const capabilities:{project:string,agent:string,revision:string,spatial:string,stream:string[],flight:{format:string,themes:GeoTheme[],coordinates:string,geometry:string,tiles:number[],tileMeters:number,consumers:string[],motion:string,unsupported:string[]},experimental:string[]};
+export const capabilities:{project:string,agent:string,revision:string,spatial:string,stream:string[],flight:{format:string,themes:(GeoTheme|CosmosTheme)[],coordinates:string,geometry:string,tiles:number[],tileMeters:number,consumers:string[],motion:string,unsupported:string[]},experimental:string[]};
 export function createVerifier(options?:{bytes?:number}):{verify:typeof verifySemantic;stats():{resident:number;entries:number;hits:number;builds:number};clear():void};
 export interface DepthFrame {width:number;height:number;fx:number;fy:number;cx:number;cy:number;depth:ArrayLike<number>;confidence?:ArrayLike<number>}
 export function pointMap(input:DepthFrame & {backend:string}):{width:number;height:number;depth:Float32Array;normals:Float32Array;points:Float32Array;confidence:Float32Array;backend:string;origin:'inferred';metric:'UNKNOWN'};
@@ -52,5 +53,15 @@ export interface WorkshopState {doc:Semantic;revision:number;undo:number;redo:nu
 export function createWorkshop(input:Semantic,options?:{writeIds?:string[]}):{dispatch(event:WorkshopEvent,expectedRevision:number):WorkshopState&{decision:object;project:Project};snapshot():WorkshopState;export():object};
 export function restoreWorkshop(record:object,options?:{writeIds?:string[]}):ReturnType<typeof createWorkshop>;
 export interface DepthView {packet:DepthFrame & {origin:'inferred';backend:string;depth:number[]};info:{file:string;sha256:string}}
-export function depthViews(reference:DepthView,others:(DepthView & {registration:{reference:string;current:string;status:'INFERRED'|'UNKNOWN';pairs:Landmark[]}})[],seed?:number):Semantic;
+export function depthViews(reference:DepthView,others:(DepthView & {registration:{reference:string;current:string;status:'INFERRED'|'UNKNOWN';pairs:Landmark[];method?:'reciprocal-pnp/1';depthScale?:number;heldOut?:number;verified?:number;translationClosure?:number;rotationClosure?:number}})[],seed?:number):Semantic;
 export function depthScene(input:DepthFrame & {origin:'inferred';backend:string},info:{file:string;sha256:string},seed?:number):Semantic;
+export function surveyCoast(input:Project):{
+  envelope:ReturnType<typeof import('./stream/cosmos.js').cosmosEnvelope>;
+  route:{clear:boolean;margin:number;tested:number;metres:number;tightest:Point};
+  scope:'static design curve';outside:'UNKNOWN'
+};
+export interface PointCloud {format:'v2w-points/1';units:'metres';points:Point[]}
+export function inferCoast(input:{cloud?:PointCloud;glb?:Uint8Array;doc?:Semantic;text?:string;source?:{file:string;sha256:string}},seed?:number):{
+  project:Project;evidence:{components:number;metric:'UNKNOWN'|'declared';override:boolean;repetition:
+    {status:'UNKNOWN';reason:string}|{status:'INFERRED';pitch:number;axis:[number,number];holes:number;rms:number;members:number[]}}
+};

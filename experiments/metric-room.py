@@ -3,10 +3,9 @@ import json
 import sys
 import time
 import numpy as np
-import torch
 
 
-def room(camera_x=0.,h=320,w=480):
+def room_rgb(camera_x=0.,h=320,w=480):
     f=w*370./480
     camera=np.array([camera_x,0.,0.])
     v, u = np.indices((h, w))
@@ -31,7 +30,13 @@ def room(camera_x=0.,h=320,w=480):
         z[valid] = enter[valid]
         rgb[valid] = np.array(color)*np.array([.68,1.18,.89])[near.argmax(-1)[valid],None]
     rgb *= np.exp(-.028*z)[...,None]
-    return torch.from_numpy(rgb).float().permute(2,0,1), z, np.degrees(2*np.arctan(w/(2*f)))
+    return rgb, z, np.degrees(2*np.arctan(w/(2*f)))
+
+
+def room(camera_x=0.,h=320,w=480):
+    import torch
+    rgb,z,fov=room_rgb(camera_x,h,w)
+    return torch.from_numpy(rgb).float().permute(2,0,1), z, fov
 
 
 def metrics(d, z):
@@ -46,6 +51,7 @@ def metrics(d, z):
 
 
 if __name__ == "__main__":
+    import torch
     from moge.model.v2 import MoGeModel
     torch.set_num_threads(6)
     model = MoGeModel.from_pretrained(sys.argv[1]).eval().cpu()
