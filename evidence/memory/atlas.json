@@ -1,0 +1,700 @@
+{
+  "method": "scripted pilots, 12 Hz chords, full near triangles",
+  "records": [
+    {
+      "theme": "shipyard",
+      "seed": 8131,
+      "lowPass": {
+        "count": [
+          [
+            "IMPACT",
+            359.83
+          ],
+          [
+            "IMPACT",
+            484.47
+          ],
+          [
+            "FINISHED",
+            1329.41
+          ],
+          [
+            "FINISHED",
+            1329.41
+          ]
+        ],
+        "progress": [
+          [
+            "IMPACT",
+            359.83
+          ],
+          [
+            "FINISHED",
+            1327.62
+          ],
+          [
+            "FINISHED",
+            1327.62
+          ],
+          [
+            "FINISHED",
+            1327.62
+          ]
+        ]
+      },
+      "passage": {
+        "now": {
+          "fraction": 1,
+          "delay": 0,
+          "axial": 114.74017761335091,
+          "arrival": 23.008505432998522,
+          "tightest": {
+            "id": "crossing",
+            "at": 3.834750905499754,
+            "margin": -11.252225394124576
+          },
+          "status": "BLOCKED"
+        },
+        "choice": {
+          "fraction": 1,
+          "delay": 1,
+          "axial": 114.74017761335091,
+          "arrival": 24.008505432998522,
+          "tightest": {
+            "id": "crossing",
+            "at": 4.808699763316545,
+            "margin": 8.508656399552068
+          },
+          "status": "CLEAR"
+        },
+        "incomplete": "UNKNOWN"
+      },
+      "singleLongest": {
+        "strategy": "guide",
+        "status": "FINISHED",
+        "passed": 6
+      },
+      "retained": [
+        [
+          "manual",
+          0,
+          3
+        ],
+        [
+          "guide",
+          0,
+          6
+        ],
+        [
+          "glide",
+          1,
+          1
+        ],
+        [
+          "glide",
+          0,
+          2
+        ]
+      ],
+      "rounds": [
+        {
+          "strategy": "manual",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1321.32,
+          "gates": 3
+        },
+        {
+          "strategy": "guide",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1328.3,
+          "gates": 6
+        },
+        {
+          "strategy": "glide",
+          "reason": "exploration",
+          "status": "IMPACT",
+          "wing": -92,
+          "lead": 1.25,
+          "metres": 359.83,
+          "gates": 1
+        },
+        {
+          "strategy": "manual",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1321.32,
+          "gates": 3
+        },
+        {
+          "strategy": "guide",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1328.3,
+          "gates": 6
+        },
+        {
+          "strategy": "glide",
+          "reason": "recovery",
+          "status": "FINISHED",
+          "wing": -71,
+          "lead": 1.5,
+          "metres": 1327.62,
+          "gates": 2
+        },
+        {
+          "strategy": "manual",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1321.32,
+          "gates": 3
+        },
+        {
+          "strategy": "guide",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1328.3,
+          "gates": 6
+        },
+        {
+          "strategy": "glide",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": -71,
+          "lead": 1.5,
+          "metres": 1327.62,
+          "gates": 2
+        },
+        {
+          "strategy": "manual",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1321.32,
+          "gates": 3
+        },
+        {
+          "strategy": "guide",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1328.3,
+          "gates": 6
+        },
+        {
+          "strategy": "glide",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": -71,
+          "lead": 1.5,
+          "metres": 1327.62,
+          "gates": 2
+        }
+      ],
+      "firstContact": {
+        "from": [
+          31.153865100816176,
+          17.441438196664468,
+          -164.8050609720705
+        ],
+        "intended": [
+          29.92598763173604,
+          17.25322486162751,
+          -169.5751319033269
+        ],
+        "point": [
+          30.079472315371056,
+          17.276751528507127,
+          -168.97887303691985
+        ]
+      },
+      "return": {
+        "x": 44123561,
+        "z": -45123603,
+        "triangles": 2296,
+        "visits": 256,
+        "bytes": 15243
+      }
+    },
+    {
+      "theme": "strait",
+      "seed": 56791,
+      "lowPass": {
+        "count": [
+          [
+            "IMPACT",
+            463.34
+          ],
+          [
+            "IMPACT",
+            927.01
+          ],
+          [
+            "IMPACT",
+            927.01
+          ],
+          [
+            "IMPACT",
+            927.01
+          ]
+        ],
+        "progress": [
+          [
+            "IMPACT",
+            463.34
+          ],
+          [
+            "IMPACT",
+            940.98
+          ],
+          [
+            "FINISHED",
+            1327.62
+          ],
+          [
+            "FINISHED",
+            1327.62
+          ]
+        ]
+      },
+      "passage": {
+        "now": {
+          "fraction": 1,
+          "delay": 0,
+          "axial": 114.74017761335091,
+          "arrival": 23.008505432998522,
+          "tightest": {
+            "id": "crossing",
+            "at": 3.834750905499754,
+            "margin": -11.252225394124576
+          },
+          "status": "BLOCKED"
+        },
+        "choice": {
+          "fraction": 1,
+          "delay": 1,
+          "axial": 114.74017761335091,
+          "arrival": 24.008505432998522,
+          "tightest": {
+            "id": "crossing",
+            "at": 4.809675418673412,
+            "margin": 8.526006302368794
+          },
+          "status": "CLEAR"
+        },
+        "incomplete": "UNKNOWN"
+      },
+      "singleLongest": {
+        "strategy": "guide",
+        "status": "FINISHED",
+        "passed": 6
+      },
+      "retained": [
+        [
+          "manual",
+          0,
+          2
+        ],
+        [
+          "guide",
+          0,
+          6
+        ],
+        [
+          "glide",
+          1,
+          1
+        ],
+        [
+          "glide",
+          0,
+          1
+        ]
+      ],
+      "rounds": [
+        {
+          "strategy": "manual",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1321.32,
+          "gates": 2
+        },
+        {
+          "strategy": "guide",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1328.3,
+          "gates": 6
+        },
+        {
+          "strategy": "glide",
+          "reason": "exploration",
+          "status": "IMPACT",
+          "wing": 92,
+          "lead": 1.25,
+          "metres": 463.34,
+          "gates": 1
+        },
+        {
+          "strategy": "glide",
+          "reason": "recovery",
+          "status": "IMPACT",
+          "wing": 71,
+          "lead": 1.5,
+          "metres": 940.98,
+          "gates": 1
+        },
+        {
+          "strategy": "manual",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1321.32,
+          "gates": 2
+        },
+        {
+          "strategy": "guide",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1328.3,
+          "gates": 6
+        },
+        {
+          "strategy": "glide",
+          "reason": "recovery",
+          "status": "FINISHED",
+          "wing": 71,
+          "lead": 1.5,
+          "metres": 1327.62,
+          "gates": 1
+        },
+        {
+          "strategy": "manual",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1321.32,
+          "gates": 2
+        },
+        {
+          "strategy": "guide",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1328.3,
+          "gates": 6
+        },
+        {
+          "strategy": "glide",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 71,
+          "lead": 1.5,
+          "metres": 1327.62,
+          "gates": 1
+        },
+        {
+          "strategy": "manual",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1321.32,
+          "gates": 2
+        },
+        {
+          "strategy": "guide",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1328.3,
+          "gates": 6
+        }
+      ],
+      "firstContact": {
+        "from": [
+          188.5748427090412,
+          12.312898335818485,
+          -277.7250833854393
+        ],
+        "intended": [
+          189.23886442538554,
+          12.13939069669148,
+          -282.60623635243036
+        ],
+        "point": [
+          189.1558617108425,
+          12.161079151582356,
+          -281.9960922315565
+        ]
+      },
+      "return": {
+        "x": 44123561,
+        "z": -45123603,
+        "triangles": 1972,
+        "visits": 256,
+        "bytes": 14967
+      }
+    },
+    {
+      "theme": "highport",
+      "seed": 66107,
+      "lowPass": {
+        "count": [
+          [
+            "IMPACT",
+            354.9
+          ],
+          [
+            "IMPACT",
+            1332.28
+          ],
+          [
+            "FINISHED",
+            1325.03
+          ],
+          [
+            "FINISHED",
+            1325.03
+          ]
+        ],
+        "progress": [
+          [
+            "IMPACT",
+            354.9
+          ],
+          [
+            "IMPACT",
+            1322.97
+          ],
+          [
+            "FINISHED",
+            1329.41
+          ],
+          [
+            "FINISHED",
+            1329.41
+          ]
+        ]
+      },
+      "passage": {
+        "now": {
+          "fraction": 1,
+          "delay": 0,
+          "axial": 114.74017761335091,
+          "arrival": 23.008505432998522,
+          "tightest": {
+            "id": "crossing",
+            "at": 3.834750905499754,
+            "margin": -11.252225394124576
+          },
+          "status": "BLOCKED"
+        },
+        "choice": {
+          "fraction": 1,
+          "delay": 1,
+          "axial": 114.74017761335091,
+          "arrival": 24.008505432998522,
+          "tightest": {
+            "id": "crossing",
+            "at": 4.809614087930838,
+            "margin": 8.524940203666455
+          },
+          "status": "CLEAR"
+        },
+        "incomplete": "UNKNOWN"
+      },
+      "singleLongest": {
+        "strategy": "glide",
+        "status": "FINISHED",
+        "passed": 2
+      },
+      "retained": [
+        [
+          "manual",
+          0,
+          2
+        ],
+        [
+          "guide",
+          0,
+          6
+        ],
+        [
+          "glide",
+          1,
+          1
+        ],
+        [
+          "glide",
+          1,
+          2
+        ],
+        [
+          "glide",
+          0,
+          2
+        ]
+      ],
+      "rounds": [
+        {
+          "strategy": "manual",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1321.32,
+          "gates": 2
+        },
+        {
+          "strategy": "guide",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1328.3,
+          "gates": 6
+        },
+        {
+          "strategy": "glide",
+          "reason": "exploration",
+          "status": "IMPACT",
+          "wing": -92,
+          "lead": 1.25,
+          "metres": 354.9,
+          "gates": 1
+        },
+        {
+          "strategy": "manual",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1321.32,
+          "gates": 2
+        },
+        {
+          "strategy": "guide",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1328.3,
+          "gates": 6
+        },
+        {
+          "strategy": "glide",
+          "reason": "recovery",
+          "status": "IMPACT",
+          "wing": -71,
+          "lead": 1.5,
+          "metres": 1322.97,
+          "gates": 2
+        },
+        {
+          "strategy": "manual",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1321.32,
+          "gates": 2
+        },
+        {
+          "strategy": "guide",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1328.3,
+          "gates": 6
+        },
+        {
+          "strategy": "glide",
+          "reason": "recovery",
+          "status": "FINISHED",
+          "wing": 50,
+          "lead": 1.75,
+          "metres": 1329.41,
+          "gates": 2
+        },
+        {
+          "strategy": "glide",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 50,
+          "lead": 1.75,
+          "metres": 1329.41,
+          "gates": 2
+        },
+        {
+          "strategy": "manual",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1321.32,
+          "gates": 2
+        },
+        {
+          "strategy": "guide",
+          "reason": "exploration",
+          "status": "FINISHED",
+          "wing": 0,
+          "lead": 1.25,
+          "metres": 1328.3,
+          "gates": 6
+        }
+      ],
+      "firstContact": {
+        "from": [
+          32.77452272672541,
+          17.16923396730943,
+          -160.5453873637715
+        ],
+        "intended": [
+          31.563421721060735,
+          16.961839028062204,
+          -165.31895057389352
+        ],
+        "point": [
+          31.866196972476903,
+          17.013687762874014,
+          -164.12555977136302
+        ]
+      },
+      "return": {
+        "x": 44123561,
+        "z": -45123603,
+        "triangles": 2796,
+        "visits": 256,
+        "bytes": 15229
+      }
+    }
+  ]
+}

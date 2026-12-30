@@ -147,3 +147,11 @@ test('three scripted pilots, observed impact, adaptive retry and replayable elit
   assert.throws(()=>reviseAtlas(a,{kind:'flight',flight:{...flight,seed:4}}));
   assert.throws(()=>reviseAtlas(a,{kind:'flight',flight:{...flight,nearFraction:1.1}}));
 });
+
+test('a close left subinterval does not conceal a proven hit on the other half',()=>{
+  const {trials}=runCourse(makeAtlas('strait',56791),3);
+  const failed=trials[2];
+  assert.equal(failed.status,'IMPACT');
+  const {point}=failed.witness;
+  assert(inspector(makeAtlasProject(failed.atlas)).distance(...point)<=failed.atlas.rules.hull);
+});

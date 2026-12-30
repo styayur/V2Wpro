@@ -87,18 +87,24 @@ function chord(probe,a,b,hull,depth=0){
   if(d>hull+norm(delta)*.5)return {status:'OPEN',near:d<=32};
   if(depth>=10)return {status:'UNKNOWN',point:p};
   const left=chord(probe,a,p,hull,depth+1);
-  if(left.status!=='OPEN')return left;
+  if(left.status==='IMPACT')return left;
+  // A tangent near the start can exhaust the left branch. The right half
+  // can still contain an explicit witness. Neither half can clear the other.
   const right=chord(probe,p,b,hull,depth+1);
+  if(right.status==='IMPACT')return right;
+  if(left.status==='UNKNOWN')return left;
   return right.status==='OPEN'?{status:'OPEN',near:d<=32}:right;
 }
 
 // A scripted controller, independent of the game. Guide pursues the curve,
 // glide crosses towards whichever wharf was selected, and manual supplies a
 // fixed neutral-input baseline. Learn a gentler lead after a failed attempt.
-export function flyCourse(input,strategy){
+export function flyCourse(input,strategy,response='progress'){
+  check(['progress','count'].includes(response),'response');
   const a=readAtlas(input),r=a.rules,path=atlasPath(a),gates=atlasRoute(a);
   check(['manual','guide','glide'].includes(strategy),'strategy');
-  const failures=a.archive.filter(f=>f.strategy===strategy&&f.impacts).length;
+  const incidents=a.archive.filter(f=>f.strategy===strategy&&f.impacts);
+  const failures=incidents.length;
   const lead=1.25+Math.min(1,failures*.25);
   const wing=strategy==='glide'?(a.revision%2?-1:1)*Math.max(46,92-21*failures):0;
   const speed=Math.min(r.designSpeed,strategy==='glide'?65:strategy==='guide'?120:99)*(.91-.05*Math.min(3,failures));
@@ -110,8 +116,16 @@ export function flyCourse(input,strategy){
   for(let tick=1;tick<=1500&&p[2]>-1140;tick++){
     const z=p[2]-speed*lead,target=path(z);
     const excursion=clamp((180-z)/520);
-    target[0]+=wing*excursion*excursion*(3-2*excursion);
-    if(wing)target[1]-=10*excursion;
+    // Repeated impacts can occupy the same niche even as the witness
+    // advances. Fade the excursion near earlier failures. The recorded
+    // distance is a progress cue only, never a collision certificate.
+    const progress=distance+lead*speed;
+    const avoidance=response==='count'?1:incidents.reduce((gain,f)=>{
+      const tau=(progress-f.distance)/(lead*speed*2);
+      return gain*(1-.8*Math.exp(-.5*tau*tau));
+    },1);
+    target[0]+=wing*excursion*excursion*(3-2*excursion)*avoidance;
+    if(wing)target[1]-=10*excursion*avoidance;
     const ax=2*(target[0]-p[0]-lead*vx)/lead**2,ay=2*(target[1]-p[1]-lead*vy)/lead**2;
     const scale=strategy==='manual'?0:Math.min(1,max/Math.max(1e-9,Math.hypot(ax,ay)));
     vx+=ax*scale*step;vy+=ay*scale*step;
@@ -139,18 +153,24 @@ export function flyCourse(input,strategy){
   const samples=points.length,elapsed=step*(samples-1);
   const flight={theme:a.theme,seed:a.seed,strategy,samples,elapsed,distance,meanSpeed:elapsed?distance/elapsed:0,
     peakBank,nearFraction:near/Math.max(1,samples-1),impacts:Number(status==='IMPACT'),passed,peakHeight};
-  return {status,flight,points,witness,controls:{lead,speed,wing}};
+  return {status,flight,points,witness,controls:{lead,speed,wing,response}};
 }
 
-export function runCourse(input,rounds=3){
+export function runCourse(input,rounds=3,response='progress'){
   let atlas=readAtlas(input);
   check(Number.isInteger(rounds)&&rounds>=1&&rounds<=12,'rounds');
   const trials=[];
+  let skipped=0;
   for(let i=0;i<rounds;i++){
-    const candidate=proposeAtlas(atlas);
-    const result=flyCourse(candidate.atlas,candidate.strategy);
+    // Burn proposal IDs, never archive undecided trials. Repeating the
+    // very same proposal on the same geometry cannot resolve a tangent.
+    const origin=skipped?readAtlas({...atlas,revision:atlas.revision+skipped}):atlas;
+    const candidate=proposeAtlas(origin);
+    const result=flyCourse(candidate.atlas,candidate.strategy,response);
     trials.push({atlas:candidate.atlas,reason:candidate.reason,...result});
-    if(result.status!=='UNKNOWN')atlas=reviseAtlas(candidate.atlas,{kind:'flight',flight:result.flight});
+    if(result.status==='UNKNOWN'){skipped++;continue}
+    skipped=0;
+    atlas=reviseAtlas(candidate.atlas,{kind:'flight',flight:result.flight});
   }
   return {format:'v2w-course/1',atlas,trials};
 }

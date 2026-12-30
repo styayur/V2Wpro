@@ -76,8 +76,9 @@ export type Passage={fraction:number;delay:number;axial:number;arrival:number;
 export function planPassage(atlas:Atlas,obstacles:Forecast[],options?:{fractions?:number[];delays?:number[]}):{
   status:Passage['status'];choice:Passage|null;trials:Passage[];staticMargin:number;outside:'UNKNOWN'};
 export function crossingForecast(atlas:Atlas):Forecast[];
+export type PilotResponse='progress'|'count';
 export type Trial={status:'FINISHED'|'IMPACT'|'UNKNOWN';flight:Flight;points:Point[];
-  witness:{from:Point;intended:Point;point:Point}|null;controls:{lead:number;speed:number;wing:number}};
-export function flyCourse(atlas:Atlas,strategy:Flight['strategy']):Trial;
-export function runCourse(atlas:Atlas,rounds?:number):{
+  witness:{from:Point;intended:Point;point:Point}|null;controls:{lead:number;speed:number;wing:number;response:PilotResponse}};
+export function flyCourse(atlas:Atlas,strategy:Flight['strategy'],response?:PilotResponse):Trial;
+export function runCourse(atlas:Atlas,rounds?:number,response?:PilotResponse):{
   format:'v2w-course/1';atlas:Atlas;trials:Array<Trial & {atlas:Atlas;reason:string}>};
