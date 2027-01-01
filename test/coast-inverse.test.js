@@ -31,6 +31,7 @@ test('ambiguous rows, invalid dimensions and unsupported frames cannot provide a
   const data=cloud([[0,0],[22,0],[44,0],[66,0],[0,120],[34,120],[68,120],[102,120]]);
   const {evidence}=inferCoast({cloud:data});
   assert.equal(evidence.repetition.status,'UNKNOWN');
+  assert.deepEqual(evidence.repetition.alternatives.map(r=>r.pitch).sort(),[22,34]);
   assert.throws(()=>inferCoast({cloud:{...data,units:'pixels'}}));
   assert.throws(()=>inferCoast({cloud:{...data,points:[...data.points,[1,NaN,2]]}}));
   assert.throws(()=>inferCoast({text:'harbour pitch 900'}));
@@ -58,4 +59,33 @@ test('relative depth evidence rescales the second packet once and retains metric
   assert.equal(current.depth[0],2/1.09);
   for(const invalid of [{verified:0},{depthScale:1.2},{rotationClosure:.02},{translationClosure:.01},{method:'other'}])
     assert.throws(()=>run({...correction,...invalid}),/relative depth/);
+});
+test('local scales preserve the raw packet, both sides need held-out rays and a measured seam',()=>{
+  const width=32,height=18;
+  const packet={width,height,fx:23,fy:23,cx:15.5,cy:8.5,origin:'inferred',backend:'fixture',
+    depth:Array.from({length:width*height},(_,i)=>i%width<16?2:4)};
+  const base={packet,info:{file:'ref.depth.json',sha256:'b'.repeat(64)}};
+  const info={file:'right.depth.json',sha256:'c'.repeat(64)};
+  const pairs=[[0,0,-2],[1,0,-2],[0,1,-2],[0,1,-4],[1,0,-4],[0,0,-4]].map(p=>({local:p,world:p}));
+  const regions=[.91,1.09].map(scale=>({scale,heldOut:20,verified:17}));
+  const registration={reference:base.info.sha256,current:info.sha256,status:'INFERRED',pairs,
+    method:'local-pnp/1',axis:'y',cut:10,regions,translationClosure:.002,rotationClosure:.001,
+    globalLoss:.014,localLoss:.001};
+  const current={...packet,depth:packet.depth.map((d,i)=>d/regions[Number(i>=width*10)].scale)};
+  const run=options=>depthViews(base,[{packet:current,info,registration:{...registration,...options}}]).measurements[1];
+  const success=run({});
+  assert.equal(success.status,'INFERRED');
+  assert.equal(success.metric,'UNKNOWN');
+  assert.equal(success.links.length,2);
+  assert.equal(success.seamSupport,1);
+  const coast=inferCoast({doc:depthViews(base,[{packet:current,info,registration}])});
+  assert.equal(coast.evidence.views.corrected,1);
+  assert.equal(coast.evidence.components,2);
+  assert.equal(coast.evidence.metric,'UNKNOWN');
+  const missing=depthViews(base,[{packet:current,info,registration:{...registration,status:'UNKNOWN'}}]);
+  assert.throws(()=>inferCoast({doc:missing}),/no supported structures/);
+  assert.equal(current.depth[0],2/.91);
+  for(const bad of [{method:'other'},{cut:8},{axis:'z'},{localLoss:.009},{depthScale:1.09},
+      {regions:[regions[0],{...regions[1],verified:0}]},{translationClosure:.007}])
+    assert.throws(()=>run(bad),/depth/);
 });

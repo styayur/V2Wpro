@@ -8,7 +8,7 @@ Press **B** and choose Shipwright Bay (`shipyard`), Glass Strait (`strait`) or A
 
 ## Derive editable rules / 反推规则
 
-Use **B → From references → Infer coast rules**. Try “shipyard pitch 28” or use one local image, video, GLB, semantic scene, inferred `.depth.json` or point cloud. A cloud is a JSON object with `format` = `v2w-points/1`, `units` = `metres` and `points` containing 24 to 65,536 signed [X,Y,Z] triples with Y up. Include floor samples. Check the proposed spacing, edit it, build, then revisit Genesis. Declared scale is a claim of the source. Image and monocular depth proposals use design units. A gap in a row has no safety or occupancy meaning.
+Use **B → From references → Infer coast rules**. Try “shipyard pitch 28” or use one local image, video, GLB, semantic scene, inferred `.depth.json`, [registered views](#regional-depth) or a point cloud. A cloud is a JSON object with `format` = `v2w-points/1`, `units` = `metres` and `points` containing 24 to 65,536 signed [X,Y,Z] triples with Y up. Include floor samples. Check the proposed spacing, edit it, build, then revisit Genesis. Declared scale is a claim of the source. Image and monocular depth proposals use design units. A gap in a row has no safety or occupancy meaning.
 
 按 **B → 从素材生成 → 反演海岸规则**。可输入「船厂，节距 28」，也可用一份本地图片、视频、GLB、语义图、估计深度或点云。点云 JSON 的 `format` 为 `v2w-points/1`，`units` 为 `metres`，`points` 是 24 至 65,536 个 [X,Y,Z] 三元组，Y 向上。请包含地面采样。核实节距后生成，在「生成规则」继续调整。文件声明的米制需要复核。图像及单目深度仅提供设计尺度。队列缺口的占用与安全性均未知。
 
@@ -52,7 +52,7 @@ For a route r(z) = (x(z), y(z), z) the unit longitudinal derivative gives κ ≤
 
 ## Inverse experiments / 反演实验
 
-A point-cloud footprint uses connected two-metre columns above a robust floor estimate. Similar-height components vote for distinct integer sites along pairwise displacement hypotheses. Regression against the occupied indices refines both pitch and axis. Competing pitches remain unknown. A synthetic rotated row with one missing element and one outlier recovered a 30 m period and direction (0.6, 0.8). Two equally supported 22 m and 34 m rows abstained. Nearby connected buildings, sparse ground, rotations out of plane and occlusion remain difficult.
+A point-cloud footprint uses connected two-metre columns above a robust floor estimate. Similar-height components vote for distinct integer sites along pairwise displacement hypotheses. Regression against the occupied indices refines both pitch and axis. Competing pitches remain unknown. A synthetic rotated row with one missing element and one outlier recovered a 30 m period and direction (0.6, 0.8). Two equally supported 22 m and 34 m rows abstained. In 0.15 both pitches remain available as editable alternatives. Nearby connected buildings, sparse ground, rotations out of plane and occlusion remain difficult.
 
 点云按地面高度分位数筛选，再对两米网格做连通分量分析。相近高度的几何单元对候选位移向量投票，每个整数格位只接纳一个观测。对已占格位回归方向与节距。有缺口及干扰物的旋转队列恢复出节距 30 米、方向 (0.6, 0.8)。支持量相同的 22 米和 34 米候选保留未知。相连建筑、地面样本不足、立面倾斜和遮挡仍是难点。
 
@@ -96,3 +96,28 @@ The freight line first searches increasing distance from the tram, pricing slope
 货运支路按离轨道的横向距离逐列求解，代价包括坡度、湿地、挖填、转向和未满足需求。第二轮考虑沿线增长。第一版直接贴地导致山地路段过陡。现在把目标高程限制在两端可达范围内，两次扫描求斜率 0.14 的锥函数下包络，保留共享端点，深挖段加盖。未核验车辆动力学、任意车高及洞内飞行净空。运行 `node --test test/catchment.test.js` 可复核转向、坡度、季节、冷热加载与导出。
 
 The [Landlab D8 direction rule](https://github.com/landlab/landlab/blob/master/src/landlab/components/flow_director/flow_director_d8.py) and [stream-power formula](https://github.com/landlab/landlab/blob/master/src/landlab/components/stream_power/stream_power.py) informed the design. The upstream project uses the [MIT licence](https://github.com/landlab/landlab/blob/master/LICENSE.md). No Landlab implementation or data is shipped.
+
+<a id="regional-depth"></a>
+## Relative depth from two regions / 双区域相对尺度
+
+Select both `.depth.json` files and their `.pairs.json` in **B → From references**. Choose **Spatial relationships** to edit patch positions or **Infer coast rules** to construct a coast using only patches supported by another camera. Change the bay spacing before building. Where row fits tie, compare the proposed pitches. The project keeps the reference hashes. Missing sites and the absolute scale stay unknown.
+
+在 **B → 从素材生成** 同时选择两份深度和对应的配准文件。「空间关系」可编辑面片位置，「反演海岸规则」只用双向支持的深度面片生成海岸设计。生成前可修改开间节距。多种节距同时成立时保留候选。项目保留来源摘要，缺口和绝对比例仍未知。
+
+1. Estimate a reference-to-target pose from reference depths and image matches. For optical depths define ℓᵢ = log((R aᵢ + t)ᶻ / bᵢᶻ). A single scale can fit the textured foreground while corrupting a sparse facade.
+2. Propose horizontal or vertical jumps with at least 55% scanline support. Estimate regional medians of ℓ. Compare the equal-region mean of min(0.03, |ℓᵢ − median|) against the better single-region median applied to both. Require a twofold reduction and verify that the measured depth discontinuity cancels.
+3. Refit the reverse pose with corrected rays. Four spatially interleaved folds hold out 8×8 pixel blocks. Require identical cuts, less than or equal to 1% log-scale spread, at least 70% out-of-fold verification in **each** region, and the same rotation and translation closure limits as the single-scale path. Retain the original rigid consensus and mutual projection tests. The browser rechecks the seam on the original depth bytes and applies one correction before extracting patches.
+
+用参考侧深度估计位姿，按光轴深度对数比拟合分区尺度。先找跨多条扫描线的深度跳变，再检验校正后能否消除跳变。最初按特征数分区，纹理稀疏侧仅有 52/505 个特征时会被统一尺度淹没。现在两区等权，按 8×8 像素块做四折交叉验证。两区分别要求至少 70% 的留出点通过，保留逆向位姿闭合、刚体共识及双向深度检查。支持一条水平或垂直分界线两侧的不同尺度，不能外推到任意局部畸变、运动物体或多个相机都存在尺度错误的情形。
+
+```sh
+mkdir -p playtest/regions
+python experiments/coast-registration.py playtest/regions > playtest/regions.jsonl
+node experiments/register-room.mjs playtest/regions.jsonl playtest/regions
+```
+
+[Analytic room, OpenCV 5.1.0](../evidence/memory/regional-depth.json). On the original split case the old global correction accepted 0/3. The regional path accepted 3/3. At −0.48, +0.12 and +0.48 m, position errors were 5.16, 5.59 and 3.13 mm with 8, 12 and 10 mutually supported patches. Horizontal and off-centre splits also passed. Horizontal error fell from 7.74 to 2.85 mm. A smooth gradient, checkerboard drift and a stationary split camera all returned UNKNOWN. These are synthetic depths with known intrinsics. The previous global-drift 6/6 and model-estimated 1/6 have distinct inputs. No learned depth was rerun.
+
+[解析房间复验](../evidence/memory/regional-depth.json)中，原左右反向漂移案例由 0/3 变为 3/3，最大位置误差 5.59 毫米。横向分区与偏心分区也通过。连续梯度、棋盘式漂移和静止相机分区保留未知。此处给定内参并使用解析深度，不能替代统一尺度 6/6 和 MoGe 估计输入 1/6 的历史记录。
+
+The [MoGe truncated alignment objective](https://github.com/microsoft/MoGe/blob/main/moge/utils/alignment.py), [TEASER++ scalar consensus](https://github.com/MIT-SPARK/TEASER-plusplus/blob/master/teaser/src/registration.cc) and [VGGT optical conventions](https://github.com/facebookresearch/vggt/blob/main/vggt/utils/geometry.py) informed this implementation. MoGe and TEASER++ code carry MIT licences with separate terms for model components. VGGT and its checkpoints carry separate conditions described in the [source review](frontier-research.md). This is an independent estimator. No external project code, weights or datasets are included.

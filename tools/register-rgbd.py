@@ -76,6 +76,24 @@ def _bearing(source,target,Ks,Kt):
                 axis=(axes@t[:,0]).tolist(),rotation=(axes@R@axes).tolist())
 
 
+def optical_pose(x,y,K,held):
+    # Reject a flat calibration target before fitting the pose.
+    singular=np.linalg.svd(x[~held]-x[~held].mean(0),compute_uv=False)
+    if singular[2]<.035*singular[0]:return None
+    pixels=y[:,:2]/y[:,2:]*K[:2]+K[2:]
+    intrinsics=np.array([[K[0],0,K[2]],[0,K[1],K[3]],[0,0,1]],dtype=float)
+    cv2.setRNGSeed(8131)
+    ok,r,t,inliers=cv2.solvePnPRansac(x[~held],pixels[~held],intrinsics,None,
+        iterationsCount=300,reprojectionError=1.25,confidence=.999,flags=cv2.SOLVEPNP_EPNP)
+    if not ok or inliers is None or len(inliers)<max(14,.6*(~held).sum()):return None
+    R=cv2.Rodrigues(r)[0].T
+    projected=x@R+t.ravel()
+    if not np.isfinite(projected).all() or np.any(projected[:,2]<=0):return None
+    error=np.linalg.norm(projected[:,:2]/projected[:,2:]*K[:2]+K[2:]-pixels,axis=1)
+    if (error[held]<1.25).mean()<.7:return None
+    return R,t.ravel(),projected[:,2]/y[:,2],error
+
+
 def reciprocal_scale(a,b,ka,kb):
     """Fit pose before scale. Each PnP sees depth from just one camera.
     Compare optical depths on a held-out partition and reject inconsistent
@@ -84,25 +102,8 @@ def reciprocal_scale(a,b,ka,kb):
     if len(a)<30:return None
     held=np.arange(len(a))%4==0
 
-    def pose(x,y,K):
-        # Reject a flat calibration target before fitting the pose.
-        singular=np.linalg.svd(x[~held]-x[~held].mean(0),compute_uv=False)
-        if singular[2]<.035*singular[0]:return None
-        pixels=y[:,:2]/y[:,2:]*K[:2]+K[2:]
-        intrinsics=np.array([[K[0],0,K[2]],[0,K[1],K[3]],[0,0,1]],dtype=float)
-        cv2.setRNGSeed(8131)
-        ok,r,t,inliers=cv2.solvePnPRansac(x[~held],pixels[~held],intrinsics,None,
-            iterationsCount=300,reprojectionError=1.25,confidence=.999,flags=cv2.SOLVEPNP_EPNP)
-        if not ok or inliers is None or len(inliers)<max(14,.6*(~held).sum()):return None
-        R=cv2.Rodrigues(r)[0].T
-        projected=x@R+t.ravel()
-        if not np.isfinite(projected).all() or np.any(projected[:,2]<=0):return None
-        error=np.linalg.norm(projected[:,:2]/projected[:,2:]*K[:2]+K[2:]-pixels,axis=1)
-        if (error[held]<1.25).mean()<.7:return None
-        return R,t.ravel(),projected[:,2]/y[:,2],error
-
     try:
-        forward,reverse=pose(a,b,kb),pose(b,a,ka)
+        forward,reverse=optical_pose(a,b,kb,held),optical_pose(b,a,ka,held)
     except (cv2.error,np.linalg.LinAlgError):
         return None
     if forward is None or reverse is None:return None
@@ -124,7 +125,116 @@ def reciprocal_scale(a,b,ka,kb):
         translationClosure=float(closure/ref_depth))
 
 
-def landmarks(reference,current,*,direction_only=False,research_scale=False,align_depth=True):
+def scale_fold(a,b,ka,kb,depth,pixels,held):
+    """Try two relative scales supported by a measured sensor-space seam.
+
+    Do not partition by image centre or metric pose. A candidate cut requires
+    a coherent depth jump across rays AND a compensating change in optical
+    scale. A wall edge alone has no corresponding ratio change. A broad,
+    unsupported transition must not be extrapolated to every pixel.
+    """
+    if min(held.sum(),(~held).sum())<16:return None
+    try:
+        forward=optical_pose(a,b,kb,held)
+    except (cv2.error,np.linalg.LinAlgError):
+        return None
+    if forward is None:return None
+    R,t,ratio,err=forward
+    ref_depth=np.median(a[:,2])
+    if np.linalg.norm(t)<.01*ref_depth:return None
+    training=~held&(err<=1.25)
+    log_ratio=np.log(ratio)
+    candidates=[]
+    valid=np.isfinite(depth)&(depth>1e-4)&(depth<1e5)
+    logs=np.log(np.where(valid,depth,1.))
+    for axis in (0,1):
+        layers=logs.T if axis==0 else logs
+        available=valid.T if axis==0 else valid
+        jumps=np.diff(layers,axis=0)
+        visible=available[1:]&available[:-1]
+        # Every sampled ray counts in the denominator, including holes.
+        support=(visible&(np.abs(jumps)>.04)).mean(axis=1)
+        for index in np.argsort(-support)[:8]:
+            if support[index]<.55:break
+            cut=int(index+1)
+            on_right=pixels[:,axis]>=cut
+            groups=[training&~on_right,training&on_right]
+            # Feature density varies strongly by surface. Require broad
+            # coverage along the seam instead of a fixed share of features.
+            if min(mask.sum() for mask in groups)<18:continue
+            bins=pixels[:,1-axis]*4//depth.shape[axis]
+            if any(len(np.unique(bins[mask]))<3 for mask in groups):continue
+            left,right=[np.median(log_ratio[mask]) for mask in groups]
+            if abs(left-right)<.05:continue
+            scales=np.exp([left,right])
+            if min(scales)<.85 or max(scales)>1.15:continue
+            seam=np.mean(visible[index]&(np.abs(jumps[index]+right-left)<.03))
+            if seam<.55:continue
+            # Equal region weight prevents a richly textured foreground
+            # from concealing a contradictory scale on a sparse facade.
+            def cost(l,r):
+                return .5*sum(np.minimum(.03,np.abs(log_ratio[mask]-c)).mean()
+                              for mask,c in zip(groups,(l,r)))
+            baseline=min(cost(left,left),cost(right,right))
+            loss=cost(left,right)
+            if baseline<.003 or loss>=.5*baseline:continue
+            candidates.append((loss,axis,cut,scales,on_right,seam,baseline))
+    if not candidates:return None
+    candidates.sort(key=lambda v:v[0])
+    loss,axis,cut,scales,side,seam,baseline=candidates[0]
+    if any(v[0]<loss+.001 and (axis!=v[1] or abs(cut-v[2])>2) for v in candidates[1:]):
+        return None
+    factors=scales[side.astype(int)]
+    corrected=b*factors[:,None]
+    try:
+        reverse=optical_pose(corrected,a,ka,held)
+    except (cv2.error,np.linalg.LinAlgError):
+        return None
+    if reverse is None:return None
+    Q,u,inverse,back=reverse
+    closure=np.linalg.norm(t@Q+u)/ref_depth
+    angle=np.arccos(np.clip((np.trace(R@Q)-1)/2,-1,1))
+    if closure>.005 or angle>np.radians(.35):return None
+    agreed=(err<=1.25)&(back<=1.25)&(np.abs(ratio/factors-1)<.03)&(np.abs(inverse-1)<.03)
+    return dict(axis=axis,cut=cut,scales=scales,seam=seam,angle=angle,closure=closure,
+                baseline=baseline,loss=loss,agreed=agreed&held)
+
+
+def local_scale(a,b,ka,kb,depth):
+    if len(a)<64:return None
+    pixels=np.rint(b[:,:2]/b[:,2:]*kb[:2]+kb[2:]).astype(int)
+    # Each ray votes once, against a model learned from the other blocks.
+    # Keep duplicate descriptors from one pixel in the same partition.
+    split=(pixels[:,0]//8+3*(pixels[:,1]//8))%4
+    rows=[]
+    for k in range(4):
+        fit=scale_fold(a,b,ka,kb,depth,pixels,split==k)
+        if fit is None:return False if rows else None
+        rows.append(fit)
+    axis,cut=rows[0]["axis"],rows[0]["cut"]
+    if any(r["axis"]!=axis or r["cut"]!=cut for r in rows):return False
+    scales=np.array([r["scales"] for r in rows])
+    if (np.ptp(np.log(scales),axis=0)>.01).any():return False
+    scales=np.median(scales,axis=0)
+    side=pixels[:,axis]>=cut
+    agreed=np.logical_or.reduce([r["agreed"] for r in rows])
+    regions=[]
+    for mask,scale in zip((~side,side),scales):
+        if mask.sum()<8 or agreed[mask].mean()<.7:return False
+        regions.append(dict(scale=float(scale),heldOut=int(mask.sum()),verified=int(agreed[mask].sum())))
+    aligned=depth.astype(float,copy=True)
+    target=aligned.T if axis==0 else aligned
+    target[:cut]*=scales[0]
+    target[cut:]*=scales[1]
+    mean=lambda key:float(np.mean([r[key] for r in rows]))
+    return b*scales[side.astype(int),None],aligned,dict(method="local-pnp/1",axis="xy"[axis],cut=cut,
+        regions=regions,folds=4,seamSupport=float(min(r["seam"] for r in rows)),
+        rotationClosure=float(max(r["angle"] for r in rows)),
+        translationClosure=float(max(r["closure"] for r in rows)),
+        globalLoss=mean("baseline"),localLoss=mean("loss"))
+
+
+def landmarks(reference,current,*,direction_only=False,research_scale=False,align_depth=True,align_regions=True):
     cv2.setNumThreads(1)
     unknown=lambda why:dict(status="UNKNOWN",reason=why,pairs=[])
     sift=cv2.SIFT_create(nfeatures=1200,contrastThreshold=.015)
@@ -171,7 +281,12 @@ def landmarks(reference,current,*,direction_only=False,research_scale=False,alig
     extra={}
     if align_depth and not research_scale:
         estimate=reciprocal_scale(a,b,reference[2],current[2])
-        if estimate is not None and abs(estimate[0]-1.)>=.01:
+        local=local_scale(a,b,reference[2],current[2],current[1]) if align_regions else None
+        if local is False:return unknown("inconsistent regional depth")
+        if local is not None:
+            b,aligned,extra=local
+            current=(current[0],aligned,current[2])
+        elif estimate is not None and abs(estimate[0]-1.)>=.01:
             scale,extra=estimate
             # Keep pairs and the full depth check in a single design frame.
             # Do not touch the user's packet or the reference camera.

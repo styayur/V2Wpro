@@ -57,7 +57,12 @@ export interface WorkshopState {doc:Semantic;revision:number;undo:number;redo:nu
 export function createWorkshop(input:Semantic,options?:{writeIds?:string[]}):{dispatch(event:WorkshopEvent,expectedRevision:number):WorkshopState&{decision:object;project:Project};snapshot():WorkshopState;export():object};
 export function restoreWorkshop(record:object,options?:{writeIds?:string[]}):ReturnType<typeof createWorkshop>;
 export interface DepthView {packet:DepthFrame & {origin:'inferred';backend:string;depth:number[]};info:{file:string;sha256:string}}
-export function depthViews(reference:DepthView,others:(DepthView & {registration:{reference:string;current:string;status:'INFERRED'|'UNKNOWN';pairs:Landmark[];method?:'reciprocal-pnp/1';depthScale?:number;heldOut?:number;verified?:number;translationClosure?:number;rotationClosure?:number}})[],seed?:number):Semantic;
+export interface DepthRegion {scale:number;heldOut:number;verified:number}
+export type DepthRegistration={reference:string;current:string;status:'INFERRED'|'UNKNOWN';pairs:Landmark[]}&(
+  {method?:'reciprocal-pnp/1';depthScale?:number;heldOut?:number;verified?:number;translationClosure?:number;rotationClosure?:number} |
+  {method:'local-pnp/1';folds?:4;seamSupport?:number;axis:'x'|'y';cut:number;regions:[DepthRegion,DepthRegion];translationClosure:number;rotationClosure:number;globalLoss:number;localLoss:number}
+);
+export function depthViews(reference:DepthView,others:(DepthView & {registration:DepthRegistration})[],seed?:number):Semantic;
 export function depthScene(input:DepthFrame & {origin:'inferred';backend:string},info:{file:string;sha256:string},seed?:number):Semantic;
 export function surveyCoast(input:Project):{
   envelope:ReturnType<typeof import('./stream/cosmos.js').cosmosEnvelope>;
@@ -65,9 +70,11 @@ export function surveyCoast(input:Project):{
   scope:'static design curve';outside:'UNKNOWN'
 };
 export interface PointCloud {format:'v2w-points/1';units:'metres';points:Point[]}
+export interface CoastRow {pitch:number;axis:[number,number];holes:number;rms:number;members:number[]}
 export function inferCoast(input:{cloud?:PointCloud;glb?:Uint8Array;doc?:Semantic;text?:string;source?:{file:string;sha256:string}},seed?:number):{
-  project:Project;evidence:{components:number;metric:'UNKNOWN'|'declared';override:boolean;repetition:
-    {status:'UNKNOWN';reason:string}|{status:'INFERRED';pitch:number;axis:[number,number];holes:number;rms:number;members:number[]}}
+  project:Project;evidence:{components:number;metric:'UNKNOWN'|'declared';override:boolean;
+    views?:{frames:number;matched:number;corrected:number;hashes:string[]};
+    repetition:{status:'UNKNOWN';reason:string;alternatives?:CoastRow[]}|({status:'INFERRED'}&CoastRow)}
 };
 import type {Flight,WharfPilot} from './stream/memory.js';
 export type Forecast={id:string;origin:Point;velocity:Point;radius:number;drift?:number;through:number};
@@ -78,7 +85,9 @@ export function planPassage(atlas:Atlas,obstacles:Forecast[],options?:{fractions
   status:Passage['status'];choice:Passage|null;trials:Passage[];staticMargin:number;outside:'UNKNOWN'};
 export function crossingForecast(atlas:Atlas):Forecast[];
 export type PilotResponse='progress'|'count';
-export type Trial={status:'FINISHED'|'IMPACT'|'UNKNOWN';flight:Flight;points:Point[];
+type Clearance='OPEN'|'IMPACT'|'UNKNOWN';
+export type Trial={terminal:null|{through:Clearance;after:Clearance;hit:[number,number]|null;position:Point;distance:number;margin:number};
+  status:'FINISHED'|'IMPACT'|'UNKNOWN';flight:Flight;points:Point[];
   witness:{from:Point;intended:Point;point:Point}|null;controls:{lead:number;speed:number;wing:number;response:PilotResponse|'station'}};
 export function flyCourse(atlas:Atlas,strategy:Flight['strategy'],response?:PilotResponse):Trial;
 export function flyCourse(atlas:Atlas,strategy:'glide',response:'station',pilot:WharfPilot):Trial;

@@ -71,8 +71,13 @@ function repeat(parts){
   }
   const [best,...rest]=proposals.sort((a,b)=>b.score-a.score);
   if(!best)return {status:'UNKNOWN',reason:'insufficient repetition'};
-  if(rest.some(p=>best.score-p.score<.2&&Math.abs(best.pitch-p.pitch)>1))
-    return {status:'UNKNOWN',reason:'competing spacings'};
+  const options=[best];
+  for(const p of rest){
+    if(best.score-p.score>=.2||options.length>=4)break;
+    if(options.every(v=>Math.abs(v.pitch-p.pitch)>1))options.push(p);
+  }
+  if(options.length>1)return {status:'UNKNOWN',reason:'competing spacings',
+    alternatives:options.map(({score,...fit})=>fit)};
   const {score,...fit}=best;
   return {status:'INFERRED',...fit};
 }
@@ -82,7 +87,7 @@ export function inferCoast(input,seed=8131){
   check([cloud,glb,doc].filter(v=>v!==undefined).length<=1,'one design frame');
   check(typeof text==='string'&&text.length<=6000,'brief');
   if(source)check(typeof source.file==='string'&&source.file.length<=240&&/^[a-f0-9]{64}$/.test(source.sha256),'source');
-  let parts=[],metric='UNKNOWN',kind='brief',water=0,trees=0;
+  let parts=[],metric='UNKNOWN',kind='brief',water=0,trees=0,views;
   if(cloud!==undefined){
     kind='cloud';parts=cloudComponents(cloud);metric='declared';
   }else if(glb!==undefined){
@@ -91,7 +96,15 @@ export function inferCoast(input,seed=8131){
       .map(p=>({x:p.center[0],z:p.center[2],h:p.size[1]}));
   }else if(doc!==undefined){
     kind='semantic';
-    for(const o of validateSemantic(doc).objects){
+    const valid=validateSemantic(doc);
+    const estimates=valid.measurements.filter(m=>m.kind==='depth-reprojection');
+    if(estimates.length){
+      views={frames:estimates.length+1,matched:estimates.filter(m=>m.status==='INFERRED').length,
+        corrected:estimates.filter(m=>m.status==='INFERRED'&&m.method==='local-pnp/1').length,
+        hashes:valid.sources.map(s=>s.sha256).filter(x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x))};
+    }
+    for(const o of valid.objects){
+      if(views&&o.subtype==='depth patch'&&new Set(o.support?.map(r=>r.source)).size<2)continue;
       if(o.kind==='grove'){trees++;continue}
       if(o.kind==='bend'){water++;continue}
       parts.push({x:o.position[0],z:o.position[2],h:o.scale[1]});
@@ -112,7 +125,7 @@ export function inferCoast(input,seed=8131){
   if(/rain|雨/i.test(text))rules.rain=.92;
   if(/forest|林/i.test(text))rules.canopy=.94;
   const evidence={kind:'coast-inference',method:'integer-row/1',input:kind,metric,components:parts.length,
-    heightP80:round(q),water,trees,repetition,override:!!explicit,brief:text,
+    heightP80:round(q),water,trees,...(views?{views}:{}),repetition,override:!!explicit,brief:text,
     unknown:['occlusion','category','free space'],...(source?{file:source.file,sha256:source.sha256}:{})};
   const project=readProject(makeProject(theme,seed,theme+' · '+seed,rules,[evidence]));
   return {project,evidence};
