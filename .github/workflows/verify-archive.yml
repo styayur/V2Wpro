@@ -1,0 +1,28 @@
+name: Check the deployed Cosmogenesis workshop before the root changes
+on:
+  push:
+    branches: [codex/demiurge-archive-checks]
+    paths: [.github/workflows/verify-archive.yml]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: aa98bd37a0ef642953277437382f01c00a86656f
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24.24.0
+      - run: |
+          node tools/verify-deployment.js https://styayur.github.io/V2Wpro/ verified
+          echo '65b429a56ea65b07b9fae69cbc17514c6720ddd6e3b9749ec76065c49eadf29c  verified/build-manifest.json' | sha256sum --check
+          jq -e '.version=="0.14.0" and (.files|length)==181' verified/build-manifest.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: cosmogenesis-public-inventory
+          path: verified/build-manifest.json
+          if-no-files-found: error
