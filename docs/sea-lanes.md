@@ -73,3 +73,26 @@ In the [controlled room](../evidence/coast/registration.json) with three lateral
 同一解析房间三个横移、另一个视角人为乘 0.91 或 1.09。固定尺度接受 0/6，校正方案接受 6/6，最大位置误差小于 8 毫米。两者均拒绝三组左右半幅相反漂移的对照。这里只验证全局尺度漂移。历史 MoGe 估计输入 1/6 的记录保留，尚无重新推断结果。
 
 [Infinigen](https://github.com/princeton-vl/infinigen) motivated composition from local rules. [TEASER++](https://github.com/MIT-SPARK/TEASER-plusplus) separates scale, rotation and translation with invariant measurements. This implementation uses reciprocal optical rays and OpenCV for optional offline PnP. It does not claim TEASER's certification. [HunyuanWorld](https://github.com/Tencent-Hunyuan/HunyuanWorld-1.0) uses layered panoramic reconstruction under a separate community licence. [MoGe](https://github.com/microsoft/MoGe) now describes sparse volumetric refinement in MoGe-3. Its weights and training data have separate conditions. No model code, weights, datasets or third-party generated assets from these projects are redistributed.
+
+## Mnemosyne catchments / 流域开发
+
+On a memory coast use **Genesis → Develop a watershed**. The brush follows the selected cell. Change its extent, season or uplift and reapply. A winter brush reduces rainfall, the growing season and tree cover. The inspector reports local rainfall, runoff and sources of terrain change. Use **Undo local** to compare. The atlas JSON stores the brush. Visits and clock changes leave the collision surface fixed.
+
+在带世界记忆的海岸点击地表，选择 **生成规则 → 开发流域**。笔刷可控制影响半径、开发强度、季节和抬升。「检查器」可读出降水、上游汇流与地形交换量。局部撤销、重做和世界记忆导出均保留笔刷。时钟和访问记录不会改变碰撞体。
+
+```js
+import {makeAtlas,reviseAtlas,atlasSurvey,atlasTile} from 'v2w-stream/memory'
+const a=makeAtlas('highport',8131)
+const b=reviseAtlas(a,{kind:'style',x:0,z:0,radius:8,watershed:1,season:.65})
+console.log(atlasSurvey(b,330,110).basin,atlasTile(b,2,0).details)
+```
+
+The 55 m lattice chooses the steepest downhill neighbour including diagonals. On a closed depression the flow stops. Start with precipitation P from season, wind exposure and rain over land. Iterate Q(t+1) = P + 0.93 Σ Q(t) on upstream edges for four steps. The design incision is min(14, 4.5 √Q max(0,S−0.035)^0.8) with slope S. Sediment settles at a drop in gradient. Neighbouring slopes exchange an antisymmetric talus term above grade 0.67. Interpolate the change at 10 m mesh samples. The shore mask protects the apron. The local cache is discarded after a tile. These terms approximate one design epoch, without global conservation or calibrated time.
+
+55 米格点按最陡下降方向汇流，封闭洼地为终点。根据风向和季节估计降水，向上游追溯四步，按坡度与流量估计下切，落差减缓处沉积，陡坡间交换松散物质。10 米网格插值并避开码头和主航道。每块独立释放暂存数据。有限汇流和局部沉积仅表现一次设计阶段，未模拟全流域守恒或真实历时。
+
+The freight line first searches increasing distance from the tram, pricing slope, wet banks, cuts, turns and unserved demand. A second pass rewards nearby growth. The lower envelope of cones of slope 0.14 sets an upper bound on longitudinal grade. Targets are clamped to the reach of both shared sockets before the two sweeps, so neither endpoint can move. Deep cuts receive covered spans. Abutments and parcels use the edited profile. This does not establish vehicle dynamics, headroom for arbitrary vehicles or flight clearance inside a gallery.
+
+货运支路按离轨道的横向距离逐列求解，代价包括坡度、湿地、挖填、转向和未满足需求。第二轮考虑沿线增长。第一版直接贴地导致山地路段过陡。现在把目标高程限制在两端可达范围内，两次扫描求斜率 0.14 的锥函数下包络，保留共享端点，深挖段加盖。未核验车辆动力学、任意车高及洞内飞行净空。运行 `node --test test/catchment.test.js` 可复核转向、坡度、季节、冷热加载与导出。
+
+The [Landlab D8 direction rule](https://github.com/landlab/landlab/blob/master/src/landlab/components/flow_director/flow_director_d8.py) and [stream-power formula](https://github.com/landlab/landlab/blob/master/src/landlab/components/stream_power/stream_power.py) informed the design. The upstream project uses the [MIT licence](https://github.com/landlab/landlab/blob/master/LICENSE.md). No Landlab implementation or data is shipped.

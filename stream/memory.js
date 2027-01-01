@@ -8,7 +8,7 @@ const nat=(n,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=0&&n<=max
 const where=d=>d.x+','+d.z;
 const coordinates=d=>d&&Number.isInteger(d.x)&&Number.isInteger(d.z)&&Math.max(Math.abs(d.x),Math.abs(d.z))<=50000000;
 const dimensions={warmth:[-.5,.5],mist:[.45,1.7],storm:[0,1],industry:[0,1],canopy:[0,1],uplift:[.4,2],
-  fractures:[0,1],baySpacing:[18,48],verticality:[.5,1.5],age:[0,1]};
+  fractures:[0,1],baySpacing:[18,48],verticality:[.5,1.5],age:[0,1],watershed:[0,1],season:[0,1]};
 const axes=Object.entries(dimensions);
 const strategies=['manual','guide','glide'];
 const trusted=new WeakSet();
@@ -190,13 +190,13 @@ export function reviseAtlas(input,event){
 // in a terrain field. Filtering by support is independent of the camera.
 function climate(a,x,z){
   const r=a.rules,{noise}=field(a.seed);
-  const styles=a.styles.filter(s=>Math.abs(s.x-x)<=s.radius+1&&Math.abs(s.z-z)<=s.radius+1);
+  const styles=a.styles.filter(s=>Math.abs(s.x-x)<=s.radius+4&&Math.abs(s.z-z)<=s.radius+4);
   return (X,Z)=>{
     const u=X/size-.5,v=Z/size-.5;
     const coast=noise(u,v,7,731)-.5,moisture=noise(u,v,4,732)-.5;
     const values={warmth:coast*.52,mist:1+moisture*.65,storm:.4+moisture*.75,
       industry:r.industry+coast*.63,canopy:r.canopy+moisture*.64,uplift:r.uplift-coast*.74,
-      age:0,verticality:1,fractures:r.fractures,baySpacing:r.baySpacing};
+      age:0,verticality:1,fractures:r.fractures,baySpacing:r.baySpacing,watershed:0,season:.5};
     const sums={},weights={};
     for(const s of styles){
       const q=Math.hypot(s.x-u,s.z-v)/s.radius;

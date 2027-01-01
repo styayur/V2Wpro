@@ -26,10 +26,14 @@ export function dirtyTiles(before,after){
     if(before.atlas){
       const cells=rows=>new Map(rows.map(s=>[key(s.x,s.z),s]));
       const l=cells(before.atlas.styles),r=cells(after.atlas.styles);
+      // The catchment reads up to eight 55 m steps including interpolation,
+      // upstream deposition and slope. Four tiles cover the diagonal plus
+      // a half-cell, grading and the style brush itself.
+      const halo=[...l.values(),...r.values()].some(s=>s.watershed>0)?4:1;
       for(const id of new Set([...l.keys(),...r.keys()])){
         const u=l.get(id),v=r.get(id);
         if(same(u,v))continue;
-        const {x,z}=u??v,extent=Math.ceil(Math.max(u?.radius??0,v?.radius??0)+1);
+        const {x,z}=u??v,extent=Math.ceil(Math.max(u?.radius??0,v?.radius??0)+halo);
         for(let i=-extent;i<=extent;i++)for(let j=-extent;j<=extent;j++){
           if(Math.hypot(i,j)<=extent)changed.add(key(i+x,j+z));
         }

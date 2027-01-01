@@ -1,7 +1,7 @@
 import type {CosmosTheme,CosmosRules,District,cosmosRoute,cosmosPath,cosmosSpawn,cosmosTile} from './cosmos.js';
 export type AtlasKey=`v2w015-${CosmosTheme}`;
 export type Climate={warmth:number;mist:number;storm:number;industry:number;canopy:number;uplift:number};
-export type Morphology={fractures:number;baySpacing:number;verticality:number;age:number};
+export type Morphology={fractures:number;baySpacing:number;verticality:number;age:number;watershed:number;season:number};
 export type Style=Partial<Climate & Morphology>&{x:number;z:number;radius:number};
 export type WharfPilot={wing:number;lead:number;speed:number;drop:number;avoid:number[]};
 export function pilotTarget(atlas:Atlas,z:number,policy:WharfPilot):[number,number,number];
@@ -19,7 +19,9 @@ export function makeAtlas(theme:CosmosTheme,seed:number,rules?:CosmosRules):Atla
 export function readAtlas(input:unknown):Atlas;
 export function reviseAtlas(atlas:Atlas,event:AtlasEvent):Atlas;
 export function atlasIdentity(atlas:Atlas):string;
-export function atlasSurvey(atlas:Atlas,x:number,z:number):ReturnType<typeof import('./cosmos.js').coastSurvey>;
+export function atlasSurvey(atlas:Atlas,x:number,z:number):ReturnType<typeof import('./cosmos.js').coastSurvey> & {
+  basin?:{strength:number;season:number;wind:number;discharge:number;rainfall:number;incision:number;deposition:number;thermal:number}
+};
 export function atlasTile(atlas:Atlas,x:number,z:number,far?:boolean):ReturnType<typeof cosmosTile>;
 export function atmosphereAt(atlas:Atlas,x:number,z:number):Climate & Morphology;
 export function atlasPath(atlas:Atlas):ReturnType<typeof cosmosPath>;

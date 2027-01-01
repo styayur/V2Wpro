@@ -124,6 +124,14 @@ export function editing(state,menu,saveCurrent){
         else edit({...state.p,rules:{...state.p.rules,districts}});
         editor(true);
       },'clear-district'));
+      if(!state.compare&&p.atlas){
+        body.append(button(t('Develop a watershed','开发流域'),()=>{
+          const atlas=state.p.atlas,prior=atlas.styles.find(s=>s.x===x&&s.z===z);
+          edit(withAtlas(state.p,reviseAtlas(atlas,{kind:'style',x,z,radius:6,...prior,watershed:1,season:prior?.season??.65})));
+          editor(true,true);
+        },'develop-watershed'),el('small',t('Wind, runoff and slope reshape the banks and freight roads. Fine-tune development and season in the brush.',
+          '风向、径流和坡度共同改变河岸与货运支路。可用笔刷调整开发强度和季节。')));
+      }
       if(!state.compare)body.append(memoryPanel(state,x,z,edit,()=>editor(true,true),slider,openMemory));
       performancePanel.append(el('summary',t('Aircraft & turn limits','飞行器与转弯限制')),
         el('small',t('The route bends to fit the flight limits. Camera speed and body radius are separate preview controls.',
@@ -250,6 +258,13 @@ export function editing(state,menu,saveCurrent){
         el('p',t('Runoff / sediment','径流 / 沉积')+' '+a.runoff.toFixed(2)+' / '+a.sediment.toFixed(2)),
         el('p',t('Port access / settlement pressure','靠港便利度 / 聚落压力')+' '+a.access.toFixed(2)+' / '+a.pressure.toFixed(2)),
         el('small',t('Trees / buildings / wet faces','树木 / 房屋 / 水下三角面')+' '+runtime.ecosystem.join(' / ')));
+      if(a.basin){
+        const {wind,discharge,rainfall,thermal,incision,deposition}=a.basin;
+        body.append(el('small',(wind>0?t('West wind','西风'):t('East wind','东风'))+' · '+
+          t('Rain / upstream flow','降水 / 上游汇流')+' '+rainfall.toFixed(2)+' / '+discharge.toFixed(2)),
+          el('small',t('Slope exchange / incision / deposit · source terms','坡面交换 / 下切 / 沉积 · 原始项')+' '+
+            [thermal,incision,deposition].map(v=>v.toFixed(2)).join(' / ')));
+      }
     }
     if(isGeo(state.p.theme)){
       const p=runtime.selected?.point??Object.fromEntries(['x','y','z'].map((k,i)=>[k,runtime.view().target[i]]));

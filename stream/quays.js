@@ -111,7 +111,7 @@ export function coastalStructures(ctx){
       if(!far)for(let i=0;i<7;i++)block(u+side*16,8,38+i*24,3,1,12,brass);
     }
   }
-  const railHeight=station=>36+envelope.overhead+8*Math.cos(station/300);
+  const {railHeight,freight}=ctx;
   const crossing=(z===0||f.unit(0,z,509)<(alpine?.5:industrial?.32:.19))&&Math.abs(x)<=1;
   if(x===0){
     const stations=[];
@@ -183,6 +183,46 @@ export function coastalStructures(ctx){
     });
   }
   if(x===0)return;
+  if(freight){
+    patch('inlandFreight',0,()=>{
+      const stops=freight.path.map(({u,h,v})=>({p:[u,h,v],w:4,dx:0,dz:1}));
+      const profile=[[-1,0,brass],[-.88,0,slate],[-.06,0,foam],[.06,0,slate],[.88,0,brass],[1,0,jade],[1,-2,slate],[-1,-2,jade]];
+      // The same cross-section at either LOD. Ribbons run in X here.
+      m.ribbon(stops,profile);
+      // Cut-and-cover gallery in steep terrain. The same open section
+      // continues across a cell edge when the original ground is high.
+      let covered=[];
+      const close=()=>{
+        if(covered.length>1){
+          m.ribbon(covered,[[-1,0,slate],[-1,9,jade],[-.65,12,foam],[.65,12,foam],
+            [1,9,slate],[1,0,slate],[.78,0,jade],[.78,8,slate],[.55,10,slate],
+            [-.55,10,slate],[-.78,8,jade],[-.78,0,jade]]);
+          details.subterranean++;
+        }
+        covered=[];
+      };
+      for(const [i,{u,v,h,base:ground}] of freight.path.entries()){
+        const inside=ground>h+12,last=freight.path[i-1];
+        if(last&&inside!==(last.base>last.h+12)){
+          const p=stops[i].p.map((a,k)=>(a+stops[i-1].p[k])/2);
+          covered.push({...stops[i],p,w:8});
+          if(!inside)close();
+        }
+        if(inside)covered.push({...stops[i],w:8});
+        const base=Math.min(ground,h-3);
+        if(!i||i===stops.length-1){
+          if(u>0&&u<size&&!(Math.abs(x)===1&&u===110)){
+            block(u,base-6,v,13,h-base+6,16,slate);
+            block(u,h,v+6,10,1,2,brass);
+          }
+        }else if(base<h-2){
+          bar([u,base-10,v],[u,h-2,v],1.7,jade,1.2);
+          block(u,h-3,v,4,1,7,slate);
+        }
+      }
+      close();
+    });
+  }
   const n=Math.max(2,Math.floor(200/r.baySpacing)),pitch=200/n;
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){
     const k=i+n*j,u=10+(i+.5)*pitch,v=10+(j+.5)*pitch;
@@ -190,7 +230,10 @@ export function coastalStructures(ctx){
     const a=sample(X+u,Z+v),y=a.height;
     const grades=[[-1,0],[0,-1],[0,1],[1,0]].map(([du,dv])=>sample(X+u+du*10,Z+v+dv*10).height);
     const slope=Math.max(...grades.map(h=>Math.abs(h-y)))/10;
-    const chance=a.pressure/(1+slope*.55);
+    const gap=freight?.distance(u,v)??Infinity;
+    if(gap<pitch*.68+10)continue;
+    const growth=freight?1+.8*Math.exp(-gap/70):1;
+    const chance=a.pressure*growth/(1+slope*.55);
     if(y>1&&unit(k,21)<chance){
       const base=Math.max(y,...grades)+1,w=pitch*(.48+unit(k,54)*.27),d=pitch*.68;
       const h=(.23+unit(k,87)**2)*(alpine?141:industrial?67:34)*(.6+a.pressure*.54)*verticality;
@@ -198,13 +241,13 @@ export function coastalStructures(ctx){
       patch(zone,k,()=>{
         const root=Math.min(y,...grades)-9;
         block(u,root,v,w+2,base-root,d+2,slate);
-        if(zone==='foundry'&&unit(k,133)>.55)crane(u,base,v,u<26?1:u>194?-1:x<0?1:-1);
+        if(zone==='foundry'&&gap>28&&unit(k,133)>.55)crane(u,base,v,u<26?1:u>194?-1:x<0?1:-1);
         else tower(u,base,v,w,h,d,k);
       });
       lots.push({id:[theme,ctx.seed,zone,x,z,k].join('.'),zone,x:X+u,y:base,z:Z+v,w,d,h,yaw:0});
-    }else if(y<-5&&v>36&&v<184&&i%3===1&&j%3===1&&unit(k,43)<(industrial?.14:.76)){
+    }else if(y<-5&&gap>37&&v>36&&v<184&&i%3===1&&j%3===1&&unit(k,43)<(industrial?.14:.76)){
       patch('wind',k,()=>turbine(u,y+7,v,k));
-    }else if(y>3&&slope<2.3&&unit(k,24)<r.canopy*a.moisture*1.38){
+    }else if(y>3&&slope<2.3&&unit(k,24)<r.canopy*a.moisture*1.38*(a.basin?Math.min(1,a.temperature*2):1)){
       if(far&&k%3)continue;
       patch('grove',k,()=>{
         for(let l=0;l<(far?1:3);l++){
