@@ -69,7 +69,7 @@ export function inferCoast(input:{cloud?:PointCloud;glb?:Uint8Array;doc?:Semanti
   project:Project;evidence:{components:number;metric:'UNKNOWN'|'declared';override:boolean;repetition:
     {status:'UNKNOWN';reason:string}|{status:'INFERRED';pitch:number;axis:[number,number];holes:number;rms:number;members:number[]}}
 };
-import type {Flight} from './stream/memory.js';
+import type {Flight,WharfPilot} from './stream/memory.js';
 export type Forecast={id:string;origin:Point;velocity:Point;radius:number;drift?:number;through:number};
 export type Passage={fraction:number;delay:number;axial:number;arrival:number;
   blockedBy:null|{id:string;at:number;upperMargin:number};
@@ -79,7 +79,12 @@ export function planPassage(atlas:Atlas,obstacles:Forecast[],options?:{fractions
 export function crossingForecast(atlas:Atlas):Forecast[];
 export type PilotResponse='progress'|'count';
 export type Trial={status:'FINISHED'|'IMPACT'|'UNKNOWN';flight:Flight;points:Point[];
-  witness:{from:Point;intended:Point;point:Point}|null;controls:{lead:number;speed:number;wing:number;response:PilotResponse}};
+  witness:{from:Point;intended:Point;point:Point}|null;controls:{lead:number;speed:number;wing:number;response:PilotResponse|'station'}};
 export function flyCourse(atlas:Atlas,strategy:Flight['strategy'],response?:PilotResponse):Trial;
+export function flyCourse(atlas:Atlas,strategy:'glide',response:'station',pilot:WharfPilot):Trial;
 export function runCourse(atlas:Atlas,rounds?:number,response?:PilotResponse):{
   format:'v2w-course/1';atlas:Atlas;trials:Array<Trial & {atlas:Atlas;reason:string}>};
+export type WharfTrial=Trial & {atlas:Atlas;origin:string;exposure:number;meanBank:number;peakCurvature:number;turnZ:number|null};
+export function evolveCourse(atlas:Atlas,rounds?:number,donor?:Atlas):{
+  format:'v2w-evolution/1';atlas:Atlas;donors:WharfTrial[];
+  generations:{trials:WharfTrial[];child:WharfTrial[];admitted:boolean;different:boolean;selected:string|null}[]};

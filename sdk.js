@@ -18,4 +18,4 @@ export {depthViews} from './src/depth-views.js';
 export {depthScene} from './src/depth-scene.js';
 export {surveyCoast} from './src/survey.js';
 export {inferCoast} from './src/coast-inverse.js';
-export {planPassage,crossingForecast,flyCourse,runCourse} from './src/course.js';
+export {planPassage,crossingForecast,flyCourse,runCourse,evolveCourse} from './src/course.js';

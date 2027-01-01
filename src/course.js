@@ -1,6 +1,7 @@
-import {readAtlas,atlasPath,atlasRoute,reviseAtlas,proposeAtlas} from '../stream/memory.js';
+import {readAtlas,atlasPath,atlasRoute,reviseAtlas,proposeAtlas,pilotTarget,makeAtlas,atlasIdentity} from '../stream/memory.js';
 import {makeAtlasProject} from './project.js';
 import {inspector,surveyCoast} from './survey.js';
+import {size} from '../stream/field.js';
 
 const check=(ok,why)=>{if(!ok)throw RangeError('Course · '+why)};
 const bounded=(n,lo,hi)=>Number.isFinite(n)&&n>=lo&&n<=hi;
@@ -104,28 +105,33 @@ function chord(probe,a,b,hull,depth=0){
 // A scripted controller, independent of the game. Guide pursues the curve,
 // glide crosses towards whichever wharf was selected, and manual supplies a
 // fixed neutral-input baseline. Learn a gentler lead after a failed attempt.
-export function flyCourse(input,strategy,response='progress'){
-  check(['progress','count'].includes(response),'response');
+export function flyCourse(input,strategy,response='progress',pilot){
+  return simulate(input,strategy,response,pilot);
+}
+function simulate(input,strategy,response,pilot,distanceProbe){
+  check(['progress','count','station'].includes(response)&&
+    (response==='station'?strategy==='glide'&&pilot:pilot===undefined),'response');
   const a=readAtlas(input),r=a.rules,path=atlasPath(a),gates=atlasRoute(a);
   check(['manual','guide','glide'].includes(strategy),'strategy');
-  const incidents=a.archive.filter(f=>f.strategy===strategy&&f.impacts);
+  if(pilot)pilotTarget(a,180,pilot);
+  const incidents=a.archive.filter(f=>f.strategy===strategy&&f.impacts&&!f.pilot);
   const failures=incidents.length;
-  const lead=1.25+Math.min(1,failures*.25);
-  const wing=strategy==='glide'?(a.revision%2?-1:1)*Math.max(46,92-21*failures):0;
-  const speed=Math.min(r.designSpeed,strategy==='glide'?65:strategy==='guide'?120:99)*(.91-.05*Math.min(3,failures));
+  const lead=pilot?.lead??1.25+Math.min(1,failures*.25);
+  const wing=pilot?.wing??(strategy==='glide'?(a.revision%2?-1:1)*Math.max(46,92-21*failures):0);
+  const speed=pilot?.speed??Math.min(r.designSpeed,strategy==='glide'?65:strategy==='guide'?120:99)*(.91-.05*Math.min(3,failures));
   const max=Math.min(r.acceleration,speed**2/r.turnRadius,speed*r.maneuver);
-  const {distance:probe}=inspector(makeAtlasProject(a));
+  const probe=distanceProbe??inspector(makeAtlasProject(a)).distance;
   const points=[path(180)],step=1/12;
   let p=points[0],vx=0,vy=0,near=0,distance=0,peakBank=0,peakHeight=p[1],passed=0;
   let status='FINISHED',witness=null;
   for(let tick=1;tick<=1500&&p[2]>-1140;tick++){
-    const z=p[2]-speed*lead,target=path(z);
+    const z=p[2]-speed*lead,target=pilot?pilotTarget(a,z,pilot):path(z);
     const excursion=clamp((180-z)/520);
     // Repeated impacts can occupy the same niche even as the witness
     // advances. Fade the excursion near earlier failures. The recorded
     // distance is a progress cue only, never a collision certificate.
     const progress=distance+lead*speed;
-    const avoidance=response==='count'?1:incidents.reduce((gain,f)=>{
+    const avoidance=pilot?0:response==='count'?1:incidents.reduce((gain,f)=>{
       const tau=(progress-f.distance)/(lead*speed*2);
       return gain*(1-.8*Math.exp(-.5*tau*tau));
     },1);
@@ -158,6 +164,11 @@ export function flyCourse(input,strategy,response='progress'){
   const samples=points.length,elapsed=step*(samples-1);
   const flight={theme:a.theme,seed:a.seed,strategy,samples,elapsed,distance,meanSpeed:elapsed?distance/elapsed:0,
     peakBank,nearFraction:near/Math.max(1,samples-1),impacts:Number(status==='IMPACT'),passed,peakHeight};
+  if(pilot){
+    const {drop,avoid}=pilot;
+    flight.pilot={lead,speed,wing,drop,avoid:avoid.slice()};
+    if(status==='IMPACT')flight.impactZ=witness.point[2];
+  }
   return {status,flight,points,witness,controls:{lead,speed,wing,response}};
 }
 
@@ -178,4 +189,125 @@ export function runCourse(input,rounds=3,response='progress'){
     atlas=reviseAtlas(candidate.atlas,{kind:'flight',flight:result.flight});
   }
   return {format:'v2w-course/1',atlas,trials};
+}
+
+// A paired experiment: compare identical controls on both landscapes before
+// accepting a new district. The path must actually leave the centreline and
+// descend toward the wharf. Finishing alone can reward a collapsed policy.
+function wharf(atlas,pilot,origin,probe){
+  const trial=simulate(atlas,'glide','station',pilot,probe);
+  const path=atlasPath(atlas);
+  let exposure=0,closest=null,bank=0,turn=0;
+  for(const [i,p] of trial.points.entries()){
+    const [x,y]=path(p[2]);
+    if(Math.abs(x-p[0])>=24&&y-p[1]>=2)exposure++;
+    if(i<2)continue;
+    const v=diff(p,trial.points[i-1]),w=diff(trial.points[i-1],trial.points[i-2]);
+    const curvature=norm(diff(v,w))/norm(v)**2;
+    if(curvature>turn){turn=curvature;closest=p[2]}
+    bank+=Math.abs(Math.atan2((v[0]-w[0])*144,9.81));
+  }
+  const length=trial.points.length;
+  return {...trial,atlas,origin,exposure:exposure/length,
+    meanBank:bank/Math.max(1,length-2),peakCurvature:turn,turnZ:closest};
+}
+const qualifies=t=>t.status==='FINISHED'&&t.exposure>=.18;
+const preferred=(a,b)=>b.flight.passed-a.flight.passed||b.exposure-a.exposure||a.meanBank-b.meanBank;
+const better=(a,b)=>b.flight.distance-a.flight.distance;
+const side=p=>Math.sign(p.wing);
+const defaults=(a,wing)=>({wing,lead:1.4,speed:Math.min(59.15,a.rules.designSpeed),drop:10,avoid:[]});
+function adapt(parent,archive){
+  const p=parent.flight.pilot;
+  if(parent.status!=='IMPACT'){
+    return {...p,wing:side(p)*Math.min(96,Math.abs(p.wing)+9),drop:Math.min(14,p.drop+1)};
+  }
+  // Only reuse counterexamples on this side. Merge overlapping stations
+  // instead of driving a product of penalties toward zero.
+  const stations=[parent.flight.impactZ,...p.avoid];
+  for(const f of archive)if(f.impacts&&f.pilot&&side(f.pilot)===side(p))stations.push(f.impactZ);
+  const avoid=[];
+  for(const z of stations){
+    if(avoid.every(v=>Math.abs(z-v)>p.speed*p.lead))avoid.push(z);
+    if(avoid.length===4)break;
+  }
+  return {...p,avoid,wing:side(p)*Math.max(36,Math.abs(p.wing)-13),
+    lead:Math.min(2.3,p.lead+.12),drop:Math.max(4,p.drop-1)};
+}
+
+function district(atlas,trial,generation){
+  const point=trial.witness?.point??trial.points[Math.floor(trial.points.length*(.45+.12*(generation%4)))];
+  const x=Math.floor(point[0]/size),z=Math.floor(point[2]/size);
+  const old=atlas.styles.find(s=>s.x===x&&s.z===z);
+  if(!old&&atlas.styles.length===48)return atlas;
+  const recover=trial.status==='IMPACT';
+  // Keep hand-painted weather and morphology, and never remove a district
+  // override, shrink the aircraft or slow the pilot to buy a success.
+  return reviseAtlas(atlas,{...old,kind:'style',x,z,radius:old?.radius??2.5,
+    baySpacing:recover?39:20,industry:recover?.42:.92,verticality:recover?.88:1.29,
+    canopy:recover?.71:.3,age:recover?.76:.24});
+}
+
+// Finite, resumable selection on local triangles. A donor is a second atlas.
+// Its controller must finish there before being tried, unchanged, on the
+// recipient. Re-test on the recipient even for a previously stored success.
+export function evolveCourse(input,rounds=2,donor){
+  let atlas=readAtlas(input);
+  check(Number.isInteger(rounds)&&rounds>=1&&rounds<=4,'generations');
+  const themes=['shipyard','strait','highport'];
+  const source=donor?readAtlas(donor):makeAtlas(themes[(themes.indexOf(atlas.theme)+1)%3],(atlas.seed+17)>>>0);
+  check(atlasIdentity(source)!==atlasIdentity(atlas),'identical donor');
+  const archive=a=>a.archive.filter(f=>!f.impacts&&f.pilot&&f.pilot.speed<=a.rules.designSpeed);
+  const migrants=[...archive(source).map(f=>f.pilot),defaults(source,48),defaults(source,-48)]
+    .filter(p=>p.speed<=atlas.rules.designSpeed);
+  const donors=[];
+  const sourceProbe=inspector(makeAtlasProject(source)).distance;
+  let transfer=null;
+  for(const p of migrants.slice(0,4)){
+    const t=wharf(source,p,'donor',sourceProbe);
+    donors.push(t);
+    if(qualifies(t)){transfer=p;break}
+  }
+  const generations=[];
+  let policy=archive(atlas).at(-1)?.pilot??defaults(atlas,atlas.seed%2?-84:84);
+  for(let i=0;i<rounds;i++){
+    const probe=inspector(makeAtlasProject(atlas)).distance;
+    const parent=wharf(atlas,policy,'incumbent',probe);
+    const next=adapt(parent,atlas.archive);
+    const trials=[parent];
+    function propose(p,origin){
+      const same=q=>p.wing===q.wing&&p.drop===q.drop&&p.lead===q.lead&&p.speed===q.speed&&
+        p.avoid.length===q.avoid.length&&p.avoid.every((z,j)=>z===q.avoid[j]);
+      if(!trials.some(t=>same(t.flight.pilot)))trials.push(wharf(atlas,p,origin,probe));
+    }
+    propose(next,'mutation');
+    if(transfer)propose(transfer,'transfer');
+    if(trials.every(t=>side(t.flight.pilot)===side(policy)))propose({...next,wing:-next.wing,avoid:[]},'opposite');
+    const candidate=district(atlas,parent,(atlas.revision+i)%4);
+    const childProbe=inspector(makeAtlasProject(candidate)).distance;
+    const child=atlasIdentity(candidate)===atlasIdentity(atlas)?[]:
+      trials.map(t=>wharf(candidate,t.flight.pilot,t.origin,childProbe));
+    const different=child.some((t,j)=>{
+      const prior=trials[j];
+      return t.status!=='UNKNOWN'&&prior.status!=='UNKNOWN'&&(t.status!==prior.status||
+        Math.abs(t.flight.distance-prior.flight.distance)>2*atlas.rules.hull||
+        Math.abs(t.flight.nearFraction-prior.flight.nearFraction)>.02);
+    });
+    const solutions=child.filter(qualifies);
+    const varied=new Set(solutions.map(t=>side(t.flight.pilot))).size>1;
+    const admitted=different&&solutions.length>0&&trials.every((t,j)=>!qualifies(t)||qualifies(child[j]))&&
+      (varied||child.some(t=>t.status==='IMPACT'));
+    if(admitted)atlas=candidate;
+    const tested=admitted?child:trials;
+    const winner=tested.filter(qualifies).sort(preferred)[0];
+    const failure=tested.filter(t=>t.status==='IMPACT').sort(better)[0];
+    // The archive can retain counterexamples, but never pending flights
+    // or degenerate finishes. Only adopt results from the selected terrain.
+    for(const t of tested)if(qualifies(t)||t.status==='IMPACT')
+      atlas=reviseAtlas(atlas,{kind:'flight',flight:t.flight});
+    const selected=winner??failure;
+    generations.push({trials,child,admitted,different,selected:selected?.origin??null});
+    if(!selected)break;
+    policy=winner?winner.flight.pilot:adapt(failure,atlas.archive);
+  }
+  return {format:'v2w-evolution/1',atlas,donors,generations};
 }
