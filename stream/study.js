@@ -1,9 +1,10 @@
 import {tidalTile,tidalFleet,tidalVersion,tidalKey} from './tidal.js';
 import {size} from './field.js';
+import {repairedTidalTile} from './repair-tile.js';
 import {radius,local,validate,identify,add} from './tidal-geometry.js';
 
 export function studyTidalFlight(trace,Adapter,{revise=false}={}){
-  const {impacts,index}=validate(trace);
+  const {impacts,index,repair}=validate(trace,{allowRepair:true});
   const impactAudit={reported:impacts.length,reproduced:0,unresolved:[]};
   const {theme,seed,positions,opening:original=0}=trace;
   const fixed=new Adapter(),moving=[],resources=[],trials=[];
@@ -13,7 +14,7 @@ export function studyTidalFlight(trace,Adapter,{revise=false}={}){
   // Retain the neighbouring cells and regenerate only the editable column.
   function column(x,opening){
     for(let z=first;z<=last;z++){
-      const tile=tidalTile(theme,seed,x,z,false,opening);
+      const tile=repair?repairedTidalTile(theme,seed,x,z,false,repair):tidalTile(theme,seed,x,z,false,opening);
       const key=x+','+z;
       tiles.set(key,{positions:tile.positions,spans:tile.spans,origin:{x:x*size,y:0,z:z*size}});
       resources.push(add(fixed,key,tile.positions,x,z));
@@ -59,14 +60,16 @@ export function studyTidalFlight(trace,Adapter,{revise=false}={}){
       resources.push(add(adapter,id,positions));
     }
     column(-1,0);column(1,0);
-    for(const opening of revise?[0,8,16,24].filter(x=>x>=original):[original]){
+    // A global opening cannot encode a local plan. Do not propose a
+    // fresh unpatched key or widen a corrected world on replay.
+    for(const opening of revise&&!repair?[0,8,16,24].filter(x=>x>=original):[original]){
       const outcome=test(opening);
       trials.push(outcome);
       if(!outcome.editable)break;
     }
-    const selected=trials.find(t=>t.status==='NO_CONTACT');
+    const selected=!repair&&trials.find(t=>t.status==='NO_CONTACT');
     return {format:'v2w-tidal-study/1',theme,seed,world:tidalVersion,scope:'recorded chords',
-      startCell:first,endCell:last,trials,impactAudit,recommendation:selected?.opening??null,
+      startCell:first,endCell:last,trials,impactAudit,...(repair?{repair}:{}),recommendation:selected?.opening??null,
       revision:selected?{theme:tidalKey(theme,selected.opening),seed}:null,
       interior:'UNKNOWN',coverageOutsideCorridor:'UNKNOWN'};
   }finally{

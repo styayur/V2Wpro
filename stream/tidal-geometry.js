@@ -1,6 +1,7 @@
 import {BufferAttribute,BufferGeometry,Triangle,Vector3} from 'three';
 import {tidalSpawn,tidalVersion} from './tidal.js';
 import {size} from './field.js';
+import {parseTidalRepair} from './repair-tile.js';
 
 // The motion adapter is supplied by the host. This module never loads code
 // named by a trace and accepts only the versioned, bounded flight corridor.
@@ -8,14 +9,20 @@ const radius=3.2;
 const local=(p,o)=>({x:p.x-o.x,y:p.y-o.y,z:p.z-o.z});
 const distance=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z);
 const point=p=>p&&[p.x,p.y,p.z].every(Number.isFinite);
-function validate(t){
+function validate(t,{allowRepair=false}={}){
   // Recipe identity includes the host and the sweep ABI. Accept only tested
   // producer/consumer pairs, including the two earlier research archives.
   const compatible=(t?.engine==='jielliuq/0.10.0-dev.1'&&
     ['v2w-stream/0.13.0-dev.1','v2w-stream/0.13.0-dev.2'].includes(t.generator))||
     (t?.engine==='jielliuq/0.10.0-dev.2'&&t.generator==='v2w-stream/0.13.0-dev.3')||
     (t?.engine==='jielliuq/0.10.0'&&t.generator==='v2w-stream/0.13.0');
-  if(!compatible||t?.format!=='v2w-tidal-flight/1'||t.world!==tidalVersion||t.hz!==120||
+  // Revised files must carry the complete local patch. Never consume one
+  // as a historical world by ignoring its patch or inferring a default.
+  const original=compatible&&t.format==='v2w-tidal-flight/1'&&!Object.hasOwn(t,'repair');
+  const repair=allowRepair&&t?.format==='v2w-tidal-flight/2'&&t.generator==='v2w-stream/0.15.0'&&
+    t.engine==='jielliuq/0.10.0'&&t.truncated===false&&Array.isArray(t.impacts)&&Array.isArray(t.attempts)&&
+    parseTidalRepair(t.repair,t.theme,t.seed);
+  if(!(original||repair&&repair.opening===t.opening)||t.world!==tidalVersion||t.hz!==120||
     (t.opening!==undefined&&![0,8,16,24].includes(t.opening))||
     t.seed!==(t.seed>>>0)||!['estuary','snowmelt'].includes(t.theme)||
     !Array.isArray(t.positions)||t.positions.length<2||t.positions.length>7201||
@@ -35,7 +42,7 @@ function validate(t){
       throw Error('Invalid impact attempt');
     index.set(row.tick,row);
   }
-  return {impacts,index};
+  return {impacts,index,repair:repair||null};
 }
 // A cell contains terrain, a deck, piers and arches. Only a unique hit on
 // an arch can be addressed by the opening parameter. Resolve the original
