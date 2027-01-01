@@ -105,7 +105,7 @@ def residuals(A,B,f,R,t,scale):
     return qa,qb,epi,depth_error,parallax
 
 
-def joint(A,B,f,parallel):
+def joint(A,B,f,parallel,multistart=False):
     fit=translate if parallel else free
     forward=fit(A,B,f)
     reverse=fit(B,A,f)
@@ -126,7 +126,20 @@ def joint(A,B,f,parallel):
         return np.column_stack((qa/sigma,qb/sigma,epi/.65,e/.035)).ravel()
     initial=np.r_[.5*(t-s*R@u),np.log(s)]
     if not parallel:initial=np.r_[initial,cv2.Rodrigues(R)[0].ravel()]
-    sol=least_squares(loss,initial,loss='cauchy',max_nfev=60)
+    starts=[initial]
+    if multistart:
+        # Only training observations vote. The rotation is free for every
+        # start, including the initializer from the nested translation fit.
+        coarse=joint(A,B,f,True)
+        if coarse:
+            starts.append(np.r_[coarse[1],np.log(coarse[2]),np.zeros(3)])
+        starts.extend([np.r_[t,np.log(s),cv2.Rodrigues(R)[0].ravel()],
+                       np.r_[-s*Q.T@u,np.log(s),-cv2.Rodrigues(Q)[0].ravel()]])
+    fits=[least_squares(loss,x,loss='cauchy',max_nfev=60) for x in starts]
+    # A bounded score prevents a few coherent repeated corners from pulling
+    # an entire pose towards the neighbouring grid square.
+    score=lambda fit:np.minimum(9.,loss(fit.x)**2).mean()
+    sol=min(fits,key=score)
     return (*unpack(sol.x),closure,angle)
 
 
@@ -145,7 +158,7 @@ def reconcile(A,B,R,t,s):
     return p*((bb*a-ab*b)/den)[:,None],(B/B[:,2:])*((aa*b-ab*a)/den)[:,None]
 
 
-def solve(first,second,parallel):
+def solve(first,second,parallel=False,*,multistart=False,fields=None):
     stats={}
     def reject(reason):return dict(status='UNKNOWN',reason=reason,pairs=[],diagnostics=stats)
     match=tracks(first,second)
@@ -167,7 +180,7 @@ def solve(first,second,parallel):
     for k in range(4):
         held=ids%4==k
         if min(held.sum(),(~held).sum())<3:return reject('fold size')
-        pose=joint(A[~held],B[~held],f,parallel)
+        pose=joint(A[~held],B[~held],f,parallel,multistart)
         if pose is None:return reject('no optical pose')
         fits.append(pose)
         R,t,s,closure,angle=pose
@@ -200,6 +213,17 @@ def solve(first,second,parallel):
     for pixels,frame in [(p,first),(q,second)]:
         extent=np.ptp(pixels[valid],axis=0)/frame[0].shape[::-1]
         if min(extent)<.2 or max(extent)<.45:return reject('poor spatial coverage')
+    if multistart and n>=100:
+        # A large coherent independently moving region invalidates a
+        # single-camera explanation, even when the background has a majority.
+        M=cv2.Rodrigues(rot)[0]
+        residual=length(project((A-center)@M)-project(B))*f
+        for ii in range(2):
+            for jj in range(2):
+                part=(p[:,0]>=first[0].shape[1]/2)==bool(ii)
+                part&=(p[:,1]>=first[0].shape[0]/2)==bool(jj)
+                if part.sum()>=24 and np.median(residual[part])>8:
+                    return reject('regional optical conflict')
     ids=np.flatnonzero(valid)
     kept=[ids[0]]
     while len(kept)<min(24,len(ids)):
@@ -209,5 +233,83 @@ def solve(first,second,parallel):
     if len(kept)<6:return reject('poor anchor spread')
     rh=np.array([1.,-1.,-1.])
     pairs=[dict(local=(qb_out[i]*rh).tolist(),world=(qa_out[i]*rh).tolist()) for i in kept]
+    if fields is not None and n>=100:
+        field=local_depth(A,B,q,f,block,fits,scale,second[1],stats)
+        if field is not None:fields.append(field)
     return dict(status='INFERRED',metric='UNKNOWN',inliers=int(valid.sum()),pairs=pairs,
                 diagnostics=stats,relativeScale=float(scale))
+
+
+def local_depth(A,B,q,f,block,fits,scale,observed,stats):
+    """Interpolate scale only where held tracks support a local correction.
+    Distances include two image coordinates and measured log optical depth,
+    separating foreground and background even at the same image location.
+    """
+    from scipy.spatial import cKDTree
+    _,fold=np.unique(block,axis=0,return_inverse=True)
+    def features(uv,z):
+        return np.column_stack((uv/40.,np.log(z)/.14))
+    F=features(q,B[:,2])
+    def predictor(indices,labels):
+        tree=cKDTree(F[indices])
+        values=labels[indices]
+        def predict(points):
+            d,i=tree.query(points,k=min(24,len(values)),workers=1)
+            w=np.exp(-.5*d*d)
+            # A zero prior pulls unsupported locations to the global fit.
+            return np.clip(np.sum(w*values[i],axis=1)/(w.sum(1)+.5),-.075,.075)
+        return predict
+    before=[];after=[]
+    sampled=np.zeros(len(A),bool)
+    targets=np.zeros(len(A))
+    for k,(R,t,s,*_) in enumerate(fits):
+        held=fold%4==k
+        ea,eb,epi,_,parallax=residuals(A,B,f,R,t,s)
+        ratio=((A-t)@R)[:,2]/(s*B[:,2])
+        good=(ratio>.88)&(ratio<1.12)&(abs(epi)<1.25)
+        good&=np.maximum(length(ea),length(eb))<np.minimum(6.,1.5+.1*parallax)
+        test=held&good
+        train=~held&good
+        if min(train.sum(),test.sum())<12:return None
+        correction=np.log(np.maximum(ratio,1e-6))
+        model=predictor(train,correction)
+        before.extend(abs(correction[test]))
+        after.extend(abs(correction[test]-model(F[test])))
+        sampled|=test
+        targets[test]=correction[test]+np.log(s/scale)
+    score=lambda e:float(np.minimum(.08,e).mean())
+    stats.update(rawLogError=score(before),localLogError=score(after))
+    # The hold-out loss and upper tail must both improve. Never alter holes.
+    if score(after)>=.8*score(before) or np.quantile(after,.9)>=np.quantile(before,.9):return None
+    model=predictor(sampled,targets)
+    field=observed.astype(float,copy=True)*scale
+    valid=np.isfinite(observed)&(observed>1e-4)&(observed<1e5)
+    for j in range(0,len(observed),20):
+        y,x=np.nonzero(valid[j:j+20])
+        if not len(x):continue
+        y+=j
+        field[y,x]*=np.exp(model(features(np.column_stack((x,y)),observed[y,x])))
+    return field
+
+
+def half_packet(packet):
+    """Alternative geometry sampling. Keep a footprint only if all four
+    contributing depths agree. Pixel centres, intrinsics and confidence
+    refer to this new grid. This does not alter the fitted camera pose.
+    """
+    h,w=packet['height'],packet['width']
+    if min(h,w)<32:raise ValueError('small depth packet')
+    def blocks(values):
+        x=np.asarray(values,dtype=float).reshape(h,w)[:h//2*2,:w//2*2]
+        return x.reshape(h//2,2,w//2,2).transpose(0,2,1,3).reshape(h//2,w//2,4)
+    z=blocks(packet['depth'])
+    valid=(np.min(z,axis=2)>1e-4)&(np.max(z,axis=2)<1e5)
+    valid&=np.ptp(z,axis=2)<=.06*np.min(z,axis=2)
+    small=dict(packet,height=h//2,width=w//2,fx=packet['fx']/2,fy=packet['fy']/2,
+               cx=(packet['cx']-.5)/2,cy=(packet['cy']-.5)/2)
+    if 'confidence' in packet:
+        c=blocks(packet['confidence'])
+        valid&=(np.min(c,axis=2)>0)&(np.max(c,axis=2)<=1)
+        small['confidence']=np.where(valid,c.min(axis=2),0).ravel().tolist()
+    small['depth']=np.where(valid,z.mean(axis=2),0).ravel().tolist()
+    return small
