@@ -1,10 +1,10 @@
-# 空间认知施工记录
+# 空间认知 · 0.10.0-alpha.3 实验记录
 
-当前阶段为 Alpha.3 研发。Alpha.3、Beta.1 和 Stable 均未从此分支发行。继续读取 Alpha.2 工程，未改写任何历史标签。证据目录为 evidence/spatial，原始运行目录由复测者指定。
+记录时该分支仍在开发 Alpha.3，尚未发布 Alpha.3、Beta.1 或正式版。这个版本仍可读取 Alpha.2 工程。历史标签保持不变。复现请使用 [Alpha.3 源码](https://github.com/styayur/V2Wpro/tree/v0.10.0-alpha.3) 的临时工作副本，生成示例的命令会重写 examples/spatial 下的文件。证据目录为 evidence/spatial，原始运行目录由复测者指定。
 
 ## 复现
 
-使用 Node 24.24、FFmpeg、Playwright Chromium。先运行 npm ci。FFMPEG 环境变量指向可执行文件。命令在仓库根目录运行，输出目录必须全新。对照组在 675247ae861ab7319582db4929cadd015a6b6ef1 独立工作树执行，跳过 --joint。git rev-parse HEAD 记录受试提交。
+使用 Node 24.24、FFmpeg、Playwright Chromium。先运行 `npm ci` 和 `npx playwright install chromium`。FFMPEG 环境变量指向可执行文件。命令在仓库根目录运行，输出目录必须全新。对照组在 675247ae861ab7319582db4929cadd015a6b6ef1 独立工作树执行，跳过 --joint。git rev-parse HEAD 记录受试提交。
 
 ~~~powershell
 node --test
@@ -71,4 +71,4 @@ node tools/stream-pilot.js ../rigid-build v2w091-estuary 8131 playtest/spatial/f
 
 [贴面](../evidence/spatial/rigid-contact.json) 10003.55 米，153.29 秒含离场，401 块生成、365 块退休。[多方向飞行](../evidence/spatial/rigid-flight.json) 10003.88 米，109.79 秒，437 块生成、401 块退休。两次无碰撞、等待或覆盖缺失。实际 0.7.0 运行于带改动的隔离游戏构建。Skimmer #142 原始分支仍用 0.6.0 做流式运动，独立审核和正式生产准入尚未完成。
 
-生产消费端、完整安全与故障注入及八小时 Beta 候选长测仍待验证。开发和 Alpha 长测不能作为 Beta 证据。
+记录时，生产消费端、完整安全与故障注入及八小时 Beta 候选长测仍待验证。开发和 Alpha 长测不能作为 Beta 证据。

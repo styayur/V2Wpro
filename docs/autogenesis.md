@@ -4,13 +4,13 @@
 
 ## 创作
 
-用 Node 24 运行 `npm ci`、`npm run build`。在本地站点打开「浏览」中的素材入口，选图、视频、文本、GLB 或 .depth.json，进入「空间关系」。检查对象证据、未知字段和约束，调整尺寸、位置或类别后生成。展开「候选布局」可比较三个几何方案，锁定对象不会移动。检查重叠原因，在可用方案中点选预览，撤销后可重新生成。可在对象编辑器导出语义图。生成后从操作菜单回到语义编辑器。
+用 Node 24 运行 `npm ci`、`npm run build`。在仓库根目录执行 `python -m http.server 8000 --bind 127.0.0.1 --directory dist`，访问 http://127.0.0.1:8000/。打开「浏览」中的素材入口，选图、视频、文本、GLB 或 .depth.json，进入「空间关系」。检查对象证据、未知字段和约束，调整尺寸、位置或类别后生成。展开「候选布局」可比较三个几何方案，锁定对象不会移动。检查重叠原因，在可用方案中点选预览，撤销后可重新生成。可在对象编辑器导出语义图。生成后从操作菜单回到语义编辑器。
 
 单图深度是相机空间估计。没有标定锚点时，世界比例保持 UNKNOWN。正光轴深度 z 对应右手相机空间 ((u−cx)z/fx, (cy−v)z/fy, −z)。零深度、零置信度和异常值代表缺失。处理深度边沿时暂停跨边求法线。切平面残差用于切割连通面片，编辑器将大面片投影成最多 12 个平台或岩体代理。代理的类别、尺度、支撑与遮挡都需要核对。倒伏、镜面和无纹理物体容易发生误合并。
 
 ### 本机研究工具
 
-浏览器核心无需 Python。只在持有相应权利的本机研究环境使用模型工具。用独立 Python 3.12 环境和上游代码依赖，将 MoGe 仓库设为 PYTHONPATH。给出可信的本地检查点、输入图和新的输出文件路径。
+浏览器核心无需 Python。运行浏览器复核前用 `npx playwright install chromium` 安装浏览器。只在持有相应权利的本机研究环境使用模型工具。用独立 Python 3.12 环境和上游代码依赖，将 MoGe 仓库设为 PYTHONPATH。给出可信的本地检查点、输入图和新的输出文件路径。
 
 ```sh
 python tools/moge-depth.py CHECKPOINT photo.jpg photo.depth.json
@@ -54,14 +54,15 @@ node tools/tidal-feedback.js JIELLIUQ_THREE_ENTRY flight.json --stress
 
 ## English quick start
 
-Build with Node 24 using `npm ci` and `npm run build`. In the reference panel, select a local .depth.json file and choose Spatial relationships. Review inferred scale and category before generating. Expand Compare possible layouts to evaluate, preview and undo a verified candidate. The optional offline Python commands above require a trusted local environment. No model weights ship in the browser. Use the SDK example to compare verified candidates and restore a scoped editing session. On a Tidal flight press K to save a flight. Run the first feedback command against an installed Jielliuq Three entry. The returned revision names a seed and versioned route. Only recorded chords were examined. See [research notes and measured limits](frontier-research.md).
+Build with Node 24 using `npm ci` and `npm run build`. In the reference panel, select a local .depth.json file and choose Spatial relationships. Review inferred scale and category before generating. Expand Compare possible layouts to evaluate, preview and undo a verified candidate. The optional offline Python commands above require a trusted local environment. No model weights ship in the browser. Serve the built site with the loopback command above. Use the SDK example to compare verified candidates and restore a scoped editing session. On a Tidal flight press K to save a flight. Run the first feedback command against an installed Jielliuq Three entry. The returned revision names a seed and versioned route. Only recorded chords were examined. See [research notes and measured limits](frontier-research.md).
 
 ## 局部距离场
 
 `spatialQuery(project).field` 接收编译工程中明确驻留的区块坐标。坐标按 X、Z 顺序给出，每轴每块 220 米。最多 81 块。调用方选择需要检查的完整范围和周围区块。探测球跨出已声明的覆盖时返回 UNKNOWN。RESIDENT 只表示在指定区块内查询已知三角形，不能保证没有其他区块的几何伸入，也不表示该点可通行。开放网格两侧的内外符号都未知。水面只用于画面。
 
 ```js
-import {spatialQuery} from 'v2wpro'
+import {brief, compileSemantic, spatialQuery} from 'v2wpro'
+const {project} = compileSemantic(brief('Tower', 8131))
 const q = spatialQuery(project)
 const epoch = q.occupy([{id:'platform', center:[110,50,110],
   velocity:[20,0,0], start:0, end:1, radius:2}])

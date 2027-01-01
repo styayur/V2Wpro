@@ -1,12 +1,12 @@
-# Integration · 融合
+# Integration · 0.9.1 融合记录
 
-2026-12-20 UTC，基线 [45e08d7](https://github.com/styayur/V2Wpro/tree/45e08d7)。起点为 Skimmer-Scraper 0.17.0 线上 f00079f、主线 84c9f6e 和 Jielliuq 0.6.0。施工期间分别吸收上游 V2Wpro #22、Skimmer #141 和 Jielliuq #14 的结果。先验证历史工程，再分开检验游戏和运动接口，最后按合并 SHA 部署、回读和打包。
+2026-12-20 UTC，基线 [45e08d7](https://github.com/styayur/V2Wpro/tree/45e08d7)。起点为 Skimmer-Scraper 0.17.0 线上 f00079f、主线 84c9f6e 和 Jielliuq 0.6.0。开发时分别合入或参考了上游 V2Wpro #22、Skimmer #141 和 Jielliuq #14 的结果。先验证历史工程，再分开检验游戏和运动接口，最后按合并 SHA 部署、回读和打包。
 
 ## 生成器和宿主
 
 - 保留 Geogenesis 的雪融流域、沿岸聚落、旧场景图、WorldIR、静态导出与历史研究入口。五种 0.9.0 工程在浏览器导入、导出和刷新后核对 GLB，见 [历史回读](../evidence/integration/import-090.json)。按生成器名称匹配允许的旧版本，拒绝虚构的旧配方。静态 GLB 只覆盖导出区，外部来源仍须宿主准入。
 - 独立的 `v2w-stream/flight` 输出 `v2w-crossing/1`。把河线横向位移压至同列，在绝对纵坐标按 110 m 求高程包络，桥面每 10 m 采样，给两侧起伏和树冠留余量。相邻正负块共享接头，远近级别使用同一桥面截面。首版雪谷 176 m 碰撞留在 snow3，改后同种子跨过该段。没有改变普通地貌的网格。
-- [Skimmer #142](https://github.com/styayur/Skimmer-Scraper/pull/142) 是独立候选。在普通生产配置中显式选择 `?theme=v2w091-estuary&seed=8131` 或 `?theme=v2w091-snowmelt&seed=66107` 等新身份。包的 SHA-256 为 `d9b852dfb0ab954d0f26989598c4aae9654ba6296b80ef8bc10cc41974ef16ed`。以固定归档、版本和配方选择来源，按种子、块坐标与顶点字节复算指纹并复用网格生成 BVH。32 位指纹只检查传输一致性，不能替代发行摘要。保留原 URL 与 `motion=legacy`。没有把任意 GLB 加入信任范围。宿主原生门、水面效果和所有模式尚未逐一适配。**尚未获得线上生产准入**。
+- [Skimmer #142](https://github.com/styayur/Skimmer-Scraper/pull/142) 当时是独立候选。复查该候选构建时，请显式选择 `?theme=v2w091-estuary&seed=8131` 或 `?theme=v2w091-snowmelt&seed=66107` 等新身份。包的 SHA-256 为 `d9b852dfb0ab954d0f26989598c4aae9654ba6296b80ef8bc10cc41974ef16ed`。以固定归档、版本和配方选择来源，按种子、块坐标与顶点字节复算指纹并复用网格生成 BVH。32 位指纹只检查传输一致性，不能替代发行摘要。保留原 URL 与 `motion=legacy`。没有把任意 GLB 加入信任范围。宿主原生门、水面效果和所有模式尚未逐一适配。**记录时尚未获准部署到生产环境**。要对比旧行为，请在该候选构建中恢复原 URL 和 `motion=legacy`。
 - 斜跨时预测采样可能从一个角直接落到对角块，略过实际先经过的正交列或行。红测 cornerCoverage 读到 Infinity。修复为两种穿越顺序都预留近场条带，保持当前碰撞覆盖优先，远景让位。第一次排序导致快速转向回归，重新分配优先级后含确定性 15 分钟曲线在内的 10 项聚焦测试通过。仍按 41 块上限调度与淘汰，不改飞行速度、碰撞和等待保护。
 
 ## [#8](https://github.com/styayur/V2Wpro/issues/8) 中性离场，静态 GLB

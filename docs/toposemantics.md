@@ -62,7 +62,7 @@ GLB 仅允许静态内嵌几何。遍历节点变换和真实顶点，保留组�
 
 |路线|许可与依赖|本轮收益和不足|
 |---|---|---|
-|本地测量与有界搜索|本项目 MIT，浏览器本地解码，CLI 调用系统 FFmpeg，无权重|可重复、可拒绝、能导出几何和证据。缺乏通用语义和度量恢复|
+|本地测量与有界搜索|本次 Alpha.1 源码采用 MIT，浏览器本地解码，CLI 调用系统 FFmpeg，无权重|可重复、可拒绝、能导出几何和证据。缺乏通用语义和度量恢复|
 |[OpenCV](https://github.com/opencv/opencv) 特征与光流|Apache 2.0，原生或 WebAssembly，CPU 可用，体积随构建变化|有利于多尺度匹配，需额外部署，未做同机跑分|
 |[COLMAP](https://github.com/colmap/colmap) 多视图几何|BSD，另核依赖，稀疏重建可用 CPU，密集阶段需更多 GPU 资源|可估计连续视角，切镜缺少重叠时不可强行共享坐标，未部署|
 |[Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) Small|Small 为 Apache 2.0，24.8M 参数，[权重约 99 MB](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf/tree/main)，更大版本有非商用限制|有望补充相对深度，仍需推理后端和内存，未下载或测量|
@@ -70,7 +70,7 @@ GLB 仅允许静态内嵌几何。遍历节点变换和真实顶点，保留组�
 
 ## Agent 工作流
 
-在两个干净目录分别检出 Alpha 和 v0.9.0，使用 Node 24 与锁文件安装，准备本机 FFmpeg 和 Playwright Chromium。输出路径须为新目录。Windows 使用 D3D=1 时通过 ANGLE，否则测试工具可用软件绘制。
+在两个干净目录分别检出 `v0.10.0-alpha.1` 和 `v0.9.0`（后者放在 `../V2Wpro-090`），使用 Node 24 与锁文件安装，准备本机 FFmpeg 和 Playwright Chromium。输出路径须为新目录。Windows 使用 D3D=1 时通过 ANGLE，否则测试工具可用软件绘制。
 
 ```sh
 npm ci

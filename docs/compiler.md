@@ -2,7 +2,7 @@
 
 The archived 1.0 flight replay checks the digest of the decoded native YUV frame and the digest of its reviewed PNG before sampling the original swatches. This keeps the published 1.0 result exact across ARM and x64 FFmpeg RGB conversion paths.
 
-From the checkout, run the commands below with Node and FFmpeg available. For an installed CLI, substitute `v2w` for `node cli.js`. Use a fresh filename for each review, compiled world, variant and evidence export.
+From the checkout, run the commands below with Node 24 and FFmpeg available. Run `npm ci` first and `npx playwright install chromium` before evaluating in the browser. For an installed CLI, substitute `v2w` for `node cli.js`. Use a fresh filename for each review, compiled world, variant and evidence export.
 
 ```sh
 node cli.js ingest examples/canopy-source.mp4

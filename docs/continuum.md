@@ -10,12 +10,13 @@ The checked-in delivery is seed 334458, rule revision 7. The recipe consumes `co
 
 ```sh
 npm ci
+node -e "require('node:fs').mkdirSync('.v2w', {recursive:true})"
 node tools/build-continuum.js 334458 contracts/jielliuq-surface-flow.json .v2w/continuum-new
 npm test
 npm run build
 ```
 
-Create `.v2w` first if it does not exist. The command refuses to replace existing output. `examples/continuum.manifest.json` binds the WorldIR and GLB bytes to the capability contract. A development manifest is not a release qualification certificate.
+The command refuses to replace existing output. `examples/continuum.manifest.json` binds the WorldIR and GLB bytes to the capability contract. A development manifest is not a release qualification certificate.
 
 ## Architecture from flight / 飞行反馈
 
@@ -29,4 +30,4 @@ Motion Inspector consumes the exported `flight-diagnostic-2` report. Select the 
 
 WorldIR remains 2.0. Existing Topogenesis and Cosmotheque deliveries retain their original interpretation. The new `continuumRecipe` extension carries bounded architectural parameters and a digest-bound finite-static capability profile. Unknown, dynamic, transformed or streaming geometry does not acquire Surface Flow support by naming the extension.
 
-Issue #96's original S-curve remains outside the accepted asset set. This candidate is not yet a formal release; real-GPU, human flight, physical controller and final merged-source qualification must be recorded separately.
+Issue #96's original S-curve remains outside the accepted asset set. At this checkpoint the candidate was still under review. See the [subsequent v0.6.0 release](https://github.com/styayur/V2Wpro/releases/tag/v0.6.0) for the published files. Real-GPU, human flight, physical controller and final merged-source qualification each need separate evidence.

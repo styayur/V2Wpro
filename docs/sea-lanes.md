@@ -54,7 +54,7 @@ For a route r(z) = (x(z), y(z), z) the unit longitudinal derivative gives κ ≤
 
 A point-cloud footprint uses connected two-metre columns above a robust floor estimate. Similar-height components vote for distinct integer sites along pairwise displacement hypotheses. Regression against the occupied indices refines both pitch and axis. Competing pitches remain unknown. A synthetic rotated row with one missing element and one outlier recovered a 30 m period and direction (0.6, 0.8). Two equally supported 22 m and 34 m rows abstained. In 0.15 both pitches remain available as editable alternatives. Nearby connected buildings, sparse ground, rotations out of plane and occlusion remain difficult.
 
-点云按地面高度分位数筛选，再对两米网格做连通分量分析。相近高度的几何单元对候选位移向量投票，每个整数格位只接纳一个观测。对已占格位回归方向与节距。有缺口及干扰物的旋转队列恢复出节距 30 米、方向 (0.6, 0.8)。支持量相同的 22 米和 34 米候选保留未知。相连建筑、地面样本不足、立面倾斜和遮挡仍是难点。
+0.15 可保留两种候选节距并分别编辑。点云按地面高度分位数筛选，再对两米网格做连通分量分析。相近高度的几何单元对候选位移向量投票，每个整数格位只接纳一个观测。对已占格位回归方向与节距。有缺口及干扰物的旋转队列恢复出节距 30 米、方向 (0.6, 0.8)。支持量相同的 22 米和 34 米候选保留未知。相连建筑、地面样本不足、立面倾斜和遮挡仍是难点。
 
 Jointly fitting scale and translation previously accepted a 0.128 m error on a 0.12 m shift. The revised offline path separates pose from depth scale. Solve each camera's PnP independently without the other camera's depths. Compare optical depth ratios in both directions and test withheld rays before using a scale correction. Reject flat support, weak parallax, conflicting scale, rotation closure above 0.35° or translation closure above 0.5% of median depth. Keep the original rigid fit and mutual depth tests after correction. Scale changes below 1% retain the fixed-scale path. Even on acceptance the metric scale stays unknown.
 
@@ -76,12 +76,12 @@ In the [controlled room](../evidence/coast/registration.json) with three lateral
 
 ## Mnemosyne catchments / 流域开发
 
-On a memory coast use **Genesis → Develop a watershed**. The brush follows the selected cell. Change its extent, season or uplift and reapply. A winter brush reduces rainfall, the growing season and tree cover. The inspector reports local rainfall, runoff and sources of terrain change. Use **Undo local** to compare. The atlas JSON stores the brush. Visits and clock changes leave the collision surface fixed.
+On a memory coast use **Genesis → Develop a watershed**. The brush follows the selected cell. Change its extent, season or uplift and reapply. A winter brush reduces rainfall, the growing season and tree cover. The inspector reports local rainfall, runoff and sources of terrain change. Use **Undo local** to compare. The following example uses this checkout. In a standalone 0.15.0 stream installation, import from `v2w-stream/memory` instead. The atlas JSON stores the brush. Visits and clock changes leave the collision surface fixed.
 
-在带世界记忆的海岸点击地表，选择 **生成规则 → 开发流域**。笔刷可控制影响半径、开发强度、季节和抬升。「检查器」可读出降水、上游汇流与地形交换量。局部撤销、重做和世界记忆导出均保留笔刷。时钟和访问记录不会改变碰撞体。
+在带世界记忆的海岸点击地表，选择 **生成规则 → 开发流域**。笔刷可控制影响半径、开发强度、季节和抬升。「检查器」可读出降水、上游汇流与地形交换量。局部撤销、重做和世界记忆导出均保留笔刷。时钟和访问记录不会改变碰撞体。下例使用本仓库入口，单独安装 0.15.0 流式包时请从 `v2w-stream/memory` 导入。
 
 ```js
-import {makeAtlas,reviseAtlas,atlasSurvey,atlasTile} from 'v2w-stream/memory'
+import {makeAtlas,reviseAtlas,atlasSurvey,atlasTile} from 'v2wpro/memory'
 const a=makeAtlas('highport',8131)
 const b=reviseAtlas(a,{kind:'style',x:0,z:0,radius:8,watershed:1,season:.65})
 console.log(atlasSurvey(b,330,110).basin,atlasTile(b,2,0).details)

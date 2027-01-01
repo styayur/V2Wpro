@@ -42,7 +42,7 @@ Each capture loads the public browser entry point from a local static build, usi
 | Caldera | 2503 | 52 | 6 | 6 | 0 |
 | Lattice | 8131 | 88 | 8 | 8 | 0 |
 
-Run these commands from the repository root with its Node dependencies and Python Playwright installed. The capture script accepts an optional `CHROMIUM` environment variable containing the path to a Chromium executable. It compiles the saved reviews into a temporary site, serves that site over loopback and writes the captures and reports under `evidence/morph-case/`.
+Use a separate checkout to preserve the archived captures. Both the capture commands and the visual measurement script overwrite files in `evidence/morph-case/`. Run the commands from the repository root with its Node dependencies and Python Playwright installed. Run `python -m playwright install chromium` if you have no local browser. The capture script accepts an optional `CHROMIUM` environment variable containing the path to a Chromium executable. It compiles the saved reviews into a temporary site, serves that site over loopback and writes the captures and reports under `evidence/morph-case/`.
 
 ```sh
 python evidence/morph-case/capture.py before
