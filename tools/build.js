@@ -87,6 +87,8 @@ export async function buildSite(out = "dist", custom) {
   });
   const notices = [
     "three",
+    // The pinned 0.10 Tidal adapter resolves a private earlier revision.
+    "jielliuq/node_modules/three",
     "three-mesh-bvh",
     "jielliuq",
     "ajv",
@@ -100,7 +102,8 @@ export async function buildSite(out = "dist", custom) {
       existsSync(path.join(dir, f)),
     );
     if (!f) throw Error("Missing license text for " + id);
-    return id + "\n" + readFileSync(path.join(dir, f), "utf8");
+    const {name,version}=JSON.parse(readFileSync(path.join(dir,"package.json"),"utf8"));
+    return name+" "+version+"\n"+readFileSync(path.join(dir,f),"utf8");
   });
   writeFileSync(path.join(out, "THIRD-PARTY.txt"), notices.join("\n\n"));
 }

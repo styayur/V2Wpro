@@ -7,14 +7,18 @@ The dependency-free `/memory` entry accepts 220 m signed cells. Store the comple
 ```js
 import {makeAtlas, reviseAtlas, atlasTile, atmosphereAt, readAtlas} from 'v2w-stream/memory'
 const a = makeAtlas('highport', 8131)
-const b = reviseAtlas(a, {kind: 'style', x: -1, z: 0, radius: 3, age: .7, verticality: 1.35})
+const b = reviseAtlas(a, {kind: 'style', x: -1, z: 0, radius: 6, age: .7, verticality: 1.35, watershed: 1, season: .65})
 const restored = readAtlas(JSON.parse(JSON.stringify(b)))
 console.log(atlasTile(restored, -1, 0).positions, atmosphereAt(restored, -110, 110))
 ```
 
-Apply each edit outside active movement. Publish only after refreshing affected collision owners. Keep `revision` for scheduling, and compare `atlasIdentity` before reusing keys across undo branches. An atlas contains up to 96 district edits, 48 style centres, 32 reversible local changes, 256 recently visited cells and 72 flight records. Read [memory.d.ts](memory.d.ts) for the event fields. `proposeAtlas` returns a separate candidate. Test it before applying. For compatible Tidal 0.13 logs, use `/repair` with Three.js 0.187.0 and the Jielliuq 0.10.0 adapter. Only a REPAIRED result supports a world-only retry. Load the returned edits with `/repair-tile` and keep the original terrain for undo.
+Apply each edit outside active movement. Publish only after refreshing affected collision owners. Keep `revision` for scheduling, and compare `atlasIdentity` before reusing keys across undo branches. An atlas contains up to 96 district edits, 48 style centres, 32 reversible local changes, 256 recently visited cells and 72 flight records. Read [memory.d.ts](memory.d.ts) for the event fields. `proposeAtlas` returns a separate candidate. Test it before applying. For compatible Tidal 0.13 logs, use `/repair` with Three.js 0.187.0 or 0.188.0 and the Jielliuq 0.10.0 adapter. The adapter retains its own Three.js 0.187.0 dependency. Only a REPAIRED result supports a world-only retry. Load the returned edits with `/repair-tile` and keep the original terrain for undo.
 
 独立的 `/memory` 接口采用 220 米有符号区块，`atmosphereAt` 接收绝对米制坐标。请保存完整 JSON。短键仅确定主题，`atlasIdentity` 给出几何配置的规范序列。时钟、交通、到访与航迹统计不改变地形。容量上限为 96 处街区、48 处风格、32 步可撤销局部修改、256 个最近访问区块及 72 条飞行记录。建议在飞行间隙应用新地形并刷新碰撞体。候选风格与当前世界分开，需重新试飞。潮汐 0.13 原始航迹可用原 Jielliuq 0.10.0 适配器和 `/repair` 求解，仅 REPAIRED 可用 `/repair-tile` 直接修改世界后复飞。保留原配方以撤销。
+
+Use `watershed` (0–1) to blend seasonal drainage and freight roads. In a developed area `season` ranges from winter (0) to summer (1). Terrain changes require an explicit edit. The `/study` entry accepts original `v2w-tidal-flight/1` logs only without a repair. A `v2w-tidal-flight/2` reflight from 0.15 carries the full `v2w-tidal-repair/1` object. Check this flight independently on the repaired tiles with the 0.10.0 adapter. Keep the original log for any further repair.
+
+笔刷 `watershed` 控制局部流域开发强度（0–1），`season` 在开发区域中从冬季（0）过渡到夏季（1）。地形仅在主动编辑后改变。`/study` 接受未携带修订的原始 `v2w-tidal-flight/1` 航迹。0.15 复飞文件 `v2w-tidal-flight/2` 必须包含完整的 `v2w-tidal-repair/1`，使用原 0.10.0 适配器和修订后的区块单独核验。再次求解时请保留原始航迹。
 
 ## Cosmogenesis coast contract
 
@@ -36,7 +40,7 @@ Use signed cells of 220 metres, Y up, and a separate sea skin at Y = 0. Add the 
 
 ## Existing worlds and Tidal
 
-The existing three-entry themes array and v2w-stream/1 entry points remain stable. For catchments and towns import the separate geography contract. The core runs offline without dependencies. The optional flight study uses Three.js 0.187.0. Replay 0.13.0 Tidal recordings with their original Jielliuq 0.10.0 and stream package.
+The existing three-entry themes array and v2w-stream/1 entry points remain stable. For catchments and towns import the separate geography contract. The core runs offline without dependencies. The optional flight study accepts Three.js 0.187.0 or 0.188.0. Replay 0.13.0 Tidal recordings with their original Jielliuq 0.10.0 and stream package.
 
 ```js
 import {geography, geoRules, network, watershed} from 'v2w-stream'
