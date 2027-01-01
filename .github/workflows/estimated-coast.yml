@@ -2,6 +2,24 @@ name: Compare the original six estimated-depth poses with regional scale fitting
 on:
   push:
     branches: [codex/demiurge-depth-study]
+    # Keep reports and documentation pushes free of model inference.
+    paths:
+      - experiments/estimated-coast.py
+      - experiments/estimated-import.mjs
+      - experiments/estimated-pose.mjs
+      - experiments/import-overlap.py
+      - experiments/overlap-check.py
+      - experiments/overlap-check.mjs
+      - experiments/overlap.py
+      - experiments/surface.py
+      - experiments/metric-room.py
+      - experiments/coast-registration.py
+      - experiments/register-room.py
+      - tools/register-rgbd.py
+      - src/**
+      - sdk.js
+      - web/coast-inverse.js
+      - package-lock.json
 permissions:
   contents: read
 jobs:
