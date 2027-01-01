@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Model outputs stay on the runner. Only aggregate counts reach the report.
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'

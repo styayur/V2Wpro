@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Repeat the existing noncommercial MoGe-2 ViT-S research exercise without exporting model outputs."""
 import json
 import os
@@ -38,7 +39,16 @@ def project(first,second,result):
     result.update(halfLinks=coarse['links'],halfEditable=coarse['editable'])
 
 def compared(first,second,*,controls=False):
-    for label,settings in [('parallel',dict(parallel=True)),('free',{}),('multi',dict(multistart=True))]:
+    methods=[('parallel',dict(parallel=True)),('free',{}),('multi',dict(multistart=True)),
+             ('surface',dict(surface=True)),('adaptive',dict(adaptive=True))]
+    if controls:methods.append(('parallel_checked',dict(parallel=True,check_motion=True)))
+    multi=None
+    for label,settings in methods:
+        # Dense tracks already support a direct free pose. Report the exact
+        # same model for this branch of the two sparse fallback strategies.
+        if label in ('surface','adaptive') and multi['diagnostics'].get('tracks',0)>=100:
+            yield label,dict(multi,diagnostics=dict(multi['diagnostics'],imageRefined=False))
+            continue
         fields=[]
         r=solve(first,second,fields=fields if not controls else None,**settings)
         if not controls:
@@ -51,6 +61,7 @@ def compared(first,second,*,controls=False):
                 r['correctedEditable']=trial['editable']
                 r['correctedHalfLinks']=trial['halfLinks']
                 r['correctedHalfEditable']=trial['halfEditable']
+        if label=='multi':multi=r
         yield label,r
 
 
@@ -103,7 +114,7 @@ for textured in (False, True):
     for dx in (.12,.48,-.48):
         other=view(dx,textured)
         evaluate(ref,other,dx,textured,unit)
-        if textured and abs(dx)>.4:
+        if abs(dx)>.4:
             rotated,orientation=rotate(other,[.025,.05,-.014])
             evaluate(ref,rotated,dx,textured,unit,orientation)
     if textured:
@@ -117,11 +128,11 @@ keys=('case','textured','dx','methodUnderTest','status','reason','metric','posit
       'localField','correctedLinks','correctedEditable','halfLinks','halfEditable',
       'correctedHalfLinks','correctedHalfEditable')
 rows=[{key:r[key] for key in keys if key in r} for r in result]
-assert len(rows)==42
-for name in ('rigid','global','regional','parallel','free','multi'):
+assert len(rows)==68 and len(controls)==36
+for name in ('rigid','global','regional','parallel','free','multi','surface','adaptive'):
     accepted=[r for r in rows if r['case']=='original' and r['methodUnderTest']==name and r['status']=='INFERRED']
     print(name,len(accepted),'/6',[(r['dx'],r['textured'],r['positionError'],r['angleErrorDeg']) for r in accepted])
 print('Controls',controls)
-summary=dict(scope='Analytic RGB, MoGe-2 estimated depth, known horizontal FOV. Original six plus two reprojected rotation stress tests. No threshold or model selected on ground truth.',
+summary=dict(scope='Analytic RGB, MoGe-2 estimated depth, known horizontal FOV. Original six plus four reprojected rotation stress tests. No threshold or model selected on ground truth.',
              torch=torch.__version__,opencv=cv2.__version__,rows=rows,controls=controls)
 Path('estimated-pair-aggregates.json').write_text(json.dumps(summary,indent=2)+'\n')

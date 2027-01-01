@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Cross-fitted registration of two calibrated inferred depth frames.
 
 Consumes only grey images, optical depths and intrinsics. All metrics are
@@ -105,7 +106,7 @@ def residuals(A,B,f,R,t,scale):
     return qa,qb,epi,depth_error,parallax
 
 
-def joint(A,B,f,parallel,multistart=False):
+def joint(A,B,f,parallel,multistart=False,dense=None,choices=None):
     fit=translate if parallel else free
     forward=fit(A,B,f)
     reverse=fit(B,A,f)
@@ -139,8 +140,16 @@ def joint(A,B,f,parallel,multistart=False):
     # A bounded score prevents a few coherent repeated corners from pulling
     # an entire pose towards the neighbouring grid square.
     score=lambda fit:np.minimum(9.,loss(fit.x)**2).mean()
-    sol=min(fits,key=score)
-    return (*unpack(sol.x),closure,angle)
+    x=min(fits,key=score).x
+    if dense is not None:
+        from surface import refine, prefer_simple
+        x=refine(unpack,loss,[fit.x for fit in fits],dense)
+        if choices is not None and coarse:
+            candidate=np.r_[coarse[1],np.log(coarse[2]),np.zeros(3)]
+            simpler=prefer_simple(unpack,loss,dense,x,candidate)
+            if simpler:x=candidate
+            choices.append(simpler)
+    return (*unpack(x),closure,angle)
 
 
 def reconcile(A,B,R,t,s):
@@ -158,7 +167,11 @@ def reconcile(A,B,R,t,s):
     return p*((bb*a-ab*b)/den)[:,None],(B/B[:,2:])*((aa*b-ab*a)/den)[:,None]
 
 
-def solve(first,second,parallel=False,*,multistart=False,fields=None):
+def solve(first,second,parallel=False,*,multistart=False,surface=False,fields=None,check_motion=False,adaptive=False):
+    if parallel and (multistart or surface or adaptive):raise ValueError('parallel and free options conflict')
+    if adaptive:surface=True
+    if surface:multistart=True
+    choices=[] if adaptive else None
     stats={}
     def reject(reason):return dict(status='UNKNOWN',reason=reason,pairs=[],diagnostics=stats)
     match=tracks(first,second)
@@ -180,7 +193,12 @@ def solve(first,second,parallel=False,*,multistart=False,fields=None):
     for k in range(4):
         held=ids%4==k
         if min(held.sum(),(~held).sum())<3:return reject('fold size')
-        pose=joint(A[~held],B[~held],f,parallel,multistart)
+        dense=None
+        if surface and n<100:
+            from surface import support
+            dense=support(first,second,p[held],q[held])
+            if dense is None:return reject('few independent surface probes')
+        pose=joint(A[~held],B[~held],f,parallel,multistart,dense,choices)
         if pose is None:return reject('no optical pose')
         fits.append(pose)
         R,t,s,closure,angle=pose
@@ -193,6 +211,8 @@ def solve(first,second,parallel=False,*,multistart=False,fields=None):
         valid[held]=good
         qa_out[held]=x;qb_out[held]=y
         errors.extend(zip(error,abs(epi),e,parallax))
+    if surface:stats['imageRefined']=n<100
+    if adaptive:stats['parallelFolds']=int(sum(choices))
     center=np.median([t for R,t,*_ in fits],axis=0)
     scale=np.median([s for _,_,s,*_ in fits])
     depth=np.median(A[:,2])
@@ -213,7 +233,7 @@ def solve(first,second,parallel=False,*,multistart=False,fields=None):
     for pixels,frame in [(p,first),(q,second)]:
         extent=np.ptp(pixels[valid],axis=0)/frame[0].shape[::-1]
         if min(extent)<.2 or max(extent)<.45:return reject('poor spatial coverage')
-    if multistart and n>=100:
+    if (multistart or check_motion) and n>=100:
         # A large coherent independently moving region invalidates a
         # single-camera explanation, even when the background has a majority.
         M=cv2.Rodrigues(rot)[0]

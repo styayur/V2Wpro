@@ -16,7 +16,15 @@ python experiments/import-overlap.py a.jpg a.depth.json b.jpg b.depth.json propo
 ```
 
 Both frames need the same pixel dimensions after registration to the
-inferred depth packets described in [the existing importer](../tools/register-rgbd.py).
+inferred depth packets read by [the existing importer](../tools/register-rgbd.py).
+A packet is JSON with `origin="inferred"`, a `backend` name, pixel
+`width`, `height`, positive `fx` and `fy`, `cx`, `cy` and a row-major
+`depth` array. The optical axis points along positive Z and the pixel
+origin is at the top left. Use zero for missing Z. Pixel coordinates
+address centres. Optional `confidence` has one value in [0,1] per depth.
+An uncalibrated image, strong radial distortion or a change of zoom can
+invalidate the comparison. Rectify first and use similar focal lengths.
+Each depth input is limited to 24 MB and 1,048,576 pixels.
 Use a static scene, calibrated intrinsics and optical Z in consistent
 units. The two camera centres must move appreciably. An optional packet
 `sha256` must match its photograph. Sources are left untouched. A new
@@ -24,9 +32,17 @@ directory is created only after reciprocal patch support and coast rule
 extraction. Exit 2 means abstention. Do not reuse aligned packets as raw
 inputs. Select the two resulting `.depth.json` files and the
 `.pairs.json` together under **Infer coast rules** or **Spatial relationships**
-in the 0.15 editor. Byte identities bind the proposal to these exact files.
+in the 0.15 editor. The matching-view count reflects actual mutual support.
+The editor counts regional corrections applied inside its own parser.
+An offline correction has already been applied, so that counter stays at
+zero. Inspect the target packet's `overlap` object for its source hashes,
+grid change, global scale and local field flag. Byte identities bind the proposal to these exact files.
 
-* The default fits free rotation from multiple starting points. Use
+* The default (`surface`) fits free rotation from multiple starting points,
+  checks dense observations when tracks are sparse and uses the local field
+  only when the held tests support it. `--global-only` disables that field.
+  `--adaptive` also tests a nested zero-rotation model with a complexity
+  penalty on sparse pairs. It can miss small rotations. Use
   `--parallel` only for equal orientations known independently of the
   fitted pair. It allows translation along any axis.
 * `--local` requires a spatial scale estimate that improves held-out
@@ -55,8 +71,17 @@ The weak +0.48 case had only 9/26 valid held matches in the free fit.
 The textured −0.48 pair admitted a pose but yielded zero mutual links in
 both variants. Translation error reached 0.123 in reference units.
 
-The newer comparison retains both variants, adds free multi-start and
-reports raw and corrected patch counts independently. Two extra stress
+The [multi-start trial](https://github.com/styayur/V2Wpro/actions/runs/53103757616)
+kept the 5/6 free poses and the weak +0.48 refusal. In the textured −0.48
+pair its local field reduced mean capped log error from 0.0288 to 0.0073
+and restored one native-grid link. The half-grid method lost the textured
++0.48 link under global scale alone. The opposite-motion split fooled the
+early single-start and parallel fits. The regional consistency check in
+the multi-start fit rejected that case. This check is also applied by
+the current exporter with `--parallel`.
+
+The current comparison retains the earlier methods and reports raw and
+corrected patch counts independently. Four extra stress
 cases rotate already estimated RGB and depth together. These are warped
 observations with known intrinsics, separate from the six original pairs.
 Only the evaluator sees camera displacement and rotation. Its additional
@@ -77,6 +102,17 @@ uses Cauchy losses on two projected image errors, an epipolar residual and
 with parallax. Multi-start compares bounded training losses. Rotation is
 free even for the start supplied by the translation-only solver.
 
+Below 100 observations, `surface` adds a bidirectional direct check.
+The solver excludes neighbourhoods around the held tracks from its probe
+grid. Each hypothesis reprojects depth and smoothed intensity into the
+other camera. Holes and out-of-frame probes incur a fixed penalty. The
+best free candidate is refined by joint continuous optimization with
+bounded intensity and log depth residuals. The alternative `adaptive`
+fit compares an equal-orientation explanation using a penalty of
+3 log N for the three rotation parameters. This is a heuristic with a
+weak-independence assumption. The two sparse methods reuse `multi`
+unchanged above the track threshold.
+
 A held vote requires at least 2 pixels of parallax, at most 5% relative
 3D discrepancy **before** ray adjustment, epipolar error at most 1.25
 pixels and two reprojections below the parallax-dependent limit. Two
@@ -95,7 +131,30 @@ and log depth, a zero prior and a correction capped at ±0.075 log units.
 It requires a 20% reduction in capped mean absolute log error and a
 better 90th percentile on held blocks. Unobserved depths stay absent.
 
+## Recheck the editor
+
+```sh
+python experiments/overlap-check.py
+python experiments/overlap-check.py --browser /path/to/google-chrome
+```
+
+This creates two temporary analytic inputs with smooth artificial bias.
+It tests a stationary refusal, an image digest mismatch and local scale
+correction. The optional headless check bundles the unmodified browser
+control, selects all three files, changes bay spacing to 31.25 in the
+actual form and checks the build callback. A wrong registration hash
+must suppress the build action. This test exercises the interface and
+its parser. It does not measure rendering or establish hardware support.
+
 ## Scope and sources
+
+The original experiment scripts carry the repository [MIT grant](../LICENSE).
+The web application bundled in memory for testing retains its
+[AGPL-3.0-only terms](../web/LICENSE). No browser bundle is redistributed.
+Outputs preserve the rights and restrictions of the underlying inputs.
+The tool does not grant any rights to photographs, depth estimates,
+derived packets or reconstructions. Use only material you may process.
+Any transfer or publication requires your own review of the source terms.
 
 The implementation is independent. The [WorldMirror-3 window aligner](https://github.com/Wang-pengfei/WorldMirror-3/blob/main/wm_common/align/window_loop_sim3.py)
 informed the depth-normalized overlap test and the use of closure. This

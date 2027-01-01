@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Only the evaluator can see the benchmark displacement, camera rotation
 // and analytic reference depth. No selection step consumes these results.
 import fs from 'node:fs'
