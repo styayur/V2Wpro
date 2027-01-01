@@ -7,6 +7,7 @@ from pathlib import Path
 import runpy
 import subprocess
 import tempfile
+import cv2
 import numpy as np
 from PIL import Image
 
@@ -15,8 +16,14 @@ frame=runpy.run_path(str(here/'coast-registration.py'))['frame']
 export=runpy.run_path(str(here/'import-overlap.py'))['export']
 
 
-def packet(folder,name,dx):
-    image,z,(fx,fy,cx,cy)=frame(dx)
+def packet(folder,name,dx,turn=None):
+    if turn is None:
+        image,z,(fx,fy,cx,cy)=frame(dx)
+    else:
+        renderer=runpy.run_path(str(here/'metric-room.py'))['room_rgb']
+        rgb,z,_=renderer(dx,orientation=cv2.Rodrigues(np.asarray(turn,float))[0])
+        image=(255*rgb.astype(np.float32).mean(axis=-1)).astype(np.uint8)
+        fx,fy,cx,cy=370.,370.,239.5,159.5
     photo=folder/(name+'.png')
     depth=folder/(name+'.depth.json')
     Image.fromarray(image).save(photo)
@@ -52,6 +59,16 @@ def check(browser,sample_dir=None):
         assert accepted['status']=='INFERRED' and accepted['metric']=='UNKNOWN'
         assert accepted['links'] and accepted['editable'] and accepted['local']
         print(json.dumps(dict(analytic=accepted,stationary=rejected['reason']),allow_nan=False))
+        origin=packet(folder,'front',0.,[0,0,0])
+        no_baseline=packet(folder,'pivot',0.,[.025,.05,-.014])
+        moved=packet(folder,'turn',.48,[.025,.05,-.014])
+        turned=folder/'turn-proposal'
+        refused=export(*origin,*no_baseline,turned,rectilinear=True)
+        assert refused['status']=='UNKNOWN' and not turned.exists()
+        aligned=export(*origin,*moved,turned,rectilinear=True)
+        assert aligned['status']=='INFERRED' and aligned['metric']=='UNKNOWN',aligned
+        assert aligned['links'] and aligned['editable'] and not aligned['local']
+        print(json.dumps(dict(turn=aligned,pivot=refused['reason']),allow_nan=False))
         if browser:
             subprocess.run(['node',here/'overlap-check.mjs',output,browser],check=True)
 

@@ -13,7 +13,7 @@ import numpy as np
 from overlap import solve, half_packet
 
 
-def export(first_image,first_depth,second_image,second_depth,out,parallel=False,local=False,half=False,global_only=False,adaptive=False):
+def export(first_image,first_depth,second_image,second_depth,out,parallel=False,local=False,half=False,global_only=False,adaptive=False,rectilinear=False):
     here=Path(__file__).resolve().parent
     source=runpy.run_path(str(here.parent/'tools/register-rgbd.py'))
     digest=source['digest']
@@ -23,11 +23,13 @@ def export(first_image,first_depth,second_image,second_depth,out,parallel=False,
     second=source['load'](second_image,second_depth)
     for _,_,K in (first,second):
         if not np.isfinite(K).all() or min(K[:2])<=0:raise ValueError('invalid intrinsics')
-    if parallel and adaptive or local and global_only:raise ValueError('incompatible options')
+    if sum([parallel,adaptive,rectilinear])>1 or local and (global_only or rectilinear):
+        raise ValueError('incompatible options')
     cv2.setNumThreads(1)
     fields=[]
     try:
-        result=solve(first,second,parallel,surface=not parallel,adaptive=adaptive,check_motion=True,
+        result=solve(first,second,parallel,surface=not (parallel or rectilinear),adaptive=adaptive,
+                     rectilinear=rectilinear,check_motion=True,
                      fields=fields if not global_only else None)
     except (cv2.error,np.linalg.LinAlgError,FloatingPointError):
         return dict(status='UNKNOWN',reason='degenerate camera solution')
@@ -56,6 +58,7 @@ def export(first_image,first_depth,second_image,second_depth,out,parallel=False,
     if max(len(reference),len(current))>24000000:raise ValueError('aligned depth size')
     pose=dict(status='INFERRED',metric='UNKNOWN',reference=hashlib.sha256(reference).hexdigest(),current=hashlib.sha256(current).hexdigest(),
               pairs=result['pairs'],overlap=dict(photos=photos,parallel=parallel,adaptive=adaptive,local=local,half=half,diagnostics=result['diagnostics']))
+    if rectilinear:pose['overlap']['rectilinear']=True
     pair=encode(pose)
     if len(pair)>64000:raise ValueError('pair size')
     request=dict(reference=reference.decode('utf8'),current=current.decode('utf8'),registration=pose)
@@ -73,6 +76,7 @@ if __name__=='__main__':
         parser.add_argument(arg,type=Path)
     rotation=parser.add_mutually_exclusive_group()
     rotation.add_argument('--adaptive',action='store_true',help='Test a nested zero-rotation model on sparse tracks.')
+    rotation.add_argument('--rectilinear',action='store_true',help='Only for calibrated architectural views near the same three axes, global scale only.')
     rotation.add_argument('--parallel',action='store_true',help='Only for cameras with independently known equal orientation.')
     scaling=parser.add_mutually_exclusive_group()
     scaling.add_argument('--global-only',action='store_true',help='Disable spatial scale correction.')

@@ -270,3 +270,68 @@ fixtures. The retained model report contains aggregate errors, counts
 and refusal reasons only.
 No weights, predictions, correspondence coordinates or images are part
 of the report or the editor. Check rights to your own inputs independently.
+
+## When the camera turns in an architectural interior
+
+For two calibrated views close to **the same three orthogonal axes**,
+try `--rectilinear`. This option uses a single relative depth gain and
+cannot be combined with `--local`, `--parallel` or `--adaptive`. It is
+intended for weakly textured walls and floors with visible perspective.
+For a free camera, vegetation, repeated signage or streets with several
+grids use the free model. The axis assignment can be wrong even when
+there are many straight edges. A known focal length is required.
+
+The [calibrated three-line reference](https://github.com/cvg/VP-Estimation-with-Prior-Gravity/blob/main/vp_estimation_with_prior_gravity/estimators/calibrated_3lines.cpp)
+recovers directions by intersecting interpretation planes. See also
+[VP Estimation with Prior Gravity](https://arxiv.org/abs/2308.10694)
+and [LIMAP](https://github.com/cvg/limap) for line-based scene constraints.
+Our local fit uses OpenCV line segments, no gravity sensor and no weights.
+For rays through a segment's endpoints, the unit cross product n is the
+normal of its interpretation plane. A world direction d parallel to
+that segment must satisfy n·d = 0. At the unit midpoint bearing r,
+divide n·d by the projected length √max(0.02, 1−(r·d)²), then multiply
+by segment length in pixels. This approximates the transverse endpoint
+drift. Fit the nearest of three rotated axes with a Cauchy loss at
+successively smaller scales. Require at least three votes per axis,
+70% of detected long-line length within one pixel, a conditioned fit
+and a rotation of at most 12 degrees from the supplied axis order.
+The relative rotation R = A Bᵀ maps the target to the reference frame.
+
+Search for matches in both the original images and a rotation-compensated
+image with homography K R K⁻¹ in target pixel coordinates. Deduplicate in
+the two original grids. Read original Z again, rotate the measured rays
+and solve translation and relative depth gain using the same four-way
+block checks. Rotate the reconciled anchors back before export. The
+orientation prior uses image lines from the whole frame. The held checks
+measure prediction of point tracks conditional on that prior. They do
+not validate an independent rotation estimate or prove an orthogonal
+scene. Missing structure, pure rotation or insufficient support can
+produce `UNKNOWN`.
+
+[Independent depth inference](https://github.com/styayur/V2Wpro/actions/runs/53112791040)
+used [this code](https://github.com/styayur/V2Wpro/tree/67b7e1bba7c17cb5ba14197f0d5b5dcddaa54734/experiments).
+It kept the previous tests and also ray-cast two rotated RGB images
+before running MoGe-2 separately on each one. Here each count requires
+a recovered pose, reciprocal patch support and an editable component.
+
+| Observations | Adaptive | Rectilinear | Rectilinear position error | Rotation error |
+| --- | --- | --- | --- | --- |
+| Original weak texture | 3/3 | 3/3 | 0.0074–0.0325 | 0.032–0.124° |
+| Weak texture, warped estimates | 0/2 | 2/2 | 0.0174, 0.0245 | 0.040°, 0.110° |
+| Weak texture, freshly rendered | 1/2 | 2/2 | 0.0350, 0.0272 | 0.144°, 0.167° |
+| Rich texture, original and warped | 5/5 | 0/5 | — | — |
+
+Both methods declined all six controls under both textures. The rich
+texture ruled out a common axis system under the line checks, so we keep
+this as a separate opt-in model. The fresh projections still come from
+the same room, with rotation vector (0.025, 0.05, −0.014) radians and
+offsets +0.48 and −0.48. Errors use raw reference units. The target image
+does not determine absolute scale. These observations say nothing about
+a new room or a real camera. Aggregate JSON SHA-256
+`d6c642aea5839d9e99501bf43ee71483a82718f6c916cf8386fb511a709222d7`.
+
+To exercise the local exporter without a model, run
+`python experiments/overlap-check.py --sample-dir playtest/overlap`
+with a new output directory. Import the three files from
+`turn-proposal` together in the editor. These depths use a simulated
+bias. No inferred model outputs or weights enter the export test.

@@ -5,12 +5,18 @@ import time
 import numpy as np
 
 
-def room_rgb(camera_x=0.,h=320,w=480):
+def room_rgb(camera_x=0.,h=320,w=480,orientation=None):
     f=w*370./480
     camera=np.array([camera_x,0.,0.])
     v, u = np.indices((h, w))
     x, y = (u-(w-1)*.5)/f, (v-(h-1)*.5)/f
-    # Ray through pixel centre has unit optical z.
+    # R maps the world to the observed camera. Intersect rays in world
+    # coordinates, then recover optical Z for the rotated camera.
+    if orientation is not None:
+        direction=np.stack([x,y,np.ones_like(x)],axis=-1)@orientation
+        norm=direction[:,:,2]
+        assert norm.min()>.25
+        x,y=direction[:,:,0]/norm,direction[:,:,1]/norm
     z = np.minimum(np.where(y > 0, 1.65/y, -1.45/y), np.minimum(9, (3-np.sign(x)*camera_x)/np.abs(x)))
     X, Y = camera_x+x*z, y*z
     board = (np.floor(X*2) + np.floor(z*2)) % 2
@@ -30,6 +36,7 @@ def room_rgb(camera_x=0.,h=320,w=480):
         z[valid] = enter[valid]
         rgb[valid] = np.array(color)*np.array([.68,1.18,.89])[near.argmax(-1)[valid],None]
     rgb *= np.exp(-.028*z)[...,None]
+    if orientation is not None:z/=norm
     return rgb, z, np.degrees(2*np.arctan(w/(2*f)))
 
 
