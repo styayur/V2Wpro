@@ -100,7 +100,7 @@ export function inferCoast(input,seed=8131){
     const estimates=valid.measurements.filter(m=>m.kind==='depth-reprojection');
     if(estimates.length){
       views={frames:estimates.length+1,matched:estimates.filter(m=>m.status==='INFERRED').length,
-        corrected:estimates.filter(m=>m.status==='INFERRED'&&m.method==='local-pnp/1').length,
+        corrected:estimates.filter(m=>m.status==='INFERRED'&&['local-pnp/1','drift-pnp/1'].includes(m.method)).length,
         hashes:valid.sources.map(s=>s.sha256).filter(x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x))};
     }
     for(const o of valid.objects){

@@ -233,6 +233,156 @@
       "dx": 0.48,
       "case": "gradient",
       "regional": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "drift-pnp/1",
+      "gain": [
+        1.0003278731980836,
+        0.23928012757331485,
+        0.00034571318139766484
+      ],
+      "regions": [
+        {
+          "heldOut": 276,
+          "verified": 269
+        },
+        {
+          "heldOut": 86,
+          "verified": 79
+        },
+        {
+          "heldOut": 121,
+          "verified": 117
+        },
+        {
+          "heldOut": 23,
+          "verified": 17
+        }
+      ],
+      "folds": 4,
+      "translationClosure": 0.00031137328186560826,
+      "rotationClosure": 0.00024257908063579373,
+      "globalLoss": 0.021396430288474624,
+      "localLoss": 0.0006233528804910978,
+      "inliers": 487,
+      "rms": 0.011426459193959956,
+      "anchors": 24,
+      "positionError": 0.009207945448370466,
+      "angleErrorDeg": 0.0685175859280873,
+      "links": 10,
+      "editable": 10
+    },
+    {
+      "dx": -0.48,
+      "case": "oblique",
+      "regional": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": -0.48,
+      "case": "oblique",
+      "regional": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "drift-pnp/1",
+      "gain": [
+        0.9991408718123412,
+        0.14049304782251787,
+        0.04717133320691592
+      ],
+      "regions": [
+        {
+          "heldOut": 219,
+          "verified": 211
+        },
+        {
+          "heldOut": 50,
+          "verified": 44
+        },
+        {
+          "heldOut": 193,
+          "verified": 189
+        },
+        {
+          "heldOut": 60,
+          "verified": 52
+        }
+      ],
+      "folds": 4,
+      "translationClosure": 0.0002678968397003428,
+      "rotationClosure": 0.00026022203814810696,
+      "globalLoss": 0.019697131397023376,
+      "localLoss": 0.0004025206030386317,
+      "inliers": 509,
+      "rms": 0.01076409666654612,
+      "anchors": 24,
+      "positionError": 0.0022502187870095643,
+      "angleErrorDeg": 0.051115134732349216,
+      "links": 8,
+      "editable": 8
+    },
+    {
+      "dx": 0.12,
+      "case": "masked",
+      "regional": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.12,
+      "case": "masked",
+      "regional": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "drift-pnp/1",
+      "gain": [
+        1.0006929419542916,
+        0.24071356852128659,
+        -0.00026600619762318344
+      ],
+      "regions": [
+        {
+          "heldOut": 165,
+          "verified": 164
+        },
+        {
+          "heldOut": 75,
+          "verified": 64
+        },
+        {
+          "heldOut": 216,
+          "verified": 171
+        },
+        {
+          "heldOut": 72,
+          "verified": 62
+        }
+      ],
+      "folds": 4,
+      "translationClosure": 0.003032055434458589,
+      "rotationClosure": 0.0035964709787468735,
+      "globalLoss": 0.02457827143169755,
+      "localLoss": 0.0032087787494750825,
+      "inliers": 478,
+      "rms": 0.011099723143129948,
+      "anchors": 24,
+      "positionError": 0.004462505574969754,
+      "angleErrorDeg": 0.06342930863902012,
+      "links": 5,
+      "editable": 5
+    },
+    {
+      "dx": 0.12,
+      "case": "radial",
+      "regional": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.12,
+      "case": "radial",
+      "regional": true,
       "status": "UNKNOWN",
       "reason": "no supported rigid pose"
     },

@@ -89,3 +89,28 @@ test('local scales preserve the raw packet, both sides need held-out rays and a 
       {regions:[regions[0],{...regions[1],verified:0}]},{translationClosure:.007}])
     assert.throws(()=>run(bad),/depth/);
 });
+
+test('smooth drift uses all four quadrants and never combines two corrections',()=>{
+  const width=32,height=18;
+  const packet={width,height,fx:23,fy:23,cx:15.5,cy:8.5,origin:'inferred',backend:'fixture',
+    depth:Array.from({length:width*height},(_,i)=>i%width<16?2:4)};
+  const base={packet,info:{file:'ref.depth.json',sha256:'b'.repeat(64)}};
+  const info={file:'drift.depth.json',sha256:'c'.repeat(64)};
+  const pairs=[[0,0,-2],[1,0,-2],[0,1,-2],[0,1,-4],[1,0,-4],[0,0,-4]].map(p=>({local:p,world:p}));
+  const regions=Array.from({length:4},()=>({heldOut:20,verified:17}));
+  const registration={reference:base.info.sha256,current:info.sha256,status:'INFERRED',pairs,
+    method:'drift-pnp/1',folds:4,gain:[.99,.12,.04],regions,translationClosure:.002,rotationClosure:.001,
+    globalLoss:.014,localLoss:.001};
+  const current={...packet,depth:packet.depth.map((d,i)=>d*(.91+.12*(i%width)/31+.04*Math.floor(i/width)/17))};
+  const run=options=>depthViews(base,[{packet:current,info,registration:{...registration,...options}}]);
+  const doc=run({});
+  assert.equal(doc.measurements[1].links.length,2);
+  assert.equal(doc.measurements[1].metric,'UNKNOWN');
+  assert.deepEqual(doc.measurements[1].gain,registration.gain);
+  assert.equal(inferCoast({doc}).evidence.views.corrected,1);
+  assert.equal(current.depth[0],2*.91);
+  for(const bad of [{folds:3},{axis:'y'},{depthScale:.93},{gain:[1,0,0]},{gain:[1,.21,-.1]},
+      {gain:[1,.1,NaN]},{regions:regions.slice(1)},{regions:regions.with(3,{heldOut:20,verified:12})}])
+    assert.throws(()=>run(bad),/depth/);
+  assert.equal(run({gain:[1,-.12,-.04]}).measurements[1].status,'UNKNOWN');
+});

@@ -98,7 +98,7 @@ The freight line first searches increasing distance from the tram, pricing slope
 The [Landlab D8 direction rule](https://github.com/landlab/landlab/blob/master/src/landlab/components/flow_director/flow_director_d8.py) and [stream-power formula](https://github.com/landlab/landlab/blob/master/src/landlab/components/stream_power/stream_power.py) informed the design. The upstream project uses the [MIT licence](https://github.com/landlab/landlab/blob/master/LICENSE.md). No Landlab implementation or data is shipped.
 
 <a id="regional-depth"></a>
-## Relative depth from two regions / 双区域相对尺度
+## Depth seams and smooth drift / 分区尺度与连续漂移
 
 Select both `.depth.json` files and their `.pairs.json` in **B → From references**. Choose **Spatial relationships** to edit patch positions or **Infer coast rules** to construct a coast using only patches supported by another camera. Change the bay spacing before building. Where row fits tie, compare the proposed pitches. The project keeps the reference hashes. Missing sites and the absolute scale stay unknown.
 
@@ -110,14 +110,18 @@ Select both `.depth.json` files and their `.pairs.json` in **B → From referenc
 
 用参考侧深度估计位姿，按光轴深度对数比拟合分区尺度。先找跨多条扫描线的深度跳变，再检验校正后能否消除跳变。最初按特征数分区，纹理稀疏侧仅有 52/505 个特征时会被统一尺度淹没。现在两区等权，按 8×8 像素块做四折交叉验证。两区分别要求至少 70% 的留出点通过，保留逆向位姿闭合、刚体共识及双向深度检查。支持一条水平或垂直分界线两侧的不同尺度，不能外推到任意局部畸变、运动物体或多个相机都存在尺度错误的情形。
 
+When neither a single scale nor a split explains the observations, try smooth drift. Write observed depth as aligned depth times **G = c + a(u/(w−1) − ½) + b(v/(h−1) − ½)**. Fit G to exp(−ℓ) using Huber reweighting. An affine function takes its extrema at corners, so checking the four corners bounds every pixel's correction to [0.85, 1.15]. The four fits must agree at every corner and validate at least 70% of the held observations in each quadrant. With raw SIFT positions the sparse lower right of the horizontal gradient verified 15/23. A round trip of local Lucas–Kanade tracking brought this to 17/23. Unreliable updates retain the original ray. The browser divides by G once, then checks both projection directions.
+
+连续漂移采用二维仿射深度增益，按光轴比的倒数做 Huber 重加权拟合。检查四角约束整个图像上的增益，四个象限分别核验。首轮横向渐变右下角仅通过 15/23。用双向局部光流细化坐标，失败时保留原匹配参与分母，得到 17/23。这个模型只在前两条路线均未给出候选时尝试，不能说明任意局部变形可恢复。
+
 ```sh
 mkdir -p playtest/regions
 python experiments/coast-registration.py playtest/regions > playtest/regions.jsonl
 node experiments/register-room.mjs playtest/regions.jsonl playtest/regions
 ```
 
-[Analytic room, OpenCV 5.1.0](../evidence/memory/regional-depth.json). On the original split case the old global correction accepted 0/3. The regional path accepted 3/3. At −0.48, +0.12 and +0.48 m, position errors were 5.16, 5.59 and 3.13 mm with 8, 12 and 10 mutually supported patches. Horizontal and off-centre splits also passed. Horizontal error fell from 7.74 to 2.85 mm. A smooth gradient, checkerboard drift and a stationary split camera all returned UNKNOWN. These are synthetic depths with known intrinsics. The previous global-drift 6/6 and model-estimated 1/6 have distinct inputs. No learned depth was rerun.
+[Analytic room, OpenCV 5.1.0](../evidence/memory/regional-depth.json). On the original split case the old global correction accepted 0/3. The regional path accepted 3/3. At −0.48, +0.12 and +0.48 m, position errors were 5.16, 5.59 and 3.13 mm with 8, 12 and 10 mutually supported patches. Horizontal and off-centre splits also passed. Horizontal error fell from 7.74 to 2.85 mm. For horizontal, oblique and partially masked gradients, errors were 9.21, 2.25 and 4.46 mm. The supported patches numbered 10, 8 and 5. The masked frame has a missing 100 px strip and a 35% depth error in a 70 × 80 px area. Radial and checkerboard distortions and a stationary split camera all returned UNKNOWN. These are synthetic depths with known intrinsics. The previous global-drift 6/6 and model-estimated 1/6 have distinct inputs. No learned depth was rerun.
 
-[解析房间复验](../evidence/memory/regional-depth.json)中，原左右反向漂移案例由 0/3 变为 3/3，最大位置误差 5.59 毫米。横向分区与偏心分区也通过。连续梯度、棋盘式漂移和静止相机分区保留未知。此处给定内参并使用解析深度，不能替代统一尺度 6/6 和 MoGe 估计输入 1/6 的历史记录。
+[解析房间复验](../evidence/memory/regional-depth.json)中，原左右反向漂移案例由 0/3 变为 3/3，最大位置误差 5.59 毫米。横向分区与偏心分区也通过。横向渐变、斜向渐变、遮挡加异常深度三例误差分别为 9.21、2.25、4.46 毫米，分别支持 10、8、5 个可编辑面片。径向畸变、棋盘式漂移和静止相机分区保留未知。此处给定内参并使用解析深度，不能替代统一尺度 6/6 和 MoGe 估计输入 1/6 的历史记录。
 
-The [MoGe truncated alignment objective](https://github.com/microsoft/MoGe/blob/main/moge/utils/alignment.py), [TEASER++ scalar consensus](https://github.com/MIT-SPARK/TEASER-plusplus/blob/master/teaser/src/registration.cc) and [VGGT optical conventions](https://github.com/facebookresearch/vggt/blob/main/vggt/utils/geometry.py) informed this implementation. MoGe and TEASER++ code carry MIT licences with separate terms for model components. VGGT and its checkpoints carry separate conditions described in the [source review](frontier-research.md). This is an independent estimator. No external project code, weights or datasets are included.
+The [MoGe truncated alignment objective](https://github.com/microsoft/MoGe/blob/main/moge/utils/alignment.py), [TEASER++ scalar consensus](https://github.com/MIT-SPARK/TEASER-plusplus/blob/master/teaser/src/registration.cc) and [VGGT optical conventions](https://github.com/facebookresearch/vggt/blob/main/vggt/utils/geometry.py) informed this implementation. MoGe and TEASER++ code carry MIT licences with separate terms for model components. VGGT and its checkpoints carry separate conditions described in the [source review](frontier-research.md). The offline Python tool calls [OpenCV Lucas–Kanade](https://github.com/opencv/opencv/blob/5.x/modules/video/src/lkpyramid.cpp) via the existing optional [Apache 2.0 dependency](https://github.com/opencv/opencv/blob/5.x/LICENSE). This is an independent estimator. No external project code, weights or datasets are included.

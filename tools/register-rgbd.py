@@ -234,6 +234,100 @@ def local_scale(a,b,ka,kb,depth):
         globalLoss=mean("baseline"),localLoss=mean("loss"))
 
 
+def refine_rays(a,b,ka,kb,reference,current):
+    # Improve SIFT localisation independently of any pose estimate.
+    # Retain the original correspondence in the vote denominator if either
+    # direction is inconsistent or crosses an optical discontinuity.
+    def image(X,K):
+        return np.ascontiguousarray((X[:,:2]/X[:,2:]*K[:2]+K[2:]).astype('float32'))
+    p,q=image(a,ka),image(b,kb)
+    params=dict(winSize=(13,13),maxLevel=0,flags=cv2.OPTFLOW_USE_INITIAL_FLOW)
+    y,ok,err=cv2.calcOpticalFlowPyrLK(reference[0],current[0],p,q.copy(),**params)
+    x,back,inverse=cv2.calcOpticalFlowPyrLK(current[0],reference[0],y,p.copy(),**params)
+    mask=ok.ravel().astype(bool)&back.ravel().astype(bool)
+    mask&=np.linalg.norm(y-q,axis=1)<3
+    mask&=np.linalg.norm(x-p,axis=1)<.5
+    depth=current[1]
+    i,j=np.rint(y).astype(int).T
+    mask&=(i>=1)&(i<depth.shape[1]-1)&(j>=1)&(j<depth.shape[0]-1)
+    ids=np.flatnonzero(mask)
+    u,v=i[ids],j[ids]
+    z=depth[v,u]
+    good=np.abs(z-b[ids,2])<.03*z
+    for dj,di in ((0,1),(0,-1),(1,0),(-1,0)):
+        good&=np.abs(depth[v+dj,u+di]-z)<.06*z
+    ids=ids[good]
+    out=b.copy()
+    out[ids]=np.column_stack([(y[ids]-kb[2:])/kb[:2],np.ones(len(ids))])*z[good,None]
+    return out
+
+
+def drift_fit(a,b,ka,kb,depth):
+    """Estimate observed / aligned optical depth as an affine field.
+    The four corner gains bound the entire sensor. Require agreement
+    between fits as well as independent support in each image quadrant.
+    """
+    h,w=depth.shape
+    pixels=np.rint(b[:,:2]/b[:,2:]*kb[:2]+kb[2:]).astype(int)
+    xi=pixels/np.array([w-1,h-1])-.5
+    U=np.column_stack([np.ones(len(xi)),xi])
+    bounds=np.array([[1,i,j] for i in [-.5,.5] for j in [-.5,.5]])
+    split=(pixels[:,0]//8+3*(pixels[:,1]//8))%4
+    scales=[]
+    valid=np.zeros(len(a),bool)
+    losses=[]
+    closure=rotation=0.
+    for k in range(4):
+        held=split==k
+        if min(held.sum(),(~held).sum())<16:return None
+        forward=optical_pose(a,b,kb,held)
+        if forward is None:return None
+        R,t,ratio,err=forward
+        med=np.median(a[:,2])
+        if np.linalg.norm(t)<.01*med:return None
+        mask=~held&(err<=1.25)
+        target=1/ratio[mask]
+        design=U[mask]
+        # Robust initial estimate and Huber refinement in relative depth.
+        field=np.array([np.median(target),0.,0.])
+        for _ in range(8):
+            weight=np.sqrt(.0075/np.maximum(.0075,np.abs(design@field-target)))
+            field,_,rank,s=np.linalg.lstsq(design*weight[:,None],target*weight,rcond=None)
+            if rank!=3 or s[2]<.035*s[0]:return None
+        corners=bounds@field
+        if np.ptp(corners)<.05 or corners.min()<1/1.15 or corners.max()>1/.85:return None
+        gain=U@field
+        cost=lambda p:np.minimum(.03,np.abs(np.log(target/p))).mean()
+        global_loss=cost(np.median(target));local_loss=cost(gain[mask])
+        if global_loss<.003 or local_loss>=.5*global_loss:return None
+        reverse=optical_pose(b/gain[:,None],a,ka,held)
+        if reverse is None:return None
+        Q,u,inverse,back=reverse
+        closure=max(closure,np.linalg.norm(t@Q+u)/med)
+        rotation=max(rotation,np.arccos(np.clip((np.trace(R@Q)-1)/2,-1,1)))
+        if closure>.005 or rotation>np.radians(.35):return None
+        valid|=held&(err<=1.25)&(back<=1.25)&(np.abs(ratio*gain-1)<.03)&(np.abs(inverse-1)<.03)
+        scales.append(field)
+        losses.append((global_loss,local_loss))
+    models=np.array(scales)@bounds.T
+    if (np.ptp(np.log(models),axis=0)>.01).any():return None
+    field=np.median(scales,axis=0)
+    corners=bounds@field
+    if np.ptp(corners)<.05 or min(corners)<1/1.15 or max(corners)>1/.85:return None
+    quadrants=[]
+    for east in (False,True):
+        for south in (False,True):
+            mask=((xi[:,0]>=0)==east)&((xi[:,1]>=0)==south)
+            if mask.sum()<8 or valid[mask].mean()<.7:return None
+            quadrants.append(dict(heldOut=int(mask.sum()),verified=int(valid[mask].sum())))
+    y,x=np.ogrid[:h,:w]
+    surface=field[0]+field[1]*(x/(w-1)-.5)+field[2]*(y/(h-1)-.5)
+    global_loss,local_loss=np.mean(losses,axis=0)
+    return b/(U@field)[:,None],depth/surface,dict(method="drift-pnp/1",gain=field.tolist(),
+        regions=quadrants,folds=4,translationClosure=float(closure),rotationClosure=float(rotation),
+        globalLoss=float(global_loss),localLoss=float(local_loss))
+
+
 def landmarks(reference,current,*,direction_only=False,research_scale=False,align_depth=True,align_regions=True):
     cv2.setNumThreads(1)
     unknown=lambda why:dict(status="UNKNOWN",reason=why,pairs=[])
@@ -283,6 +377,13 @@ def landmarks(reference,current,*,direction_only=False,research_scale=False,alig
         estimate=reciprocal_scale(a,b,reference[2],current[2])
         local=local_scale(a,b,reference[2],current[2],current[1]) if align_regions else None
         if local is False:return unknown("inconsistent regional depth")
+        if align_regions and local is None and estimate is None and len(a)>=64:
+            try:
+                refined=refine_rays(a,b,reference[2],current[2],reference,current)
+                local=drift_fit(a,refined,reference[2],current[2],current[1])
+            except (cv2.error,np.linalg.LinAlgError):
+                # Keep the independent, unmodified rigid estimator available.
+                local=None
         if local is not None:
             b,aligned,extra=local
             current=(current[0],aligned,current[2])

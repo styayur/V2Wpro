@@ -39,6 +39,9 @@ def packets(path):
     base=frame(0.)
     ref=write("base",base)
     y,x=np.indices(base[0].shape)
+    masked=frame(.12,.88+.24*x/479)
+    masked[1][:,100:200]=0.
+    masked[1][90:170,240:310]*=1.35
     for name,dx,view in [
         ("left",-.48,frame(-.48,conflict=True)),
         ("near",.12,frame(.12,conflict=True)),
@@ -46,6 +49,9 @@ def packets(path):
         ("horizontal",.48,frame(.48,np.where(y<195,.91,1.08))),
         ("shifted",.48,frame(.48,np.where(x<172,1.07,.92))),
         ("gradient",.48,frame(.48,.88+.24*x/479)),
+        ("oblique",-.48,frame(-.48,.905+.14*x/479+.048*y/319)),
+        ("masked",.12,masked),
+        ("radial",.12,frame(.12,.89+.2*((x-240)**2+(y-160)**2)/83200)),
         ("checkerboard",.48,frame(.48,np.where((x//78+y//78)%2,1.12,.87))),
         ("stationary",0.,frame(0.,conflict=True)),
     ]:

@@ -57,10 +57,12 @@ export interface WorkshopState {doc:Semantic;revision:number;undo:number;redo:nu
 export function createWorkshop(input:Semantic,options?:{writeIds?:string[]}):{dispatch(event:WorkshopEvent,expectedRevision:number):WorkshopState&{decision:object;project:Project};snapshot():WorkshopState;export():object};
 export function restoreWorkshop(record:object,options?:{writeIds?:string[]}):ReturnType<typeof createWorkshop>;
 export interface DepthView {packet:DepthFrame & {origin:'inferred';backend:string;depth:number[]};info:{file:string;sha256:string}}
-export interface DepthRegion {scale:number;heldOut:number;verified:number}
+export interface DepthSupport {heldOut:number;verified:number}
+export interface DepthRegion extends DepthSupport {scale:number}
 export type DepthRegistration={reference:string;current:string;status:'INFERRED'|'UNKNOWN';pairs:Landmark[]}&(
   {method?:'reciprocal-pnp/1';depthScale?:number;heldOut?:number;verified?:number;translationClosure?:number;rotationClosure?:number} |
-  {method:'local-pnp/1';folds?:4;seamSupport?:number;axis:'x'|'y';cut:number;regions:[DepthRegion,DepthRegion];translationClosure:number;rotationClosure:number;globalLoss:number;localLoss:number}
+  {method:'local-pnp/1';folds?:4;seamSupport?:number;axis:'x'|'y';cut:number;regions:[DepthRegion,DepthRegion];translationClosure:number;rotationClosure:number;globalLoss:number;localLoss:number} |
+  {method:'drift-pnp/1';folds:4;gain:[number,number,number];regions:[DepthSupport,DepthSupport,DepthSupport,DepthSupport];translationClosure:number;rotationClosure:number;globalLoss:number;localLoss:number}
 );
 export function depthViews(reference:DepthView,others:(DepthView & {registration:DepthRegistration})[],seed?:number):Semantic;
 export function depthScene(input:DepthFrame & {origin:'inferred';backend:string},info:{file:string;sha256:string},seed?:number):Semantic;
