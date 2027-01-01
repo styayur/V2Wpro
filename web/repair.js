@@ -88,16 +88,22 @@ export function repairPanel(menu){
   const files=el('input','',{id:'repair-files',type:'file',accept:'.json,application/json',multiple:true});
   const steer=el('input','',{id:'repair-steering',type:'number',step:.1,min:0,max:2,value:0});
   const margin=el('input','',{id:'repair-margin',type:'number',step:.005,min:.005,max:.5,value:.12});
+  const runout=el('input','',{id:'repair-runout',type:'checkbox'});
   const panel=box('content'),status=el('output','',{id:'repair-status',role:'status'});
   const reset=()=>{panel.replaceChildren();status.textContent=''};
   files.onchange=margin.oninput=steer.oninput=reset;
+  runout.onchange=()=>{
+    reset();
+    steer.disabled=runout.checked;
+    if(runout.checked)steer.value='0';
+  };
   const run=button(t('Solve & replay','求解并重放'),async()=>{
     reset();
-    const batch=Array.from(files.files),options={steering:steer.valueAsNumber,margin:margin.valueAsNumber};
+    const batch=Array.from(files.files),options={steering:steer.valueAsNumber,margin:margin.valueAsNumber,runout:runout.checked?48:0};
     if(!batch.length||batch.length>6||batch.some(f=>f.size>3e6))throw Error(t('Choose 1–6 JSON logs, up to 3 MB each.','请选择 1 至 6 条 JSON 航迹，每条至多 3 MB。'));
     status.textContent=t('Reading flights…','正在载入航迹…');
     const matches=()=>batch.length===files.files.length&&batch.every((f,i)=>f===files.files[i])&&
-      options.steering===steer.valueAsNumber&&options.margin===margin.valueAsNumber;
+      options.steering===steer.valueAsNumber&&options.margin===margin.valueAsNumber&&!!options.runout===runout.checked;
     let result;
     try{
       const traces=await Promise.all(batch.map(async f=>JSON.parse(await f.text())));
@@ -124,6 +130,12 @@ export function repairPanel(menu){
     panel.append(el('output',t('Full recorded tube','完整记录区间')+' · +'+reserve.toFixed(3)+' m ✓ · +'+
       challenge.margin.toFixed(3)+' m '+(challenge.witness?t('limit at tick ','触及界限于第 ')+challenge.witness.tick+' t':'✓'),
       {id:'tube-result'}));
+    if(result.forecast){
+      const {checked,challenge}=result.forecast;
+      panel.append(el('output',t('Projected segments','直线外推弦段')+' × '+checked+' · +'+reserve.toFixed(3)+' m ✓ · +'+
+        challenge.margin.toFixed(3)+' m '+(challenge.witness?t('limit at tick ','触及界限于第 ')+challenge.witness.tick+' t':'✓'),
+        {id:'runout-result'}));
+    }
     const plan=result.repair;
     const first=result.contacts.find(c=>c.feature);
     if(first){
@@ -156,6 +168,9 @@ export function repairPanel(menu){
     el('a',t('Download the Snowmelt example','下载雪融航迹示例'),{href:'./examples/tidal/snowmelt-original-flight.json',download:'snowmelt-original-flight.json'}),
     files,field(t('Extra clearance · m','附加余量 · 米'),margin),
     field(t('Allowed track offset · m','允许航迹偏移 · 米'),steer),
+    field(t('Project 0.4 s beyond contact','碰撞后直线外推 0.4 秒'),runout),
+    el('small',t('Uses the incoming velocity and moves adjacent ribs outwards together. This estimate assumes no further turns. Reflight is required.',
+      '按碰撞前速度估算，联动相邻拱肋向外移动。实际飞行还会转向，请重新试飞。')),
     el('small',t('Leave at zero for a world-only retry. Choose the original recipe in Skimmer to undo. Test again after importing.',
       '偏移设为零可仅修订世界。在 Skimmer 中选择原始配方即可撤销。导入后请重新试飞。')),run,status,panel,edits.body));
 }
