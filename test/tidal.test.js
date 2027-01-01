@@ -101,3 +101,35 @@ test('the worker entry is the SDK study and validates four geometry-identical pa
   assert.throws(()=>trial('v2w-stream/0.13.0-dev.2',corrected),/Trace identity/);
   assert.deepEqual(trial('v2w-stream/0.13.0-dev.1'),trial('v2w-stream/0.13.0-dev.3',corrected));
 });
+
+import {readFileSync} from 'node:fs';
+import {ChunkedWorldAdapter} from 'jielliuq/three';
+import {repairTidalFlights} from '../stream/repair.js';
+
+test('reflight binds the exact local patch and cannot enter the original solver or global opening search',()=>{
+  const old=JSON.parse(readFileSync('examples/tidal/snowmelt-original-flight.json'));
+  const {theme,seed}=old;
+  const repair={format:'v2w-tidal-repair/1',theme,seed,opening:0,
+    edits:[{cell:-1,side:1,rib:0,shift:2.10,lift:-.15}]};
+  // Synthetic extra chord follows the *intended* endpoint from tick 589.
+  // It must collide without the shifted rib and clear with the local patch.
+  const positions=[...old.positions.slice(0,589),old.attempts[0].target];
+  const base={...old,opening:0,impacts:[],attempts:[],positions};
+  const patched={...base,format:'v2w-tidal-flight/2',generator:'v2w-stream/0.15.0',repair};
+  assert.equal(studyTidalFlight(base,ChunkedWorldAdapter).trials[0].status,'HIT');
+  const check=studyTidalFlight(patched,ChunkedWorldAdapter,{revise:true});
+  assert.deepEqual(check.trials,[{status:'NO_CONTACT',opening:0,ticks:589}]);
+  assert.deepEqual(check.repair,repair);
+  assert.equal(check.recommendation,null);
+  assert.equal(check.revision,null);
+  const wrongBank={...repair,edits:[{...repair.edits[0],side:-1}]};
+  const result=studyTidalFlight({...patched,repair:wrongBank},ChunkedWorldAdapter,{revise:true});
+  assert.equal(result.trials[0].status,'HIT');assert.equal(result.trials.length,1);
+  class Never {constructor(){throw Error('constructed before checking identity')}}
+  for(const change of [{repair:null},{repair:{...repair,seed:1}},{repair:{...repair,theme:'estuary'}},
+    {repair:{...repair,edits:[...repair.edits,...repair.edits]}},{opening:8},{opening:undefined},{truncated:true},
+    {generator:'v2w-stream/0.13.0'},{engine:'jielliuq/0.12.0'},{format:old.format,generator:old.generator}])
+    assert.throws(()=>studyTidalFlight({...patched,...change},Never),/Trace identity/);
+  assert.throws(()=>repairTidalFlights([patched],Never),/Trace identity/);
+  assert.throws(()=>repairTidalFlights([{...base,repair}],Never),/Trace identity/);
+});

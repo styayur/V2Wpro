@@ -1,5 +1,7 @@
 # Convergence SDK · 接入指南
 
+For 0.15 see [World memory](memory.md), [flight-based repair](tidal-repair.md) and [stream types](../stream/memory.d.ts). 0.15 参见[世界记忆](memory.md)、[航迹修订](tidal-repair.md)和[流式类型](../stream/memory.d.ts)。
+
 For 0.14 use [Cosmogenesis](sea-lanes.md) and [stream types](../stream/cosmos.d.ts). The 0.10 examples below remain for earlier worlds. 0.14 的海岸生成与检查见[海陆创生接口](sea-lanes.md)。下文保留历史示例。
 
 ## Node 24

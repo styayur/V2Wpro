@@ -1,8 +1,10 @@
+import {memoryPanel} from './atlas.js';
+import {atlasSurvey,reviseAtlas} from '../stream/memory.js';
 import {surveyCoast} from '../src/survey.js';
 import {isCosmos,cosmosLimits,cosmosPath,coastSurvey} from '../stream/cosmos.js';
 import {local as t} from './locale.js';
 import {el,box,safe,button,field} from './popover.js';
-import {geometryRules,settings,looks,modes} from '../src/project.js';
+import {geometryRules,settings,looks,modes,syncAtlas,withAtlas} from '../src/project.js';
 import {limits,limitsGeo,isGeo,basin,watershed,generateTile} from '../stream/index.js';
 import {galleryStudy} from './gallery.js';
 import {semanticEditor} from './semantics.js';
@@ -61,11 +63,12 @@ export function editing(state,menu,saveCurrent){
   const gallery=galleryStudy(runtime,menu,edit);
   function edit(p){
     if(state.compare){state.compare=false;runtime.change(state.p)}
-    if(JSON.stringify(p.rules)===JSON.stringify(state.p.rules)&&p.seed===state.p.seed&&p.sources===state.p.sources)return;
+    p=syncAtlas(p);
+    if(p.atlas===state.p.atlas&&JSON.stringify(p.rules)===JSON.stringify(state.p.rules)&&p.seed===state.p.seed&&p.sources===state.p.sources)return;
     state.undo.push(state.p);if(state.undo.length>40)state.undo.shift();state.redo=[];state.p=p;
     runtime.change(p);
   }
-  function editor(replace=false){
+  function editor(replace=false,openMemory=false){
     const p=state.compare?state.origin:state.p,body=box();
     const historyButton=(title,id,a,b)=>{
       const item=button(title,()=>{state[b].push(state.p);state.p=state[a].pop();runtime.change(state.p);editor(true)},id);
@@ -107,6 +110,9 @@ export function editing(state,menu,saveCurrent){
       const district=p.rules.districts.find(d=>d.x===x&&d.z===z);
       const local=slider('district-density',t('District','街区')+' '+x+', '+z,district?.intensity??p.rules.industry,[0,1],intensity=>{
         const districts=state.p.rules.districts.filter(d=>d.x!==x||d.z!==z);
+        if(state.p.atlas){
+          edit(withAtlas(state.p,reviseAtlas(state.p.atlas,{kind:'zone',x,z,intensity})));editor(true);return;
+        }
         districts.push({x,z,intensity});
         edit({...state.p,rules:settings(p.theme,{...state.p.rules,districts})});editor(true);
       });
@@ -114,8 +120,19 @@ export function editing(state,menu,saveCurrent){
         '点击地表可调整所在街区。保留主桥和水上航道。')),local);
       if(district)body.append(button(t('Restore local density','还原局部密度'),()=>{
         const districts=state.p.rules.districts.filter(d=>d.x!==x||d.z!==z);
-        edit({...state.p,rules:{...state.p.rules,districts}});editor(true);
+        if(state.p.atlas)edit(withAtlas(state.p,reviseAtlas(state.p.atlas,{kind:'zone',x,z,clear:true})));
+        else edit({...state.p,rules:{...state.p.rules,districts}});
+        editor(true);
       },'clear-district'));
+      if(!state.compare&&p.atlas){
+        body.append(button(t('Develop a watershed','开发流域'),()=>{
+          const atlas=state.p.atlas,prior=atlas.styles.find(s=>s.x===x&&s.z===z);
+          edit(withAtlas(state.p,reviseAtlas(atlas,{kind:'style',x,z,radius:6,...prior,watershed:1,season:prior?.season??.65})));
+          editor(true,true);
+        },'develop-watershed'),el('small',t('Wind, runoff and slope reshape the banks and freight roads. Fine-tune development and season in the brush.',
+          '风向、径流和坡度共同改变河岸与货运支路。可用笔刷调整开发强度和季节。')));
+      }
+      if(!state.compare)body.append(memoryPanel(state,x,z,edit,()=>editor(true,true),slider,openMemory));
       performancePanel.append(el('summary',t('Aircraft & turn limits','飞行器与转弯限制')),
         el('small',t('The route bends to fit the flight limits. Camera speed and body radius are separate preview controls.',
           '飞行约束改变航路形状。漫游速度及相机半径仅用于预览。')));
@@ -236,11 +253,18 @@ export function editing(state,menu,saveCurrent){
     refresh();
     if(isCosmos(state.p.theme)){
       const point=runtime.selected?.point.toArray()??runtime.view().target;
-      const a=coastSurvey(state.p.theme,state.p.seed,point[0],point[2],geometryRules(state.p.rules));
+      const a=state.p.atlas?atlasSurvey(state.p.atlas,point[0],point[2]):coastSurvey(state.p.theme,state.p.seed,point[0],point[2],geometryRules(state.p.rules));
       body.append(el('strong',t('Coastal survey','海岸勘测')),
         el('p',t('Runoff / sediment','径流 / 沉积')+' '+a.runoff.toFixed(2)+' / '+a.sediment.toFixed(2)),
         el('p',t('Port access / settlement pressure','靠港便利度 / 聚落压力')+' '+a.access.toFixed(2)+' / '+a.pressure.toFixed(2)),
         el('small',t('Trees / buildings / wet faces','树木 / 房屋 / 水下三角面')+' '+runtime.ecosystem.join(' / ')));
+      if(a.basin){
+        const {wind,discharge,rainfall,thermal,incision,deposition}=a.basin;
+        body.append(el('small',(wind>0?t('West wind','西风'):t('East wind','东风'))+' · '+
+          t('Rain / upstream flow','降水 / 上游汇流')+' '+rainfall.toFixed(2)+' / '+discharge.toFixed(2)),
+          el('small',t('Slope exchange / incision / deposit · source terms','坡面交换 / 下切 / 沉积 · 原始项')+' '+
+            [thermal,incision,deposition].map(v=>v.toFixed(2)).join(' / ')));
+      }
     }
     if(isGeo(state.p.theme)){
       const p=runtime.selected?.point??Object.fromEntries(['x','y','z'].map((k,i)=>[k,runtime.view().target[i]]));

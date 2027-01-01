@@ -1,6 +1,6 @@
 {
   "name": "v2w-stream",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Deterministic, camera-independent Morphogenesis mesh tiles in local metres",
   "type": "module",
   "license": "MIT",
@@ -13,6 +13,9 @@
       "types": "./flight.d.ts",
       "import": "./flight.js"
     },
+    "./memory": {"types": "./memory.d.ts", "import": "./memory.js"},
+    "./repair": {"types": "./repair.d.ts", "import": "./repair.js"},
+    "./repair-tile": {"types": "./repair-tile.d.ts", "import": "./repair-tile.js"},
     "./cosmos": {"types": "./cosmos.d.ts", "import": "./cosmos.js"},
     "./tidal": {
       "types": "./tidal.d.ts",
@@ -29,13 +32,16 @@
     "flight.d.ts",
     "tidal.d.ts",
     "cosmos.d.ts",
+    "memory.d.ts",
+    "repair.d.ts",
+    "repair-tile.d.ts",
     "study.d.ts",
     "LICENSE",
     "README.md"
   ],
   "repository": "github:styayur/V2Wpro",
   "peerDependencies": {
-    "three": "0.187.0"
+    "three": "0.187.0 || 0.188.0"
   },
   "peerDependenciesMeta": {
     "three": {

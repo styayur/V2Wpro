@@ -12,6 +12,10 @@
     "sources":{"type":"array","maxItems":32,"items":{"type":"object"}},
     "rules":{"type":"object"},
     "ir":{"type":"object"},
+    "atlas":{"type":"object","required":["format","generator","theme","seed","rules","styles","visits","archive","tick","traffic","revision","past","future"],
+      "properties":{"format":{"const":"v2w-atlas/1"},"generator":{"const":"v2w-cosmos/1@0.15.0"},
+        "styles":{"type":"array","maxItems":48},"visits":{"type":"array","maxItems":256},
+        "archive":{"type":"array","maxItems":72},"past":{"type":"array","maxItems":32},"future":{"type":"array","maxItems":32}}},
     "view":{"oneOf":[{"type":"null"},{"type":"object","required":["position","target","cut","mode"],"properties":{
       "mode":{"enum":["orbit","overview","flight","detail","section","surface","lower"]},
       "position":{"$ref":"#/definitions/point"},"target":{"$ref":"#/definitions/point"},

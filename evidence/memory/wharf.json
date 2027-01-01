@@ -1,0 +1,363 @@
+{
+  "disputed": [
+    {
+      "mode": "count",
+      "status": "IMPACT",
+      "metres": 1332.2833,
+      "gates": 1,
+      "witnessZ": -1141.8891,
+      "finish": {
+        "metres": 1332.7192,
+        "margin": 0.5434,
+        "through": "OPEN",
+        "after": "IMPACT",
+        "hitAfterMetres": [
+          0.5487060546875,
+          0.54931640625
+        ]
+      }
+    },
+    {
+      "mode": "progress",
+      "status": "IMPACT",
+      "metres": 1322.9667,
+      "gates": 2,
+      "witnessZ": -1140.5925,
+      "finish": {
+        "metres": 1326.7399,
+        "margin": 0.5434,
+        "through": "OPEN",
+        "after": "IMPACT",
+        "hitAfterMetres": [
+          0.5487060546875,
+          0.54931640625
+        ]
+      }
+    },
+    {
+      "mode": "station",
+      "status": "IMPACT",
+      "metres": 1327.625,
+      "gates": 2,
+      "witnessZ": -1141.7876,
+      "finish": {
+        "metres": 1328.1625,
+        "margin": 0.5434,
+        "through": "OPEN",
+        "after": "IMPACT",
+        "hitAfterMetres": [
+          0.5487060546875,
+          0.54931640625
+        ]
+      }
+    },
+    {
+      "mode": "opposite",
+      "status": "IMPACT",
+      "metres": 736.0167,
+      "gates": 1,
+      "witnessZ": -554.9652,
+      "finish": null
+    }
+  ],
+  "sourceImpactZ": -164.1256,
+  "disputedSpeed": 55.9,
+  "pairedSpeed": 59.15,
+  "columns": ["origin", "wing", "wholeChord", "tenMetreRunout", "metres", "lowFraction", "meanBank", "peakCurvature", "gates", "nearFraction"],
+  "rows": [
+    {
+      "theme": "shipyard",
+      "seed": 8131,
+      "donor": ["strait", 8148],
+      "training": [
+        ["donor", 84, "IMPACT", null, 882.3208, 0.7889, 0.149, 0.0011, 1, 0.8603],
+        ["adapted", 71, "FINISHED", "OPEN", 1330.875, 0.7011, 0.294, 0.0023, 1, 0.9]
+      ],
+      "sourceStations": [
+        -701.4049052472888
+      ],
+      "generations": [
+        {
+          "parent": [
+            ["incumbent", -84, "IMPACT", null, 458.4125, 0.5851, 0.3938, 0.0024, 1, 1],
+            ["mutation", -71, "FINISHED", "OPEN", 1330.875, 0.5904, 0.2862, 0.0023, 1, 1],
+            ["transfer", 71, "FINISHED", "OPEN", 1335.8042, 0.7022, 0.3088, 0.0024, 1, 0.9742],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1, 0.0008, 1, 0.9517]
+          ],
+          "child": [
+            ["incumbent", -84, "IMPACT", null, 473.2, 0.5979, 0.3978, 0.0024, 1, 1],
+            ["mutation", -71, "FINISHED", "OPEN", 1330.875, 0.5904, 0.2862, 0.0023, 1, 1],
+            ["transfer", 71, "FINISHED", "OPEN", 1335.8042, 0.7022, 0.3088, 0.0024, 1, 0.9188],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1, 0.0008, 1, 0.9517]
+          ],
+          "different": true,
+          "admitted": true,
+          "selected": "fixed"
+        },
+        {
+          "parent": [
+            ["incumbent", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1, 0.0008, 1, 0.9517],
+            ["mutation", 57, "FINISHED", "OPEN", 1325.9458, 0.8259, 0.1088, 0.0008, 1, 0.974],
+            ["transfer", 71, "FINISHED", "OPEN", 1335.8042, 0.7022, 0.3088, 0.0024, 1, 0.9188],
+            ["opposite", -57, "FINISHED", "OPEN", 1330.875, 0.8192, 0.1943, 0.0022, 1, 0.9296]
+          ],
+          "child": [
+            ["incumbent", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1, 0.0008, 1, 0.9517],
+            ["mutation", 57, "FINISHED", "OPEN", 1325.9458, 0.8259, 0.1088, 0.0008, 1, 0.974],
+            ["transfer", 71, "FINISHED", "OPEN", 1335.8042, 0.7022, 0.3088, 0.0024, 1, 0.9188],
+            ["opposite", -57, "FINISHED", "OPEN", 1330.875, 0.8192, 0.1943, 0.0022, 1, 0.9444]
+          ],
+          "different": false,
+          "admitted": false,
+          "selected": "mutation"
+        }
+      ],
+      "cells": 5
+    },
+    {
+      "theme": "shipyard",
+      "seed": 8132,
+      "donor": ["strait", 8149],
+      "training": [
+        ["donor", -84, "IMPACT", null, 966.1167, 0.802, 0.2421, 0.0024, 1, 0.9541],
+        ["adapted", -71, "FINISHED", "OPEN", 1350.5917, 0.6873, 0.3992, 0.0025, 1, 0.9015]
+      ],
+      "sourceStations": [
+        -773.9986684831674
+      ],
+      "generations": [
+        {
+          "parent": [
+            ["incumbent", 84, "IMPACT", null, 512.6333, 0.6381, 0.193, 0.001, 1, 0.9808],
+            ["mutation", 71, "IMPACT", null, 1000.6208, 0.5686, 0.2654, 0.0022, 1, 1],
+            ["transfer", -71, "IMPACT", null, 522.4917, 0.5981, 0.3721, 0.0024, 1, 1],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1073, 0.0008, 1, 0.9368]
+          ],
+          "child": [
+            ["incumbent", 84, "IMPACT", null, 512.6333, 0.6381, 0.193, 0.001, 1, 0.9808],
+            ["mutation", 71, "IMPACT", null, 1000.6208, 0.5686, 0.2654, 0.0022, 1, 1],
+            ["transfer", -71, "IMPACT", null, 522.4917, 0.5981, 0.3721, 0.0024, 1, 1],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1073, 0.0008, 1, 0.9368]
+          ],
+          "different": false,
+          "admitted": false,
+          "selected": "fixed"
+        },
+        {
+          "parent": [
+            ["incumbent", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1073, 0.0008, 1, 0.9368],
+            ["mutation", 57, "FINISHED", "OPEN", 1325.9458, 0.8259, 0.1167, 0.0008, 1, 0.9851],
+            ["transfer", -71, "IMPACT", null, 522.4917, 0.5981, 0.3721, 0.0024, 1, 1]
+          ],
+          "child": [
+            ["incumbent", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1073, 0.0008, 1, 0.9368],
+            ["mutation", 57, "FINISHED", "OPEN", 1325.9458, 0.8259, 0.1167, 0.0008, 1, 0.9851],
+            ["transfer", -71, "IMPACT", null, 522.4917, 0.5981, 0.3721, 0.0024, 1, 1]
+          ],
+          "different": false,
+          "admitted": false,
+          "selected": "mutation"
+        }
+      ],
+      "cells": 4
+    },
+    {
+      "theme": "strait",
+      "seed": 56791,
+      "donor": ["highport", 56808],
+      "training": [
+        ["donor", 84, "IMPACT", null, 512.6333, 0.6381, 0.174, 0.0009, 1, 0.9327],
+        ["adapted", 71, "IMPACT", null, 936.5417, 0.534, 0.2697, 0.0023, 1, 1],
+        ["adapted", 58, "FINISHED", "OPEN", 1325.9458, 0.3074, 0.2914, 0.0023, 3, 1]
+      ],
+      "sourceStations": [
+        -750.4191168934724,
+        -332.3332957728267
+      ],
+      "generations": [
+        {
+          "parent": [
+            ["incumbent", -84, "IMPACT", null, 473.2, 0.5979, 0.3927, 0.0024, 1, 0.9167],
+            ["mutation", -71, "FINISHED", "OPEN", 1330.875, 0.5793, 0.3013, 0.0023, 1, 0.8519],
+            ["transfer", 58, "FINISHED", "OPEN", 1325.9458, 0.3148, 0.2446, 0.0022, 3, 0.9182],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1108, 0.0008, 1, 0.7584]
+          ],
+          "child": [
+            ["incumbent", -84, "IMPACT", null, 473.2, 0.5979, 0.3927, 0.0024, 1, 0.9167],
+            ["mutation", -71, "FINISHED", "OPEN", 1330.875, 0.5793, 0.3013, 0.0023, 1, 0.8519],
+            ["transfer", 58, "FINISHED", "OPEN", 1325.9458, 0.3148, 0.2446, 0.0022, 3, 0.9182],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1108, 0.0008, 1, 0.7584]
+          ],
+          "different": false,
+          "admitted": false,
+          "selected": "transfer"
+        },
+        {
+          "parent": [
+            ["incumbent", 58, "FINISHED", "OPEN", 1325.9458, 0.3148, 0.2446, 0.0022, 3, 0.9182],
+            ["mutation", 67, "FINISHED", "OPEN", 1325.9458, 0.4556, 0.2861, 0.0024, 2, 0.9219],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1108, 0.0008, 1, 0.7584],
+            ["opposite", -67, "FINISHED", "OPEN", 1335.8042, 0.8346, 0.2035, 0.0023, 1, 0.7823]
+          ],
+          "child": [
+            ["incumbent", 58, "FINISHED", "OPEN", 1325.9458, 0.3148, 0.2446, 0.0022, 3, 0.9182],
+            ["mutation", 67, "FINISHED", "OPEN", 1325.9458, 0.4556, 0.2861, 0.0024, 2, 0.9219],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1108, 0.0008, 1, 0.7584],
+            ["opposite", -67, "FINISHED", "OPEN", 1335.8042, 0.8346, 0.2035, 0.0023, 1, 0.8007]
+          ],
+          "different": false,
+          "admitted": false,
+          "selected": "incumbent"
+        }
+      ],
+      "cells": 4
+    },
+    {
+      "theme": "strait",
+      "seed": 56792,
+      "donor": ["highport", 56809],
+      "training": [
+        ["donor", -84, "IMPACT", null, 448.5542, 0.5761, 0.3706, 0.0024, 1, 1],
+        ["adapted", -71, "IMPACT", null, 1192.8583, 0.5473, 0.2973, 0.0022, 1, 1],
+        ["adapted", -58, "FINISHED", "OPEN", 1330.875, 0.3727, 0.3122, 0.0019, 3, 0.963]
+      ],
+      "sourceStations": [
+        -1008.0630569344507,
+        -259.80806878528335
+      ],
+      "generations": [
+        {
+          "parent": [
+            ["incumbent", 84, "IMPACT", null, 512.6333, 0.6381, 0.2028, 0.0011, 1, 0.8558],
+            ["mutation", 71, "FINISHED", "OPEN", 1330.875, 0.6716, 0.2481, 0.0022, 1, 0.8667],
+            ["transfer", -58, "FINISHED", "OPEN", 1330.875, 0.3727, 0.3146, 0.002, 3, 0.863],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1109, 0.0008, 1, 0.7063]
+          ],
+          "child": [
+            ["incumbent", 84, "IMPACT", null, 512.6333, 0.6381, 0.2028, 0.0011, 1, 0.8558],
+            ["mutation", 71, "FINISHED", "OPEN", 1330.875, 0.6716, 0.2481, 0.0022, 1, 0.8667],
+            ["transfer", -58, "FINISHED", "OPEN", 1330.875, 0.3727, 0.3146, 0.002, 3, 0.863],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1109, 0.0008, 1, 0.7063]
+          ],
+          "different": false,
+          "admitted": false,
+          "selected": "transfer"
+        },
+        {
+          "parent": [
+            ["incumbent", -58, "FINISHED", "OPEN", 1330.875, 0.3727, 0.3146, 0.002, 3, 0.863],
+            ["mutation", -67, "FINISHED", "OPEN", 1335.8042, 0.4154, 0.3494, 0.0022, 2, 0.8376],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1109, 0.0008, 1, 0.7063]
+          ],
+          "child": [
+            ["incumbent", -58, "FINISHED", "OPEN", 1330.875, 0.3727, 0.3146, 0.002, 3, 0.963],
+            ["mutation", -67, "FINISHED", "OPEN", 1335.8042, 0.4154, 0.3494, 0.0022, 2, 0.9631],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1109, 0.0008, 1, 0.8141]
+          ],
+          "different": true,
+          "admitted": true,
+          "selected": "incumbent"
+        }
+      ],
+      "cells": 6
+    },
+    {
+      "theme": "highport",
+      "seed": 66107,
+      "donor": ["shipyard", 66124],
+      "training": [
+        ["donor", 84, "IMPACT", null, 512.6333, 0.6381, 0.2004, 0.0011, 1, 0.9904],
+        ["adapted", 71, "IMPACT", null, 1000.6208, 0.5686, 0.269, 0.0022, 1, 1],
+        ["adapted", 58, "FINISHED", "OPEN", 1325.9458, 0.3185, 0.2251, 0.0023, 3, 0.9665]
+      ],
+      "sourceStations": [
+        -816.0252198734174,
+        -332.3596490987588
+      ],
+      "generations": [
+        {
+          "parent": [
+            ["incumbent", -84, "IMPACT", null, 453.4833, 0.5806, 0.3884, 0.0024, 1, 1],
+            ["mutation", -71, "IMPACT", "IMPACT", 1325.9458, 0.5926, 0.2885, 0.0023, 1, 1],
+            ["transfer", 58, "FINISHED", "OPEN", 1325.9458, 0.3185, 0.2324, 0.0023, 3, 0.9665],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1099, 0.0008, 1, 0.9145]
+          ],
+          "child": [
+            ["incumbent", -84, "IMPACT", null, 660.5083, 0.7111, 0.3368, 0.0024, 1, 1],
+            ["mutation", -71, "IMPACT", "IMPACT", 1325.9458, 0.5926, 0.2885, 0.0023, 1, 1],
+            ["transfer", 58, "FINISHED", "OPEN", 1325.9458, 0.3185, 0.2324, 0.0023, 3, 0.9665],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1099, 0.0008, 1, 0.9145]
+          ],
+          "different": true,
+          "admitted": true,
+          "selected": "transfer"
+        },
+        {
+          "parent": [
+            ["incumbent", 58, "FINISHED", "OPEN", 1325.9458, 0.3185, 0.2324, 0.0023, 3, 0.9665],
+            ["mutation", 67, "FINISHED", "OPEN", 1330.875, 0.4576, 0.2768, 0.0024, 3, 0.9519],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1099, 0.0008, 1, 0.9145],
+            ["opposite", -67, "FINISHED", "IMPACT", 1335.8042, 0.8346, 0.2032, 0.0023, 1, 1]
+          ],
+          "child": [
+            ["incumbent", 58, "FINISHED", "OPEN", 1325.9458, 0.3185, 0.2324, 0.0023, 3, 0.9665],
+            ["mutation", 67, "FINISHED", "OPEN", 1330.875, 0.4576, 0.2768, 0.0024, 3, 0.9519],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1099, 0.0008, 1, 0.9145],
+            ["opposite", -67, "FINISHED", "IMPACT", 1335.8042, 0.8346, 0.2032, 0.0023, 1, 1]
+          ],
+          "different": false,
+          "admitted": false,
+          "selected": "mutation"
+        }
+      ],
+      "cells": 3
+    },
+    {
+      "theme": "highport",
+      "seed": 66108,
+      "donor": ["shipyard", 66125],
+      "training": [
+        ["donor", -84, "IMPACT", null, 463.3417, 0.5895, 0.3841, 0.0024, 1, 1],
+        ["adapted", -71, "FINISHED", "IMPACT", 1330.875, 0.583, 0.2954, 0.0023, 1, 1]
+      ],
+      "sourceStations": [
+        -274.3035610023518
+      ],
+      "generations": [
+        {
+          "parent": [
+            ["incumbent", 84, "IMPACT", null, 517.5625, 0.6415, 0.2037, 0.0011, 1, 0.9429],
+            ["mutation", 71, "IMPACT", null, 941.4708, 0.5417, 0.2732, 0.0022, 1, 1],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1107, 0.0008, 1, 0.8996],
+            ["opposite", -71, "IMPACT", null, 1261.8667, 0.8327, 0.204, 0.0023, 1, 1]
+          ],
+          "child": [
+            ["incumbent", 84, "IMPACT", null, 626.0042, 0.7031, 0.196, 0.0011, 1, 0.9528],
+            ["mutation", 71, "IMPACT", null, 941.4708, 0.5417, 0.2732, 0.0022, 1, 1],
+            ["fixed", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1107, 0.0008, 1, 0.8996],
+            ["opposite", -71, "IMPACT", null, 1261.8667, 0.8327, 0.204, 0.0023, 1, 1]
+          ],
+          "different": true,
+          "admitted": true,
+          "selected": "fixed"
+        },
+        {
+          "parent": [
+            ["incumbent", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1107, 0.0008, 1, 0.8996],
+            ["mutation", 57, "FINISHED", "OPEN", 1325.9458, 0.8259, 0.1212, 0.0008, 1, 0.9814],
+            ["opposite", -57, "FINISHED", "OPEN", 1330.875, 0.8192, 0.1905, 0.0021, 1, 1]
+          ],
+          "child": [
+            ["incumbent", 48, "FINISHED", "OPEN", 1325.9458, 0.8037, 0.1107, 0.0008, 1, 0.8996],
+            ["mutation", 57, "FINISHED", "OPEN", 1325.9458, 0.8259, 0.1212, 0.0008, 1, 0.9814],
+            ["opposite", -57, "FINISHED", "OPEN", 1330.875, 0.8192, 0.1905, 0.0021, 1, 1]
+          ],
+          "different": false,
+          "admitted": false,
+          "selected": "mutation"
+        }
+      ],
+      "cells": 5
+    }
+  ]
+}

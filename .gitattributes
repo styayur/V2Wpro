@@ -6,3 +6,7 @@ acceptance/cosmotheque/** -text -whitespace
 examples/toposemantics/*.txt text eol=lf
 examples/fusion/*.txt text eol=lf
 tools/source-commit.js text eol=lf export-subst
+
+# Keep the pinned pilot and original mixed-line-ending recovery fixture byte stable.
+tools/stream-flight.js text eol=lf
+test/convergence-recovery.test.js -text

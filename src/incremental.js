@@ -19,7 +19,27 @@ export function dirtyTiles(before,after){
     // are functions of the shared rules and absolute coordinates only.
     const lookup=rows=>new Map(rows.map(d=>[key(d.x,d.z),d.intensity]));
     const left=lookup(a),right=lookup(b);
-    return new Set([...left.keys(),...right.keys()].filter(k=>left.get(k)!==right.get(k)));
+    const changed=new Set([...left.keys(),...right.keys()].filter(k=>left.get(k)!==right.get(k)));
+    if(!before.atlas!==!after.atlas)return null;
+    // One cell of halo covers border samples and grading. Compare old and
+    // new supports, including shrinking brushes and deleted edits.
+    if(before.atlas){
+      const cells=rows=>new Map(rows.map(s=>[key(s.x,s.z),s]));
+      const l=cells(before.atlas.styles),r=cells(after.atlas.styles);
+      // The catchment reads up to eight 55 m steps including interpolation,
+      // upstream deposition and slope. Four tiles cover the diagonal plus
+      // a half-cell, grading and the style brush itself.
+      const halo=[...l.values(),...r.values()].some(s=>s.watershed>0)?4:1;
+      for(const id of new Set([...l.keys(),...r.keys()])){
+        const u=l.get(id),v=r.get(id);
+        if(same(u,v))continue;
+        const {x,z}=u??v,extent=Math.ceil(Math.max(u?.radius??0,v?.radius??0)+halo);
+        for(let i=-extent;i<=extent;i++)for(let j=-extent;j<=extent;j++){
+          if(Math.hypot(i,j)<=extent)changed.add(key(i+x,j+z));
+        }
+      }
+    }
+    return changed;
   }
   if(!isGeo(after.theme))return null;
   const {plan:a,paths:p=[],...old}=geometryRules(before.rules);

@@ -6,11 +6,11 @@ import path from "node:path";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const resolve=name=>path.join(root,name);
 const schemas=readdirSync(resolve("schema")).filter(name=>name.endsWith(".json")).sort();
-const paths=["contracts/capabilities.json","contracts/rigid-region-beta.1.json","contracts/rigid-region-rc.1.json","examples/spatial/holdout.json",...schemas.map(name=>"schema/"+name),"examples/profiles/skimmer-cruise.json",
+const paths=["contracts/capabilities.json","contracts/rigid-region-beta.1.json","contracts/rigid-region-rc.1.json","examples/spatial/holdout.json","examples/tidal/snowmelt-original-flight.json",...schemas.map(name=>"schema/"+name),"examples/profiles/skimmer-cruise.json",
   "examples/profiles/skimmer-boost.json","examples/kinetic-flight-modules.json",
   "examples/switchyard.json","examples/switchyard.glb","examples/s-curve-study.json",
   "examples/s-curve-study.glb","examples/contact.glb","examples/district.glb",
-  "examples/toposemantics/acadia.mp4","examples/toposemantics/gallery.txt","contracts/geography.json","contracts/rigid-region-0.10.0.json","contracts/rigid-region-0.13.0.json","contracts/rigid-region-experimental.json","examples/meanders.jpg",
+  "examples/toposemantics/acadia.mp4","examples/toposemantics/gallery.txt","contracts/geography.json","contracts/rigid-region-0.10.0.json","contracts/rigid-region-0.13.0.json","contracts/rigid-region-0.14.0.json","contracts/rigid-region-experimental.json","examples/meanders.jpg",
   ...["meanders","district","reference"].flatMap(k=>["scene","project"].map(s=>"examples/cases/"+k+"/"+s+".json")),
   "contracts/jielliuq-surface-flow.json","examples/continuum.json",
   "examples/continuum.glb","examples/continuum.manifest.json","examples/vertical-core/manifest.json",

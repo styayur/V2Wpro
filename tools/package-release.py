@@ -18,7 +18,8 @@ version = json.loads(Path("package.json").read_bytes())["version"]
 candidate = version == "0.10.0-rc.1"
 stable = version == "0.10.0"
 autogenesis = version == "0.13.0"
-cosmogenesis = version == "0.14.0"
+mnemosyne = version == "0.15.0"
+cosmogenesis = version == "0.14.0" or mnemosyne
 current = autogenesis or cosmogenesis
 convergence = candidate or stable or current
 tag = "v" + version
@@ -140,6 +141,9 @@ if action == "build":
             add(archive, Path('docs/sdk.md'))
         if current:
             add(archive, Path('docs/frontier-research.md'))
+        if mnemosyne:
+            add(archive, Path("docs/memory.md"))
+            add(archive, Path("docs/tidal-repair.md"))
         tree(archive, proof, "verification")
     header = json.loads((proof/"combination.json").read_bytes())
     header.update(project="styayur/V2Wpro", tag=tag, commit=revision, pullRequest=int(pr), pagesRun=run,
@@ -235,6 +239,18 @@ with ZipFile(evidence) as archive:
                         for r in coast["rows"]:
                             assert r["generator"] == "v2w-cosmos/1@" + version
                             assert r["near"] == 9 and r["tiles"] == 81 and r["editUndoReturn"] and r["exportBytes"] > 0
+                    if mnemosyne:
+                        memory = proof("memory/browser.json")
+                        assert memory["base"] == preview and not memory["errors"]
+                        assert memory["generator"] == "v2w-cosmos/1@" + version
+                        assert memory["traffic"] == .79 and memory["visits"] == 1 and memory["localUndo"]
+                        assert 0 < len(memory["changed"]) < 81 and memory["exportBytes"] > 0
+                        assert "BLOCKED" in memory["passage"] and "CLEAR" in memory["passage"]
+                        assert [f["strategy"] for f in memory["flights"]] == ["manual", "guide", "glide"]
+                        assert memory["archive"] >= 2 and memory["checked"] > 0
+                        hit = memory["contact"]
+                        assert hit["tick"] == 589 and hit["envelope"] == "shield" and hit["actual"] != hit["intended"]
+                        assert memory["repair"]["format"] == "v2w-tidal-repair/1" and memory["repair"]["edits"]
                     # The historical Tidal contact witnesses still use their
                     # original adapters and generator, even on a newer site.
                     actual = proof("tidal/repair.json")

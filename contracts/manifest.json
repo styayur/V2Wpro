@@ -1,12 +1,12 @@
 {
   "format": "v2w-contract-manifest-1",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "base": "../",
   "files": [
     {
       "path": "contracts/capabilities.json",
-      "bytes": 740,
-      "sha256": "9e499a9d6cc723e4886f7a446c5465192f6211a44649397a64a7d456f15906be"
+      "bytes": 1106,
+      "sha256": "73e823f3cb4436b8591cb294c7b84442af04a1a4108fec0a0619d4d7dfb74911"
     },
     {
       "path": "contracts/rigid-region-beta.1.json",
@@ -22,6 +22,11 @@
       "path": "examples/spatial/holdout.json",
       "bytes": 12405,
       "sha256": "b0fcdb8846382096b86deec46778a0f2690f67237da86affda712a2aa4887f8e"
+    },
+    {
+      "path": "examples/tidal/snowmelt-original-flight.json",
+      "bytes": 41994,
+      "sha256": "e48736e50e04816404a06d6bc4d951496470a1e7f4f618acb3fa8c56beb17005"
     },
     {
       "path": "schema/agent-1.json",
@@ -75,8 +80,8 @@
     },
     {
       "path": "schema/project-1.json",
-      "bytes": 1590,
-      "sha256": "9a472db2a4d4c58f6b1b489b172d23d1e4dcdd74cecd8d72f8e6eca3d8b8a106"
+      "bytes": 2067,
+      "sha256": "c09518943a5acfc2f7c0873006b8c2260d2ea87b30ce072bee1411b74799d66c"
     },
     {
       "path": "schema/scene-graph-1.json",
@@ -169,9 +174,14 @@
       "sha256": "823b929dde8ad7a8e405fe65d3b3027483ab95371e2b0d58d8c7a440d009f07a"
     },
     {
-      "path": "contracts/rigid-region-experimental.json",
+      "path": "contracts/rigid-region-0.14.0.json",
       "bytes": 1323,
       "sha256": "dac96b8f5404b81788a97c3d2461d2a4140069599019dc31e211d32afcac7ca3"
+    },
+    {
+      "path": "contracts/rigid-region-experimental.json",
+      "bytes": 1323,
+      "sha256": "80191bdf26c08b972697845161209e3b800d2bbdaf1f1136a19df0c59dc38f93"
     },
     {
       "path": "examples/meanders.jpg",

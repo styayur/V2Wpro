@@ -118,3 +118,7 @@ video,#speed-plot{display:block;width:100%}
 @media(pointer:coarse){.semantic-fields input,.semantic-fields select{min-height:40px}}
 
 .corridor-profile{display:block;width:100%;height:auto;margin:10px 0;border-radius:7px}
+#rib-profile{display:block;width:100%;height:auto;border-radius:.45rem}
+#menu #world-memory,#menu #flight-lab{padding:.5rem 0}
+#menu #world-memory small,#menu #flight-lab small{display:block;margin:.55rem 0}
+#menu #forecast{min-height:7em;max-width:100%}

@@ -1,0 +1,418 @@
+{
+  "scope": "synthetic fixture, known intrinsics, true relative pose withheld during registration",
+  "rows": [
+    {
+      "dx": -0.48,
+      "case": "left",
+      "regional": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": -0.48,
+      "case": "left",
+      "regional": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "local-pnp/1",
+      "axis": "x",
+      "cut": 236,
+      "regions": [
+        {
+          "scale": 1.1490266533382603,
+          "heldOut": 256,
+          "verified": 244
+        },
+        {
+          "scale": 0.8925673728771801,
+          "heldOut": 266,
+          "verified": 248
+        }
+      ],
+      "folds": 4,
+      "seamSupport": 1,
+      "rotationClosure": 0.000540140153349798,
+      "translationClosure": 0.0004261272535850736,
+      "globalLoss": 0.015289614164659838,
+      "localLoss": 0.0006916389007330434,
+      "inliers": 494,
+      "rms": 0.011710011752393213,
+      "anchors": 24,
+      "positionError": 0.00515781542451843,
+      "angleErrorDeg": 0.053136593635570856,
+      "links": 8,
+      "editable": 8
+    },
+    {
+      "dx": 0.12,
+      "case": "near",
+      "regional": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.12,
+      "case": "near",
+      "regional": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "local-pnp/1",
+      "axis": "x",
+      "cut": 236,
+      "regions": [
+        {
+          "scale": 1.1492490392786725,
+          "heldOut": 465,
+          "verified": 450
+        },
+        {
+          "scale": 0.892850106237643,
+          "heldOut": 297,
+          "verified": 286
+        }
+      ],
+      "folds": 4,
+      "seamSupport": 1,
+      "rotationClosure": 0.00006923686929866494,
+      "translationClosure": 0.0000338281594756947,
+      "globalLoss": 0.015162684154985395,
+      "localLoss": 0.0005735065928366373,
+      "inliers": 740,
+      "rms": 0.010382875792442755,
+      "anchors": 24,
+      "positionError": 0.005589564683594976,
+      "angleErrorDeg": 0.03520875306020044,
+      "links": 12,
+      "editable": 12
+    },
+    {
+      "dx": 0.48,
+      "case": "right",
+      "regional": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.48,
+      "case": "right",
+      "regional": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "local-pnp/1",
+      "axis": "x",
+      "cut": 236,
+      "regions": [
+        {
+          "scale": 1.1493818794654578,
+          "heldOut": 357,
+          "verified": 343
+        },
+        {
+          "scale": 0.893025994809429,
+          "heldOut": 146,
+          "verified": 131
+        }
+      ],
+      "folds": 4,
+      "seamSupport": 1,
+      "rotationClosure": 0.0004123311250702229,
+      "translationClosure": 0.00018927969987887362,
+      "globalLoss": 0.015322157657066564,
+      "localLoss": 0.0010119334302930993,
+      "inliers": 470,
+      "rms": 0.012009368165740934,
+      "anchors": 24,
+      "positionError": 0.003130166995670708,
+      "angleErrorDeg": 0.039398482899103096,
+      "links": 10,
+      "editable": 10
+    },
+    {
+      "dx": 0.48,
+      "case": "horizontal",
+      "regional": false,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "reciprocal-pnp/1",
+      "depthScale": 1.0990345832151003,
+      "heldOut": 127,
+      "verified": 112,
+      "rotationClosure": 0.00042353921273219927,
+      "translationClosure": 0.000048841580435548694,
+      "inliers": 427,
+      "rms": 0.011198257590235265,
+      "anchors": 24,
+      "positionError": 0.007736570078237081,
+      "angleErrorDeg": 0.08794863918713028
+    },
+    {
+      "dx": 0.48,
+      "case": "horizontal",
+      "regional": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "local-pnp/1",
+      "axis": "y",
+      "cut": 195,
+      "regions": [
+        {
+          "scale": 1.09885010310555,
+          "heldOut": 453,
+          "verified": 434
+        },
+        {
+          "scale": 0.9259353298913472,
+          "heldOut": 52,
+          "verified": 40
+        }
+      ],
+      "folds": 4,
+      "seamSupport": 0.9895833333333334,
+      "rotationClosure": 0.00007706848302735232,
+      "translationClosure": 0.00007454075265094111,
+      "globalLoss": 0.015428781675334416,
+      "localLoss": 0.0009075939455190109,
+      "inliers": 472,
+      "rms": 0.011971079251981143,
+      "anchors": 24,
+      "positionError": 0.0028496659392597524,
+      "angleErrorDeg": 0.03404462031203019,
+      "links": 10,
+      "editable": 10
+    },
+    {
+      "dx": 0.48,
+      "case": "shifted",
+      "regional": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.48,
+      "case": "shifted",
+      "regional": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "local-pnp/1",
+      "axis": "x",
+      "cut": 172,
+      "regions": [
+        {
+          "scale": 0.9344551044186781,
+          "heldOut": 193,
+          "verified": 187
+        },
+        {
+          "scale": 1.086968414098751,
+          "heldOut": 308,
+          "verified": 283
+        }
+      ],
+      "folds": 4,
+      "seamSupport": 1,
+      "rotationClosure": 0.00020759798106381562,
+      "translationClosure": 0.0001717018781688387,
+      "globalLoss": 0.015340810943227621,
+      "localLoss": 0.0007991519317836554,
+      "inliers": 468,
+      "rms": 0.01192071559213479,
+      "anchors": 24,
+      "positionError": 0.0027345571150126802,
+      "angleErrorDeg": 0.034928770651312925,
+      "links": 10,
+      "editable": 10
+    },
+    {
+      "dx": 0.48,
+      "case": "gradient",
+      "regional": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.48,
+      "case": "gradient",
+      "regional": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "drift-pnp/1",
+      "gain": [
+        1.0003278731980836,
+        0.23928012757331485,
+        0.00034571318139766484
+      ],
+      "regions": [
+        {
+          "heldOut": 276,
+          "verified": 269
+        },
+        {
+          "heldOut": 86,
+          "verified": 79
+        },
+        {
+          "heldOut": 121,
+          "verified": 117
+        },
+        {
+          "heldOut": 23,
+          "verified": 17
+        }
+      ],
+      "folds": 4,
+      "translationClosure": 0.00031137328186560826,
+      "rotationClosure": 0.00024257908063579373,
+      "globalLoss": 0.021396430288474624,
+      "localLoss": 0.0006233528804910978,
+      "inliers": 487,
+      "rms": 0.011426459193959956,
+      "anchors": 24,
+      "positionError": 0.009207945448370466,
+      "angleErrorDeg": 0.0685175859280873,
+      "links": 10,
+      "editable": 10
+    },
+    {
+      "dx": -0.48,
+      "case": "oblique",
+      "regional": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": -0.48,
+      "case": "oblique",
+      "regional": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "drift-pnp/1",
+      "gain": [
+        0.9991408718123412,
+        0.14049304782251787,
+        0.04717133320691592
+      ],
+      "regions": [
+        {
+          "heldOut": 219,
+          "verified": 211
+        },
+        {
+          "heldOut": 50,
+          "verified": 44
+        },
+        {
+          "heldOut": 193,
+          "verified": 189
+        },
+        {
+          "heldOut": 60,
+          "verified": 52
+        }
+      ],
+      "folds": 4,
+      "translationClosure": 0.0002678968397003428,
+      "rotationClosure": 0.00026022203814810696,
+      "globalLoss": 0.019697131397023376,
+      "localLoss": 0.0004025206030386317,
+      "inliers": 509,
+      "rms": 0.01076409666654612,
+      "anchors": 24,
+      "positionError": 0.0022502187870095643,
+      "angleErrorDeg": 0.051115134732349216,
+      "links": 8,
+      "editable": 8
+    },
+    {
+      "dx": 0.12,
+      "case": "masked",
+      "regional": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.12,
+      "case": "masked",
+      "regional": true,
+      "status": "INFERRED",
+      "metric": "UNKNOWN",
+      "method": "drift-pnp/1",
+      "gain": [
+        1.0006929419542916,
+        0.24071356852128659,
+        -0.00026600619762318344
+      ],
+      "regions": [
+        {
+          "heldOut": 165,
+          "verified": 164
+        },
+        {
+          "heldOut": 75,
+          "verified": 64
+        },
+        {
+          "heldOut": 216,
+          "verified": 171
+        },
+        {
+          "heldOut": 72,
+          "verified": 62
+        }
+      ],
+      "folds": 4,
+      "translationClosure": 0.003032055434458589,
+      "rotationClosure": 0.0035964709787468735,
+      "globalLoss": 0.02457827143169755,
+      "localLoss": 0.0032087787494750825,
+      "inliers": 478,
+      "rms": 0.011099723143129948,
+      "anchors": 24,
+      "positionError": 0.004462505574969754,
+      "angleErrorDeg": 0.06342930863902012,
+      "links": 5,
+      "editable": 5
+    },
+    {
+      "dx": 0.12,
+      "case": "radial",
+      "regional": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.12,
+      "case": "radial",
+      "regional": true,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.48,
+      "case": "checkerboard",
+      "regional": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0.48,
+      "case": "checkerboard",
+      "regional": true,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0,
+      "case": "stationary",
+      "regional": false,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    },
+    {
+      "dx": 0,
+      "case": "stationary",
+      "regional": true,
+      "status": "UNKNOWN",
+      "reason": "no supported rigid pose"
+    }
+  ]
+}

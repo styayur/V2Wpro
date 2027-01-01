@@ -121,7 +121,7 @@ export function referencePanel(menu,start){
       '空间语义可合并最多六份输入，设计说明计一份。点选图上的锚点，检查证据后再生成。')),
     el('p',t('Local measurements guide colour and relief. Keywords include cave, silk, forest and valley. GLB mesh counts influence settlement. This is an approximation.',
     '本地测量影响颜色与起伏。关键词包括洞、丝、林、谷。GLB 网格数影响聚落。生成结果是近似表达。')),
-    el('small',t('Infer coast rules accepts one reference or a v2w-points/1 cloud. Try “shipyard, pitch 28”. Spatial relationships can match a pair of depth files with a .pairs.json registration.',
-      '反演海岸规则可用一份参考或 v2w-points/1 点云。试写“船厂，节距 28”。空间关系支持两份深度文件与对应的 .pairs.json 配准结果。')),
+    el('small',t('Infer coast rules accepts a reference or v2w-points/1 cloud. Try “shipyard, pitch 28”. Both coast rules and spatial relationships accept paired depth files and a .pairs.json registration.',
+      '反演海岸规则可用一份参考或 v2w-points/1 点云。试写“船厂，节距 28”。该工具和空间关系均支持两份深度文件与对应的 .pairs.json 配准结果。')),
     field(t('Images, video, text, GLB or JSON · up to 6','图像、视频、文本、GLB 或 JSON · 最多 6 个'),input),field(t('Design brief','设计说明'),text),semanticAction(input,text,result,report,start),coastAction(input,text,result,report,start),spatialAction(input,text,result,report,start),result,report,run));
 }

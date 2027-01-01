@@ -1,3 +1,4 @@
+import {makeAtlas,readAtlas} from '../stream/memory.js';
 import {isCosmos,cosmosRules,cosmosVersion} from '../stream/cosmos.js';
 import {readScene} from './scene.js';
 import {validateSemantic} from './semantic.js';
@@ -36,6 +37,24 @@ export function makeProject(theme,seed,name=theme,rules={},sources=[]) {
   check((isGeo(theme)||isStreamTheme(theme)||isCosmos(theme)) && seed===(seed>>>0),'theme / seed');
   return {format,generator:isCosmos(theme)?cosmosVersion+'@'+pkg.version:isGeo(theme)?geoVersion+'@'+pkg.version:generator,theme,name,seed,rules:settings(theme,rules),sources,view:null};
 }
+export function makeAtlasProject(input,name) {
+  const atlas=readAtlas(input),{theme,seed,rules}=atlas;
+  return {...makeProject(theme,seed,name??theme,rules),atlas};
+}
+export function withAtlas(p,atlas){
+  return {...p,atlas,generator:atlas.generator,rules:settings(p.theme,{...p.rules,...atlas.rules})};
+}
+export function syncAtlas(p){
+  const a=p.atlas;
+  if(!a)return p;
+  const rules=geometryRules(p.rules);
+  if(p.seed!==a.seed)return withAtlas(p,makeAtlas(p.theme,p.seed,rules));
+  if(JSON.stringify(a.rules)===JSON.stringify(rules))return p;
+  // Raw JSON may replace several district owners. Start a new local history
+  // for that operation. The studio's full-project undo still retains it.
+  const reset=JSON.stringify(a.rules.districts)!==JSON.stringify(rules.districts);
+  return withAtlas(p,readAtlas({...a,rules,revision:a.revision+1,...(reset?{past:[],future:[]}:{})}));
+}
 function irProject(data) {
   validate(data);
   check(data.assets.every(a=>a.uri==='assets/beacon.glb'),'external asset');
@@ -65,11 +84,18 @@ export function readProject(data) {
   const p=ir?irProject(ir):makeProject(theme,seed,name,rules,sources);
   check(ir?!rules:!Object.hasOwn(data,'ir'),'interpreter');
   // Preserve historical producing identities for GLB-bound diagnostics.
+  if(!ir&&isCosmos(theme)&&data.generator===cosmosVersion+'@0.14.0')p.generator=data.generator;
+  if(Object.hasOwn(data,'atlas')){
+    const atlas=readAtlas(data.atlas);
+    check(!ir&&theme===atlas.theme&&seed===atlas.seed&&data.generator===atlas.generator&&
+      JSON.stringify(geometryRules(p.rules))===JSON.stringify(atlas.rules),'atlas binding');
+    p.atlas=atlas;
+  }
   if(!ir&&!isCosmos(theme)){
     if(isStreamTheme(theme)&&[recipe+'@0.8.0',recipe+'@0.8.1'].includes(data.generator))p.generator=data.generator;
     if(['0.9.0','0.9.1'].some(v=>data.generator===(isGeo(theme)?geoVersion:recipe)+'@'+v))p.generator=data.generator;
     const prefix=(isGeo(theme)?geoVersion:recipe)+'@';
-    const priorFusion=['0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1','0.10.0-rc.1','0.10.0','0.13.0'].some(v=>data.generator===prefix+v);
+    const priorFusion=['0.10.0-alpha.2','0.10.0-alpha.3','0.10.0-beta.1','0.10.0-rc.1','0.10.0','0.13.0','0.14.0'].some(v=>data.generator===prefix+v);
     if((priorFusion||data.generator===prefix+'0.10.0-alpha.1'))p.generator=data.generator;
     if(!priorFusion&&!p.generator.endsWith('@0.10.0-alpha.1')&&p.generator!==(isGeo(theme)?geoVersion:recipe)+'@'+pkg.version)
       check(!Object.hasOwn(rules,'galleries')&&!Object.hasOwn(rules,'paths')&&!sources.some(s=>s?.kind==='semantic'),'historical capabilities');
@@ -87,9 +113,9 @@ export function readProject(data) {
 }
 
 // Never write into a library still used by an older live site.
-export const libraryKey='v2w.library.toposemantics.cosmogenesis.1';
+export const libraryKey='v2w.library.toposemantics.mnemosyne.1';
 export const previousLibraryKey='v2w.library.toposemantics.stable.1';
-const historicalLibraries=['v2w.library.toposemantics.autogenesis.1',previousLibraryKey,'v2w.library.1'];
+const historicalLibraries=['v2w.library.toposemantics.cosmogenesis.1','v2w.library.toposemantics.autogenesis.1',previousLibraryKey,'v2w.library.1'];
 function decode(text) {
   const entries=JSON.parse(text);
   check(Array.isArray(entries)&&entries.length<=100,'library');
