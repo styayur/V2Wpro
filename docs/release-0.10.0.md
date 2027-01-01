@@ -1,10 +1,10 @@
 # V2Wpro v0.10.0 — Convergence / 收敛
 
-[Launch · 打开正式版](https://styayur.github.io/V2Wpro/) · [SDK](https://github.com/styayur/V2Wpro/blob/v0.10.0/docs/sdk.md)
+[Launch · 打开 0.10.0 存档](https://styayur.github.io/V2Wpro/preview/convergence-stable/) · [SDK](https://github.com/styayur/V2Wpro/blob/v0.10.0/docs/sdk.md)
 
 ## English
 
-The production workspace now opens the 0.9.1 library on first use and saves changes to a new key. Export JSON before switching versions. Import RC or Beta files explicitly. The four previews remain available. Browser fullscreen is optional and starts only from the tools menu. The layers, tools and information icons remain usable without it.
+Version 0.10.0 opens the 0.9.1 library on first use and saves changes to a new key. Export JSON before switching versions. Import RC or Beta files explicitly. The four previews remain available. Browser fullscreen is optional and starts only from the tools menu. The layers, tools and information icons remain usable without it.
 
 - Reopen older projects, detect stale library writes and reject invalid Worker replies. Recover after a lost context or failed terrain load. Use the Inspector to retry.
 - Export a 660 m static flight region from Estuary or Snowmelt and import it in Skimmer 0.18.0. Check the downloaded diagnostic against the original GLB, revise the project and fly again. Local GLB flights use Skimmer's built-in engine. Jielliuq 0.7.0 can replay the same triangles separately. Existing v2w091 links keep their original generator.
@@ -26,8 +26,8 @@ Extract the offline archive and open Open.html. The source requires Node 24 and 
 
 ## Downloads · 下载与复核
 
-Use the source ZIP for development, the offline ZIP for local use, and the worlds and contracts ZIP for reference inputs. The stream tarball includes the generator and flight provider. See the evidence ZIP for browser recordings, the compatibility review and measurements. Compare the release manifest with build-manifest.json at the production URL.
+Use the source ZIP for development, the offline ZIP for local use, and the worlds and contracts ZIP for reference inputs. The stream tarball includes the generator and flight provider. See the evidence ZIP for browser recordings, the compatibility review and measurements. Compare the release manifest with build-manifest.json in the 0.10.0 archive.
 
-源码包用于开发，离线包可在本机运行，世界与契约包提供参考输入。流式生成器及跨越接口另见 tgz。证据包收录浏览器实录、兼容性复核与测量。可对照发行清单核验生产站点的 build-manifest.json。
+源码包用于开发，离线包可在本机运行，世界与契约包提供参考输入。流式生成器及跨越接口另见 tgz。证据包收录浏览器实录、兼容性复核与测量。可对照发行清单核验 0.10.0 存档站点的 build-manifest.json。
 
 [0.9.1 recovery files · 恢复文件](https://github.com/styayur/V2Wpro/releases/tag/v0.9.1) · [Operations · 部署与回滚](https://github.com/styayur/V2Wpro/blob/v0.10.0/docs/deployment.md)

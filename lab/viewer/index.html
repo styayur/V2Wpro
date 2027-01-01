@@ -69,7 +69,7 @@ p{color:var(--dim);margin:8px 0}.dot{height:7px;width:7px;background:var(--mint)
 <details id="research"><summary>研究详情与筛查依据</summary>
 <p>蓝绿表示航线与可贴面碰撞体，橙色表示障碍，红点表示净空异常，黄色线段表示指定速度下超出已建立侧倾的转弯估算。紫红色标记受阻或净空待查探针的最后记录位置，可能与实际碰撞点有偏差。仅对包哈希完全匹配的样本展示离线记录。所有样本均未获正式运动或人工体验资格。几何测量只覆盖出生点和逐段航线。运动资格、游戏集成与人工体验单独记录。</p>
 <pre id="data"></pre></details>
-<details><summary>到 Skimmer 自由试飞</summary><p>下载 hybrid-world，解压到新目录。在 Skimmer-Scraper 研究分支运行 <code>npm ci</code> 和 <code>npm run dev</code>，打开 <a href="http://127.0.0.1:5173/?lab" target="_blank" rel="noreferrer">本地实验入口 ↗</a>，选择含 manifest.json 的目录。确认世界标题、种子与 EXPERIMENTAL / Legacy 后开始飞行。丝域可先前飞半秒再捕获。使用世界库切回原世界。</p></details>
+<details><summary>到 Skimmer 自由试飞</summary><p>下载 hybrid-world，解压到新目录。在 Skimmer-Scraper 的独立实验副本（提交 <code>b1cecaaf</code>）中运行 <code>npm ci</code> 和 <code>npm run dev</code>，打开 <a href="http://127.0.0.1:5173/?lab" target="_blank" rel="noreferrer">本地实验入口 ↗</a>，选择含 manifest.json 的目录。确认世界标题、种子与 EXPERIMENTAL / Legacy 后开始飞行。丝域可先前飞半秒再捕获。使用世界库切回原世界。</p></details>
 <template id="card">
 <article><div class="caption"><small></small><h2></h2></div><div class="stage"><canvas></canvas><div class="legend"></div></div>
 <div class="metrics"></div><small class="findings"></small><footer><span></span><div class="row"><a class="button glb">GLB ↓</a><a class="button zip">hybrid-world ↓</a></div></footer></article>

@@ -1,6 +1,6 @@
 # Toposemantics · 空间语义 Alpha
 
-**Prerelease** · [实验预览 / Preview](https://styayur.github.io/V2Wpro/preview/toposemantics/) · [稳定入口 / Stable](https://styayur.github.io/V2Wpro/) · [中文手册](https://github.com/styayur/V2Wpro/blob/v0.10.0-alpha.1/docs/manual.zh-CN.md) · [English](https://github.com/styayur/V2Wpro/blob/v0.10.0-alpha.1/docs/manual.md) · [研究记录](https://github.com/styayur/V2Wpro/blob/v0.10.0-alpha.1/docs/toposemantics.md)
+**Prerelease** · [Alpha.1 下载 / Download](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0-alpha.1) · [后续 Alpha.2 预览 / Later Alpha.2 preview](https://styayur.github.io/V2Wpro/preview/toposemantics/) · [稳定入口 / Stable](https://styayur.github.io/V2Wpro/) · [中文手册](https://github.com/styayur/V2Wpro/blob/v0.10.0-alpha.1/docs/manual.zh-CN.md) · [English](https://github.com/styayur/V2Wpro/blob/v0.10.0-alpha.1/docs/manual.md) · [研究记录](https://github.com/styayur/V2Wpro/blob/v0.10.0-alpha.1/docs/toposemantics.md)
 
 完整解压离线包后打开 **Open.html**。按 B，从素材生成，选择「空间语义 · Alpha」。试用 examples/toposemantics/acadia.mp4 或 gallery.txt。复核来源、约束和未知项。按 E 重新编辑，等待地形加载完成再保存。导出工程时可能包含本地缩略图。Alpha 与稳定库分开，请保留原工程。
 

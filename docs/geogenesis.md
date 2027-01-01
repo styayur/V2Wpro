@@ -2,6 +2,8 @@
 
 [中文手册](manual.zh-CN.md) · [English manual](manual.md) · [开放生成器](../stream/README.md) · [可复制的工程](../examples/cases) · [验收目录](../evidence/geogenesis)
 
+本文记录 [0.9.0](https://github.com/styayur/V2Wpro/releases/tag/v0.9.0)。下方两个在线链接打开当前网站。复现当时的地貌与包摘要，请用该版离线包和源码。
+
 ## 设计边界
 
 v0.9.0 在 41882aea043bf94ec3b638f9b9f9ba2781309883 的巩固版本上开发。流式生成器仍以 220 米为区块边长。旧版三主题、WorldIR 1.0 和 2.0 的有限解释器及其历史 SHA-256 保留。0.8.0、0.8.1 的实际页面分别导出群岛 24757、织野 507816、天井 16838。导入和刷新后 GLB 长度与摘要均相同。参见[上上版](../evidence/geogenesis/import-080.json)和[上版](../evidence/geogenesis/import-081.json)。新建工程使用 0.9.0，版本不同会改变 GLB 头部。
@@ -75,7 +77,7 @@ Local Node 24 testing passed 133 cases, including the shared video input boundar
 
 ## Reproduction
 
-Use Node 24, npm ci, FFmpeg on PATH or FFMPEG, and Playwright Chromium. Set D3D=1 on the Windows hardware run. For Firefox use a compatible Playwright browser directory. Keep headroom for video encoding. The extended soak records measured displacement, active time and wall time separately. The 30-minute mixed measurement started on a candidate before the final art, entry and UI corrections. See verification/mixed.json for the exact app and worker digests. The shorter final run is separate. Hardware results are specific to the shared test machine. Physical iOS and Android and the optional eight-hour test remain unverified.
+Start in a fresh v0.9.0 checkout with LF line endings. Use Node 24, run `npm ci`, put FFmpeg on PATH or set FFMPEG, then run `npx playwright install chromium firefox`. Set D3D=1 on the Windows hardware run. For Firefox use a compatible Playwright browser directory. Keep headroom for video encoding. The extended soak records measured displacement, active time and wall time separately. The 30-minute mixed measurement started on a candidate before the final art, entry and UI corrections. See verification/mixed.json for the exact app and worker digests. The shorter final run is separate. Hardware results are specific to the shared test machine. Physical iOS and Android and the optional eight-hour test remain unverified.
 
 ```sh
 npm test

@@ -69,7 +69,7 @@ Chromium 160，960 × 600，Radeon 780M。下表是各分段帧间隔分位数�
 
 ## Reproduce
 
-Use Node 24, npm ci, npx playwright install chromium and local FFmpeg. Select new output paths. The Git checkout must retain LF for fixtures. Run the held split once after freezing settings. Do not optimize against it.
+Use a clean checkout of `v0.10.0-alpha.2` with Node 24, npm ci, npx playwright install chromium and local FFmpeg. Select new output paths. The Git checkout must retain LF for fixtures. Run the held split once after freezing settings. Do not optimize against it.
 
 ```sh
 npm test
@@ -88,4 +88,4 @@ node tools/soak.js dist continuous 3600 playtest/hour.json
 
 For the AMD run set D3D=1 and GEOGRAPHY=1. Unset D3D to force SwiftShader. Compare mixed 120 and mixed 35 respectively on matching hardware. The local edit benchmark alternates six paired rebuilds of the same output then runs 60 edits and a burst of 20. The measured interval starts at v2w.change and ends after the worker flush and next animation frame. Graph solving and synchronous validation are excluded. See [paired results](../evidence/fusion/paired.json) and [packet and heap readings](../evidence/fusion/ui.json).
 
-For the hosted game use [Skimmer #142](https://github.com/styayur/Skimmer-Scraper/pull/142) and see [the transport procedure](integration.md). Run stream-contact with estuary 8131 and 10000 m. Run stream-pilot with v2w091-estuary 8131 and v2w091-luminous-subterra 16838. Use BOOST_TURN=1 for silk-expanse 16838. In a disposable detached checkout only, run node tools/fusion-host.js CHECKOUT examples/fusion/basin/project.json NEW_DIST. Set FUSION_PROJECT to that same project and run node tools/stream-contact.js NEW_DIST snowmelt 8131 NEW_OUTPUT 1250. REAL_BOWL=1 enables browser time in tools/bowl-game.js. Point BOWL_FEEDBACK at the aligned results when replaying the bounded revision. Use node tools/rigid-070.js CHECKOUT NEW_JSON for the separate rigid probe.
+For the hosted game use [Skimmer #142](https://github.com/styayur/Skimmer-Scraper/pull/142) and see [the transport procedure](integration.md). Run stream-contact with estuary 8131 and 10000 m. Run stream-pilot with v2w091-estuary 8131 and v2w091-luminous-subterra 16838. Use BOOST_TURN=1 for silk-expanse 16838. In a clean, disposable Skimmer checkout at detached HEAD `d570d292abc00c86909fa1c418d4f0b598fd2482` only, run node tools/fusion-host.js CHECKOUT examples/fusion/basin/project.json NEW_DIST. Set FUSION_PROJECT to that same project and run node tools/stream-contact.js NEW_DIST snowmelt 8131 NEW_OUTPUT 1250. REAL_BOWL=1 enables browser time in tools/bowl-game.js. Point BOWL_FEEDBACK at the aligned results when replaying the bounded revision. Use node tools/rigid-070.js CHECKOUT NEW_JSON for the separate rigid probe.

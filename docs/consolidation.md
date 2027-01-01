@@ -63,6 +63,8 @@ The release evidence ZIP carries the two wall-clock logs in verification/long.js
 Jielliuq v0.6.0 at aeb4f32d3634fa521d2eb2b1e4ff6791c41c489a, archive SHA-256 1d2501f501394562e74790c40e482bc3c78dce3a53d45a2bf958c65a504254ec. Skimmer-Scraper 0.17.0 source 84c9f6e8201387e9d1481d5391152d2a30a4057f. Its regular build retains its own engine policy. The Morphogenesis experiment ships separately. The test archive has SOURCE_REVISION.json and no .git. Neither associated checkout nor its branch, official assets or deployment was modified. The MIT runtime does not bundle Jielliuq.
 
 ```sh
+# Run in a clean checkout of v0.8.1.
+node -e "require('node:fs').mkdirSync('.v2w', {recursive:true})"
 npm pack ./stream --pack-destination .v2w
 MORPH_PROBES=1 node tools/joint.js HOST HOST/vendor/jielliuq-0.6.0.tgz .v2w/v2w-stream-0.8.1.tgz
 node tools/flight-roundtrip.js HOST/dist
@@ -92,4 +94,4 @@ For the isolated rigid trial, verify the seven [Jielliuq 0.7.0-alpha.1 assets](h
 
 ### 证据归属
 
-V2Wpro 生成的世界与本仓测试工具沿用 MIT。Skimmer 游戏画面、诊断和运行观测请结合 [对应源码](https://github.com/styayur/Skimmer-Scraper/tree/84c9f6e8201387e9d1481d5391152d2a30a4057f) 和 AGPL-3.0-only 条款使用。证据包内附宿主许可证和无修改上游的构建方法。实验构建标记 dirty，隔离插件源码随 V2Wpro 发布。官方 Jielliuq Agent 示例依据 [同版源码](https://github.com/styayur/Jielliuq/tree/5b3446b598d82a531770d4fb7c663eac19794fd3) 与其许可证复现。未将关联仓库的运行库编入主站。
+0.8.1 的测试工具沿用 MIT。使用生成的世界时，请另行核对各项素材的授权。后续版本的程序与素材适用范围见[授权说明](../LICENSING.md)。Skimmer 游戏画面、诊断和运行观测请结合 [对应源码](https://github.com/styayur/Skimmer-Scraper/tree/84c9f6e8201387e9d1481d5391152d2a30a4057f) 和 AGPL-3.0-only 条款使用。证据包内附宿主许可证和无修改上游的构建方法。实验构建标记 dirty，隔离插件源码随 V2Wpro 发布。官方 Jielliuq Agent 示例依据 [同版源码](https://github.com/styayur/Jielliuq/tree/5b3446b598d82a531770d4fb7c663eac19794fd3) 与其许可证复现。未将关联仓库的运行库编入主站。

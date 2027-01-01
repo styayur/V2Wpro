@@ -1,6 +1,6 @@
 # V2Wpro v0.9.0 · Geogenesis / 地貌创生
 
-[打开创作空间](https://styayur.github.io/V2Wpro/) · [中文手册](https://github.com/styayur/V2Wpro/blob/v0.9.0/docs/manual.zh-CN.md) · [Field manual](https://github.com/styayur/V2Wpro/blob/v0.9.0/docs/manual.md)
+[当前站点](https://styayur.github.io/V2Wpro/) · [0.9.0 离线包 / Offline build](https://github.com/styayur/V2Wpro/releases/tag/v0.9.0) · [中文手册](https://github.com/styayur/V2Wpro/blob/v0.9.0/docs/manual.zh-CN.md) · [Field manual](https://github.com/styayur/V2Wpro/blob/v0.9.0/docs/manual.md)
 
 ## 中文
 

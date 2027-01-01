@@ -18,7 +18,7 @@
 
 ## 二、重建基线
 
-核查三个主目录、远端引用、分支、其他工作树、冻结测试和旧实验文件。仅在三个独立的 codex/morphogenesis-lab 工作树施工。另以分离 HEAD 检出原版 V2Wpro 作为 Jielliuq 既有验收输入，未修改其他开发工作树。主目录的非主干分支和滞后状态均保留。
+核查三个主目录、远端引用、分支、其他工作树、冻结测试和旧实验文件。仅在三个独立的 codex/morphogenesis-lab 工作树中开展实验。另以分离 HEAD 检出原版 V2Wpro 作为 Jielliuq 既有验收输入，未修改其他开发工作树。主目录的非主干分支和滞后状态均保留。
 
 |仓库|接手时主目录 HEAD|接手时研究 HEAD|重新核实的 origin/main|
 |---|---|---|---|
@@ -41,7 +41,7 @@ Skimmer 从原研究分支恢复工作树并快进，#111 的深度附件改动�
 
 - 配方 SHA-256 为 `0732c41685ea8be8abab4fdadf697d9242dabf59b3f1025fb480e52c19b7fac7`。源清单见 lab/export/package.js，换行归一化后计算。每个包的配方旁证另记方法、实际参数和种子。
 - Jielliuq SOURCE 为 `d1c9a28f7f8313c48f32f0ab2a44c5ec5c88fe10f796574639d1d3a777f11a30`。安装包 SHA-256 为 `15c4716161f8cde397a16ec1a8bbc6923e02a564674a04aa4405b2cfe0c023f4`，与 Skimmer 已内置的 0.6.0-alpha.1 相同。
-- Windows 10.0.26300 x64，AMD Ryzen 7 H 255 w/ Radeon 780M Graphics，PowerShell 7.7.0，Git 2.56.1.windows.2，Node 24.24.0，npm 11.21.3，Python 3.15.2，FFmpeg 2024-11-28-git-bc991ca048，Three.js 0.187.0。生成端使用 Playwright 1.66.0和 Chromium 160.0.8195.19，游戏和运动仓库使用 Playwright 1.65.1，游戏浏览器为 Chromium 159.0.8154.6。图形取证用 ANGLE SwiftShader。
+- Windows 10.0.26300 x64，AMD Ryzen 7 H 255 w/ Radeon 780M Graphics，PowerShell 7.7.0，Git 2.56.1.windows.2，Node 24.24.0，npm 11.21.3，Python 3.15.2，FFmpeg 2024-11-28-git-bc991ca048，Three.js 0.187.0。生成端使用 Playwright 1.66.0 和 Chromium 160.0.8195.19，游戏和运动仓库使用 Playwright 1.65.1，游戏浏览器为 Chromium 159.0.8154.6。图形取证用 ANGLE SwiftShader。
 
 ## 三、实验设计
 
@@ -180,7 +180,7 @@ Chromatic Foundry 等待独立的纵向井道和穿越规则，Paradox 等待连
 |V2Wpro|85 项测试通过，25 个协议与世界指纹匹配。构建、许可证、npm audit、evaluate、既有三世界评估与 canopy 300 秒耐久通过|
 |Jielliuq|55 项单元、构建、Agent、Gallery、两个既有发行世界验证通过。冻结宿主四套原始测试及源码映射各 59 项通过。安装包字节复核通过|
 |Skimmer|typecheck 和 build 通过。380 项单元通过，1 项跳过。21 个发行脚本测试通过。首次 e2e 81/82，未提交时来源元数据为 dirty。提交后干净重建，完整 82/82 通过。两轮重写的历史证据均备份后恢复原文件|
-|联合研究|所有包通过生产协议与几何测量，核对运动与浏览器身份。研究失败保留。人工、真实 GPU、跨操作系统与正式资格待做|
+|联合研究|所有包通过生产协议与几何测量，核对运动与浏览器身份。研究失败保留。人工、真实 GPU、跨系统运动轨迹与正式资格待验证。三平台导出对照见第四节|
 
 **必须保留的阻塞项**
 
@@ -200,7 +200,7 @@ Chromatic Foundry 等待独立的纵向井道和穿越规则，Paradox 等待连
 |6|截图与飞行|同分支 Skimmer-Scraper 的 acceptance/morphogenesis-lab，外部保留逐步日志和视频|
 |7|三仓集成|生产端 lab/export、Jielliuq 的 verification/lab-flight.mjs、Skimmer-Scraper 的 src/ui/LabImport.ts 与 src/world/hybrid|
 |8|自动化测试|test/lab-*.test.js、Jielliuq 的 tests/unit/lab-flight.test.ts 与 verification/lab-downstream.test.ts、游戏的 tests/unit/labPackage.test.ts 和 scripts/lab-*.mjs|
-|9|GitHub PR 与 CI|已推送同名研究分支，三个 PR 均以 Draft 创建。各仓库的 GitHub Actions 检查见 [V2Wpro #17](https://github.com/styayur/V2Wpro/pull/17/checks)、[Jielliuq #9](https://github.com/styayur/Jielliuq/pull/9/checks) 和 [Skimmer-Scraper #120](https://github.com/styayur/Skimmer-Scraper/pull/120/checks)。本次仅发布研究分支，未合并或部署。|
+|9|GitHub PR 与 CI|已推送同名研究分支，三个 PR 均以 Draft 创建。各仓库的 GitHub Actions 检查见 [V2Wpro #17](https://github.com/styayur/V2Wpro/pull/17/checks)、[Jielliuq #9](https://github.com/styayur/Jielliuq/pull/9/checks) 和 [Skimmer-Scraper #120](https://github.com/styayur/Skimmer-Scraper/pull/120/checks)。撰写时仅发布研究分支。三项 PR 后来均以未合并状态关闭。此处记录不涉及后续版本的部署。|
 |10|完整中文报告|本文和 [复现步骤](../README.md)|
 |11|下一版建议|优先人工评审群岛 16838，扩展到 80190、507816。先解决正式运动验收与失败案例再考虑发布|
 

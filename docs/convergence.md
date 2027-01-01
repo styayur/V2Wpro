@@ -1,8 +1,6 @@
-# Convergence 0.10
+# Convergence 0.10 开发与验证手册
 
-See [the SDK](sdk.md) for the static flight region, migration, replay and limits. 下文保留 Beta.1 历史数据。当前接口、迁移与飞行区范围见[接入指南](sdk.md)。
-
-# Convergence 开发与验证手册
+See [the SDK](sdk.md) for the static flight region, migration, replay and limits. 下文保留 Beta.1 历史数据。0.10 的接口、迁移与飞行区范围见[接入指南](sdk.md)。
 
 ## 边界与迁移
 
@@ -48,7 +46,13 @@ node tools/convergence-soak.js dist playtest/endurance 28800
 
 首轮长测在 900 秒后中止。第 61 段从 (2030, 780, −2675) 水平出发，复现实验在 (1546.50, 780, −3528.37) 附近记录到 18 帧碰撞拦截。新长测将定高航线设为 1250 米，保持原始地形、速度、碰撞检测和零碰撞断言，从零开始计时。它检验流式调度和资源寿命。贴面、地下与障碍复飞另测。samples.jsonl 的 wallSeconds 为累计时间，interval 为相邻采样间隔，elapsed 为单段运动实测时间。
 
-下载 Alpha.3 证据包并解压，可从 verification/frozen 读取原 28 条软约束的输入图与 replay.mjs。运行 Get-Content ./verification/frozen/replay.mjs -Raw | node --input-type=module - ./verification/frozen playtest/paired.json 复查同组改善。未经配准的 cross input 在当前产品入口拒绝。保留静态图用于对照，不能据此认定不同照片属于同一地点。
+下载 Alpha.3 证据包并解压，可从 verification/frozen 读取原 28 条软约束的输入图与 replay.mjs。核对归档摘要，检查脚本内容后，在可信的独立检出目录中用 PowerShell 复查同组数据。确认输出路径尚未使用。
+
+```powershell
+Get-Content ./verification/frozen/replay.mjs -Raw | node --input-type=module - ./verification/frozen playtest/paired.json
+```
+
+未经配准的 cross input 在当前产品入口拒绝。保留静态图用于对照，不能据此认定不同照片属于同一地点。
 
 语义核验逐项比对重新编译后的地形规则，包括起伏、侵蚀与河道参数。仅修改雾度、光照等外观参数不改变几何。工程在规则层改动地形后可以打开，但必须恢复匹配的地形或重新编译语义图，才能基于原证据进行空间查询。
 

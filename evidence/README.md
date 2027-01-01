@@ -14,4 +14,4 @@ The clip's repeated arch, cool sky and warm accent carry through. The engine add
 
 The local report identifies browser, renderer, sample count and viewport. Each world is driven through at least two chunk boundaries. The runner asserts that its Space input changes altitude, FOV or forward displacement as appropriate. The measured runs are short and use software WebGL. Frame rate depends on display cadence, viewport, renderer and load. Heap estimates are coarse browser readings. CI repeats these tests on Linux and uploads its own screenshots, recordings and JSON.
 
-The release also includes a second browser run against the public Pages URL and a ready-to-serve static site. Unzip the site, start an HTTP server in its root (for example `python -m http.server 8000`) and open localhost:8000. Release recordings use WebM.
+The historical release also includes a second browser run against the public Pages URL and a ready-to-serve static site. Unzip the site, start an HTTP server in its root (for example `python -m http.server 8000 --bind 127.0.0.1`) and open http://127.0.0.1:8000/. Release recordings use WebM.

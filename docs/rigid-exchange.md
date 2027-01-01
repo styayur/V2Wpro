@@ -1,6 +1,6 @@
 # Migration Deck
 
-Run `node tools/export-rigid.js migration.json 8131` at reference tick 0.
+Choose an unused output path. The exporter overwrites its destination. Run `node tools/export-rigid.js migration.json 8131` to generate the deck at reference tick 0.
 The optional v2w-rigid/1 file accompanies WorldIR 2 and v2w-stream/1.
 The compiler emits the ribbon, both aprons, two markers and a crossing ferry.
 Positions use right-handed Y-up metres. Indexed local triangles for display and collision
