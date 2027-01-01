@@ -41,19 +41,52 @@ function visit(d){
   check(nat(d?.tick)&&nat(d.count,4294967295)&&d.count>0,'visit');
   return {...cell(d),tick:d.tick,count:d.count};
 }
+// A portable flight policy can be tried against a different terrain. It
+// records station Z rather than odometer distance, which changes with bank.
+function readPilot(p){
+  check(p&&Number.isFinite(p.wing)&&range(Math.abs(p.wing),24,96)&&range(p.lead,.75,3)&&
+    range(p.speed,20,95)&&range(p.drop,2,14)&&Array.isArray(p.avoid)&&p.avoid.length<=4&&
+    Array.from(p.avoid).every(z=>range(z,-1300,180)),'pilot');
+  return {wing:p.wing,lead:p.lead,speed:p.speed,drop:p.drop,avoid:p.avoid.slice()};
+}
+// Return an aim point, never an instruction to jump to an unchecked position.
+// Use the strongest local attenuation. Multiplying overlapping failures can
+// collapse a whole pass onto the centreline.
+export function pilotTarget(input,z,policy){
+  const a=readAtlas(input),p=readPilot(policy);
+  check(range(z,-1600,180)&&p.speed<=a.rules.designSpeed,'target');
+  const t=Math.min(1,(180-z)/520),target=atlasPath(a)(z);
+  const gain=p.avoid.reduce((g,station)=>{
+    const u=(z-station)/(1.6*p.lead*p.speed);
+    return Math.min(g,1-.84*Math.exp(-.5*u*u));
+  },1);
+  target[0]+=p.wing*t*t*(3-2*t)*gain;
+  target[1]-=p.drop*t*gain;
+  return target;
+}
 function flight(d,atlas){
   check(d&&atlas.seed===d.seed&&atlas.theme===d.theme&&strategies.includes(d.strategy)&&
     nat(d.samples)&&d.samples>0&&range(d.elapsed,0,1e9)&&range(d.distance,0,1e12)&&
     range(d.meanSpeed,0,1e4)&&range(d.peakBank,0,2*Math.PI)&&range(d.nearFraction,0,1)&&
     nat(d.impacts)&&nat(d.passed)&&range(d.peakHeight,-1e6,1e6),'flight');
   const {theme,seed,strategy,samples,elapsed,distance,meanSpeed,peakBank,nearFraction,impacts,passed,peakHeight}=d;
-  return {theme,seed,strategy,samples,elapsed,distance,meanSpeed,peakBank,nearFraction,impacts,passed,peakHeight};
+  const result={theme,seed,strategy,samples,elapsed,distance,meanSpeed,peakBank,nearFraction,impacts,passed,peakHeight};
+  if(Object.hasOwn(d,'pilot')){
+    check(strategy==='glide','pilot mode');
+    result.pilot=readPilot(d.pilot);
+    if(impacts){
+      check(range(d.impactZ,-1300,180),'impact station');
+      result.impactZ=d.impactZ;
+    }
+  }
+  return result;
 }
 // Preserve short, unusual low passes as well as long successful routes.
 // Compare progress only within one behaviour cell. Keep collisions in a
 // separate cell so a corrected route cannot erase its counterexample.
 function niche(d){
-  return [d.strategy,d.nearFraction>.75?2:d.nearFraction>.25?1:0,d.peakBank>.65,!!d.impacts,d.meanSpeed>95].join('/');
+  return [d.pilot?'wharf':d.strategy,d.nearFraction>.75?2:d.nearFraction>.25?1:0,d.peakBank>.65,
+    !!d.impacts,d.pilot?d.pilot.wing>0:d.meanSpeed>95].join('/');
 }
 function history(d){
   check(d&&['zone','style'].includes(d.kind),'edit');
@@ -135,7 +168,7 @@ export function reviseAtlas(input,event){
   }else if(event.kind==='flight'){
     const record=flight(event.flight,a),old=a.archive.find(d=>niche(d)===niche(record));
     const quality=d=>d.passed*5+Math.log1p(d.distance)-Math.log1p(d.impacts);
-    if(!old||quality(record)>quality(old))
+    if(old?quality(record)>quality(old):a.archive.length<72)
       out.archive=[...a.archive.filter(d=>niche(d)!==niche(record)),record];
   }else if(event.kind==='zone'||event.kind==='style'){
     const loc=cell(event),next=event.clear===true?null:event.kind==='zone'?zone(event):style(event);
