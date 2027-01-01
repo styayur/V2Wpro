@@ -124,6 +124,42 @@ ray lengths plus the depth prior. Its off-diagonal is −p·q. This is a
 regularized geometric estimate and supplies no calibrated uncertainty
 interval. Uncorrected held data still determine eligibility.
 
+## Final six-pair comparison
+
+[Run 53104509170](https://github.com/styayur/V2Wpro/actions/runs/53104509170)
+at [56d95cb](https://github.com/styayur/V2Wpro/tree/56d95cba1bfeefc84e0f1763926562e639a6fe46)
+used the same camera solver and 0.15 SDK as this importer.
+[Measurements](overlap-results.md) include each older method, all
+admissions, additional rotation stress cases and all negative controls.
+Use the `estimated-pair-aggregates` ZIP from that run. Its SHA-256 is
+`e44e51f58065581c35b5a385a8688293aab327d1e5c38dccd5da14a20f8e6de1`.
+
+```sh
+python experiments/summarize-overlap.py estimated-pair-aggregates.zip | cmp - experiments/overlap-results.md
+```
+
+The default free fit admitted five of six original pairs with editable
+overlap. On weak +0.48, direct probes reduced the maximum rotation
+spread from 20.62° to 4.87° but kept only 9/26 held matches. The solver
+still abstained. The same probes improved the analytic regression, so
+a clean depth study alone would give an optimistic impression.
+
+The explicit `--adaptive` strategy admitted 6/6 poses and 6/6 native-grid
+imports. Global scaling alone gave 5/6 imports. On every original weak
+pair, all four folds chose the zero-rotation explanation. The test
+cameras actually translate without rotating, which favours this prior.
+The rich pairs reused unconstrained multi-start. Median raw position
+error was 0.0278, maximum 0.1066 and maximum rotation error 0.3205°.
+The rich −0.48 local field restored two links here, compared with one
+in the preceding run. Counts at patch boundaries can vary between CPU
+runs. There is no evidence that all six poses recover metric scale.
+
+Both free surface refinement and adaptive fitting abstained on the two
+weak rotated stress cases, admitted the two rich ones and rejected all
+six negative controls. A hard parallel assumption admitted none of the
+four rotations. This is a development regression on the same six pairs
+used to inspect failures. Generalization to unseen data remains unmeasured.
+
 ## Evidence and refusal
 
 A reciprocal SIFT match is refined by bidirectional optical flow and
