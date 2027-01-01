@@ -1,11 +1,14 @@
 import test from 'node:test';
+import {isDeepStrictEqual} from 'node:util';
 import assert from 'node:assert/strict';
-import {makeAtlas,readAtlas,reviseAtlas,atlasIdentity,pilotTarget,flyCourse,evolveCourse} from 'v2wpro';
+import {makeAtlas,readAtlas,reviseAtlas,atlasIdentity,pilotTarget,flyCourse,evolveCourse,runCourse} from 'v2wpro';
 
 test('replay paired transfers on both terrains, retaining the failure and independent policies',()=>{
   const a=makeAtlas('highport',66107);
   const report=evolveCourse(a,2),first=report.generations[0];
   const donor=report.donors.at(-1);
+  assert(report.donors[0].flight.impacts);
+  assert(donor.flight.pilot.avoid.includes(report.donors[0].flight.impactZ));
   assert.equal(donor.status,'FINISHED');assert.notEqual(donor.atlas.theme,a.theme);
   assert.equal(first.admitted,true);
   assert.equal(first.trials[0].status,'IMPACT');
@@ -22,13 +25,17 @@ test('replay paired transfers on both terrains, retaining the failure and indepe
       assert(t.status==='FINISHED'&&t.exposure>=.18);
     assert.deepEqual(flyCourse(t.atlas,'glide','station',t.flight.pilot).flight,t.flight);
   }
+  const overrun=report.generations[1].trials.find(t=>t.origin==='opposite');
+  assert.equal(overrun.status,'FINISHED');
+  assert.equal(overrun.terminal.after,'IMPACT');
+  assert(!report.atlas.archive.some(f=>isDeepStrictEqual(f.pilot,overrun.flight.pilot)));
   const b=readAtlas(JSON.parse(JSON.stringify(report.atlas)));
   assert.notEqual(atlasIdentity(a),atlasIdentity(b));
   assert.equal(atlasIdentity(reviseAtlas(b,{kind:'undo'})),atlasIdentity(a));
   assert(b.archive.some(t=>t.pilot&&t.impacts));
   assert(b.archive.some(t=>t.pilot&&!t.impacts));
   const resume=evolveCourse(b,1);
-  assert(b.archive.some(t=>JSON.stringify(t.pilot)===JSON.stringify(resume.generations[0].trials[0].flight.pilot)));
+  assert(b.archive.some(t=>isDeepStrictEqual(t.pilot,resume.generations[0].trials[0].flight.pilot)));
 });
 test('unknown or degenerate controllers cannot be imported from a donor history',()=>{
   const a=makeAtlas('strait',56791);
@@ -48,4 +55,18 @@ test('unknown or degenerate controllers cannot be imported from a donor history'
   const b=evolveCourse(a,1);
   assert.equal(b.generations[0].different,false);
   assert.equal(atlasIdentity(a),atlasIdentity(b.atlas));
+});
+
+test('the 9.31 m odometer difference is not a shift of the obstacle at the finish',()=>{
+  const {atlas}=runCourse(makeAtlas('highport',66107),6,'count').trials[5];
+  const [a,b]=['count','progress'].map(mode=>flyCourse(atlas,'glide',mode));
+  assert(a.flight.distance-b.flight.distance>9);
+  for(const t of [a,b]){
+    assert.equal(t.status,'IMPACT');
+    assert.equal(t.terminal.through,'OPEN');
+    assert.equal(t.terminal.after,'IMPACT');
+    assert(t.terminal.hit[0]>.54&&t.terminal.hit[1]<.56);
+    assert(t.terminal.margin>.54&&t.terminal.margin<.55);
+  }
+  assert.deepEqual(a.terminal.hit,b.terminal.hit);
 });

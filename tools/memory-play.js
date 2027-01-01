@@ -60,7 +60,18 @@ try{
   row.flights=course.trials.map(t=>({status:t.status,strategy:t.flight.strategy,passed:t.flight.passed}));
   assert.equal(course.trials.length,3);assert.deepEqual(row.flights.map(f=>f.strategy),['manual','guide','glide']);
   await click('take-trial-1');await ready();row.archive=(await atlas()).archive.length;
-  assert(row.archive>=2);await click('back');await click('exchange');
+  assert(row.archive>=2);
+  await click('flight-lab > summary');await click('run-evolution');
+  await page.locator('#save-evolution').waitFor();
+  const evolution=JSON.parse(await download('save-evolution'));
+  assert.equal(evolution.generations.length,2);
+  row.transfer=evolution.generations.map(g=>({admitted:g.admitted,selected:g.selected,
+    trials:g.trials.map(t=>[t.origin,t.status])}));
+  assert(row.transfer[0].trials.some(([origin])=>origin==='transfer'));
+  await click('apply-evolution');await ready();
+  assert.deepEqual((await atlas()).archive,readAtlas(evolution.atlas).archive);
+  assert((await atlas()).archive.some(t=>t.pilot));
+  await click('back');await click('exchange');
   const project=readProject(JSON.parse(await download('export')));
   const bytes=await download('export-region');
   assert(bytes.equals(flightRegion(project).bytes));row.exportBytes=bytes.length;
@@ -82,7 +93,38 @@ try{
   await page.screenshot({path:out+'/repair.jpg',quality:89});
   const plan=JSON.parse(await download('save-repair'));
   row.repair=parseTidalRepair(plan,'snowmelt',8131);
-  assert.deepEqual(row.repair,study.repair);assert.deepEqual(row.errors,[]);
+  assert.deepEqual(row.repair,study.repair);
+  row.tube=study.tube;
+  assert.equal(row.tube.margin,.12);assert.equal(row.tube.challenge.witness.tick,589);
+  await click('apply-repair');
+  const corridor=await download('save-active-glb');
+  assert.equal(corridor.toString('ascii',0,4),'glTF');
+  const header=b=>JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));
+  assert.deepEqual(header(corridor).extras.rules.edits,plan.edits);
+  await click('undo-repair');
+  const original=await download('save-active-glb');
+  assert.deepEqual(header(original).extras.rules.edits,[]);
+  assert(!corridor.subarray(28+corridor.readUInt32LE(12)).equals(original.subarray(28+original.readUInt32LE(12))));
+  await page.reload();await ready();await click('actions');await click('tidal-replay');
+  await click('redo-repair');
+  assert.deepEqual(JSON.parse(await download('save-active-repair')),plan);
+  assert(corridor.equals(await download('save-active-glb')));
+  row.tidalUndo=true;
+  await page.locator('#active-rib').scrollIntoViewIfNeeded();
+  await page.screenshot({path:out+'/applied.jpg',quality:89});
+  // Synthetic continuation of the recorded intent. Actual reflight
+  // evidence comes separately from the running downstream client.
+  const old=JSON.parse(readFileSync('examples/tidal/snowmelt-original-flight.json'));
+  const patched={...old,format:'v2w-tidal-flight/2',generator:'v2w-stream/0.15.0',repair:plan,opening:0,
+    positions:[...old.positions.slice(0,589),old.attempts[0].target],impacts:[],attempts:[],events:[]};
+  await page.locator('#repair-files').setInputFiles({name:'synthetic-reflight.json',mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify(patched))});
+  await click('solve-repair');await page.locator('#reflight-result').waitFor();
+  const checked=JSON.parse(await download('save-repair-study'));
+  assert.equal(checked.trials.length,1);assert.deepEqual(checked.repair,plan);
+  assert.equal(checked.trials[0].status,'NO_CONTACT');assert.equal(checked.revision,null);
+  row.syntheticReflight=checked.trials[0];
+  assert.deepEqual(row.errors,[]);
   writeFileSync(out+'/browser.json',JSON.stringify(row,null,2)+'\n');
 }catch(e){
   console.error(await page.locator('#notice').textContent(),await page.locator('#menu').innerText());

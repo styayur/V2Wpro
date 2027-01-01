@@ -78,13 +78,44 @@ Reproduce [the measurements](../evidence/memory/atlas.json) with `node experimen
 
 The control arm reduces lateral range and speed and lengthens look-ahead as distinct failed niches accumulate. Glass Strait stalled at 927.01 m for three successive attempts. The adopted controller also attenuates the lateral and downward targets near each retained failure. Multiply by 1−0.8 exp(−τ²/2) with τ = (s + vL − sᵢ)/(2vL). Here s is accumulated distance, L is look-ahead in seconds, v is the commanded speed and sᵢ is a past failure distance. This lets a low pilot cross the earlier contact zone and try a later approach. A first implementation returned UNKNOWN for Glass Strait when one half of a chord reached the recursion limit. Probing the other half found a point within the hull radius. The regression test checks the point directly against the original triangles. Highport’s second failure moved from 1332.28 to 1322.97 m with progress feedback. The small sample cannot establish general superiority.
 
-The 72 possible archive cells separate three pilots, three near-surface fractions, two bank bands, hit versus no hit, and two speed bands. Within a cell, prefer more gates, then favour travel and penalize contacts through 5 × gates + log(1 + distance) − log(1 + impacts). A longest-only record loses either the counterexample or the alternate policy. After 270 distinct visits, 256 were retained and the vertex, colour, span and metadata arrays matched a fresh deserialization at cell (44,123,561, −45,123,603) in each world. This is a regenerated return test. It does not simulate flying across all intervening tiles.
+The original 72 possible archive cells separate three pilots, three near-surface fractions, two bank bands, hit versus no hit, and two speed bands. Within a cell, prefer more gates, then favour travel and penalize contacts through 5 × gates + log(1 + distance) − log(1 + impacts). A longest-only record loses either the counterexample or the alternate policy. After 270 distinct visits, 256 were retained and the vertex, colour, span and metadata arrays matched a fresh deserialization at cell (44,123,561, −45,123,603) in each world. This is a regenerated return test. It does not simulate flying across all intervening tiles.
 
 The default Shipwright Bay forecast gave a guaranteed collision on immediate entry. A one-second shift left 8.51 m of estimated conservative moving clearance with the same static geometry. A one-second forecast horizon remained UNKNOWN. The sphere is a synthetic crossing for sensitivity analysis. The public [Tidal trace](../examples/tidal/snowmelt-original-flight.json) tests an actual recorded contact separately.
 
 以上三种地图每种策略运行 12 轮，各含 4 次低空尝试。对照只按已观察的失败类型数减小侧向幅度与速度并延长前瞻，琉璃海峡有三次停在 927.01 米。采用的反馈还按既往失败进度调整侧向和下降目标，系数为 1−0.8 exp(−τ²/2)，其中 τ = (s + vL − sᵢ)/(2vL)。s 是当前里程，v 为指令速度，L 是前瞻秒数，sᵢ 是过去撞击里程。该方法使琉璃海峡低空完成数由 0 增至 2，琥珀山港的第二次失败却提前约 9 米。后续地图随历史变化，比较的是完整循环。样本不足以论证普遍优越性，更不能推断真人驾驶成功率。
 
 初版遇到前半弦接近相切就保留未知，漏掉后半弦的真实撞点。修订后在琉璃海峡 463.34 米处发现接触，测试直接以原始三角面复核。档案按策略、贴近比例、滚转、是否撞击与速度分格，仅在同格内按通过门数、里程和接触次数取舍。保留 270 次不同区块访问中的最近 256 个，三个世界在 (44123561, −45123603) 处经序列化并重新生成后逐项一致。该实验验证的是离返重建，未连续飞越其间所有区块。默认移动球为人为设计的交会压力测试，真实历史撞击另用[潮汐记录](../examples/tidal/snowmelt-original-flight.json)验证。
+
+## Transfer and evolve / 迁移与演化
+
+Choose **Genesis → Flight studies → Transfer & evolve** to compare the current district with one proposed from the pilot's failure location or a later approach. Optionally load an exported atlas as a donor. With no file the worker uses another coastal theme and seed. Save the paired trials, then **Apply terrain & policies** and export the atlas to continue. Studio undo returns to the previous map and archive. Local undo reverses a terrain edit only. A stored strategy is a hint and needs fresh testing after any geometry change.
+
+在「生成规则 → 飞行实验 → 迁移与演化」比较原街区和提案。可导入另一份世界记忆作为策略来源，留空时自动选择不同主题和种子。保存对照记录后点击「应用地形与策略」，导出世界记忆便可接续。工作台撤销同时恢复地图与档案，局部撤销只改变地形。世界改变后须重新验证已存策略。
+
+```js
+import {makeAtlas, evolveCourse, flyCourse, pilotTarget} from 'v2wpro'
+const map = makeAtlas('highport', 66107)
+const run = evolveCourse(map, 2)
+const t = run.generations[0].trials.find(t => t.origin === 'transfer')
+if (t) {
+  const replay = flyCourse(t.atlas, 'glide', 'station', t.flight.pilot)
+  console.log(replay.status, replay.terminal, pilotTarget(t.atlas, -100, t.flight.pilot))
+}
+```
+
+Each generation evaluates identical policies on both geometries. The source pilot is retested in its home world. On failure, record its actual Z station and attenuate the wharf excursion nearby. Aiming at station z, use the smallest gain 1 − 0.84 exp[−(z − zᵢ)² / (2(1.6 Lv)²)] among up to four separated contacts on the same bank, with lead L and speed v. Taking the minimum avoids multiplying similar penalties into a permanent return to the centreline. Transfer the first qualifying source policy unchanged. Keep a fixed +48 m lateral policy as a control.
+
+A qualifying finish needs at least 18% of recorded samples both 24 m off the centreline and 2 m below it, a clear exact finish, and a clear additional 10 m along negative Z at the final velocity. The runout is a geometric probe. A new district must produce a measurable paired difference in status, travel beyond a hull diameter, or near-surface fraction above two percentage points. It must keep every tested qualifying pilot, offer at least one qualifying solution, and have either solutions on both banks or an observed impact. Unknown trials do not enter the archive. New low-pass cells separate left from right instead of the original speed band. They share a total capacity of 72 cells with earlier flights. At capacity only an existing niche can improve. The editor runs two generations. The SDK supports one to four at a time. This is bounded search with reusable local memory.
+
+每代在原地形和候选地形上逐一复用同一控制器。先在来源世界复核，记录同侧实际撞点的 Z 坐标，合并邻近站位，将最多四个局部衰减中最强的一个用于目标偏移。通过后将原策略直接迁入目标地图，与右偏 48 米固定策略比较。合格飞行要求低空侧飞占比至少 18%，通过终点且保持末速度沿纵向再延伸 10 米也能通过。新街区须改变试飞结果、改变超过一个机体直径的里程或改变超过两个百分点的近地比例。同时保留既有合格策略，至少一种方案能完成，并出现两岸不同解法或一次确证撞击。新增档案按左右岸区分，与原有档案共用 72 格上限。编辑器执行两代，SDK 每次一至四代，可保存接续。该搜索尚未实现持续开放式训练。
+
+### Why Amber Heights appeared to fail 9.31 m earlier / 琥珀山港复核
+
+Run `node experiments/wharf.mjs` for the [paired evidence](../evidence/memory/wharf.json). On the same second low-pass proposal at 55.9 m/s, the historical count and progress policies both hit on the final whole chord. Their last fully completed samples were 1332.2833 and 1322.9667 m. At the exact finish plane Z = −1140 m, the lengths were 1332.7192 and 1326.7399 m. Different paths explain 5.9793 m, and the two unfinished sample intervals explain another 3.3374 m. Both finished with a 0.5434 m surface margin, then first touched within 0.5487–0.5494 longitudinal metres after the gate. Station attenuation alone reached the same obstruction. The old IMPACT result remains visible, with separate terminal and runout checks.
+
+Using the three bundled seeds and the next seed for each theme, each at 59.15 m/s, five source policies qualified and four finished on the recipient with a clear runout. On Shipwright Bay 8132 the transferred pilot hit at 522.49 m. For Amber Heights 66108 the donor failed its own runout. The memory-free +48 m control cleared all six original maps. Four of twelve proposed districts were accepted. On Amber Heights 66107 the first accepted variant extended the incumbent from 453.48 m to 660.51 m and still ended in impact. The transfer supplied an additional feasible route. These results show distinct solutions and negative transfer. They do not establish superiority over the fixed control.
+
+固定同一地形与 55.9 米/秒，原两种策略都在最后一条完整采样弦接触。两条实际路线到终点的弧长相差 5.9793 米，采样相位另带来约 3.3374 米的差值。两者过终点时余量都是 0.5434 米，沿当前速度继续约 0.549 米即触面。仅按站位衰减仍会碰到同一处，原撞击结论保留。另取三种地形的内置种子及相邻种子，在统一 59.15 米/秒下有五条来源策略通过本地筛选，四条迁移后成功。造船湾 8132 迁入后于 522.49 米碰撞，琥珀山港 66108 的来源策略未通过末端延伸段。固定右偏 48 米的对照在六张原图全部通过。十二个提案中四个被接纳。迁移可提供其他可行路线，同时也发生了负迁移，不能据此断言比固定策略更优。
 
 ## Method sources / 方法来源
 

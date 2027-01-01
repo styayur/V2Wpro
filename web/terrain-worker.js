@@ -1,6 +1,7 @@
 import {ChunkedWorldAdapter} from 'jielliuq/three';
 import {repairTidalFlights} from '../stream/repair.js';
-import {planPassage,runCourse} from '../src/course.js';
+import {studyTidalFlight} from '../stream/study.js';
+import {planPassage,runCourse,evolveCourse} from '../src/course.js';
 import {transect} from '../src/transect.js';
 import {packet} from '../src/landscape.js';
 import {tileBounds} from '../src/tile-index.js';
@@ -9,7 +10,9 @@ self.onmessage=({data})=>{
     if(data.experiment){
       const {kind,traces,options,atlas,obstacles}=data.experiment;
       if(kind==='tidal')self.postMessage({result:repairTidalFlights(traces,ChunkedWorldAdapter,options)});
+      else if(kind==='reflight')self.postMessage({result:studyTidalFlight(traces[0],ChunkedWorldAdapter)});
       else if(kind==='course')self.postMessage({result:runCourse(atlas)});
+      else if(kind==='evolve')self.postMessage({result:evolveCourse(atlas,2,data.experiment.donor)});
       else if(kind==='passage')self.postMessage({result:planPassage(atlas,obstacles)});
       else throw Error('Unknown study');
       return;

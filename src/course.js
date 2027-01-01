@@ -102,6 +102,32 @@ function chord(probe,a,b,hull,depth=0){
   return right.status==='OPEN'?{status:'OPEN',near:d<=32}:right;
 }
 
+// A 12 Hz chord may overshoot the finish by a different amount on each
+// approach. Keep the historical whole-chord verdict. Separately check the
+// exact finish and a common 10 m longitudinal continuation at constant
+// velocity. Never count a collision in the continuation as a safer flight.
+function finish(probe,a,b,hull,distance){
+  const delta=diff(b,a),q=(-1140-a[2])/delta[2];
+  const end=lerp(a,delta,q),tail=delta.map(v=>v*(-10/delta[2]));
+  const through=chord(probe,a,end,hull).status;
+  const after=chord(probe,end,lerp(end,tail,1),hull).status;
+  let hit=null;
+  if(through==='OPEN'&&after==='IMPACT'){
+    // Prefix intersection is monotone even across several disjoint
+    // obstacles. An ambiguous prefix cannot tighten either bound.
+    let clear=0,blocked=1;
+    for(let i=0;i<14;i++){
+      const mid=(clear+blocked)/2;
+      const status=chord(probe,end,lerp(end,tail,mid),hull).status;
+      if(status==='UNKNOWN')break;
+      if(status==='IMPACT')blocked=mid;
+      else clear=mid;
+    }
+    hit=[10*clear,10*blocked];
+  }
+  return {through,after,hit,position:end,distance:distance+q*norm(delta),margin:probe(...end,40)-hull};
+}
+
 // A scripted controller, independent of the game. Guide pursues the curve,
 // glide crosses towards whichever wharf was selected, and manual supplies a
 // fixed neutral-input baseline. Learn a gentler lead after a failed attempt.
@@ -123,7 +149,7 @@ function simulate(input,strategy,response,pilot,distanceProbe){
   const probe=distanceProbe??inspector(makeAtlasProject(a)).distance;
   const points=[path(180)],step=1/12;
   let p=points[0],vx=0,vy=0,near=0,distance=0,peakBank=0,peakHeight=p[1],passed=0;
-  let status='FINISHED',witness=null;
+  let status='FINISHED',witness=null,terminal=null;
   for(let tick=1;tick<=1500&&p[2]>-1140;tick++){
     const z=p[2]-speed*lead,target=pilot?pilotTarget(a,z,pilot):path(z);
     const excursion=clamp((180-z)/520);
@@ -144,6 +170,7 @@ function simulate(input,strategy,response,pilot,distanceProbe){
     if(limit<1){vx*=limit;vy*=limit}
     const vz=Math.sqrt(speed**2-vx*vx-vy*vy);
     const q=lerp(p,[vx,vy,-vz],step);
+    if(q[2]<=-1140)terminal=finish(probe,p,q,r.hull,distance);
     const contact=chord(probe,p,q,r.hull);
     if(contact.status!=='OPEN'){
       status=contact.status;witness={from:p,intended:q,point:contact.point};break;
@@ -169,7 +196,7 @@ function simulate(input,strategy,response,pilot,distanceProbe){
     flight.pilot={lead,speed,wing,drop,avoid:avoid.slice()};
     if(status==='IMPACT')flight.impactZ=witness.point[2];
   }
-  return {status,flight,points,witness,controls:{lead,speed,wing,response}};
+  return {status,flight,points,witness,terminal,controls:{lead,speed,wing,response}};
 }
 
 export function runCourse(input,rounds=3,response='progress'){
@@ -211,7 +238,7 @@ function wharf(atlas,pilot,origin,probe){
   return {...trial,atlas,origin,exposure:exposure/length,
     meanBank:bank/Math.max(1,length-2),peakCurvature:turn,turnZ:closest};
 }
-const qualifies=t=>t.status==='FINISHED'&&t.exposure>=.18;
+const qualifies=t=>t.status==='FINISHED'&&t.terminal?.through==='OPEN'&&t.terminal.after==='OPEN'&&t.exposure>=.18;
 const preferred=(a,b)=>b.flight.passed-a.flight.passed||b.exposure-a.exposure||a.meanBank-b.meanBank;
 const better=(a,b)=>b.flight.distance-a.flight.distance;
 const side=p=>Math.sign(p.wing);
@@ -257,15 +284,29 @@ export function evolveCourse(input,rounds=2,donor){
   const source=donor?readAtlas(donor):makeAtlas(themes[(themes.indexOf(atlas.theme)+1)%3],(atlas.seed+17)>>>0);
   check(atlasIdentity(source)!==atlasIdentity(atlas),'identical donor');
   const archive=a=>a.archive.filter(f=>!f.impacts&&f.pilot&&f.pilot.speed<=a.rules.designSpeed);
-  const migrants=[...archive(source).map(f=>f.pilot),defaults(source,48),defaults(source,-48)]
-    .filter(p=>p.speed<=atlas.rules.designSpeed);
   const donors=[];
   const sourceProbe=inspector(makeAtlasProject(source)).distance;
   let transfer=null;
-  for(const p of migrants.slice(0,4)){
-    const t=wharf(source,p,'donor',sourceProbe);
-    donors.push(t);
-    if(qualifies(t)){transfer=p;break}
+  function learn(p,origin){
+    const trial=wharf(source,p,origin,sourceProbe);
+    donors.push(trial);
+    if(qualifies(trial))transfer=trial.flight.pilot;
+    return trial;
+  }
+  // First retest resident policies. If none survive, learn from the
+  // source's own contact stations. The recipient has no say in these
+  // positions and never edits them before the direct transfer trial.
+  for(const f of archive(source).filter(f=>f.pilot.speed<=atlas.rules.designSpeed).slice(-2)){
+    learn(f.pilot,'resident');
+    if(transfer)break;
+  }
+  let migrant=defaults(source,source.seed%2?-84:84);
+  migrant.speed=Math.min(migrant.speed,atlas.rules.designSpeed);
+  for(let i=0;!transfer&&i<4;i++){
+    const trial=learn(migrant,i?'adapted':'donor');
+    if(trial.status==='UNKNOWN')break;
+    if(trial.status!=='IMPACT')break;
+    migrant=adapt(trial,source.archive);
   }
   const generations=[];
   let policy=archive(atlas).at(-1)?.pilot??defaults(atlas,atlas.seed%2?-84:84);
@@ -281,6 +322,9 @@ export function evolveCourse(input,rounds=2,donor){
     }
     propose(next,'mutation');
     if(transfer)propose(transfer,'transfer');
+    // Direct, memory-free control. A transfer that only rediscovers this
+    // pass has no demonstrated advantage over the fixed policy.
+    propose(defaults(atlas,48),'fixed');
     if(trials.every(t=>side(t.flight.pilot)===side(policy)))propose({...next,wing:-next.wing,avoid:[]},'opposite');
     const candidate=district(atlas,parent,(atlas.revision+i)%4);
     const childProbe=inspector(makeAtlasProject(candidate)).distance;
