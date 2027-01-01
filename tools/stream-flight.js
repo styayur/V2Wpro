@@ -78,10 +78,11 @@ try {
     const entry = sample(), rows = [], keys = [];
     window.flightLog = new Promise(resolve => {
       let stage=0, previous=entry, metres=0, started=false, released=0, misses=0, next=0, pending=false, error='';
-      function send(k,act) {
+      let trim='';
+      function send(k,act,advance=true) {
         pending=true;
         window.flyKey(k,act).catch(e=>error=e.message).finally(()=>pending=false);
-        stage++;
+        if(advance)stage++;
       }
       for(const type of ['keydown','keyup']) window.addEventListener(type,e=>{
         if(e.isTrusted && !e.repeat) keys.push({t:sample().t,k:e.code==='Space'?'Space':e.key==='Shift'?'Shift':e.key.toLowerCase(),act:type.slice(3)});
@@ -122,15 +123,27 @@ try {
             } else {
               if(stage===1 && s.pitch>.92)send('s','up');
               else if(stage===2 && s.t>2)send('Shift','down');
-              else if(stage===3 && s.y>390)send('w','down');
+              else if(stage===3 && s.y>432)send('w','down');
               else if(stage===4 && s.pitch<.15)send('w','up');
               else if(stage===5 && s.t>6.7)send('e','down');
               else if(stage===6 && s.yaw<-.25)send('e','up');
               else if(stage===7 && metres>3250)send('q','down');
-              else if(stage===8 && s.yaw>.16)send('q','up');
+              else if(stage===8 && s.yaw>.195)send('q','up');
               else if(stage===9 && metres>6300)send('Shift','up');
               else if(stage===10 && metres>7900)send('Shift','down');
               else if(stage===11 && metres>=10000)return finish('landed');
+              else if(stage>=5){
+                // Release time varies by an input frame. Over an oblique leg,
+                // even a small residual pitch can put us into a folded ridge.
+                // Keep the same turns, boosts and loaded collision geometry.
+                const target=Math.max(-.14,Math.min(.17,(612-s.y)*.0025));
+                const demand=target-s.pitch;
+                if(trim && (trim==='s'?demand<.065:demand>-.065)){
+                  send(trim,'up',false);trim='';
+                }else if(!trim && Math.abs(demand)>.087){
+                  trim=demand>0?'s':'w';send(trim,'down',false);
+                }
+              }
             }
           }
           requestAnimationFrame(frame);
