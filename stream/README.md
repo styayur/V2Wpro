@@ -14,7 +14,7 @@ console.log(atlasTile(restored, -1, 0).positions, atmosphereAt(restored, -110, 1
 
 Apply each edit outside active movement. Publish only after refreshing affected collision owners. Keep `revision` for scheduling, and compare `atlasIdentity` before reusing keys across undo branches. An atlas contains up to 96 district edits, 48 style centres, 32 reversible local changes, 256 recently visited cells and 72 flight records. Read [memory.d.ts](memory.d.ts) for the event fields. `proposeAtlas` returns a separate candidate. Test it before applying. For compatible Tidal 0.13 logs, use `/repair` with Three.js 0.187.0 or 0.188.0 and the Jielliuq 0.10.0 adapter. The adapter retains its own Three.js 0.187.0 dependency. Only a REPAIRED result supports a world-only retry. Load the returned edits with `/repair-tile` and keep the original terrain for undo.
 
-独立的 `/memory` 接口采用 220 米有符号区块，`atmosphereAt` 接收绝对米制坐标。请保存完整 JSON。短键仅确定主题，`atlasIdentity` 给出几何配置的规范序列。时钟、交通、到访与航迹统计不改变地形。容量上限为 96 处街区、48 处风格、32 步可撤销局部修改、256 个最近访问区块及 72 条飞行记录。建议在飞行间隙应用新地形并刷新碰撞体。候选风格与当前世界分开，需重新试飞。潮汐 0.13 原始航迹可用原 Jielliuq 0.10.0 适配器和 `/repair` 求解，仅 REPAIRED 可用 `/repair-tile` 直接修改世界后复飞。保留原配方以撤销。
+独立的 `/memory` 接口采用 220 米有符号区块，`atmosphereAt` 接收绝对米制坐标。请保存完整 JSON。短键仅确定主题，`atlasIdentity` 给出几何配置的规范序列。时钟、交通、到访与航迹统计不改变地形。容量上限为 96 处街区、48 处风格、32 步可撤销局部修改、256 个最近访问区块及 72 条飞行记录。建议在飞行间隙应用新地形并刷新碰撞体。候选风格与当前世界分开，需重新试飞。使用 `/study` 或 `/repair` 需提供 Three.js 0.187.0 或 0.188.0 和兼容的球体扫掠适配器。潮汐 0.13 原始航迹可用原 Jielliuq 0.10.0 适配器和 `/repair` 求解，仅 REPAIRED 可用 `/repair-tile` 直接修改世界后复飞。保留原配方以撤销。
 
 Use `watershed` (0–1) to blend seasonal drainage and freight roads. In a developed area `season` ranges from winter (0) to summer (1). Terrain changes require an explicit edit. The `/study` entry accepts original `v2w-tidal-flight/1` logs only without a repair. A `v2w-tidal-flight/2` reflight from 0.15 carries the full `v2w-tidal-repair/1` or `v2w-tidal-repair/2` object. Check this flight independently on the repaired tiles with the 0.10.0 adapter. Keep the original log for any further repair.
 
@@ -75,7 +75,7 @@ For the archipelago and silk themes, sample `tideway(theme,seed).height(x,z)` in
 Flow follows Z under the archipelago and X under silk. The transverse coordinate is `axis(lane,along)`. Arches sit below the normal flight paths, including a first arch at −550 m along lane zero. A second, winding set of trenches crosses the main cuts at seed-dependent intervals. The lower route does not change spawn, surface identities above the basin, or the karst recipe. Use the package version when caching cells.
 
 
-Use this MIT module directly in a browser worker or install the stand-alone tarball produced by `npm pack ./stream` at the V2Wpro root. It has no engine or network dependency.
+Use this MIT module directly in a browser worker or install the stand-alone tarball produced by `npm pack ./stream` at the V2Wpro root. The core generator has no engine or network dependency.
 
 ```js
 import { generateTile, themes, streamSpawn, size } from 'v2w-stream'
@@ -124,7 +124,7 @@ Static GLB imports have no generator authority or streaming entitlement.
 
 ## Tidal routes and motion feedback
 
-Use `v2w-stream/tidal` for the recipe, launch point, scored gates and sampled deck translations. The three development archives have identical geometry sources. The study subpath arrived in dev.2. Flight records from dev.1 and dev.2 pair with Jielliuq 0.10.0-dev.1. New records from dev.3 pair with Jielliuq 0.10.0-dev.2. The latter corrects an intrinsic hinge traversal error. Keep the original SDK for historical engine replays. Only a host using `v2w-stream/study` supplies Three 0.187.0 and a compatible sphere sweep adapter. No inference or network service is required.
+Use `v2w-stream/tidal` for the recipe, launch point, scored gates and sampled deck translations. The three development archives have identical geometry sources. The study subpath arrived in dev.2. Flight records from dev.1 and dev.2 pair with Jielliuq 0.10.0-dev.1. New records from dev.3 pair with Jielliuq 0.10.0-dev.2. The latter corrects an intrinsic hinge traversal error. Keep the original SDK for historical engine replays. For this package, hosts using `v2w-stream/study` or `v2w-stream/repair` supply Three.js 0.187.0 or 0.188.0 and a compatible sphere sweep adapter. Use the original adapter version for recorded flights. No inference or network service is required.
 
 `studyTidalFlight(trace, ChunkedWorldAdapter, {revise:true})` rechecks a bounded recording. Call it in a worker outside the simulation loop. Keep the original seed and offer the returned revision as a separate route. A no-contact result applies only to the tested chords and time interval. Unknown space, missed shield contacts and incomplete evidence do not authorize changes. Check that the recording is complete before offering an alternate route. Test the policy again on the new geometry. Different contacts can change the following trajectory.
 

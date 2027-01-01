@@ -14,6 +14,6 @@ The new shelf first looks for the 0.10 library, then the older stable shelf. Sav
 
 ## Rebuilding the published root
 
-The shipping root includes the source and licensing disclosure. Use a clean LF checkout with Node 24, npm ci and npm run build. Before running `node tools/stamp-site.js`, apply the [pinned Pages action](https://github.com/styayur/portfolio-governance/tree/7ee9c3edb9829c1c8d81e135580f819583f7d179/actions/pages) to `dist`. It changes the entry point and creates `source-info.html` and `source-info.json`. Set `REQUIRE_SITE_SOURCE=true` when stamping the release. The verifier checks the revision, source links and entry digest. Package and run endurance on that same tree. Pinned previews and historical rollback roots keep their original bytes.
+The shipping root includes the source and licensing disclosure. Use a clean LF checkout with Node 24, npm ci and npm run build. Before running `node tools/stamp-site.js`, apply the [pinned Pages action](https://github.com/styayur/pfgav/tree/7ee9c3edb9829c1c8d81e135580f819583f7d179/actions/pages) to `dist`. It changes the entry point and creates `source-info.html` and `source-info.json`. Set `REQUIRE_SITE_SOURCE=true` when stamping the release. The verifier checks the revision, source links and entry digest. Package and run endurance on that same tree. Pinned previews and historical rollback roots keep their original bytes.
 
 正式站点先给首页添加源码及许可入口，再生成清单。离线包与长测使用同一份已核对的站点文件。历史预览和回滚站点保留原件。

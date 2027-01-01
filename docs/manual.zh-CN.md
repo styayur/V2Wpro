@@ -1,6 +1,8 @@
 # 收敛 · 0.10.0 · 使用手册
 
-0.15 进入 **B → 造船湾 → E → 生成规则**，绘制街区、记录位置、规划交会或试飞三轮。离开前先保存工程。打开 **E → 潮汐重放** 研究历史飞行记录。[操作说明](memory.md) · [潮汐修订](tidal-repair.md)。
+先核对[网站版本](https://styayur.github.io/V2Wpro/build-manifest.json)或离线包的发行标签。切换版本前导出工程 JSON 备份。
+
+0.15 进入 **B → 造船湾 → E → 生成规则**，绘制街区、记录位置、规划交会或用三种脚本试飞。离开前先保存工程。打开 **E → 潮汐重放** 研究历史飞行记录。[操作说明](memory.md) · [潮汐修订](tidal-repair.md)。
 
 0.14 请从 **B → 造船湾** 或 **从素材生成 → 反演海岸规则** 开始。[飞行控制、局部编辑与恢复](sea-lanes.md)。
 
@@ -10,7 +12,7 @@
 
 图层打开世界库，滑杆打开工具，i 查看手册并切换语言。视口跟随浏览器尺寸变化。在工具中主动选择原生全屏，可用相同入口或浏览器控件退出。世界库恢复、编辑、导出、飞行与复飞见[接入与迁移](sdk.md)。
 
-[打开正式版](https://styayur.github.io/V2Wpro/) · [下载离线包](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0) · [发行说明](release-0.10.0.md) · [契约和已知限制](convergence.md)
+[打开收敛版 0.10.0](https://styayur.github.io/V2Wpro/preview/convergence-stable/) · [下载离线包](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0) · [发行说明](release-0.10.0.md) · [契约和已知限制](convergence.md)
 
 编辑前请先导出原始 JSON。可从世界库导入 [RC 预览](https://styayur.github.io/V2Wpro/preview/convergence-rc/)导出的文件。
 
@@ -33,7 +35,7 @@
 
 试试「河流西岸密林，雪融峡谷，峭壁与双层支洞」。进入下层视角或剖面查看洞廊。人工案例可用「河流东岸园区内三座塔，连接道路」。默认中间塔侵入干道，在生成前把 n5 南向坐标改为 82 m。验证并生成后按 E，在 Genesis 再次修订。等待地形加载完毕再保存。用交换菜单导出工程，按 B 从本机导入。Esc 返回，i 查看说明。参考图可能随工程一起导出，分享前检查素材授权。
 
-正式版首次读取 0.9.1 世界库，保存时写入独立世界库。切换版本前请先导出备份。可读取旧工程与场景图，旧版 0.9.1 无法读取新关系工程。单图的尺度和深度未知。切镜不保证空间连续。连接实体、通道净空和短程飞行只检验指定几何。动态属性保留为研究数据。素材解码取决于本机编解码器。详见[协议与实验范围](toposemantics.md)。
+收敛版 0.10.0 首次读取 0.9.1 世界库，保存时写入独立世界库。切换版本前请先导出备份。可读取旧工程与场景图，旧版 0.9.1 无法读取新关系工程。单图的尺度和深度未知。切镜不保证空间连续。连接实体、通道净空和短程飞行只检验指定几何。动态属性保留为研究数据。素材解码取决于本机编解码器。详见[协议与实验范围](toposemantics.md)。
 
 ## 顺水而行
 
@@ -47,7 +49,7 @@ B → 从素材生成，选择一份 JPEG、PNG、WebP、视频、文本、静�
 
 本地视频分析最多读取开头九秒，每秒四个采样。运动方向来自彩色轮廓与相对扩张。单张照片无法给出实际流向和距离。GLB 分析器读取静态三角面及场景层次变换。遇到不支持的编码、稀疏数据、蒙皮或外部几何引用，请先转换素材。基本创作无需上传或登录。
 
-可直接导入 examples/cases 下 meanders、district 和 reference 各目录内的 project.json。相应的 scene.json 通过“提取空间布局”打开。需复现自动迭代时，安装 Node 24 和 FFmpeg，运行 `node tools/geogenesis.js examples/meanders.jpg playtest/river 4`。输出文件同名时停止，避免覆盖。失败记录写到 failure.json，通过硬约束后才产生工程。
+可直接导入 examples/cases 下 meanders、district 和 reference 各目录内的 project.json。相应的 scene.json 通过“提取空间布局”打开。需复现自动迭代时，安装 Node 24 和 FFmpeg，在源码根目录运行 `npm ci`，再执行 `node tools/geogenesis.js examples/meanders.jpg playtest/river 4`。输出文件同名时停止，避免覆盖。失败记录写到 failure.json，通过硬约束后才产生工程。
 
 0.8.0 与 0.8.1 工程保留原生成器身份。回读飞行诊断时，请让版本、种子、规则和相机所在区块与导出时一致。GLB 只包含实体三角面。若从飞行入口导出，请先选“第一人称”回到该入口。
 
