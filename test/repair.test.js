@@ -98,3 +98,37 @@ test('the solver checks both banks and the whole perturbation tube, including un
   assert.equal(blocked.status,'UNRESOLVED');assert.equal(blocked.repair,null);
   assert.throws(()=>repairTidalFlights([snow],NearbyDeck,{liftCost:NaN}),/Repair limits/);
 });
+test('linked runout support clears an independent 0.4 s tangent without counting it as observed motion',()=>{
+  const options={runout:48,margin:.12};
+  const r=repairTidalFlights([snow],ChunkedWorldAdapter,options);
+  assert.equal(r.status,'REPAIRED');
+  assert.equal(r.checked,snow.positions.length);
+  assert.equal(r.forecast.checked,48);
+  assert.equal(r.forecast.challenge.witness.chord,'projected');
+  assert.equal(r.forecast.challenge.witness.from,snow.impacts[0]);
+  assert.equal(r.tube.challenge.witness,null);
+  assert.equal(r.repair.opening,0);
+  assert.equal(r.repair.format,'v2w-tidal-repair/2');
+  assert.equal(r.repair.edits.length,2);
+  const [a,b]=r.repair.edits;
+  assert(a.shift>5&&a.shift<=6.5);
+  assert(Math.abs(a.shift-b.shift-4)<1e-8);
+  assert.equal(a.lift,0);
+  const tile=repairedTidalTile(theme,seed,0,-1,false,r.repair);
+  const t=snow.impacts[0],p=new Vector3().copy(snow.attempts[0].target);
+  const v=p.clone().sub(snow.positions[t-1]);
+  p.z+=size;
+  const old=repairTidalFlights([snow],ChunkedWorldAdapter,{margin:.12});
+  assert(watch(repairedTidalTile(theme,seed,0,-1,false,old.repair),p.clone().addScaledVector(v,26)).distance<3.26);
+  for(let j=0;j<=48;j++){
+    const near=p.clone().addScaledVector(v,j);
+    const {distance,best}=watch(tile,near);
+    assert(distance>3.38);
+    assert(watch(tile,near.lerp(best,.11/distance)).distance>3.26);
+  }
+  for(const edits of [[a],[{...a,shift:6.501},b],[{...a,lift:.1},b],[{...a,shift:-1},b],[a,{...b,shift:b.shift-.1}]])
+    assert.equal(parseTidalRepair({...r.repair,edits},theme,seed),null);
+  assert.equal(parseTidalRepair({...r.repair,format:'v2w-tidal-repair/1'},theme,seed),null);
+  for(const invalid of [{runout:49},{runout:3.5},{runout:10,steering:1}])
+    assert.throws(()=>repairTidalFlights([snow],ChunkedWorldAdapter,invalid),/Repair limits/);
+});

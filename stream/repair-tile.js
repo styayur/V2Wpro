@@ -4,8 +4,13 @@ import {tileSignature} from './flight.js';
 const exact=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&
   Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 const bounded=(v,max)=>Number.isFinite(v)&&Math.abs(v)<=max;
+function ribCount(cell){
+  const cadence=((cell%7)+7)%7;
+  return cadence===3?1:cadence===5?2:3;
+}
 export function parseTidalRepair(input,theme,seed){
-  if(!exact(input,['format','theme','seed','opening','edits'])||input.format!=='v2w-tidal-repair/1'||
+  const linked=input?.format==='v2w-tidal-repair/2';
+  if(!exact(input,['format','theme','seed','opening','edits'])||(!linked&&input.format!=='v2w-tidal-repair/1')||
     input.theme!==theme||!['snowmelt','estuary'].includes(theme)||seed!==(seed>>>0)||seed!==input.seed||
     ![0,8,16,24].includes(input.opening)||!Array.isArray(input.edits)||!input.edits.length||input.edits.length>24)return null;
   const edits=[],seen=new Set();
@@ -13,13 +18,21 @@ export function parseTidalRepair(input,theme,seed){
     if(!exact(e,['cell','side','rib','shift','lift']))return null;
     const {cell,side,rib,shift,lift}=e;
     if(!Number.isInteger(cell)||cell< -13||cell>2||![-1,1].includes(side)||
-      !Number.isInteger(rib)||rib<0||!bounded(shift,4)||!bounded(lift,3))return null;
-    const cadence=((cell%7)+7)%7;
-    if(rib>=(cadence===3?1:cadence===5?2:3))return null;
+      !Number.isInteger(rib)||rib<0||!bounded(shift,linked?6.5:4)||!bounded(lift,linked?0:3)||linked&&shift*side<0)return null;
+    if(rib>=ribCount(cell))return null;
     const key=[cell,side,rib].join(',');
     if(seen.has(key))return null;
     seen.add(key);
     edits.push({cell,side,rib,shift,lift});
+  }
+  // Larger movements are only valid for outward, linked supports. Check
+  // the gap to every neighbour, including stationary, unlisted ribs.
+  if(linked)for(const {cell,side,rib,shift} of edits){
+    const count=ribCount(cell);
+    for(const j of [rib-1,rib+1])if(j>=0&&j<count){
+      const other=edits.find(e=>e.cell===cell&&e.side===side&&e.rib===j);
+      if(Math.abs((other?.shift??0)-shift)>4+1e-10)return null;
+    }
   }
   return {format:input.format,theme,seed,opening:input.opening,edits};
 }

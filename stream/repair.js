@@ -1,3 +1,4 @@
+import {branches,supportShifts} from './runout.js';
 import {Vector3} from 'three';
 import {tidalTile,tidalFleet} from './tidal.js';
 import {size} from './field.js';
@@ -56,8 +57,9 @@ const empty=(reason,contacts=[])=>({status:'UNRESOLVED',reason,contacts,repair:n
 // No file-controlled engine names or geometry are executed. Each attempt must
 // first reproduce on the historical world. Never reinterpret a shield bounce
 // as the player's intended endpoint.
-export function repairTidalFlights(traces,Adapter,{steering=0,margin=.02,liftCost=1.5,steeringCost=1}={}){
+export function repairTidalFlights(traces,Adapter,{steering=0,margin=.02,liftCost=1.5,steeringCost=1,runout=0}={}){
   if(!Array.isArray(traces)||!traces.length||traces.length>6||
+      !Number.isInteger(runout)||runout<0||runout>48||runout>0&&steering!==0||
       ![liftCost,steeringCost].every(c=>Number.isFinite(c)&&c>=.25&&c<=8)||
       !Number.isFinite(steering)||steering<0||steering>2||!Number.isFinite(margin)||margin<.005||margin>.5)
     throw RangeError('Repair limits');
@@ -71,7 +73,10 @@ export function repairTidalFlights(traces,Adapter,{steering=0,margin=.02,liftCos
     return {positions:t.positions,impacts,index};
   });
   if(runs.some(r=>r.impacts.length!==r.index.size))return empty('missing intent');
-  const base={format:'v2w-tidal-repair/1',theme,seed,opening};
+  const probes=runout?branches(runs,runout):[];
+  if(!probes)return empty('runout outside supported corridor');
+  for(const {end} of probes){first=Math.min(first,end.z);last=Math.max(last,end.z)}
+  const base={format:runout?'v2w-tidal-repair/2':'v2w-tidal-repair/1',theme,seed,opening};
   const fixed=new Adapter(),cells=new Map(),moving=[],owners=new Map(),contacts=[];
   const bounds=Array(2*runs.length).fill(steering),cost=bounds.map(()=>steeringCost);
   const cuts=[],order=[];
@@ -225,7 +230,11 @@ export function repairTidalFlights(traces,Adapter,{steering=0,margin=.02,liftCos
         bounds.push(4,3);cost.push(1,liftCost);
       }
     }
-    order.push(...structure(owners,opening));
+    if(probes.length){
+      edits=supportShifts(owners,cells,probes,Adapter,margin+guard,6500);
+      if(!edits)return empty('runout exceeds local bounds',contacts);
+      for(const cell of new Set(edits.map(e=>e.cell)))load(0,cell,{...base,edits});
+    }else order.push(...structure(owners,opening));
     solution=new Float64Array(bounds.length);
     for(let iteration=0;iteration<=16;iteration++){
       let collisions=0,checked=0;
@@ -248,6 +257,7 @@ export function repairTidalFlights(traces,Adapter,{steering=0,margin=.02,liftCos
               }
               continue;
             }
+            if(probes.length)return empty('runout conflicts with recorded chords',contacts);
             const who=owner(h);
             if(!who||!owners.has(who.feature))return empty('unattributed collision',contacts);
             if(++collisions>96||cuts.length>=512||!constrain(h,who,a,b,tick,r,i))
@@ -256,17 +266,30 @@ export function repairTidalFlights(traces,Adapter,{steering=0,margin=.02,liftCos
         }
       }
       if(!collisions){
-        if(!refined&&owners.size){
+        if(!probes.length&&!refined&&owners.size){
           refined=true;
           if(shrink()){apply();continue}
         }
         if(order.some(c=>c.terms.reduce((s,[i,v])=>s+v*solution[i],0)<c.rhs-1e-7))
           return empty('structural limit',contacts);
+        let forecast;
+        if(probes.length){
+          forecast={kind:'constant velocity',ticks:runout,branches:probes.length,checked:0,
+            challenge:{margin:challenge.margin,witness:null}};
+          for(const {run,tick,point,r} of probes)for(let j=1;j<=runout;j++){
+            const a=point(j-1),b=point(j);
+            if(sweep(a,b,r+margin,tick+j,true))return empty('runout contact',contacts);
+            forecast.checked++;
+            if(!forecast.challenge.witness&&sweep(a,b,r+challenge.margin,tick+j,true))
+              forecast.challenge.witness={run,tick:tick+j,chord:'projected',from:tick};
+          }
+        }
         const guidance=runs.map((_,i)=>({x:solution[2*i],y:solution[2*i+1]}));
         const assisted=guidance.some(g=>Math.hypot(g.x,g.y)>1e-8);
         return {status:assisted?'GUIDANCE':edits.length?'REPAIRED':'UNCHANGED',
           contacts,repair:edits.length?{...base,edits}:null,guidance,checked,iteration,
-          objective:solution.reduce((s,v,i)=>s+v*v*cost[i],0),
+          ...(forecast&&{forecast}),
+          objective:forecast?edits.reduce((s,e)=>s+e.shift**2,0):solution.reduce((s,v,i)=>s+v*v*cost[i],0),
           tube:{margin,challenge,liftCost,steeringCost,fallback}};
       }
       solution=project(bounds,[...order,...cuts],cost);
