@@ -10,7 +10,7 @@ import cv2
 from moge.model.v2 import MoGeModel
 
 root = Path(os.environ['RUNNER_TEMP'])
-original = runpy.run_path('experiments/register-room.py')
+original = runpy.run_path('experiments/register-room.py', init_globals={'torch': torch})
 view = original['view']
 torch.set_num_threads(min(torch.get_num_threads(),4))
 view.__wrapped__.__globals__['model'] = MoGeModel.from_pretrained(str(root/'model.pt')).eval().cpu()

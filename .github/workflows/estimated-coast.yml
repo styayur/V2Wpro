@@ -25,11 +25,11 @@ jobs:
           base="https://huggingface.co/api/models/$MODEL"
           curl -fsSL --retry 2 "$base/commits/main" -o "$RUNNER_TEMP/revisions.json"
           ref=$(jq -er '.[]|.id|select(startswith("3e105a1"))' "$RUNNER_TEMP/revisions.json")
-          [[ $ref =~ ^[0-9a-f]{40}$ ]]
+          [[ $ref == 3e105a1bb4e1b8e432f7533703854b9397fd8905 ]]
           curl -fsSL --retry 2 "$base/revision/$ref?blobs=true" -o "$RUNNER_TEMP/model.json"
           jq -e '.cardData.license=="cc-by-nc-sa-4.0"' "$RUNNER_TEMP/model.json"
           digest=$(jq -er '.siblings[] | select(.rfilename=="model.pt") | .lfs.sha256' "$RUNNER_TEMP/model.json")
-          [[ $digest =~ ^[0-9a-f]{64}$ ]]
+          [[ $digest == 79a16621928c2bf0ed04659218c55c01075e950507f40bb3332fb4c873d3e1dc ]]
           curl -fsSL --retry 3 "https://huggingface.co/$MODEL/resolve/$ref/model.pt" -o "$RUNNER_TEMP/model.pt"
           echo "$digest  $RUNNER_TEMP/model.pt" | sha256sum -c
           echo "Using $MODEL $ref $digest for noncommercial research only"
