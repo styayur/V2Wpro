@@ -1,5 +1,7 @@
 # Convergence · 0.10.0 · Field manual
 
+Check the [site version](https://styayur.github.io/V2Wpro/build-manifest.json) or offline release tag. Export a JSON backup before switching versions.
+
 For 0.15 choose **B → Shipwright Bay → E → Genesis**. Paint a region, remember a cell, plan a crossing or try three scripted pilots. Save the project before leaving. Open **E → Tidal replay** to study complete historical flights. [Step-by-step controls](memory.md) · [Tidal study](tidal-repair.md).
 
 For 0.14, open B → Shipwright Bay or use From references → Infer coast rules. [Flight controls, local editing and recovery](sea-lanes.md).
@@ -10,7 +12,7 @@ This manual preserves the 0.10.0 controls and preview links. For 0.13.0, start w
 
 Layers opens the library, sliders opens tools and i opens language and help. The viewport follows browser resizing. Request native fullscreen explicitly in tools and exit there or using browser controls. Use the [SDK and migration guide](sdk.md) for storage recovery and the edit, export, fly and revise workflow.
 
-[Try Convergence](https://styayur.github.io/V2Wpro/) · [Offline build](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0) · [Release notes](release-0.10.0.md) · [Contracts and limits](convergence.md)
+[Try Convergence 0.10.0](https://styayur.github.io/V2Wpro/preview/convergence-stable/) · [Offline build](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0) · [Release notes](release-0.10.0.md) · [Contracts and limits](convergence.md)
 
 Export your original JSON before editing. Import files from the [RC preview](https://styayur.github.io/V2Wpro/preview/convergence-rc/) through the library.
 
@@ -33,7 +35,7 @@ Extract the entire offline ZIP and open Open.html, or use the separate preview. 
 
 Try “river, dense forest on the west bank, steep cliffs, two-level branch caves”. Look below the surface or use a section. For an artificial layout try “river, 3 towers on the east bank within a district, connect by footpath”. The middle tower starts on an arterial. Change the south coordinate of n5 to 82 m before generation. Reopen with E and Genesis. Wait for terrain to finish before saving. Export through Exchange and import via B. Esc returns and i opens help. Check media rights before sharing a project containing a thumbnail.
 
-Stable reads the 0.9.1 library on first use. Subsequent saves go to a separate library. Export a backup before switching versions. Old projects and scene graphs are readable. Single views lack reliable scale and depth. Cuts may cross unrelated spaces. Only specified meshes and probes are tested. Motion attributes are descriptive. Video support depends on local codecs. See [protocol and limits](toposemantics.md).
+Convergence 0.10.0 reads the 0.9.1 library on first use. Subsequent saves go to a separate library. Export a backup before switching versions. Old projects and scene graphs are readable. Version 0.9.1 cannot read the newer relationship projects. Single views lack reliable scale and depth. Cuts may cross unrelated spaces. Only specified meshes and probes are tested. Motion attributes are descriptive. Video support depends on local codecs. See [protocol and limits](toposemantics.md).
 
 ## Follow a watershed
 
@@ -47,7 +49,7 @@ In B → From references, choose one image (JPEG, PNG or WebP), video, text, sta
 
 The local video sampler reads up to nine seconds at four samples per second. Motion proposals use coloured contours and relative expansion. River order and distances inferred from a single photo are design assumptions. The GLB path reads static triangle positions and node matrices. Unsupported codecs, sparse, skinned and externally referenced geometry need conversion. No upload or account is needed.
 
-Try importing the project.json files under examples/cases/meanders, district and reference. The corresponding scene.json opens in the spatial plan editor. For a reproducible run, use Node 24, FFmpeg and `node tools/geogenesis.js examples/meanders.jpg playtest/river 4`. The output directory must have unused filenames. Existing work is preserved. A failed run writes failure.json. Only an accepted iteration produces project.json.
+Try importing the project.json files under examples/cases/meanders, district and reference. The corresponding scene.json opens in the spatial plan editor. For a reproducible run, use Node 24 and FFmpeg. Run `npm ci` in the source checkout, then `node tools/geogenesis.js examples/meanders.jpg playtest/river 4`. The output directory must have unused filenames. Existing work is preserved. A failed run writes failure.json. Only an accepted iteration produces project.json.
 
 Projects created in 0.8.0 and 0.8.1 retain the original stream generator identity. To match a diagnostic, use the same version, seed, settings and camera tile. The GLB contains physical triangles only. Use Fly to return to the original entry before checking a flight from that location.
 

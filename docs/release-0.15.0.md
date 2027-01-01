@@ -1,5 +1,9 @@
 # V2Wpro 0.15.0 · Mnemosyne / 世界记忆
 
+These steps require a 0.15.0 build. Check the [live manifest](https://styayur.github.io/V2Wpro/build-manifest.json) or run the [source checkout](../README.md#quick-start).
+
+以下操作需要 0.15.0。先核对[线上版本](https://styayur.github.io/V2Wpro/build-manifest.json)，旧版用户可[从源码启动](../README.zh-CN.md)。
+
 Start at **B → Shipwright Bay → E → Genesis**. Change the age of a district, reduce vegetation on one slope and save. Reopen the project and undo the local edit. **Flight studies** offers timed crossings and a three-pilot course experiment. **E → Tidal replay** uses the [original flight](../examples/tidal/snowmelt-original-flight.json) to identify one side of an arch and test a continuous translation of the entire rib. Compare the original and revised geometry before exporting the repair.
 
 按 **B → 造船湾 → E → 生成规则**。改变街区年代和植被，保存后重新打开工程，试试局部撤销。飞行实验可规划交会和试飞新航路。**E → 潮汐重放** 可用[原始飞行记录](../examples/tidal/snowmelt-original-flight.json)归因到具体拱肋，求解整根拱肋的连续位移。可比较原始和修订形体，单独导出可复飞的方案。
@@ -21,9 +25,10 @@ Keep the [0.14 checks](release-0.14.0.md), including the complete same-commit en
 
 ```sh
 node tools/memory-play.js https://styayur.github.io/V2Wpro/ PROOF/memory
+node -e "require('node:fs').mkdirSync('playtest', {recursive:true})"
 node experiments/atlas.mjs > playtest/course-result.json
 ```
 
-Use `memory` as the evidence series for `tools/package-release.py build`. Compare the seven published assets with the verified local directory using `tools/package-release.py verify`. The production site and published package status are recorded separately in [Releases](https://github.com/styayur/V2Wpro/releases).
+Use `memory` as the evidence series for `tools/package-release.py build`. After publication, compare the seven assets with the verified local directory using `tools/package-release.py verify`. Check package availability in [Releases](https://github.com/styayur/V2Wpro/releases).
 
-保留 0.14 的既有检查，包含同提交持续运行记录、线上资产全量核验、原潮汐记录和静态飞行区复飞。按上述命令对生产根站补测世界记忆、移动交会、三轮试飞与拱肋修订。打包证据目录使用 `memory`，下载后核对七个资产。实际发行状态以发行页为准。
+保留 0.14 的既有检查，包含同提交持续运行记录、线上资产全量核验、原潮汐记录和静态飞行区复飞。按上述命令对生产根站补测世界记忆、移动交会、三种脚本试飞与拱肋修订。打包证据目录使用 `memory`，下载后核对七个资产。实际发行状态以发行页为准。

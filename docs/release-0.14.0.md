@@ -1,5 +1,9 @@
 # V2Wpro 0.14.0 · Cosmogenesis / 海陆创生
 
+Check the [live manifest](https://styayur.github.io/V2Wpro/build-manifest.json) for the hosted version. Download an offline build only from its matching release tag.
+
+在线版本见[构建清单](https://styayur.github.io/V2Wpro/build-manifest.json)。离线包以实际发行标签为准。
+
 The [coastal workshop](sea-lanes.md) adds three editable regions, a flight-limited route generator, local zoning, reference-based spacing and reciprocal depth checks. Use the matching `v2w-stream` package and its `/cosmos` entry. The SDK can export a static GLB and check the designed curve. Flight in the host game uses its own traffic and contact policy.
 
 The library first checks the 0.14 shelf, then 0.13, 0.10 and the older stable shelf. A damaged or intentionally empty shelf takes precedence over older content. Export JSON before changing browser profiles. Keep [0.13.0](https://github.com/styayur/V2Wpro/releases/tag/v0.13.0) for Tidal replay.

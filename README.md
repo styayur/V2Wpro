@@ -2,13 +2,15 @@
 
 [Open the world editor](https://styayur.github.io/V2Wpro/) · [Download an offline build](https://github.com/styayur/V2Wpro/releases/latest) · [Field manual](docs/manual.md) · [简体中文](README.zh-CN.md)
 
+This checkout targets **0.15.0**. Check the tag on the download page and the version in the [live build manifest](https://styayur.github.io/V2Wpro/build-manifest.json) before choosing a guide. The offline and hosted editions can differ. Export your original project JSON before editing. To try World memory on an older installation, build this checkout using [Quick start](#quick-start).
+
 In **0.15**, open **B → Shipwright Bay**. Choose **E → Genesis → World memory & style**. Change tower height and local rooflines, apply the brush, then save. Under **Flight studies** try a moving crossing or three scripted pilots. Open **E → Tidal replay** with the [original snowmelt flight](examples/tidal/snowmelt-original-flight.json) to compare the responsible rib and export a revision. [Memory guide](docs/memory.md) · [0.15 release scope](docs/release-0.15.0.md)
 
-For the coast workflow, open **B → Shipwright Bay**, Glass Strait or Amber Heights. Choose **E → Genesis** to set aircraft limits, check a 2.64 km flight path or change one district. Try **B → From references → Infer coast rules** with “shipyard pitch 28”. [Coast controls, SDK and experiments](docs/sea-lanes.md) · [0.14 release scope](docs/release-0.14.0.md)
+For the 0.14 coast workflow, open **B → Shipwright Bay**, Glass Strait or Amber Heights. Choose **E → Genesis** to set aircraft limits, check a 2.64 km flight path or change one district. Try **B → From references → Infer coast rules** with “shipyard pitch 28”. [Coast controls, SDK and experiments](docs/sea-lanes.md) · [0.14 release scope](docs/release-0.14.0.md)
 
 V2Wpro generates 3D worlds from editable rules. Start above a floating archipelago. Select a terrace, follow a winding route or cut through a cavern. Use **B** for the library, **E** for actions and **i** for the field manual. Change a rule in Genesis, compare the result and export a project or a static GLB of the nine physical tiles. The local reference tool suggests rules from sampled video, images, GLB metadata and a brief. Review every suggestion before treating it as a design decision.
 
-Export a JSON backup before editing. On first use, 0.15.0 can read libraries from 0.14.0, 0.13.0, 0.10.0 or earlier. It saves projects in a separate library. Keep the original library and source files.
+On first use, 0.15.0 can read libraries from 0.14.0, 0.13.0, 0.10.0 or earlier. It saves projects in a separate library. Keep the original library and source files.
 
 [Autogenesis guide](docs/autogenesis.md) covers local depth packets, incremental verification, bounded world edits and flight-based revisions. See the [release notes](docs/release-0.13.0.md) and [published builds](https://github.com/styayur/V2Wpro/releases).
 
@@ -38,14 +40,16 @@ Generate a floating archipelago, a woven surface field or a luminous cave networ
 
 ## Quick start
 
-Install Node 24, clone the repository, then run from the checkout:
+Install Git and Node 24. To start from a new checkout, run the commands below. If you already have this revision, start with `npm ci` in its root.
 
 ```sh
+git clone https://github.com/styayur/V2Wpro.git
+cd V2Wpro
 npm ci
 node cli.js preview
 ```
 
-Open the printed address. For the downloadable edition extract the entire archive, then open **Open.html** in a WebGL2 browser. Save exported JSON before clearing the browser's local data. The media CLI uses FFmpeg. Blender is optional.
+Open the printed address. For the downloadable edition extract the entire archive, then open **Open.html** in a WebGL2 browser. Save exported JSON before clearing the browser's local data. The media CLI uses FFmpeg. Blender is optional. If local files are blocked, run `python -m http.server 8000 --bind 127.0.0.1` inside the extracted folder and open http://127.0.0.1:8000/.
 
 Run `npm run build` and `npm test`. Install Chromium through Playwright to run `npm run test:sandbox` and the five-minute `npm run test:stream`. See [measurements and limitations](docs/consolidation.md).
 
@@ -79,7 +83,7 @@ For a new video, ingest local files and run `node cli.js analyze` to produce a t
 
 Run `npm test` with FFmpeg on PATH (or set FFMPEG to its executable), then `npx playwright install chromium`. `npm run evaluate` plays the legacy studies; `node tools/morph-evaluate.js` exercises the spatial worlds. The release contains screenshots, recordings, draw statistics, return-trip and memory observations. Install the agent workflow by copying skills/v2wpro into the target project's .agents/skills/ directory.
 
-Three.js is the shipped renderer. Streamed views keep a moving window of nine physical tiles and 72 visual proxies. The WorldIR interpreters render finite scenes. The [web application](web/LICENSE) ships under AGPL-3.0-only. The [SDK and original assets](LICENSING.md) remain MIT. Preview and redistribution of third-party media follow the source-specific credits. [Credits](examples/CREDITS.md) · [MIT License](LICENSE) · [Historical WorldIR 1.0 specification](docs/worldir.md)
+Three.js is the shipped renderer. Streamed views keep a moving window of nine physical tiles and 72 visual proxies. The WorldIR interpreters render finite scenes. The [application files](web/LICENSE) use AGPL-3.0-only. The SDK and standalone guide retain MIT. Check the [path rules and exclusions](LICENSING.md) for each asset. Preview and redistribution of third-party media follow the source-specific credits. [Credits](examples/CREDITS.md) · [MIT License](LICENSE) · [Historical WorldIR 1.0 specification](docs/worldir.md)
 
 ## Flight studies
 
