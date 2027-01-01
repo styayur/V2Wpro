@@ -8,7 +8,7 @@ export {repairedTidalTile,parseTidalRepair} from './repair-tile.js';
 // Project the origin onto a small intersection of half spaces. The dual
 // increment is exact for one row. Only a converged feasible point can be
 // submitted to the independent swept-sphere pass.
-function project(bounds,cuts){
+function project(bounds,cuts,cost){
   const rows=cuts.slice();
   for(let i=0;i<bounds.length;i++)for(const sign of [-1,1])rows.push({terms:[[i,sign]],rhs:-bounds[i]});
   const x=new Float64Array(bounds.length),dual=new Float64Array(rows.length);
@@ -17,17 +17,34 @@ function project(bounds,cuts){
     for(let j=0;j<rows.length;j++){
       const {terms,rhs}=rows[j];
       let r=rhs,scale=0;
-      for(const [i,v] of terms){r-=x[i]*v;scale+=v*v}
+      for(const [i,v] of terms){r-=x[i]*v;scale+=v*v/cost[i]}
       if(scale<1e-12)return null;
       const d=Math.max(-dual[j],r/scale);
       largest=Math.max(largest,Math.abs(d));
       dual[j]+=d;
-      for(const [i,v] of terms)x[i]+=d*v;
+      for(const [i,v] of terms)x[i]+=d*v/cost[i];
     }
     if(largest<1e-8)return x;
   }
   return null;
 }
+// A vertical change to the arch silhouette and a change to player intent
+// have separate costs. Keep the two inner tips at least 4 m apart at their
+// centre points and limit distortion between neighbours in the same bank.
+function structure(owners,opening){
+  const cuts=[];
+  for(const {index:i,cell,side,rib} of owners.values()){
+    if(rib===0&&!opening)cuts.push({terms:[[i,side]],rhs:-1});
+    for(const o of owners.values())if(o.cell===cell&&o.side===side&&o.rib===rib+1){
+      for(const sign of [-1,1])for(const axis of [0,1])
+        cuts.push({terms:[[i+axis,sign],[o.index+axis,-sign]],rhs:axis?-3:-4});
+    }
+  }
+  return cuts;
+}
+// One Float32 rewrite at local tile coordinates can move a vertex by tens
+// of micrometres. Rebuild the actual mesh and replay even after this guard.
+const guard=.0001;
 const ready=(p)=>p&&[p.x,p.y,p.z].every(Number.isFinite);
 function weight(tick){
   const s=Math.min(tick/240,1);
@@ -39,8 +56,9 @@ const empty=(reason,contacts=[])=>({status:'UNRESOLVED',reason,contacts,repair:n
 // No file-controlled engine names or geometry are executed. Each attempt must
 // first reproduce on the historical world. Never reinterpret a shield bounce
 // as the player's intended endpoint.
-export function repairTidalFlights(traces,Adapter,{steering=0,margin=.02}={}){
+export function repairTidalFlights(traces,Adapter,{steering=0,margin=.02,liftCost=1.5,steeringCost=1}={}){
   if(!Array.isArray(traces)||!traces.length||traces.length>6||
+      ![liftCost,steeringCost].every(c=>Number.isFinite(c)&&c>=.25&&c<=8)||
       !Number.isFinite(steering)||steering<0||steering>2||!Number.isFinite(margin)||margin<.005||margin>.5)
     throw RangeError('Repair limits');
   const {theme,seed,opening=0}=traces[0];
@@ -55,8 +73,9 @@ export function repairTidalFlights(traces,Adapter,{steering=0,margin=.02}={}){
   if(runs.some(r=>r.impacts.length!==r.index.size))return empty('missing intent');
   const base={format:'v2w-tidal-repair/1',theme,seed,opening};
   const fixed=new Adapter(),cells=new Map(),moving=[],owners=new Map(),contacts=[];
-  const cuts=[],bounds=Array(2*runs.length).fill(steering);
-  let solution=new Float64Array(bounds.length),edits=[];
+  const bounds=Array(2*runs.length).fill(steering),cost=bounds.map(()=>steeringCost);
+  const cuts=[],order=[];
+  let solution=new Float64Array(bounds.length),edits=[],fallback=false;
   function load(x,z,repair){
     const id=x+','+z;
     const t=repair?repairedTidalTile(theme,seed,x,z,false,repair):tidalTile(theme,seed,x,z,false,opening);
@@ -65,10 +84,12 @@ export function repairTidalFlights(traces,Adapter,{steering=0,margin=.02}={}){
     cells.set(id,{geometry,positions:t.positions,spans:t.spans,origin:{x:x*size,y:0,z:z*size}});
     previous?.geometry.dispose();
   }
-  function sweep(a,b,r,tick){
+  function sweep(a,b,r,tick,tube=false){
     let hit=fixed.sweepSphere(a,b,r);
     for(const {pose,adapter} of moving){
-      const h=adapter.sweepSphere(local(a,pose(tick-1)),local(b,pose(tick)),r);
+      // The fleet has |a| <= hypot(9·.31², 4·.52², 24·.25²).
+      // Bound deviation from a straight relative chord by |a| / (8·120²).
+      const h=adapter.sweepSphere(local(a,pose(tick-1)),local(b,pose(tick)),r+(tube?.00002:0));
       if(h&&(!hit||h.fraction<=hit.fraction+1e-9))hit=h;
     }
     return hit;
@@ -94,7 +115,9 @@ export function repairTidalFlights(traces,Adapter,{steering=0,margin=.02}={}){
       if(steering>0)terms.push([run*2,n.x*q],[run*2+1,n.y*q]);
       const gap=n.dot(new Vector3().copy(p).sub(hit.point));
       const current=terms.reduce((sum,[i,v])=>sum+v*solution[i],0);
-      cuts.push({terms,rhs:r+margin-gap+current});
+      const missing=r+margin+guard-gap;
+      cuts.push({terms,rhs:current+missing,
+        step:current+Math.min(missing,.35*Math.hypot(n.x,n.y))});
     }
     return true;
   }
@@ -112,39 +135,65 @@ export function repairTidalFlights(traces,Adapter,{steering=0,margin=.02}={}){
         const geometry=add(adapter,feature,raw,0,cell);
         ribs.push({adapter,geometry,index,cell});
       }
-      function clears(scale){
-        const candidate=solution.map(v=>v*scale);
-        for(const {adapter,index,cell} of ribs){
-          // Current mesh is translated by the full proposal. Move the
-          // pilot toward it by the shift being removed.
-          const delta={x:(1-scale)*solution[index],y:(1-scale)*solution[index+1]};
-          for(const [i,run] of runs.entries()){
-            function relative(p,t){
-              const s=shifted(p,t,i,candidate);
-              return {x:s.x+delta.x,y:s.y+delta.y,z:s.z};
-            }
-            for(let t=1;t<run.positions.length;t++){
-              // A reported attempt is at most 5 m from the preceding point.
-              const a=run.positions[t-1],b=run.positions[t],z=a.z-size*cell;
-              if(z< -10||z>size+10)continue;
-              const start=relative(a,t-1),attempt=run.index.get(t);
-              if(adapter.sweepSphere(start,relative(b,t),radius+margin))return false;
-              if(attempt&&adapter.sweepSphere(start,relative(attempt.target,t),
-                radius+margin+(attempt.envelope==='shield'?.06:0)))return false;
-            }
+      function clears(candidate,{adapter,index,cell}){
+        const delta={x:solution[index]-candidate[index],y:solution[index+1]-candidate[index+1]};
+        for(const [i,run] of runs.entries()){
+          function relative(p,t){
+            const s=shifted(p,t,i,candidate);
+            return {x:s.x+delta.x,y:s.y+delta.y,z:s.z};
+          }
+          for(let t=1;t<run.positions.length;t++){
+            const a=run.positions[t-1],b=run.positions[t],z=a.z-size*cell;
+            if(z< -10||z>size+10)continue;
+            const start=relative(a,t-1),attempt=run.index.get(t);
+            const r=radius+margin+guard;
+            if(adapter.sweepSphere(start,relative(b,t),r))return false;
+            if(attempt&&adapter.sweepSphere(start,relative(attempt.target,t),
+              r+(attempt.envelope==='shield'?.06:0)))return false;
           }
         }
         return true;
       }
-      if(!clears(1))return false;
-      let low=0,high=1;
-      for(let step=0;step<11;step++){
-        const mid=(low+high)/2;
-        if(clears(mid))high=mid;
-        else low=mid;
+      const ordered=x=>order.every(c=>c.terms.reduce((s,[i,v])=>s+v*x[i],0)>=c.rhs);
+      let best=solution;
+      function shorten(indices,affected){
+        const start=best;
+        let low=0,high=1;
+        for(let step=0;step<11;step++){
+          const mid=(low+high)/2;
+          const candidate=start.slice();
+          for(const i of indices)candidate[i]*=mid;
+          if(ordered(candidate)&&affected.every(r=>clears(candidate,r))){
+            best=candidate;
+            high=mid;
+          }else low=mid;
+        }
       }
-      if(high===1)return false;
-      solution=solution.map(v=>v*high);
+      shorten([...solution.keys()],ribs);
+      // Each active rib can have its own slack. Preserve the common course
+      // offset while eliminating excess motion on the other side of an arch.
+      if(ribs.length>1||steering>0)
+        for(const rib of ribs)shorten([rib.index,rib.index+1],[rib]);
+      // A capped step can pin one coordinate to its bound, producing a
+      // poor direction. Rotate in cost-normalized XY and only accept a
+      // lower-cost feasible ray. The unmodified neighbours remain fixed.
+      if(fallback)for(const rib of ribs){
+        const i=rib.index,sy=Math.sqrt(cost[i+1]);
+        const initial=best;
+        for(const angle of [-.65,.65,-.32,.32]){
+          const x=initial[i],y=initial[i+1]*sy,candidate=initial.slice();
+          candidate[i]=x*Math.cos(angle)-y*Math.sin(angle);
+          candidate[i+1]=(x*Math.sin(angle)+y*Math.cos(angle))/sy;
+          if(Math.abs(candidate[i])>bounds[i]||Math.abs(candidate[i+1])>bounds[i+1]||
+            !ordered(candidate)||!clears(candidate,rib))continue;
+          const saved=best;
+          best=candidate;
+          shorten([i,i+1],[rib]);
+          if(Math.hypot(best[i],sy*best[i+1])>=Math.hypot(saved[i],sy*saved[i+1]))best=saved;
+        }
+      }
+      if(best===solution)return false;
+      solution=best;
       return true;
     }finally{
       for(const {geometry,adapter} of ribs){adapter.dispose();geometry.dispose()}
@@ -173,12 +222,14 @@ export function repairTidalFlights(traces,Adapter,{steering=0,margin=.02}={}){
       if(!owners.has(who.feature)){
         if(owners.size>=24)return empty('owner limit',contacts);
         owners.set(who.feature,{...who,index:bounds.length});
-        bounds.push(4,3);
+        bounds.push(4,3);cost.push(1,liftCost);
       }
     }
+    order.push(...structure(owners,opening));
     solution=new Float64Array(bounds.length);
     for(let iteration=0;iteration<=16;iteration++){
       let collisions=0,checked=0;
+      const challenge={margin:margin+.05,witness:null};
       for(const [i,{positions,index}] of runs.entries()){
         for(let tick=1;tick<positions.length;tick++){
           const a=shifted(positions[tick-1],tick-1,i,solution);
@@ -188,8 +239,15 @@ export function repairTidalFlights(traces,Adapter,{steering=0,margin=.02}={}){
           for(const [end,r] of endpoints){
             const b=shifted(end,tick,i,solution);
             checked++;
-            const h=sweep(a,b,r,tick);
-            if(!h)continue;
+            const h=sweep(a,b,r+margin,tick,true);
+            if(!h){
+              // A separate perturbation budget is a sensitivity probe. An
+              // intersection here never substitutes for a nominal failure.
+              if(!challenge.witness&&!collisions&&sweep(a,b,r+challenge.margin,tick,true)){
+                challenge.witness={run:i,tick,chord:attempt?.target===end?'intended':'recorded'};
+              }
+              continue;
+            }
             const who=owner(h);
             if(!who||!owners.has(who.feature))return empty('unattributed collision',contacts);
             if(++collisions>96||cuts.length>=512||!constrain(h,who,a,b,tick,r,i))
@@ -202,14 +260,27 @@ export function repairTidalFlights(traces,Adapter,{steering=0,margin=.02}={}){
           refined=true;
           if(shrink()){apply();continue}
         }
+        if(order.some(c=>c.terms.reduce((s,[i,v])=>s+v*solution[i],0)<c.rhs-1e-7))
+          return empty('structural limit',contacts);
         const guidance=runs.map((_,i)=>({x:solution[2*i],y:solution[2*i+1]}));
         const assisted=guidance.some(g=>Math.hypot(g.x,g.y)>1e-8);
         return {status:assisted?'GUIDANCE':edits.length?'REPAIRED':'UNCHANGED',
           contacts,repair:edits.length?{...base,edits}:null,guidance,checked,iteration,
-          objective:solution.reduce((s,v)=>s+v*v,0)};
+          objective:solution.reduce((s,v,i)=>s+v*v*cost[i],0),
+          tube:{margin,challenge,liftCost,steeringCost,fallback}};
       }
-      solution=project(bounds,cuts);
-      if(!solution)return empty('infeasible local bounds',contacts);
+      solution=project(bounds,[...order,...cuts],cost);
+      if(!solution){
+        // A glancing edge can make the first plane require a huge
+        // translation. Advance by at most 35 cm along its in-plane normal,
+        // recompute exact witnesses, then retry the full tube. Keep all
+        // prior step inequalities and never accept a partial step as clear.
+        fallback=true;
+        for(const c of cuts)c.rhs=c.step;
+        solution=project(bounds,[...order,...cuts],cost);
+        if(!solution)return empty('no feasible local step',contacts);
+      }
+      for(let i=0;i<solution.length;i++)solution[i]=Math.min(bounds[i],Math.max(-bounds[i],solution[i]));
       apply();
     }
     return empty('iteration limit',contacts);

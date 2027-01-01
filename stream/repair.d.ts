@@ -13,6 +13,8 @@ export type TidalRepairResult = {
   contacts:Array<{run:number;tick:number;feature:string|null;envelope:'shield'|'hull';intended:Point;actual:Point}>;
   guidance:Array<{x:number;y:number}>;
 } & ({status:'UNRESOLVED';reason:string;repair:null} |
-     {status:'REPAIRED'|'GUIDANCE'|'UNCHANGED';repair:TidalRepair|null;checked:number;iteration:number;objective:number});
+     {status:'REPAIRED'|'GUIDANCE'|'UNCHANGED';repair:TidalRepair|null;checked:number;iteration:number;objective:number;
+      tube:{fallback:boolean;margin:number;liftCost:number;steeringCost:number;
+        challenge:{margin:number;witness:null|{run:number;tick:number;chord:'recorded'|'intended'}}}});
 export function repairTidalFlights(traces:readonly unknown[],adapter:Parameters<typeof studyTidalFlight>[1],
-  options?:{steering?:number;margin?:number}):TidalRepairResult;
+  options?:{steering?:number;margin?:number;liftCost?:number;steeringCost?:number}):TidalRepairResult;

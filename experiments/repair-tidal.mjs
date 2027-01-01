@@ -10,12 +10,13 @@ const {ChunkedWorldAdapter}=await import(pathToFileURL(modulePath));
 const records=[];
 for(const theme of ['snowmelt','estuary']){
   const t=JSON.parse(readFileSync(join(dir,theme+'-original-flight.json')));
-  for(const steering of [0,1]){
-    const r=repairTidalFlights([t],ChunkedWorldAdapter,{steering});
+  for(const [steering,margin] of [[0,.02],[0,.12],[0,.5],[1,.12]]){
+    const r=repairTidalFlights([t],ChunkedWorldAdapter,{steering,margin});
     assert.equal(r.status,steering?'GUIDANCE':'REPAIRED');
     assert.equal(r.checked,t.positions.length-1+t.attempts.length);
     assert.equal(r.repair.edits.length,1);
-    records.push({theme,steering,result:r});
+    assert.equal(r.tube.margin,margin);
+    records.push({theme,steering,margin,result:r});
   }
   if(theme==='snowmelt'){
     // The second track is synthetic. It approaches the opposite rib from

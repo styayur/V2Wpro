@@ -45,3 +45,56 @@ test('missing intent, cross-world histories, and ambiguous bridge hits fail clos
     assert.throws(()=>repairTidalFlights([trace,{...trace,...change}],Bridge));
   }
 });
+
+import {readFileSync} from 'node:fs';
+import {Triangle,Vector3} from 'three';
+import {ChunkedWorldAdapter} from 'jielliuq/three';
+import {size} from '../stream/field.js';
+const snow=JSON.parse(readFileSync('examples/tidal/snowmelt-original-flight.json'));
+function watch(tile,center){
+  const span=tile.spans.find(s=>s.id==='snowmelt.8131.tidal.-1.1.0');
+  const p=tile.positions,t=new Triangle(),q=new Vector3(),best=new Vector3();
+  let distance=Infinity;
+  for(let k=span.first*3;k<span.end*3;k+=9){
+    t.a.fromArray(p,k);t.b.fromArray(p,k+3);t.c.fromArray(p,k+6);
+    t.closestPointToPoint(center,q);
+    if(center.distanceTo(q)<distance){best.copy(q);distance=center.distanceTo(q)}
+  }
+  return {distance,best};
+}
+test('the actual Snowmelt shield loses a 2 cm reserve under a 3 cm inward perturbation',()=>{
+  const center=new Vector3().copy(snow.attempts[0].target);
+  center.z+=size;
+  const before=watch(tidalTile(theme,seed,0,-1),center);
+  assert(Math.abs(before.distance-2.748)<.001);
+  for(const margin of [.02,.12]){
+    const r=repairTidalFlights([snow],ChunkedWorldAdapter,{margin});
+    assert.equal(r.status,'REPAIRED');
+    assert.equal(r.checked,snow.positions.length);
+    assert.equal(r.tube.challenge.witness.tick,589);
+    assert.equal(r.tube.challenge.witness.chord,'intended');
+    const tile=repairedTidalTile(theme,seed,0,-1,false,r.repair);
+    const {best,distance}=watch(tile,center);
+    assert(distance>3.26+margin);
+    const displaced=center.clone().lerp(best,.03/distance);
+    assert.equal(watch(tile,displaced).distance>3.26,margin===.12);
+  }
+});
+test('the solver checks both banks and the whole perturbation tube, including unchanged surfaces',()=>{
+  const pos=j=>({x:snow.positions[0].x-54*Math.min(1,j/609),y:snow.positions[Math.min(588,j)].y,z:180-j*.545});
+  const other={...snow,positions:Array.from({length:616},(_,j)=>pos(Math.min(614,j))),impacts:[615],
+    attempts:[{tick:615,target:pos(615),envelope:'shield'}],events:[]};
+  const result=repairTidalFlights([snow,other],ChunkedWorldAdapter,{margin:.12});
+  assert.equal(result.status,'REPAIRED');
+  assert.deepEqual(result.repair.edits.map(e=>e.side),[1,-1]);
+  assert.equal(result.checked,1207);
+  class NearbyDeck extends ChunkedWorldAdapter {
+    sweepSphere(a,b,r){
+      if(this.hasChunk('0,0')&&a.z===180&&r>3.3)return {fraction:0,surfaceId:'deck'};
+      return super.sweepSphere(a,b,r);
+    }
+  }
+  const blocked=repairTidalFlights([snow],NearbyDeck,{margin:.12});
+  assert.equal(blocked.status,'UNRESOLVED');assert.equal(blocked.repair,null);
+  assert.throws(()=>repairTidalFlights([snow],NearbyDeck,{liftCost:NaN}),/Repair limits/);
+});

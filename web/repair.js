@@ -5,6 +5,7 @@ import {tidalTile} from '../stream/tidal.js';
 import {local as t} from './locale.js';
 import {el,box,button,field,save} from './popover.js';
 import {experiment} from './experiment.js';
+import {tidalEdits} from './tidal-edits.js';
 
 // Slice through both endpoints and the closest point of the original rib.
 // Projecting a whole bent loft onto XY can obscure a real opening at depth.
@@ -83,9 +84,10 @@ function projection(plan,contact){
 }
 
 export function repairPanel(menu){
+  const edits=tidalEdits();
   const files=el('input','',{id:'repair-files',type:'file',accept:'.json,application/json',multiple:true});
   const steer=el('input','',{id:'repair-steering',type:'number',step:.1,min:0,max:2,value:0});
-  const margin=el('input','',{id:'repair-margin',type:'number',step:.005,min:.005,max:.5,value:.02});
+  const margin=el('input','',{id:'repair-margin',type:'number',step:.005,min:.005,max:.5,value:.12});
   const panel=box('content'),status=el('output','',{id:'repair-status',role:'status'});
   const reset=()=>{panel.replaceChildren();status.textContent=''};
   files.onchange=margin.oninput=steer.oninput=reset;
@@ -101,12 +103,27 @@ export function repairPanel(menu){
       const traces=await Promise.all(batch.map(async f=>JSON.parse(await f.text())));
       if(!run.isConnected||!matches())return;
       status.textContent=t('Checking contact and replaying chords…','正在核对接触并重放轨迹…');
-      result=await experiment(run,{kind:'tidal',traces,options});
+      const reflight=traces.some(log=>log?.format==='v2w-tidal-flight/2');
+      if(reflight&&traces.length!==1)throw Error(t('Check one repaired flight at a time.','每次仅可复核一条修订后的航迹。'));
+      result=await experiment(run,{kind:reflight?'reflight':'tidal',traces,options});
     }finally{if(matches())status.textContent=''}
     if(!result||!matches())return;
-    status.textContent=result.status+' · '+(result.reason??result.checked+t(' checks',' 次复核'));
     panel.append(button(t('Export analysis','导出分析'),()=>save('tidal-analysis.json',JSON.stringify(result)),'save-repair-study'));
+    if(result.format==='v2w-tidal-study/1'){
+      const [trial]=result.trials;
+      status.textContent=t('Patched reflight','修订后重飞')+' · '+trial.status+' · '+(trial.tick??trial.ticks)+' t';
+      const {theme,seed,opening,edits}=result.repair;
+      panel.append(el('small',theme+' '+seed+' · '+opening+' m · '+edits.length+t(' local edits',' 处局部修订')+
+        ' · '+t('reproduced impacts ','复现碰撞 ')+result.impactAudit.reproduced+'/'+result.impactAudit.reported,{id:'reflight-result'}));
+      if(trial.feature)panel.append(el('small',trial.feature));
+      return;
+    }
+    status.textContent=result.status+' · '+(result.reason??result.checked+t(' checks',' 次复核'));
     if(!result.repair)return;
+    const {margin:reserve,challenge}=result.tube;
+    panel.append(el('output',t('Full recorded tube','完整记录区间')+' · +'+reserve.toFixed(3)+' m ✓ · +'+
+      challenge.margin.toFixed(3)+' m '+(challenge.witness?t('limit at tick ','触及界限于第 ')+challenge.witness.tick+' t':'✓'),
+      {id:'tube-result'}));
     const plan=result.repair;
     const first=result.contacts.find(c=>c.feature);
     if(first){
@@ -126,17 +143,19 @@ export function repairPanel(menu){
       const tag=e.side===1?t('Right','右侧'):t('Left','左侧');
       panel.append(el('p',tag+' · ('+e.cell+', '+e.rib+') · Δx '+e.shift.toFixed(3)+' m · Δy '+e.lift.toFixed(3)+' m'));
     }
+    if(result.status==='REPAIRED'&&edits.apply)panel.append(button(
+      t('Apply to Tidal and save locally','应用到潮汐并本地保存'),()=>edits.apply(plan),'apply-repair'));
     if(result.status==='REPAIRED')panel.append(button(t('Export local repair','导出局部修订'),()=>{
       save('tidal-repair-'+plan.seed+'.json',JSON.stringify(plan));
     },'save-repair','primary'));
     if(result.status==='GUIDANCE')panel.append(el('p',t('This candidate needs a change of course. Only the study is available.','此候选需要修改轨迹，仅可导出研究记录。')));
   },'solve-repair','primary');
   menu.show(t('Tidal replay','潮汐重放'),box('content',
-    el('small',t('Choose 1–6 complete Tidal 0.13 logs with the same seed, theme and opening. Replay is local. The open project stays unchanged.',
-      '选择 1 至 6 条主题、种子和开口一致的潮汐 0.13 完整航迹。本地执行重放，保留当前工程。')),
+    el('small',t('Choose 1–6 complete Tidal 0.13 logs with the same seed, theme and opening. For a patched world choose one reflight log. Only the recorded chords are checked, with the patch in the file.',
+      '选择 1 至 6 条主题、种子和开口一致的潮汐 0.13 完整航迹。修订后请单独载入一条重飞记录，系统按记录内的局部修订复核已观察弦段。')),
     el('a',t('Download the Snowmelt example','下载雪融航迹示例'),{href:'./examples/tidal/snowmelt-original-flight.json',download:'snowmelt-original-flight.json'}),
     files,field(t('Extra clearance · m','附加余量 · 米'),margin),
     field(t('Allowed track offset · m','允许航迹偏移 · 米'),steer),
     el('small',t('Leave at zero for a world-only retry. Choose the original recipe in Skimmer to undo. Test again after importing.',
-      '偏移设为零可仅修订世界。在 Skimmer 中选择原始配方即可撤销。导入后请重新试飞。')),run,status,panel));
+      '偏移设为零可仅修订世界。在 Skimmer 中选择原始配方即可撤销。导入后请重新试飞。')),run,status,panel,edits.body));
 }
