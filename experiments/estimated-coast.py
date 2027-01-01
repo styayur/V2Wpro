@@ -11,6 +11,7 @@ import numpy as np
 from overlap import solve, half_packet
 from moge.model.v2 import MoGeModel
 
+architectural=os.environ.get('RECTILINEAR')=='1'
 root = Path(os.environ['RUNNER_TEMP'])
 original = runpy.run_path('experiments/register-room.py', init_globals={'torch': torch})
 view = original['view']
@@ -41,12 +42,13 @@ def project(first,second,result):
 def compared(first,second,*,controls=False):
     methods=[('parallel',dict(parallel=True)),('free',{}),('multi',dict(multistart=True)),
              ('surface',dict(surface=True)),('adaptive',dict(adaptive=True))]
-    if controls:methods.append(('parallel_checked',dict(parallel=True,check_motion=True)))
+    if architectural:methods=[('adaptive',dict(adaptive=True)),('rectilinear',dict(rectilinear=True))]
+    elif controls:methods.append(('parallel_checked',dict(parallel=True,check_motion=True)))
     multi=None
     for label,settings in methods:
         # Dense tracks already support a direct free pose. Report the exact
         # same model for this branch of the two sparse fallback strategies.
-        if label in ('surface','adaptive') and multi['diagnostics'].get('tracks',0)>=100:
+        if label in ('surface','adaptive') and multi and multi['diagnostics'].get('tracks',0)>=100:
             yield label,dict(multi,diagnostics=dict(multi['diagnostics'],imageRefined=False))
             continue
         fields=[]
@@ -76,7 +78,21 @@ def rotate(frame,rotation):
     flip=np.diag([1.,-1.,-1.])
     return (warp(image),warp(z*factor),k),(flip@R.T@flip).ravel().tolist()
 
-def negatives(first,second):
+def rerender(dx,rotation):
+    # Blind estimate on a fresh projection. No depth or RGB warp, no
+    # rotation metadata passed to the model or registration.
+    R=cv2.Rodrigues(np.asarray(rotation))[0]
+    rgb,_,fov=runpy.run_path('experiments/metric-room.py')['room_rgb'](dx,orientation=R)
+    tensor=torch.from_numpy(rgb).float().permute(2,0,1)
+    with torch.inference_mode():
+        model=view.__wrapped__.__globals__['model']
+        out=model.infer(tensor,num_tokens=1200,use_fp16=False,fov_x=float(fov))
+        z=np.where(out['mask'].numpy(),out['depth'].numpy(),0.)
+    flip=np.diag([1.,-1.,-1.])
+    return ((255*tensor.numpy().mean(0)).astype(np.uint8),z,np.array([370.,370.,239.5,159.5])),(flip@R.T@flip).ravel().tolist()
+
+
+def negatives(first,second,textured):
     image,z,k=second
     y,x=np.indices(z.shape)
     yield 'stationary',first,first
@@ -85,21 +101,22 @@ def negatives(first,second):
     yield 'blank',first,(np.zeros_like(image),z,k)
     rotated,_=rotate(first,[.02,.06,-.01])
     yield 'pure rotation',first,rotated
-    alt=view(.48,True)
+    alt=view(.48,textured)
     mask=x<.48*z.shape[1]
     mixed=(np.where(mask,alt[0],image),np.where(mask,alt[1],z),k)
     yield 'opposite motion split',first,mixed
 
 
-def evaluate(first,second,dx,textured,unit,rotation=None):
+def evaluate(first,second,dx,textured,unit,rotation=None,rendered=False):
     expected=np.eye(3).ravel().tolist() if rotation is None else rotation
     category='original' if rotation is None else 'warped'
+    if rendered:category='rendered'
     def save(label,r):
         raw.append(dict(dx=dx,textured=textured,case=category,methodUnderTest=label,
                         unit=unit,expectedRotation=expected,**r))
         print(category,label,dx,textured,r.get('reason',r['status']),r.get('editable'),
               r.get('correctedEditable'),r.get('diagnostics'),flush=True)
-    if rotation is None:
+    if rotation is None and not architectural:
         for label,options in [('rigid',dict(align_depth=False)),('global',dict(align_regions=False)),('regional',{})]:
             save(label,landmarks(first,second,**options))
     for label,r in compared(first,second):save(label,r)
@@ -117,10 +134,13 @@ for textured in (False, True):
         if abs(dx)>.4:
             rotated,orientation=rotate(other,[.025,.05,-.014])
             evaluate(ref,rotated,dx,textured,unit,orientation)
-    if textured:
-        for name,first,second in negatives(ref,other):
+            if architectural and not textured:
+                fresh,angle=rerender(dx,[.025,.05,-.014])
+                evaluate(ref,fresh,dx,textured,unit,angle,True)
+    if textured or architectural:
+        for name,first,second in negatives(ref,other,textured):
             for label,r in compared(first,second,controls=True):
-                controls.append(dict(case=name,methodUnderTest=label,status=r['status'],reason=r.get('reason')))
+                controls.append(dict(case=name,textured=textured,methodUnderTest=label,status=r['status'],reason=r.get('reason')))
 result=json.loads(subprocess.check_output(['node','experiments/estimated-pose.mjs'],
     input=json.dumps(raw,allow_nan=False).encode()))
 keys=('case','textured','dx','methodUnderTest','status','reason','metric','positionError','angleErrorDeg',
@@ -128,11 +148,13 @@ keys=('case','textured','dx','methodUnderTest','status','reason','metric','posit
       'localField','correctedLinks','correctedEditable','halfLinks','halfEditable',
       'correctedHalfLinks','correctedHalfEditable')
 rows=[{key:r[key] for key in keys if key in r} for r in result]
-assert len(rows)==68 and len(controls)==36
-for name in ('rigid','global','regional','parallel','free','multi','surface','adaptive'):
+assert (len(rows),len(controls))==((24,24) if architectural else (68,36))
+for name in sorted({r['methodUnderTest'] for r in rows}):
     accepted=[r for r in rows if r['case']=='original' and r['methodUnderTest']==name and r['status']=='INFERRED']
     print(name,len(accepted),'/6',[(r['dx'],r['textured'],r['positionError'],r['angleErrorDeg']) for r in accepted])
 print('Controls',controls)
 summary=dict(scope='Analytic RGB, MoGe-2 estimated depth, known horizontal FOV. Original six plus four reprojected rotation stress tests. No threshold or model selected on ground truth.',
              torch=torch.__version__,opencv=cv2.__version__,rows=rows,controls=controls)
+if architectural:
+    summary['scope']='Original six analytic RGB pairs, four rotated estimates and two freshly ray-cast weak-texture views with independent depth inference. Same room, known FOV, development only.'
 Path('estimated-pair-aggregates.json').write_text(json.dumps(summary,indent=2)+'\n')

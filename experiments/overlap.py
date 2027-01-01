@@ -167,14 +167,22 @@ def reconcile(A,B,R,t,s):
     return p*((bb*a-ab*b)/den)[:,None],(B/B[:,2:])*((aa*b-ab*a)/den)[:,None]
 
 
-def solve(first,second,parallel=False,*,multistart=False,surface=False,fields=None,check_motion=False,adaptive=False):
+def solve(first,second,parallel=False,*,multistart=False,surface=False,fields=None,check_motion=False,adaptive=False,rectilinear=False):
     if parallel and (multistart or surface or adaptive):raise ValueError('parallel and free options conflict')
     if adaptive:surface=True
     if surface:multistart=True
     choices=[] if adaptive else None
     stats={}
     def reject(reason):return dict(status='UNKNOWN',reason=reason,pairs=[],diagnostics=stats)
-    match=tracks(first,second)
+    if rectilinear:
+        if parallel or surface or multistart:raise ValueError('conflicting orientations')
+        from rectilinear import collect
+        prior=collect(first,second,tracks,stats)
+        if prior is None:return reject('unconfirmed architectural axes')
+        match,orientation=prior
+        parallel=check_motion=True
+    else:
+        match=tracks(first,second)
     if match is None:return reject('few reciprocal tracks')
     A,B,p,q,f=match
     n=len(A)
@@ -252,8 +260,9 @@ def solve(first,second,parallel=False,*,multistart=False,surface=False,fields=No
         kept.append(ids[d.argmax()])
     if len(kept)<6:return reject('poor anchor spread')
     rh=np.array([1.,-1.,-1.])
+    if rectilinear:qb_out=qb_out@orientation
     pairs=[dict(local=(qb_out[i]*rh).tolist(),world=(qa_out[i]*rh).tolist()) for i in kept]
-    if fields is not None and n>=100:
+    if fields is not None and n>=100 and not rectilinear:
         field=local_depth(A,B,q,f,block,fits,scale,second[1],stats)
         if field is not None:fields.append(field)
     return dict(status='INFERRED',metric='UNKNOWN',inliers=int(valid.sum()),pairs=pairs,

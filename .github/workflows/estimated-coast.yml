@@ -11,6 +11,7 @@ on:
       - experiments/overlap-check.py
       - experiments/overlap-check.mjs
       - experiments/overlap.py
+      - experiments/rectilinear.py
       - experiments/surface.py
       - experiments/metric-room.py
       - experiments/coast-registration.py
@@ -63,7 +64,7 @@ jobs:
           pip install numpy scipy pillow opencv-python-headless huggingface-hub tqdm matplotlib trimesh requests 'utils3d_moge @ git+https://github.com/EasternJournalist/utils3d-moge.git@62f09d58509485564e24d5d9f6aac9ee9ebc0c37'
           pip freeze
           python experiments/overlap-check.py --browser "$(command -v google-chrome)"
-          PYTHONPATH="$PWD/research" python experiments/estimated-coast.py
+          RECTILINEAR=1 PYTHONPATH="$PWD/research" python experiments/estimated-coast.py
       - name: Retain aggregate errors and abstentions only
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
