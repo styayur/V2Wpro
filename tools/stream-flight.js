@@ -155,9 +155,19 @@ try {
   progress('encode');
   execFileSync(process.env.FFMPEG || 'ffmpeg', ['-nostdin','-hide_banner','-v','error','-xerror',
     '-i',dest('capture.mp4'),'-map','0:v:0','-an','-c:v','libvpx-vp9','-deadline','realtime',
-    '-cpu-used','6','-row-mt','1','-threads','3','-crf','19','-b:v','0','-fps_mode','passthrough',
+    '-cpu-used','6','-row-mt','1','-threads','3','-crf','19','-b:v','0',
+    // Chromium fragments can repeat timestamps. Keep every decoded frame,
+    // retaining the original clock except for duplicate/sub-ms ticks.
+    '-vf', "settb=1/1000,setpts='if(isnan(PREV_OUTPTS),0,max(PTS-STARTPTS,PREV_OUTPTS+1))'",
+    '-enc_time_base:v','1:1000','-fps_mode','passthrough','-lag-in-frames','0',
     dest(contact?'flight.webm':'run.webm')],{timeout:300000});
-  progress('saved');
+  const count = file => Number(execFileSync(process.env.FFPROBE || 'ffprobe',
+    ['-v','error','-select_streams','v:0','-count_frames','-show_entries','stream=nb_read_frames',
+      '-of','csv=p=0',file],{timeout:180000}).toString().trim());
+  const frames = count(dest('capture.mp4'));
+  assert(frames>10 && frames===count(dest(contact?'flight.webm':'run.webm')), 'Frame loss in transcode');
+  record.videoFrames=frames;
+  progress('saved', frames);
   record.pass=true;
 } catch(e) {
   record.errors.push(e.message);
