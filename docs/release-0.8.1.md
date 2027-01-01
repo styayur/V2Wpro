@@ -1,6 +1,6 @@
 # V2Wpro v0.8.1 · Consolidation / 巩固
 
-[Open the workshop](https://styayur.github.io/V2Wpro/) · [发行文件 / Downloads](https://github.com/styayur/V2Wpro/releases/tag/v0.8.1)
+[Current workshop · 当前站点](https://styayur.github.io/V2Wpro/) · [发行文件 / Downloads](https://github.com/styayur/V2Wpro/releases/tag/v0.8.1)
 
 ## 中文
 

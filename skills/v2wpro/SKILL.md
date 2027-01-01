@@ -52,6 +52,8 @@ For text input, write a shot specification the user can film, animate or give to
 
 ## Read the footage
 
+The following commands assume an installed `v2w` CLI. To run from source, install dependencies with `npm ci` at the repository root and replace `v2w` with `node cli.js` there. Set up FFmpeg for media input and run `npx playwright install chromium` before browser evaluation.
+
 Run `v2w ingest FILE` for each local reference, then `v2w analyze`. Open the PNGs named in the task, ordered by presentation time. Compare adjacent frames to separate camera travel from object motion. Track silhouette, occlusion, terrain profile, repeating structural bays, material response, light and relative clearance. Mark ambiguous scale and surfaces hidden by the camera. For each core action identify input, anticipation, motion, recovery and observable feedback. Cite the reference SHA-256 and seconds for every observation. If you cannot see a frame, leave its interpretation pending.
 
 For several clips, assign roles such as layout, palette or motion. State conflicting observations, their source times and which design choice resolves them. Preserve source manifests. Record the actual reviewer or model and provider; retain uncertainty.

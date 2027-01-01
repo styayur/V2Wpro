@@ -28,7 +28,7 @@ The author reviewed the storyboard, earlier analysis and frame before writing th
 
 ## Replay
 
-From the repository root with project dependencies installed, run the commands below. The first uses Python and Pillow (13.0.0 in the recorded run) to check the stored frame digest, read its pixels and replay the authored edit. The second writes a fresh report. The experiment uses local fixtures and requires no inference service. Scene hashes can be compared across runs with the same engine and inputs. Timings will vary.
+Use a disposable checkout with dependencies installed. Run the commands below from its root. The scripts regenerate `frame.json` and overwrite `report.json`. Keep the original report for timing comparisons. The first uses Python and Pillow (13.0.0 in the recorded run) to check the stored frame digest, read its pixels and replay the authored edit. The second writes a fresh report. The experiment uses local fixtures and requires no inference service. Scene hashes can be compared across runs with the same engine and inputs. Timings will vary.
 
 ```sh
 python experiments/morphogenesis/frame.py
@@ -52,7 +52,7 @@ The browser runner built each world through the project's custom-world path, foc
 
 The original A/B timing batches remain in their original report. The C extension measures played displacement in simulated time. It adds one clip, one measured interval and one deterministic edit by the same informed author. Replaying the same synthetic loop provides no independent replication or estimate of typical real-video speeds.
 
-To replay C from the repository root, install Pillow and imageio-ffmpeg for Python and the project's Playwright Chromium browser, then run:
+The following replay regenerates `video.json`, `temporal-report.json` and `play-report.json`. In the same disposable checkout, install Pillow and imageio-ffmpeg for Python and the project's Playwright Chromium browser, then run:
 
 ```sh
 python experiments/morphogenesis/video.py

@@ -4,7 +4,7 @@ This guide describes the 1.0 corridor workflow retained for compatibility. For r
 
 ## Video to playable world
 
-Use Node 24 LTS, npm, and FFmpeg on PATH (or set FFMPEG to an executable path). Install development dependencies with `npm ci`. Once dependencies and Chromium are cached, local generation, preview and evaluation run offline. Prebuilt Pages files require only a static HTTP server.
+Use Node 24 LTS, npm, and FFmpeg on PATH (or set FFMPEG to an executable path). Install development dependencies with `npm ci`, then run `npx playwright install chromium` before evaluation. Once dependencies and Chromium are cached, local generation, preview and evaluation run offline. Prebuilt Pages files require only a static HTTP server.
 
 ```sh
 node cli.js ingest examples/reference.mp4
@@ -34,7 +34,7 @@ A provider supplies an id, capabilities and an asynchronous run method. Call dis
 
 ## Assets and Blender
 
-Run `v2w asset input.gltf "Original model by creator" MIT` from your world directory. It embeds local glTF buffers and textures, saves a portable asset, and prints the metadata entry to add to WorldIR. It also accepts packed GLB files.
+With the CLI installed, run `v2w asset input.gltf "Original model by creator" MIT` from your world directory. If you work from source, use `node /path/to/V2Wpro/cli.js` in place of `v2w`, with the actual path to your checkout. It embeds local glTF buffers and textures, saves a portable asset, and prints the metadata entry to add to WorldIR. It also accepts packed GLB files.
 
 The simplest path uses procedural meshes only. Place a self-contained glTF or GLB in an assets directory next to world.json and add its relative URI, source and license to assets. Embed glTF buffers/textures or pack them into GLB. Supply trusted files. The adapter caches the loaded model across chunks and shares primitive geometry and material slots across instanced batches. Visual assets can be replaced independently of the corridor's collision boxes.
 

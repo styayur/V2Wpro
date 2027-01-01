@@ -1,6 +1,6 @@
 # Urbanogenesis development contract
 
-The stable baseline is [Curvogenesis v0.6.0](https://github.com/styayur/V2Wpro/releases/tag/v0.6.0) at `ce1f2fb66a73367f4a3be08b85afe6636d1b72f2`. The main verification run [47260864845](https://github.com/styayur/V2Wpro/actions/runs/47260864845) passed. Its waiver applies only to Curvogenesis. Open issue [#8](https://github.com/styayur/V2Wpro/issues/8) requires paired predicted and downstream neutral departure clearance, including frozen full-relief seeds 79757 and 140053. No pull requests were open during the baseline audit. Three.js 0.187.0 and Ajv 8.20.0 retain their existing MIT notices. V2Wpro retains MIT.
+The stable baseline is [Curvogenesis v0.6.0](https://github.com/styayur/V2Wpro/releases/tag/v0.6.0) at `ce1f2fb66a73367f4a3be08b85afe6636d1b72f2`. The main verification run [47260864845](https://github.com/styayur/V2Wpro/actions/runs/47260864845) passed. Its waiver applies only to Curvogenesis. Open issue [#8](https://github.com/styayur/V2Wpro/issues/8) requires paired predicted and downstream neutral departure clearance, including frozen full-relief seeds 79757 and 140053. No pull requests were open during the baseline audit. Three.js 0.187.0 and Ajv 8.20.0 retain their existing MIT notices. V2Wpro used MIT at that baseline. For later application code and third-party materials, check [the path-specific licensing notes](../LICENSING.md).
 
 ## Exchange
 

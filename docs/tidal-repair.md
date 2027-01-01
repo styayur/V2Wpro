@@ -33,7 +33,15 @@ Only **REPAIRED** exports a world-only retry. **GUIDANCE** needs the changed tra
 
 ## Reproduction / 复现
 
-Use [the 0.13 evidence ZIP](https://github.com/styayur/V2Wpro/releases/tag/v0.13.0) with SHA-256 `3a5730c358cbcbaecfe185d39f89abffc03eea516d94fd864f9774d0d3235bc7`. Run `node experiments/repair-tidal.mjs <verification/tidal> node_modules/jielliuq/dist/three.js`. The historical 2 cm unweighted translations were (1.858, −0.201) and (1.037, −0.104) m. The new weighted world-only solutions follow.
+Use [the 0.13 evidence ZIP](https://github.com/styayur/V2Wpro/releases/tag/v0.13.0) with SHA-256 `3a5730c358cbcbaecfe185d39f89abffc03eea516d94fd864f9774d0d3235bc7`. Run `npm ci` in this checkout. Extract the evidence archive to a fresh directory. If its `verification` folder is under `playtest/evidence`, run the command below. Adjust the directory to match your extraction.
+
+在源码根目录运行 `npm ci`，将证据包解到新目录。把下方第一个参数改为实际的航迹目录。
+
+```sh
+node experiments/repair-tidal.mjs playtest/evidence/verification/tidal node_modules/jielliuq/dist/three.js
+```
+
+The historical 2 cm unweighted translations were (1.858, −0.201) and (1.037, −0.104) m. The new weighted world-only solutions follow.
 
 | 记录 / Flight | Tick | 2 cm Δx, Δy (m) | 12 cm Δx, Δy (m) | 50 cm Δx, Δy (m) |
 |---|---:|---:|---:|---:|

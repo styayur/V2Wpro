@@ -1,5 +1,9 @@
 # Changelog
 
+Entries describe source versions. For available downloads, see [GitHub Releases](https://github.com/styayur/V2Wpro/releases). The [site manifest](https://styayur.github.io/V2Wpro/build-manifest.json) identifies the deployed version.
+
+这里记录源码版本。下载请核对发行标签，在线版以网站构建清单为准。
+
 ## v0.15.0 — Mnemosyne / 世界记忆
 
 [Memory and flight studies](docs/release-0.15.0.md) add persistent local history, continuous terrain and architectural brushes, moving crossings, a replayable flight curriculum and joint Tidal revisions. 新增可持久化的局部历史、连续地貌与建筑笔刷、动态交会、试飞课程和潮汐航迹联合修订。
@@ -7,6 +11,10 @@
 ## v0.14.0 — Cosmogenesis / 海陆创生
 
 [Shipwright Bay, Glass Strait and Amber Heights](docs/release-0.14.0.md) add motion-aware routes, reversible local density, inverse spacing rules and reciprocal depth registration. 新增三种海岸世界、飞行约束、可撤销的局部分区、节距反演与双向深度配准。
+
+## v0.13.0 — Autogenesis
+
+[Layouts and depth input](docs/release-0.13.0.md) let you compare candidates, review conflicts and undo changes. A depth packet carries estimates. No pretrained model ships with the application. 可导入本地深度估计，比较布局、查看冲突并撤销修改。应用不含预训练模型。
 
 ## v0.10.0 — Convergence / 收敛
 

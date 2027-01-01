@@ -1,6 +1,6 @@
 # WorldIR 1.0
 
-A UTF-8 JSON document describes a finite, right-handed world in metres. The normative shape and numeric limits are in [the draft-07 schema](../schema/worldir-1.0.json). Run `v2w validate file.json` for structural and cross-field validation. The adapter rejects unknown versions. Runtime engine names and GPU handles never appear in the document.
+A UTF-8 JSON document describes a finite, right-handed world in metres. The normative shape and numeric limits are in [the draft-07 schema](../schema/worldir-1.0.json). From the checkout, run `node cli.js validate file.json` (or `v2w validate file.json` with the CLI installed) for structural and cross-field validation. The adapter rejects unknown versions. Runtime engine names and GPU handles never appear in the document.
 
 | Field | Meaning |
 |---|---|

@@ -1,6 +1,6 @@
 # V2Wpro v0.10.0-beta.1 — Convergence · 收敛
 
-[进入测试版](https://styayur.github.io/V2Wpro/preview/convergence/) · [稳定版 0.9.1](https://styayur.github.io/V2Wpro/) · [离线包和证据](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0-beta.1)
+[进入测试版](https://styayur.github.io/V2Wpro/preview/convergence/) · [同期稳定版 0.9.1](https://github.com/styayur/V2Wpro/releases/tag/v0.9.1) · [离线包和证据](https://github.com/styayur/V2Wpro/releases/tag/v0.10.0-beta.1)
 
 ## 从一次触碰验证修改
 
