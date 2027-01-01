@@ -1,0 +1,33 @@
+name: Published coast check
+on:
+  push:
+    branches: [verify/coast-014-f80b333e]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository_id == '1473960218' && github.actor_id == '324560549' && github.event.created
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: aa98bd37a0ef642953277437382f01c00a86656f
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - run: |
+          test "$(git rev-parse HEAD)" = "aa98bd37a0ef642953277437382f01c00a86656f"
+          test "$(node -p 'require("./package.json").version')" = '0.14.0'
+          node tools/verify-deployment.js https://styayur.github.io/V2Wpro/ playtest/live
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/coast-play.js https://styayur.github.io/V2Wpro/ playtest/coast
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: coast-observations
+          path: |
+            playtest/live/build-manifest.json
+            playtest/coast/browser.json
+          if-no-files-found: error
